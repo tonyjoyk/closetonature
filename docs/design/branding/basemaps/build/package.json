@@ -1,0 +1,9 @@
+{
+  "name": "ctn-basemaps-build",
+  "private": true,
+  "description": "Hand-drawn Kerala base map (rough.js). Playwright is used from the global install (NODE_PATH=$(npm root -g)).",
+  "type": "module",
+  "dependencies": {
+    "roughjs": "4.6.6"
+  }
+}

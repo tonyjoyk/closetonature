@@ -1,3 +1,5 @@
 __pycache__/
 node_modules/
 work/
+# the repo-root .gitignore ignores every build/ folder; keep this one (scripts only)
+!build/
