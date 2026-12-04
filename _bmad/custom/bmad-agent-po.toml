@@ -1,0 +1,20 @@
+# Team override for Sofia, the Product Owner (epics, stories and other tickets).
+# Decision-first doc standard: see {project-root}/docs/standards/decision-first-docs.md
+# and {project-root}/docs/bmad-customizations.md. Arrays here APPEND to the shipped defaults.
+
+[agent]
+persistent_facts = [
+  "file:{project-root}/docs/standards/decision-first-docs.md",
+  "Every epic and story ticket opens with `## For decision` (stories use the standard's short form), then the exact line `--- Below this line: build details for the coding agent ---`, then the full ticket template content. Build the top section last, from the settled sections below it.",
+]
+
+[workflow]
+# Project copies of the shipped epic and story templates with the `## For decision` section added.
+# They do not receive upstream changes: re-diff them after each BMAD update (docs/bmad-customizations.md).
+epic_ticket_template = "{project-root}/_bmad/custom/bmad-agent-po-epic-decision-first-template.md"
+story_ticket_template = "{project-root}/_bmad/custom/bmad-agent-po-story-decision-first-template.md"
+
+# Validation checks, appended to the shipped ones in references/validate-checks.md.
+checks.ticket = [
+  "Decision-first: the ticket's first section is `## For decision` with a five-bullet Summary (What, For whom, Why now, Scope, Biggest risk) and a `Decision | Options | Recommendation | Owner's call` table (or `None. Ready to build.`); every Owner's call cell is blank or quotes the owner with a date; the line `--- Below this line: build details for the coding agent ---` appears exactly once, after it; every template section below it is present.",
+]

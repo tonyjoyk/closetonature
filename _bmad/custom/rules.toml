@@ -1,0 +1,37 @@
+# Cross-skill team rules. Precedence: <skill>/customize.toml < rules.toml < <skill>.toml < *.user.toml.
+# See {project-root}/docs/bmad-customizations.md.
+
+# Every agent that writes planning documents follows the Decision-first doc standard.
+[[rules]]
+id = "decision-first-planning-agents"
+match = ["bmad-agent-analyst", "bmad-agent-pm", "bmad-agent-ux-designer", "bmad-agent-architect", "bmad-agent-po"]
+surface = "agent"
+
+[rules.agent]
+persistent_facts = [
+  "file:{project-root}/docs/standards/decision-first-docs.md",
+]
+principles = [
+  "Decision-first: every planning document I write or update opens with a one-page `## For decision` section the owner can decide from (summary, decisions needed with my recommendation and a blank Owner's call, what changed, open questions), then the exact divider line `--- Below this line: build details for the coding agent ---`, then the full detail a coding agent needs.",
+]
+
+# Agents and workflows that build from planning documents know where the build detail lives.
+[[rules]]
+id = "decision-first-dev-agent"
+match = "bmad-agent-dev"
+surface = "agent"
+
+[rules.agent]
+persistent_facts = [
+  "Planning documents and tickets in this project follow the Decision-first doc standard (docs/standards/decision-first-docs.md): the build contract (requirement IDs, acceptance criteria, invariants, data models, constraints, verification) is below the line `--- Below this line: build details for the coding agent ---`. The `## For decision` section above it is a summary for the owner: never build from a decision whose Owner's call cell is blank; treat it as open and ask.",
+]
+
+[[rules]]
+id = "decision-first-build-workflows"
+match = ["bmad-build", "bmad-build-auto", "bmad-code-review"]
+surface = "workflow"
+
+[rules.workflow]
+persistent_facts = [
+  "Planning documents and tickets in this project follow the Decision-first doc standard (docs/standards/decision-first-docs.md): the build contract (requirement IDs, acceptance criteria, invariants, data models, constraints, verification) is below the line `--- Below this line: build details for the coding agent ---`. The `## For decision` section above it is a summary for the owner: never build from a decision whose Owner's call cell is blank; treat it as open and ask.",
+]

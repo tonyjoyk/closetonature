@@ -1,0 +1,20 @@
+# Team override for bmad-facilitate, the engine every planning agent (analyst, PM, UX designer,
+# architect) uses to create, update and validate documents.
+# Decision-first doc standard: see {project-root}/docs/standards/decision-first-docs.md
+# and {project-root}/docs/bmad-customizations.md. Arrays here APPEND to the shipped defaults.
+
+[workflow]
+
+# Loaded once per document, so the standard is in front of the agent on every create, update and validate run.
+persistent_facts = [
+  "file:{project-root}/docs/standards/decision-first-docs.md",
+  "Every document this engine writes or updates in this project follows the Decision-first doc standard: `## For decision` first (one page, owner decides from it), then the exact line `--- Below this line: build details for the coding agent ---`, then the template's full content, complete and unchanged. Templates without a decision-first extension follow the same layout.",
+  "On every update, rebuild `## For decision` from the updated sections below the divider and rewrite `What changed since last version`.",
+]
+
+# Applied at Finalize in every depth tier (`file:` and plain-text rules run inline; the shipped
+# `skill:bmad-review lenses=structure,prose` pass is kept, since arrays append).
+doc_standards = [
+  "file:{project-root}/docs/standards/decision-first-docs.md",
+  "Run the self-check in section 7 of the Decision-first doc standard. Fix the top section; never cut or shorten anything below the divider line to meet it.",
+]
