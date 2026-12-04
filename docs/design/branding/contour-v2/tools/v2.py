@@ -126,9 +126,10 @@ def header_logo(T, inv=False):
 # Variations
 # =====================================================================
 def credit(W, H, style):
-    if relief.source(style, W, H) == 'real':
-        return '&#169; OpenStreetMap, Protomaps &#183; Base map: elevation and land-cover data'
-    return '&#169; OpenStreetMap contributors, Protomaps &#183; Relief: Wikimedia Commons, CC BY-SA'
+    if relief.source(style, W, H) == 'real':   # credit lines from basemaps/README.md, shortened to fit the panel
+        return ('ESA WorldCover 2021 (CC BY 4.0) &#183; Elevation: Mapzen Terrain Tiles (SRTM, USGS, NOAA)' if W >= 600
+                else 'ESA WorldCover 2021 (CC BY 4.0) &#183; Elevation: Mapzen (SRTM, USGS, NOAA)')
+    return 'Relief: Wikimedia Commons, CC BY-SA'
 CREDIT_CSS = 'background:rgba(255,255,255,.8);padding:1px 5px;border-radius:3px;color:#4A5457;white-space:nowrap'
 
 def base_theme(n, slug, name, style, idea, **kw):
@@ -210,10 +211,40 @@ REAL_TEXT = {
             treat='Real base map, flat: forest in one flat green, other land pale, no hill shading and few details.',
             risk='Least detail. Without hill shading, the Western Ghats read only as forest.',
             pal5=('#9FBF95', 'Forest flat', 'Map only, never text', dict(deco=True))),
+    5: dict(),
     4: dict(treat='Real base map, natural (as V1). Forest-green park labels and rings, and a deep forest header.',
             pal5=(SLATE, 'Slate', 'Quiet text', dict(fg=SLATE, bg=PAPER))),
 }
-VS = [V1, V2, V3, V4]
+RW = '16px 11px 15px 10px / 11px 16px 10px 15px'   # slightly uneven corners: a drawn-by-hand edge
+V5 = base_theme(5, 'hand-drawn', 'Hand-drawn', 'hand',
+                'A sketchbook field map: pen outlines, hatched forest and hand-lettered headings, with clean body text.',
+                gf=GF + '&family=Patrick+Hand',
+                vars=dict(bg='#FAF7EF', hbg='#FAF7EF', surface='#FFFEFA', line='#D9D1C0', hline='#3A4442', tileline='#C9BFAB', cardline='#3A4442',
+                          tint='#E6EEF1', fh='Patrick Hand', hw='400', hls='0px', rtile=RW, rcard=RW, rphoto=RW,
+                          rchip='18px 14px 17px 13px / 14px 18px 13px 17px', rbtn='20px 15px 19px 14px / 15px 20px 14px 19px',
+                          rbtn2='12px 8px 11px 7px / 8px 12px 7px 11px', side='#F6F2E8'),
+                map=dict(sea='#F7F5EF', coast='none', coast_w=0, halo_w=3.5, label_bg='#FFFEFA', label_t=INK, label_line=INK,
+                         text_halo='rgba(250,247,239,.92)'),
+                css=V1['css'] + """.search{border-radius:22px 16px 21px 15px / 16px 22px 15px 21px}
+.h2{font-size:25px!important;line-height:1.1}
+.hf[style*='font-size:27px']{font-size:33px!important}
+.tile .hf,.hf[style*='font-size:20px']{font-family:'Instrument Sans',system-ui,sans-serif!important;font-weight:600!important;letter-spacing:-.2px!important}
+.hf[style*='font-size:20px']{font-weight:700!important}
+.hf[style*='padding:0 6px']{font-family:'Instrument Sans',system-ui,sans-serif!important;font-weight:700!important}""",
+                palette=[('#FAF7EF', 'Sketch paper', 'Page, list, sheets', dict(fg=INK, bg='#FAF7EF')),
+                         (INK, 'Pen ink', 'Text, pins, card edges', dict(fg=INK, bg='#FFFEFA')),
+                         (LAGOON, 'Lagoon', 'Buttons, chosen chip, rings', dict(fg='#FFFFFF', bg=LAGOON)),
+                         ('#E6EEF1', 'Pale lagoon', 'Best-chance box, notes', dict(fg=INK, bg='#E6EEF1')),
+                         (SLATE, 'Slate', 'Quiet text', dict(fg=SLATE, bg='#FAF7EF')),
+                         ('#6FA35E', 'Hatch green', 'Map forest only, never text', dict(deco=True))],
+                treat='Hand-drawn base map: pen outline, hatched forest with small trees, hachures on slopes, blue rivers.',
+                type_note='Headings: Patrick Hand 400 (list, section and panel titles). Tile names and score words stay in Instrument Sans.',
+                char='Thavala sits on the sea on the map. All three friends and logo A share the pen-and-ink line of the map.',
+                best='A warm, memorable look that families will enjoy, while the controls stay plain.',
+                risk='Hatching is busy behind pins, so halos are wider (3.5 px). The hand font must stay on headings only.')
+V5['map_html'] = f"<svg style='position:absolute;left:70px;top:528px' width='64' height='48' viewBox='-32 -22 64 48' aria-hidden='true'>{thavala(0, 2, 1.45, 'sit')}</svg>"
+V5['char_svg'] = svg(250, 64, f"{thavala(26, 38, 1.25, 'sit')}{kaaka(92, 34, 0.72, 'binoc')}{aana(160, 34, 0.78, 'front')}<g transform='translate(204,10)'>{logo_a(44).replace('<svg ', '<svg x=\'0\' y=\'0\' ', 1)}</g>", style='flex:none')
+VS = [V1, V2, V3, V4, V5]
 for T in VS:
     T['credit'] = credit(640, 668, T['style'])
     if relief.source(T['style'], 640, 668) == 'real':
@@ -239,9 +270,9 @@ def sheet(T):
              f"{pin(T, 30, 76, 'GA', badge=38)}{pin(T, 104, 76, 'GH', ring=True)}{pin(T, 168, 76, 'MG', name='Periyar')}{dot(T, 316, 56)}</svg>")
     src = 'reference image, placeholder' if relief.source(style, 640, 668) == 'reference' else 'real base map'
     body = f"""<div class='sh'>
-<div class='top'><span class='num'>Contour V{T['n']} of 4 &#183; brand sheet</span><span class='cname'>{T['name']}</span><span class='idea'>{T['idea']}</span></div>
+<div class='top'><span class='num'>Contour V{T['n']} of 5 &#183; brand sheet</span><span class='cname'>{T['name']}</span><span class='idea'>{T['idea']}</span></div>
 <div class='gridsh'>
-<div class='cell' style='padding-bottom:10px'><div class='lab'>{'Relief (reference image, placeholder)' if src.startswith('reference') else 'Relief (real base map)'}</div><div style='border-radius:10px;overflow:hidden;border:1px solid var(--line)'>{crop}</div>
+<div class='cell' style='padding-bottom:10px'><div class='lab'>{'Relief (reference image, placeholder)' if src.startswith('reference') else 'Base map (real data)'}</div><div style='border-radius:10px;overflow:hidden;border:1px solid var(--line)'>{crop}</div>
 <div class='muted' style='font-size:12px;margin-top:6px;line-height:1.4'>{T['treat']}</div></div>
 <div class='cell'><div class='lab'>Palette, with text contrast checked (WCAG AA is 4.5:1)</div><div class='sw'>{pal}</div></div>
 <div class='cell'><div class='lab'>Pins, park dot, buttons and chips</div>
@@ -249,15 +280,15 @@ def sheet(T):
 <div style='display:flex;justify-content:space-between;font-size:11px;margin:4px 2px 0' class='muted'><span>Park with total</span><span>Animal's park</span><span>Selected</span><span>Small park</span></div>
 <div style='display:flex;gap:8px;margin-top:12px;flex-wrap:wrap'><span class='btn pri'>Use my location</span><span class='btn'>Not now</span><span class='btn' style='padding:0 12px'>Close &#10005;</span></div>
 <div style='display:flex;gap:6px;margin-top:10px;flex-wrap:wrap'><span class='chip on'>All</span><span class='chip'>Birds 45</span><span class='chip'>Copy link</span><span class='chip' style='width:40px;justify-content:center;font-size:18px;padding:0'>&#8943;</span><span class='chip soft'>Easiest to spot &#9662;</span></div></div>
-<div class='cell'><div class='lab'>Type</div><div class='hf' style='font-size:34px;font-weight:600;letter-spacing:-.2px;line-height:1.05'>Great hornbill</div>
-<div class='muted' style='font-size:12px;margin-top:4px'>Headings: Fraunces 600. Panel name 27 px, section 20 px, tile name 16 px.</div>
+<div class='cell'><div class='lab'>Type</div><div class='hf' style='font-size:34px;font-weight:var(--hw);letter-spacing:-.2px;line-height:1.05'>Great hornbill</div>
+<div class='muted' style='font-size:12px;margin-top:4px'>{T.get('type_note', 'Headings: Fraunces 600. Panel name 27 px, section 20 px, tile name 16 px.')}</div>
 <div style='font-size:15px;margin-top:12px;line-height:1.45'>Best chance: Thattekad, November to April, 6 to 9 am. Listen for loud, whooshing wingbeats.</div>
 <div class='muted' style='font-size:12px;margin-top:4px'>Body: Instrument Sans 400 and 600. Body 15 px, small text 13 px.</div>
 <div style=\"font-family:'DM Mono';font-size:12px;margin-top:10px\" class='muted'>Map and card labels: DM Mono 12 px, sentence case.</div></div>
 <div class='cell'><div class='lab'>Header</div>
 <div style='border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--hbg);display:flex;align-items:center;gap:14px'>{T['logo'](T)}<span class='place hdr-place' style='font-size:13px;{"color:"+PAPER+";border-color:#4F6B57" if T is V4 else ""}'>Kerala</span></div>
 <div class='lab' style='margin-top:14px'>Characters in this variation</div>
-<div style='display:flex;gap:12px;align-items:center'>{svg(76, 60, kaaka(36, 34, 0.8, 'binoc', flip=True) if T is V4 else thavala(38, 36, 1.3, 'peek'))}<div style='font-size:13px;line-height:1.45'>{T['char']}</div></div></div>
+<div style='display:flex;gap:12px;align-items:center'>{T.get('char_svg') or svg(76, 60, kaaka(36, 34, 0.8, 'binoc', flip=True) if T is V4 else thavala(38, 36, 1.3, 'peek'))}<div style='font-size:13px;line-height:1.45'>{T['char']}</div></div></div>
 <div class='cell'><div class='lab'>Best for, and the risk</div>
 <div style='font-size:14px;line-height:1.5'><b>Best for:</b> {T['best']}</div><div style='font-size:14px;line-height:1.5;margin-top:8px'><b>Risk:</b> {T['risk']}</div>
 <div class='muted' style='font-size:12px;margin-top:12px;line-height:1.45'>Pins and dots keep a white halo on every map. The chosen animal's parks keep the dashed ring. Map credit: {T['credit']}.</div></div>
@@ -329,7 +360,7 @@ if __name__ == '__main__':
         base = f"v{T['n']}-{T['slug']}"
         w(base + '-sheet.html', sheet(T))
         w(base + '-s02.html', s02(T))
-    for T in (V1, V2):
+    for T in (V1, V2, V5):
         T['credit'] = credit(420, 668, T['style'])
         w(f"v{T['n']}-{T['slug']}-s05.html", s05(T))
     w('characters.html', character_sheet())

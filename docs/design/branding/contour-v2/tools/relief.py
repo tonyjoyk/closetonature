@@ -78,7 +78,7 @@ def t_flat():
 def t_bold():
     ker = np.clip(sat(BASE, 1.12)*1.0, 0, 1)
     return compose(ker, mix(BASE, hexf('#EFE6D3'), 0.55), mix(BASE, hexf('#EAF2F4'), 0.2))
-TREAT = dict(full=t_full, muted=t_muted, flat=t_flat, bold=t_bold)
+TREAT = dict(full=t_full, muted=t_muted, flat=t_flat, bold=t_bold, hand=t_full)
 _cache = {}
 def treated(name):
     if name not in _cache: _cache[name] = np.clip(TREAT[name](), 0, 1)
@@ -92,7 +92,7 @@ def frame(W, H, pad=14):
 
 BASEMAPS = os.path.join(HERE, '..', '..', 'basemaps')
 # Real base maps (elevation + land cover, same projector as final.py) replace the reference image when present.
-REAL = dict(full='relief-natural', muted='relief-muted', flat='greenery-flat', bold='relief-natural')
+REAL = dict(full='relief-natural', muted='relief-muted', flat='greenery-flat', bold='relief-natural', hand='hand-drawn')
 SIZES = ((640, 668), (420, 668))
 def real_file(name, W, H):
     """Use a real base map only when every panel size exists, so one variation never mixes sources."""
@@ -110,6 +110,9 @@ def panel(name, W, H, scale=2, crop=None, q=80):
     key = (name, W, H, scale, crop, q)
     if key in _cache: return _cache[key]
     rf = real_file(name, W, H)
+    svgf = rf and rf.replace('.webp', '.svg')
+    if rf and not crop and os.path.exists(svgf):   # vector version stays crisp (hand-drawn style)
+        _cache[key] = 'data:image/svg+xml;base64,' + base64.b64encode(open(svgf, 'rb').read()).decode(); return _cache[key]
     if rf:
         im = Image.open(rf); fx = im.width / W
         if crop:
