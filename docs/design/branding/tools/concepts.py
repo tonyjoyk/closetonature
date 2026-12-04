@@ -223,7 +223,7 @@ C3['sheet'] = dict(
                      'Visit 2 more parks to earn the Ghats badge.',
                      'Your logbook stays on this device. Only you can see it.']),
     play='the logbook strip in the header, a "Seen" tick on photos and visited pins, and badges.',
-    never='no streaks to lose, no ranks, no pressure to visit. No badges for hidden or very rare animals.',
+    never='no streaks to lose, no ranks, no pressure to visit.',
     type=type_block(C3, 'Lexend', 'Source Sans 3', '600'))
 ALL.append(C3)
 
@@ -423,7 +423,7 @@ C6['sheet'] = dict(
                      'Pick a park on the map to see who lives there.',
                      'Hard to spot does not mean impossible. Go early and stay quiet.']),
     play='eyes and fireflies in empty map space, and the logo.',
-    never='no eyes near pins, numbers or text, and none in hidden-place or error messages. Photos stay the brightest thing.',
+    never='no eyes near pins, numbers or text, and none in error messages. Photos stay the brightest thing.',
     type=type_block(C6, 'Space Grotesk', 'IBM Plex Sans', '600', "<div style=\"font-family:'IBM Plex Mono';font-size:12px;margin-top:10px\" class='muted'>Labels: IBM Plex Mono 12 px, sentence case.</div>"))
 ALL.append(C6)
 

@@ -87,6 +87,10 @@ def pin(T, x, y, label, r=18, solid=False, ring=False, op=1, name=None, badge=No
         s += f"<circle cx='{cx}' cy='{cy}' r='{r+3.5}' fill='{M.get('stamp_bg', '#fff')}' stroke='{st}' stroke-width='1.2' stroke-dasharray='1.6 2.4'/>"
     if M.get('pin_style') == 'glow':
         s += f"<circle cx='{cx}' cy='{cy}' r='{r+5}' fill='{M.get('glow', '#fff')}' opacity='.18'/>"
+    if M.get('halo'):
+        hw = M.get('halo_w', 3)
+        s += f"<circle cx='{cx}' cy='{cy}' r='{r+hw}' fill='{M['halo']}'/><path d='M{x-7},{cy+r-3} L{x},{y} L{x+7},{cy+r-3} Z' fill='{M['halo']}' stroke='{M['halo']}' stroke-width='{2*hw}' stroke-linejoin='round'/>"
+        if ring: s += f"<circle cx='{cx}' cy='{cy}' r='{r+7}' fill='none' stroke='{M['halo']}' stroke-width='5'/><circle cx='{cx}' cy='{cy}' r='{r+7}' fill='none' stroke='{M.get('ring', st)}' stroke-width='2' stroke-dasharray='4 3'/>"
     s += f"<path d='M{x-7},{cy+r-3} L{x},{y} L{x+7},{cy+r-3} Z' fill='{st}'/>"
     s += f"<circle cx='{cx}' cy='{cy}' r='{r}' fill='#e2e2e2' stroke='{st}' stroke-width='{4 if solid else 2.5}'/>"
     s += f"<text x='{cx}' y='{cy+4}' text-anchor='middle' font-size='11' font-weight='800' fill='#595959' font-family='{fb}'>{label}</text>"
@@ -108,7 +112,10 @@ def default_label(T, cx, cy, r, name, flip):
 
 def dot(T, x, y, op=1):
     M = T['map']
-    return f"<g opacity='{op}'><circle cx='{x}' cy='{y}' r='6' fill='{M.get('dot', M.get('pin', '#111'))}' stroke='{M.get('dot_ring', '#fff')}' stroke-width='2'/></g>"
+    return f"<g opacity='{op}'><circle cx='{x}' cy='{y}' r='{M.get('dot_r', 6)}' fill='{M.get('dot', M.get('pin', '#111'))}' stroke='{M.get('dot_ring', '#fff')}' stroke-width='{M.get('dot_ring_w', 2)}'/></g>"
+
+def halo_attr(M):
+    return f" paint-order='stroke' stroke='{M['text_halo']}' stroke-width='3.5' stroke-linejoin='round'" if M.get('text_halo') else ''
 
 def kmap(T, W, H, animal=None, fade=False, labels=(), r=18, flip=()):
     M = T['map']; fb = V(T, 'fb')
@@ -116,11 +123,12 @@ def kmap(T, W, H, animal=None, fade=False, labels=(), r=18, flip=()):
     path = outline(P, s); cid = f'land{W}'
     out = (f"<svg width='{W}' height='{H}' viewBox='0 0 {W} {H}' xmlns='http://www.w3.org/2000/svg' style='display:block'>"
            f"<defs><clipPath id='{cid}'><path d='{path}'/></clipPath>{M.get('defs','')}</defs><rect width='{W}' height='{H}' fill='{M['sea']}'/>")
+    if M.get('raster'): out += f"<image href='{M['raster'](W, H)}' x='0' y='0' width='{W}' height='{H}' preserveAspectRatio='none'/>"
     if M.get('under'): out += M['under'](P, s, W, H)
     for t, lon, lat in [('Arabian Sea', 75.25, 9.4), ('Tamil Nadu', 77.35, 11.2), ('Karnataka', 75.9, 12.65)]:
         x, y = P(lon, lat)
-        out += f"<text x='{x}' y='{y}' font-size='12' fill='{M.get('maplabel', '#767676')}' font-style='italic' font-family='{fb}' text-anchor='middle'>{t}</text>"
-    out += f"<path d='{path}' fill='{M['land']}' stroke='none'/>"
+        out += f"<text x='{x}' y='{y}' font-size='12' fill='{M.get('maplabel', '#767676')}' font-style='italic' font-family='{fb}' text-anchor='middle'{halo_attr(M)}>{t}</text>"
+    if M.get('land'): out += f"<path d='{path}' fill='{M['land']}' stroke='none'/>"
     if M.get('onland'): out += f"<g clip-path='url(#{cid})'>{M['onland'](P, s, W, H)}</g>"
     out += f"<path d='{path}' fill='none' stroke='{M['coast']}' stroke-width='{M.get('coast_w', 1.5)}' stroke-linejoin='round'/>"
     animal_parks = A(animal)[4] if animal else []
@@ -151,7 +159,7 @@ def kmap(T, W, H, animal=None, fade=False, labels=(), r=18, flip=()):
 def map_ui(T):
     return f"""<div style='position:absolute;right:14px;bottom:30px;display:flex;flex-direction:column;gap:6px'><div class='ctl'>+</div><div class='ctl'>&#8722;</div><div class='ctl'>&#9678;</div><div class='ctl'>&#10530;</div></div>
 <div style='position:absolute;left:14px;bottom:30px' class='chip'>Map key</div>
-<div style='position:absolute;left:14px;bottom:8px;font-size:10px' class='muted'>&#169; OpenStreetMap contributors, Protomaps</div>"""
+<div style='position:absolute;left:14px;bottom:8px;font-size:10px;{T.get('credit_css','')}' class='muted'>{T.get('credit', '&#169; OpenStreetMap contributors, Protomaps')}</div>"""
 
 # ---------------- S02 browse ----------------
 def tile(T, a, w=186, i=0):
@@ -204,7 +212,7 @@ def panel(T, animal='Great hornbill'):
 <div style='display:flex;justify-content:space-between;font-size:12px;margin-top:6px' class='muted'><span>Photo: [photographer], CC BY-SA 4.0 &#8599;</span><span class='lnk'>More photos on Wikipedia &#8599;</span></div>"""
     if T.get('photo_frame'): photo = T['photo_frame'](T, photo)
     return f"""<div style='padding:16px 22px'>{photo}
-<div style='display:flex;align-items:center;gap:10px;margin-top:10px'><div class='hf' style='font-size:27px;font-weight:var(--hw);letter-spacing:-.5px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--primary)'>{n}</div><span style='font-size:18px'>&#8599;</span><div style='flex:1'></div><span class='chip'>Copy link</span></div>
+<div style='display:flex;align-items:center;gap:10px;margin-top:10px'><div class='hf' style='font-size:27px;font-weight:var(--hw);letter-spacing:-.5px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--primary)'>{n}</div><span style='font-size:18px'>&#8599;</span><div style='flex:1'></div><span class='chip'>Copy link</span>{"<span class='chip' style='width:40px;justify-content:center;font-size:18px;padding:0'>&#8943;</span>" if T.get('s05_menu') else ''}</div>
 {secbar()}<div style='margin-top:12px'>{cards}</div>{best}
 <div style='margin-top:14px;display:flex;align-items:center;gap:10px;position:relative' class='h2'>Where in Kerala{T.get('where_head','')}</div>{where}</div>"""
 
