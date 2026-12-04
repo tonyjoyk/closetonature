@@ -145,7 +145,7 @@ C2['sheet'] = dict(
                      'Great hornbills are loud. You often hear their wings before you see them.',
                      'This one is hard to spot, so go early and be patient.']),
     play='edges of the map, help and empty states. One Pip per screen, never moving.',
-    never='on pins, score cards, buttons or chips, or next to a hidden animal or an error message.',
+    never='on pins, score cards, buttons or chips, or next to an error message.',
     type=type_block(C2, 'Nunito', 'Nunito', '800 and 900'))
 ALL.append(C2)
 

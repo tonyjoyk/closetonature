@@ -123,7 +123,7 @@ Each brand sheet shows: name lockup and mark (inline SVG, light and reversed), 6
 
 - put decoration on pins, score cards, buttons, chips, the search box or any text;
 - use colour as the only sign of anything (see [section 8](#8-colour-free-check));
-- show more than one mascot on a screen, or a mascot next to a hidden animal or an error;
+- show more than one mascot on a screen, or a mascot next to an error;
 - use streaks, ranks, timers or anything that punishes a missed visit;
 - add confetti, bouncing, purple gradients, glow cards or emoji;
 - write slogans, exclamation marks or em dashes;

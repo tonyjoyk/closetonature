@@ -7,7 +7,8 @@ Where everything lives. Planning docs follow the [decision-first standard](stand
 | [ideation/](ideation/README.md) | First exploration: Miro board summary, 13 decisions, all wireframe options (v1) | Done, superseded by `design/` for screens |
 | [research/](research/) | Audits and research, one dated folder per piece of work | Living |
 | [research/2026-12-04-mvp-audit/](research/2026-12-04-mvp-audit/) | UX, product and architecture audit of the ideation, plus the combined report | Current |
-| [design/](design/) | Finalized journey and screens, ready for the UX spec | Current |
+| [design/](design/README.md) | Finalized journey and screens, ready for the UX spec | Current |
+| [design/branding/](design/branding/README.md) | Six branding concepts (brand sheet and one restyled screen each) | For review |
 | [standards/](standards/) | How we write docs (decision-first standard) | Living |
 | [bmad-customizations.md](bmad-customizations.md) | How BMAD is customized in this repo and how to re-apply after upgrades | Living |
 
