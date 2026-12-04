@@ -24,3 +24,6 @@ Planning. No app code yet.
 
 - Miro board: https://miro.com/app/board/uXjVEG6W5SQ=/
 - Summary, decisions and wireframes: [docs/ideation/README.md](docs/ideation/README.md)
+- Audit report (UX, product, architecture): [docs/research/2026-12-04-mvp-audit/README.md](docs/research/2026-12-04-mvp-audit/README.md)
+- Final journey and screens: [docs/design/README.md](docs/design/README.md)
+- Docs index: [docs/README.md](docs/README.md)
