@@ -83,6 +83,6 @@ Every stored value keeps its source and retrieval date.
 
 ## 4. Wireframes
 
-- `wireframes/*.html`: the black-and-white screens on the board, 1280×720 each. Animal data in them is **example data**.
+- `wireframes/*.html`: the black-and-white screens on the board, 1280×720 each. Animal data in them is **example data**. PNG previews for GitHub: `wireframes/previews/`.
 - `tools/`: Python generators (`screens1.py`–`screens4.py`) and `shot.js` for PNG previews. `geo/kerala.json` is the Kerala state boundary (geohacker/india GeoJSON), used to draw the map.
 - Regenerate: `cd docs/ideation/tools && python3 screens1.py && python3 screens2.py && python3 screens3.py && python3 screens4.py`. Output goes to `wireframes/`.
