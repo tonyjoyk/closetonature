@@ -56,7 +56,7 @@ def panel_content(animal='Great hornbill', hidden=False, tiger=False):
     photo = f"""<div class='ph' style='height:230px;border-radius:14px;font-size:12px'><span>1 photo (colour)</span></div>
 <div style='display:flex;justify-content:space-between;font-size:12px;margin-top:6px' class='muted'><span>Photo: [photographer], CC BY-SA 4.0 &#8599;</span><span class='lnk' style='color:#111'>More photos on Wikipedia &#8599;</span></div>"""
     top = f"""{photo}
-<div style='display:flex;align-items:center;gap:10px;margin-top:10px'><div style='font-size:27px;font-weight:800;letter-spacing:-.5px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px'>{n}</div><span style='font-size:18px'>&#8599;</span><div style='flex:1'></div><span class='chip'>Copy link</span></div>
+<div style='display:flex;align-items:center;gap:10px;margin-top:10px'><div style='font-size:27px;font-weight:800;letter-spacing:-.5px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px'>{n}</div><span style='font-size:18px'>&#8599;</span><div style='flex:1'></div><span class='chip'>Copy link</span><span class='chip' style='width:40px;justify-content:center;font-size:18px;padding:0'>&#8943;</span></div>
 {SECBAR}
 <div style='margin-top:12px'>{cards}</div>{best}"""
     return top, where
@@ -105,7 +105,12 @@ HOW = f"""<div style='padding:12px 22px'><div style='font-size:20px;font-weight:
 <div style='display:flex;gap:10px;margin-top:8px'>
 <div style='flex:1;border:1.5px solid #111;border-radius:12px;padding:10px 12px'><b>Guided bird walk</b><div style='font-size:13px'>Thattekad Bird Sanctuary, with a Forest Department guide.</div><div class='lnk' style='font-size:13px;margin-top:4px'>Check the park is open &#8599;</div></div>
 <div style='flex:1;border:1.5px solid #111;border-radius:12px;padding:10px 12px'><b>Jeep safari</b><div style='font-size:13px'>Parambikulam Tiger Reserve, run by the Forest Department.</div><div class='lnk' style='font-size:13px;margin-top:4px'>Check the park is open &#8599;</div></div></div>
-<div class='muted' style='font-size:12px;margin-top:10px'>We only list visits run by the Forest Department or licensed guides. Sources: eBird hotspot reports, Kerala Forest Department, field guides. Checked 4 Dec 2026. Reviewed by [reviewer name].</div></div>"""
+<div style='border:1.5px dashed #111;border-radius:12px;padding:10px 12px;margin-top:10px;display:flex;gap:12px;align-items:flex-start'>
+<svg width='26' height='24' style='flex:none;margin-top:2px'><path d='M13,2 L25,22 L1,22 Z' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/><text x='13' y='19' text-anchor='middle' font-size='12' font-weight='800' font-family='Inter'>!</text></svg>
+<div><b>Forest road drive</b> <span class='muted' style='font-size:13px'>&#183; Athirappilly to Vazhachal, early morning</span>
+<div style='font-size:13px;margin-top:2px'>Wild elephants use this road. Stay in your vehicle, keep your distance and follow Forest Department rules.</div>
+<div class='lnk' style='font-size:13px;margin-top:4px'>Read the guidelines &#8599;</div></div></div>
+<div class='muted' style='font-size:12px;margin-top:10px'>Guided visits are listed first. Sources: eBird hotspot reports, Kerala Forest Department, field guides. Checked 4 Dec 2026. See something wrong? Flag it for review.</div></div>"""
 detail_screen('s07_how_to_spot', HOW)
 
 SB3 = SECBAR.replace("<span style='border-bottom:2.5px solid #111;padding-bottom:5px'>Overview</span>", "<span class='muted'>Overview</span>").replace("<span class='muted'>Trend</span>", "<span style='border-bottom:2.5px solid #111;padding-bottom:5px'>Trend</span>")
@@ -118,7 +123,7 @@ BOTTOM = f"""<div style='padding:12px 22px'><div style='font-size:20px;font-weig
 <div class='h2' style='margin-top:14px'>Favourite food</div><div style='display:flex;gap:6px;margin-top:8px;flex-wrap:wrap'>{chips(['Wild figs','Nutmeg-family fruit','Small lizards','Large insects'])}</div>
 <div class='h2' style='margin-top:14px'>Close relatives</div><div style='display:flex;gap:6px;margin-top:8px'>{rel}</div>
 <div class='h2' style='margin-top:12px'>Also found in</div><div style='display:flex;gap:6px;margin-top:8px;flex-wrap:wrap'>{chips(['Bhutan','Myanmar','Thailand','Malaysia','Indonesia'])}</div>
-<div style='margin-top:14px;padding-top:10px;border-top:1.5px solid #e0e0e0;font-size:12px' class='muted'>Sources: IUCN Red List, State of India's Birds 2023, eBird, Wikipedia. Data checked 4 Dec 2026. <span class='lnk' style='color:#111'>Sources and licences</span> &#183; <span class='lnk' style='color:#111'>Spotted a mistake? Tell us.</span></div></div>"""
+<div style='margin-top:14px;padding-top:10px;border-top:1.5px solid #e0e0e0;font-size:12px' class='muted'>Sources: IUCN Red List, State of India's Birds 2023, eBird, Wikipedia. Data checked 4 Dec 2026. <span class='lnk' style='color:#111'>Sources and licences</span> &#183; <span class='lnk' style='color:#111'>Spotted a mistake? Flag it for review.</span></div></div>"""
 detail_screen('s08_trend_relatives', BOTTOM)
 
 # S09 trend with real counts (tiger)
@@ -139,9 +144,28 @@ TIGER = f"""<div style='padding:12px 22px'><div style='font-size:20px;font-weigh
 <div class='card' style='margin-top:12px;padding:10px 12px;font-size:13px;border-style:dashed'>Rule: the chart opens on "Last 5 years". If that window has fewer than 2 counts, it opens on "All counts" instead.</div></div>"""
 detail_screen('s09_trend_with_counts', TIGER, animal='Bengal tiger')
 
-# S10 hidden places
-ptop, pwhere = panel_content(hidden=True)
-detail_screen('s10_hidden_places', f"<div style='padding:16px 22px'>{ptop}<div style='margin-top:14px' class='h2'>Where in Kerala</div>{pwhere}</div>", hidden=True)
+# S10 flag for review dialog
+MENU = """<div class='card' style='position:absolute;left:1040px;top:378px;width:220px;padding:6px 0;box-shadow:4px 4px 0 #111;z-index:30;font-size:14px'>
+<div style='padding:8px 14px'>Copy link</div><div style='padding:8px 14px;background:#ececec;font-weight:700'>Flag for review</div><div style='padding:8px 14px'>View sources</div></div>"""
+opts = ['A fact or number is wrong','The map shows the wrong place','The photo is wrong','How to spot needs changes','Something else']
+radios = ''.join(f"<div style='display:flex;align-items:center;gap:10px;padding:5px 0'><span style='width:18px;height:18px;border:2px solid #111;border-radius:50%;display:inline-flex;align-items:center;justify-content:center'>{'<i style=width:8px;height:8px;border-radius:50%;background:#111;display:block></i>' if i==0 else ''}</span>{o}</div>" for i,o in enumerate(opts))
+DIALOG = f"""<div style='position:absolute;inset:0;background:rgba(17,17,17,.45);z-index:40'></div>
+<div class='card' style='position:absolute;left:380px;top:70px;width:520px;padding:22px 24px;z-index:41;box-shadow:6px 6px 0 #111'>
+<div style='display:flex;justify-content:space-between;align-items:center'><div class='h2'>Flag Great hornbill for review</div><span class='btn' style='height:34px'>Close &#10005;</span></div>
+<div class='muted' style='font-size:14px;margin-top:4px'>Tell us what looks wrong. We check every flag.</div>
+<div style='font-weight:700;margin-top:14px'>What looks wrong?</div>{radios}
+<div style='font-weight:700;margin-top:10px'>Add a note</div>
+<div style='border:1.5px solid #111;border-radius:10px;height:84px;padding:10px;margin-top:6px;font-size:14px'>The trend says falling, but the 2024 bird count for Thattekad shows more hornbills. Source: Kerala Bird Atlas.</div>
+<div style='font-weight:700;margin-top:10px'>Your email <span class='muted' style='font-weight:400'>(optional, only if you'd like a reply)</span></div>
+<div style='border:1.5px solid #111;border-radius:10px;height:40px;margin-top:6px'></div>
+<div style='display:flex;gap:10px;margin-top:14px;align-items:center'><span class='btn pri'>Send</span><span class='btn'>Cancel</span><div style='flex:1'></div><span class='muted' style='font-size:12px'>We add the page and section for you.</span></div></div>"""
+detail_screen('s10_flag_for_review', f"<div style='padding:16px 22px'>{top}<div style='margin-top:14px' class='h2'>Where in Kerala</div>{where}</div>", overlay=DIALOG)
+# S18 flag sent
+TOAST = """<div class='card' style='position:absolute;left:820px;top:610px;width:420px;padding:12px 16px;z-index:41;box-shadow:4px 4px 0 #111;display:flex;gap:12px;align-items:center'>
+<span style='width:26px;height:26px;border-radius:50%;background:#111;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none'>&#10003;</span>
+<div><b>Thanks. We got your note.</b><div style='font-size:13px'>We'll check it and fix anything that's wrong.</div></div></div>"""
+detail_screen('s18_flag_sent', f"<div style='padding:16px 22px'>{top}<div style='margin-top:14px' class='h2'>Where in Kerala</div>{where}</div>", overlay=TOAST)
+detail_screen('s05b_menu_open', f"<div style='padding:16px 22px'>{top}<div style='margin-top:14px' class='h2'>Where in Kerala</div>{where}</div>", overlay=MENU)
 
 # S11 search
 DROP = """<div class='card' style='position:absolute;left:752px;top:46px;width:340px;padding:10px 0;box-shadow:4px 4px 0 #111;z-index:40'>
@@ -208,7 +232,7 @@ HS = """<div style='padding:22px 60px'><div class='muted' style='font-size:13px'
 <div style='margin-top:6px;font-size:14px'>Whether the number of animals is going up or down. We use Kerala counts where they exist, and India-wide trends where they don't.</div>
 <div style='display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin-top:10px;font-size:14px'><b>+2</b><span>Rising fast</span><b>+1</b><span>Rising</span><b>0</b><span>Stable</span><b>&#8722;1</b><span>Falling</span><b>&#8722;2</b><span>Falling fast</span></div>
 <div class='muted' style='font-size:12px;margin-top:8px'>If there isn't enough data, we say "No trend yet". We never guess.</div></div></div></div>
-<div class='muted' style='font-size:13px;margin-top:16px'>A person checks every score and guide before it goes on the site. <span class='lnk' style='color:#111'>Sources and licences</span> &#183; <span class='lnk' style='color:#111'>Spotted a mistake? Tell us.</span></div></div>"""
+<div class='muted' style='font-size:13px;margin-top:16px'>Every score and guide lists its sources. If something looks wrong, choose Flag for review from the &#8943; menu on the animal and we'll check it. <span class='lnk' style='color:#111'>Sources and licences</span></div></div>"""
 save('s16_how_we_score', page(header() + HS + EX))
 
 # S17 Sources and licences
@@ -225,6 +249,6 @@ SRC = f"""<div style='padding:22px 60px'><div class='muted' style='font-size:13p
 <div style='margin-top:6px'>Where each piece of information comes from and how often we check it. Data last checked 4 Dec 2026.</div>
 <table style='width:100%;border-collapse:collapse;margin-top:16px;font-size:14px'><thead><tr style='text-align:left;border-bottom:2px solid #111'><th style='padding:8px 10px'>What</th><th style='padding:8px 10px'>Source</th><th style='padding:8px 10px'>Licence</th><th style='padding:8px 10px'>Checked</th></tr></thead>
 <tbody>{tr.replace('<tr>','<tr style="border-bottom:1px solid #e5e5e5">')}</tbody></table>
-<div class='muted' style='font-size:13px;margin-top:14px'>Close to Nature is a non-commercial project. [Pending owner decision 1.] Found something wrong? <span class='lnk' style='color:#111'>Tell us</span>.</div></div>"""
+<div class='muted' style='font-size:13px;margin-top:14px'>Close to Nature is a non-commercial, open-source project. Found something wrong? Use Flag for review on the animal's page.</div></div>"""
 save('s17_sources', page(header() + SRC + EX))
 print('ok')

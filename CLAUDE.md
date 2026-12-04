@@ -28,6 +28,11 @@ Helps people find the animals that live around them, and learn how to spot them.
 - One image per animal.
 - Black-and-white UI; only animal photos are in colour, until the interaction design is final.
 - Data correctness and usability come first. Data must be easy to source, populate and refresh over time.
+- Non-commercial and open source.
+- Every animal is shown at park level, including animals at risk from poaching. Nothing is more precise than park level.
+- No scientific names on screen. Nothing works only on hover. English only. No safety tips or kid mode. Riskier ways to see an animal go last, with a short risk note.
+- Visitors flag mistakes through "Flag for review". Each flag is saved as a spreadsheet row.
+- Final screens: docs/design/README.md. Audit and owner decisions: docs/research/2026-12-04-mvp-audit/README.md.
 
 ## Planning docs: Decision-first standard
 

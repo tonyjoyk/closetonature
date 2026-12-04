@@ -14,7 +14,7 @@ sources:
 
 ## For decision
 
-The idea holds up, and the final screens now include the audit fixes. Seven calls are still yours, and two of them block launch.
+The idea holds up, and the final screens now include the audit fixes. You settled the two launch blockers on 4 Dec 2026. Four smaller calls are still open.
 
 ### Summary
 
@@ -28,9 +28,9 @@ The idea holds up, and the final screens now include the audit fixes. Seven call
 
 | Decision | Options | Recommendation | Owner's call |
 | --- | --- | --- | --- |
-| 1. Will the site ever earn money? | A) Never: no ads, bookings or paid features · B) Plan for revenue now | A for now. IUCN, eBird and Protected Planet allow free use only for non-commercial sites. B needs written permission from all three first. **Blocks launch.** | |
-| 2. Who reviews the data and How to spot guides? | A) A named naturalist, paid or volunteer · B) The owner · C) AI only | A. Mary estimates about 85 hours of review before launch. Nothing goes live without review. **Blocks launch.** | |
-| 3. What "Ways to see it" may suggest | A) Only official or licensed guided activities · B) Any public road or trail | A. The ideation wireframe suggested a road drive on the Athirappilly–Vazhachal road, where a wild elephant attacked a bus in 2024. | |
+| 1. Will the site ever earn money? | A) Never: no ads, bookings or paid features · B) Plan for revenue now | A for now. IUCN, eBird and Protected Planet allow free use only for non-commercial sites. | **A. Non-commercial and open source.** |
+| 2. Who reviews the data and How to spot guides? | A) A named naturalist, paid or volunteer · B) The owner · C) AI only | A. Mary estimates about 85 hours of review before launch. | **Visitors flag mistakes with "Flag for review". Each flag is saved as a spreadsheet row and checked.** |
+| 3. What "Ways to see it" may suggest | A) Only official or licensed guided activities · B) Any public road or trail | A. The ideation wireframe suggested a road drive on the Athirappilly–Vazhachal road, where a wild elephant attacked a bus in 2024. | **B, guided visits first. Riskier options such as a road drive go last, with a risk note and guidelines.** |
 | 4. Animals at launch | A) 100 fixed · B) Whatever passes review: aim for 100, launch with at least 60 | B, with a mix of about 30 mammals, 45 birds, 15 reptiles and 10 amphibians. | |
 | 5. Keep "Also found in" (countries) | A) Keep · B) Drop | A, because you asked for it. Mary would drop it because it doesn't help anyone go and see the animal. The screens keep it. | |
 | 6. Is the GitHub repo public or private? | A) Private · B) Public | Either works. If public, raw IUCN, eBird and Protected Planet files must stay out of the repo. | |
@@ -38,6 +38,7 @@ The idea holds up, and the final screens now include the audit fixes. Seven call
 
 ### What changed since last version
 
+- 4 Dec 2026, second round of owner decisions (section 0). Decisions 1 to 3 are settled. Animals at risk from poaching are shown like every other animal. A "Flag for review" option is added.
 - First version. It includes the decisions you gave in chat on 2026-12-04: no scientific names, no hover-only actions, an (i) on the spotting score, Wikipedia for more photos, no safety tips, English only and no kid mode.
 
 ### Open questions
@@ -47,6 +48,19 @@ The idea holds up, and the final screens now include the audit fixes. Seven call
 - Which animals go on the hidden-places list, and who signs it off? (A-OQ3)
 
 --- Below this line: build details for the coding agent ---
+
+## 0. Owner decisions, second round (4 Dec 2026)
+
+These override the audit recommendations where they differ.
+
+| ID | Decision | Effect |
+| --- | --- | --- |
+| OD-1 | Close to Nature is non-commercial and open source. | Licence blocker F-1 is cleared for IUCN, eBird and Protected Planet. Raw licensed data still stays out of a public repo (F-2). |
+| OD-2 | Animals at risk from poaching are shown like every other animal, at park level. The owner expects visitors to want to learn about and protect these animals, and park-level places are approximate. | F-5 reversed. The hidden-places state is removed. Park level is still the most precise we show for every animal (decision 10). |
+| OD-3 | "Ways to see it" can include riskier options, such as a forest road drive. They go last, with a short risk note and a link to the guidelines. People make their own choices. | F-3 changed. Screen S07 shows the road drive last, with a warning icon. |
+| OD-4 | Visitors can flag mistakes. A ⋯ menu on each animal has "Flag for review". It opens a form with a reason and a note. Each flag is saved as a row in a spreadsheet (Excel or Google Sheets) and checked. | F-4 partly addressed. New screens S05b, S10 and S18. See section 8. |
+| OD-5 | No safety tips (except the risk note in OD-3), English only and no kid mode. | Given earlier the same day. Unchanged. |
+
 
 ## 1. How this audit was run
 
@@ -66,9 +80,9 @@ Each specialist ran in its own fresh context, as BMAD recommends. Each file foll
 | --- | --- | --- | --- |
 | F-1 | IUCN, eBird and Protected Planet data are free for non-commercial use only. eBird counts a non-profit that earns revenue as commercial. | Architecture RISK-1 | Decision 1. "Sources and licences" page (S17). |
 | F-2 | Raw data from those sources in a public repo counts as redistribution. | Architecture | Raw snapshots live in a private bucket. |
-| F-3 | "Forest road drive, Athirappilly to Vazhachal" sends families to a road with recent elephant attacks. | Product | Ways to see it lists only official guided activities (S07). |
+| F-3 | "Forest road drive, Athirappilly to Vazhachal" sends families to a road with recent elephant attacks. | Product | Changed by OD-3: guided visits first, the road drive last with a risk note and guidelines (S07). |
 | F-4 | No qualified reviewer is named for about 85 hours of pre-launch review. | Product | Decision 2. Each guide shows "Checked [date]. Reviewed by [name]." |
-| F-5 | Park-level places still expose animals in small sanctuaries and animals hunted for trade. | Product, Architecture | Hidden-places state with no markers (S10). |
+| F-5 | Park-level places still expose animals in small sanctuaries and animals hunted for trade. | Product, Architecture | Reversed by OD-2: all animals are shown at park level. |
 
 ### High
 
@@ -131,10 +145,10 @@ These are applied in [docs/design/](../../design/README.md) and on the Miro boar
 | Photos | One photo, credit line, "More photos on Wikipedia" | Changed (owner) |
 | No trend data (9) | "No trend yet" with a plain sentence | Refined |
 | First view (11) | All of Kerala. Location only sorts parks by distance. | Refined |
-| Hidden places (10) | Hidden-places state for animals at risk of poaching | New |
-| Ways to see it | Official guided activities only, plus a "Check the park is open" link | New, pending decision 3 |
+| Animals at risk of poaching (10) | Shown like every other animal, at park level (OD-2) | Same as ideation |
+| Ways to see it | Guided visits first. Riskier options last, with a risk note and guidelines (OD-3). | New |
 | Phone visitors | "Open this on a computer" page with Copy link | New |
-| Trust | Sources, "Checked" dates, photo credits, map credit, "Spotted a mistake? Tell us." | New |
+| Trust | Sources, "Checked" dates, photo credits, map credit and "Flag for review" in a ⋯ menu (OD-4) | New |
 | Return visits | "You looked at" row | New |
 
 ## 5. Recommended architecture (summary)
@@ -158,9 +172,22 @@ From [product-audit.md](product-audit.md), M-1 to M-9. Examples:
 - At least 98% of audited values match their source.
 - Track these events, with no location stored: animal opened, How to spot viewed, Show on map, park link clicked, mistake reported.
 
+## 8. How "Flag for review" works (proposed)
+
+1. Each animal panel has a ⋯ menu with "Copy link", "Flag for review" and "View sources" (S05b).
+2. "Flag for review" opens a form (S10) with:
+   - a reason: a fact or number is wrong, the map shows the wrong place, the photo is wrong, How to spot needs changes, or something else;
+   - a note;
+   - an optional email for a reply.
+3. On Send, the site adds the animal, the section, the page link and the data version, then shows "Thanks. We got your note." (S18).
+4. Storage: the static site posts the form to a small endpoint, such as a Google Apps Script web app or a serverless function. The endpoint adds one row to a Google Sheet, which can be downloaded as Excel. Columns: time, animal, section, reason, note, email, page link, data version, status.
+5. Spam protection: a hidden honeypot field and a limit of 5 flags per visitor per hour. No account is needed.
+6. Privacy: the email is optional. It is deleted once the flag is closed.
+7. Each fixed flag becomes a change to the curated data in Git, so the history shows why a value changed.
+
 ## 7. What happens next
 
-1. You settle decisions 1 to 7 above.
+1. You settle decisions 4 to 7 above.
 2. John (PM) writes the PRD from this report and the final screens, using the `prd` template.
 3. Sally writes the UX spec (`ux-system`) from [docs/design/](../../design/README.md).
 4. Winston writes the architecture spine (`arch-spine`) from [architecture-audit.md](architecture-audit.md).
