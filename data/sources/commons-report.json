@@ -34,12 +34,75 @@
       ]
     },
     "bengal-monitor": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Bengal monitor (Varanus bengalensis) Photograph by Shantanu Kuveskar.jpg",
+      "from": "Lead image of the English Wikipedia article \"Bengal monitor\"",
+      "licence": "CC BY-SA 4.0",
+      "author": "Shantanu Kuveskar",
+      "sha1": "53d2abb0bf63d9d378213f06a5fa7b8d7c642575",
+      "original": {
+        "width": 1000,
+        "height": 750
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 96,
+          "bytes": 2122
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 360,
+          "bytes": 24822
+        },
+        {
+          "size": 1200,
+          "width": 1000,
+          "height": 750,
+          "bytes": 89964
+        }
+      ],
+      "rejected": [
+        {
+          "file": "File:SL Bundala NP asv2020-01 img22.jpg",
+          "from": "Image on Wikidata item Q756805",
+          "reason": "licence \"FAL\" is not CC0, public domain, CC BY or CC BY-SA"
+        }
+      ]
     },
     "bengal-tiger": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Bengal tiger in Sanjay Dubri Tiger Reserve December 2024 by Tisha Mukherjee 11.jpg",
+      "from": "Image on Wikidata item Q80952",
+      "licence": "CC BY-SA 4.0",
+      "author": "Tisha Mukherjee",
+      "sha1": "49e51931b8f39f6f35990732abde59312bab7a9d",
+      "original": {
+        "width": 4391,
+        "height": 2927
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 85,
+          "bytes": 2470
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 37826
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 800,
+          "bytes": 227880
+        }
+      ]
     },
     "bicoloured-frog": {
       "status": "accepted",
@@ -113,22 +176,132 @@
       ]
     },
     "bonnet-macaque": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Arun image19.jpg",
+      "from": "Image on Wikidata item Q520949",
+      "licence": "CC BY 2.5",
+      "author": "No machine-readable author provided. M.arunprasad assumed (based on copyright claims).",
+      "sha1": "92717a33fb6446df5384405a00790894eaaf6f2a",
+      "original": {
+        "width": 1632,
+        "height": 1224
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 96,
+          "bytes": 1730
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 360,
+          "bytes": 12134
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 900,
+          "bytes": 59690
+        }
+      ]
     },
     "crested-serpent-eagle": {
-      "status": "error",
+      "status": "accepted",
       "file": "File:Spilornis cheela (Bandipur, 2008).jpg",
-      "reason": "download failed: HTTP 429 from https://upload.wikimedia.org/wikipedia/commons/3/37/Spilornis_cheela_%28Bandipur%2C_2008%29.jpg",
-      "rejected": []
+      "from": "Image on Wikidata item Q431212",
+      "licence": "CC BY-SA 3.0",
+      "author": "Yathin S Krishnappa",
+      "sha1": "2eb000e791853bb22b679b7b55d32511fa5aec6a",
+      "original": {
+        "width": 667,
+        "height": 1000
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 193,
+          "bytes": 3230
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 720,
+          "bytes": 43058
+        },
+        {
+          "size": 1200,
+          "width": 667,
+          "height": 1000,
+          "bytes": 77608
+        }
+      ]
     },
     "dhole": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Dhole (Asiatic wild dog) cropped.jpg",
+      "from": "Image on Wikidata item Q132585",
+      "licence": "CC BY-SA 4.0",
+      "author": "Davidvraju",
+      "sha1": "3d06dbd77e890b6b83927efaf2d7d26086ac7c94",
+      "original": {
+        "width": 2148,
+        "height": 1996
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 118,
+          "bytes": 2964
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 446,
+          "bytes": 42642
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 1115,
+          "bytes": 212268
+        }
+      ]
     },
     "gaur": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Indian Gaur from anaimalai hills JEG5290.jpg",
+      "from": "Image on Wikidata item Q174296",
+      "licence": "CC BY-SA 4.0",
+      "author": "PJeganathan",
+      "sha1": "c702ef4841b55fea4e3d494dd6208009010d4fca",
+      "original": {
+        "width": 4928,
+        "height": 3264
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 85,
+          "bytes": 3090
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 318,
+          "bytes": 52074
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 795,
+          "bytes": 345362
+        }
+      ]
     },
     "great-hornbill": {
       "status": "accepted",
@@ -195,14 +368,68 @@
       ]
     },
     "grizzled-giant-squirrel": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Flickr - Rainbirder - Giant Squirrel (Ratufa macroura).jpg",
+      "from": "Image on Wikidata item Q1055842",
+      "licence": "CC BY-SA 2.0",
+      "author": "Steve Garvie from Dunfermline, Fife, Scotland",
+      "sha1": "d47d1c462df0a356cb61590192fcf57f2aea3fa0",
+      "original": {
+        "width": 791,
+        "height": 666
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 108,
+          "bytes": 3082
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 404,
+          "bytes": 45334
+        },
+        {
+          "size": 1200,
+          "width": 791,
+          "height": 666,
+          "bytes": 114264
+        }
+      ]
     },
     "indian-bullfrog": {
-      "status": "error",
+      "status": "accepted",
       "file": "File:HoplobatrachusTigerinus.jpg",
-      "reason": "download failed: HTTP 429 from https://upload.wikimedia.org/wikipedia/commons/4/45/HoplobatrachusTigerinus.jpg",
-      "rejected": []
+      "from": "Image on Wikidata item Q221745",
+      "licence": "CC BY-SA 2.5",
+      "author": "Sandilya Theuerkauf",
+      "sha1": "33fad19de5211faf03f9a8a6d76820f011b3d63f",
+      "original": {
+        "width": 465,
+        "height": 425
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 117,
+          "bytes": 3632
+        },
+        {
+          "size": 480,
+          "width": 465,
+          "height": 425,
+          "bytes": 37940
+        },
+        {
+          "size": 1200,
+          "width": 465,
+          "height": 425,
+          "bytes": 37940
+        }
+      ]
     },
     "indian-peafowl": {
       "status": "accepted",
@@ -237,28 +464,196 @@
       ]
     },
     "indian-rock-python": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Pratik jain dahod python.JPG",
+      "from": "Image on Wikidata item Q245183",
+      "licence": "CC BY-SA 3.0",
+      "author": "Pratik Jain",
+      "sha1": "ae7ee1066a24a35d97c5fd933aed613db3c44de3",
+      "original": {
+        "width": 3872,
+        "height": 2592
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 86,
+          "bytes": 2980
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 321,
+          "bytes": 31842
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 803,
+          "bytes": 149634
+        }
+      ]
     },
     "indian-star-tortoise": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Indian star tortoise - Houston Zoo - cropped.jpg",
+      "from": "Image on Wikidata item Q846461",
+      "licence": "CC BY-SA 3.0",
+      "author": "Jacob.jose",
+      "sha1": "256f818e3e2db603be412dc2b31baacde30a8f10",
+      "original": {
+        "width": 3196,
+        "height": 2020
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 81,
+          "bytes": 3722
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 303,
+          "bytes": 39092
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 758,
+          "bytes": 161292
+        }
+      ]
     },
     "king-cobra": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Ophiophagus hannah 381373252.jpg",
+      "from": "Image on Wikidata item Q48186",
+      "licence": "CC0 1.0",
+      "author": "Max Tibby",
+      "sha1": "c8d1d0d67294ceb10812fe1496aee4d3ab9fbc3d",
+      "original": {
+        "width": 2048,
+        "height": 1536
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 96,
+          "bytes": 4212
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 360,
+          "bytes": 72100
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 900,
+          "bytes": 433736
+        }
+      ]
     },
     "leopard": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Male leopard - Mara.jpg",
+      "from": "Image on Wikidata item Q34706",
+      "licence": "CC BY-SA 4.0",
+      "author": "Sumeet Moghe",
+      "sha1": "bc18425eee1647b99161e3d4133fa6335d4e4d87",
+      "original": {
+        "width": 4668,
+        "height": 2626
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 72,
+          "bytes": 2194
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 270,
+          "bytes": 36620
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 675,
+          "bytes": 176740
+        }
+      ]
     },
     "lion-tailed-macaque": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Lion Tailed Macaque aggression.jpg",
+      "from": "Image on Wikidata item Q506518",
+      "licence": "CC BY-SA 4.0",
+      "author": "Amitayu",
+      "sha1": "82d3220fdeed2304a1dc789b2104f3f46de19e95",
+      "original": {
+        "width": 1600,
+        "height": 1191
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 95,
+          "bytes": 3910
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 357,
+          "bytes": 67324
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 893,
+          "bytes": 408576
+        }
+      ]
     },
     "malabar-giant-squirrel": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Indian giant squirrel in Kuldiha Wildlife Sanctuary March 2025 by Tisha Mukherjee 01.jpg",
+      "from": "Image on Wikidata item Q2668978",
+      "licence": "CC BY-SA 4.0",
+      "author": "Tisha Mukherjee",
+      "sha1": "78fb928f2d139b8511496e649d2d7fd58f69af6a",
+      "original": {
+        "width": 1756,
+        "height": 2458
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 179,
+          "bytes": 4664
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 672,
+          "bytes": 64624
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 1680,
+          "bytes": 376696
+        }
+      ]
     },
     "malabar-gliding-frog": {
       "status": "accepted",
@@ -293,32 +688,164 @@
       ]
     },
     "malabar-grey-hornbill": {
-      "status": "error",
+      "status": "accepted",
       "file": "File:Ocyceros griseus -India-6-4c.jpg",
-      "reason": "download failed: cannot reach upload.wikimedia.org: UND_ERR_SOCKET other side closed",
-      "rejected": []
+      "from": "Image on Wikidata item Q1094387",
+      "licence": "CC BY-SA 2.0",
+      "author": "derivative work: Snowmanradio (talk) Ocyceros_griseus_-India-6.jpg: Lip Kee Yap",
+      "sha1": "b2f40eb1b7555abccce17a163b232f4d11a24e1f",
+      "original": {
+        "width": 378,
+        "height": 488
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 165,
+          "bytes": 4902
+        },
+        {
+          "size": 480,
+          "width": 378,
+          "height": 488,
+          "bytes": 30018
+        },
+        {
+          "size": 1200,
+          "width": 378,
+          "height": 488,
+          "bytes": 30018
+        }
+      ]
     },
     "malabar-parakeet": {
-      "status": "error",
+      "status": "accepted",
       "file": "File:Psittacula columboides (male) -Kerala -India-8-4c.jpg",
-      "reason": "download failed: no download address",
-      "rejected": []
+      "from": "Image on Wikidata item Q1007526",
+      "licence": "CC BY-SA 2.0",
+      "author": "derivative work: Snowmanradio (talk) Psittacula_columboides_(male)_-Kerala_-India-8.jpg: Lip Kee Yap",
+      "sha1": "6956e9496e8adbad32756ceda8bb23b3aeafe049",
+      "original": {
+        "width": 481,
+        "height": 639
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 170,
+          "bytes": 1758
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 638,
+          "bytes": 11512
+        },
+        {
+          "size": 1200,
+          "width": 481,
+          "height": 639,
+          "bytes": 11814
+        }
+      ]
     },
     "malabar-pied-hornbill": {
-      "status": "error",
+      "status": "accepted",
       "file": "File:Malabar pied hornbill (Anthracoceros coronatus) male.jpg",
-      "reason": "download failed: no download address",
-      "rejected": []
+      "from": "Image on Wikidata item Q908959",
+      "licence": "CC BY-SA 4.0",
+      "author": "Charles J. Sharp",
+      "sha1": "4a77f0775f1c97b44af0d2bbefc027b68cb10359",
+      "original": {
+        "width": 3648,
+        "height": 3648
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "bytes": 3816
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 480,
+          "bytes": 42270
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 1200,
+          "bytes": 180662
+        }
+      ]
     },
     "malabar-pit-viper": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Malabar pit viper silent valley.jpg",
+      "from": "Image on Wikidata item Q109232820",
+      "licence": "CC BY-SA 3.0",
+      "author": "Chinmayisk",
+      "sha1": "e6ebf7f4ff575c833eb3facae14c5a0f54443705",
+      "original": {
+        "width": 1906,
+        "height": 1326
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 89,
+          "bytes": 2764
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 334,
+          "bytes": 30372
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 834,
+          "bytes": 139158
+        }
+      ]
     },
     "malabar-trogon": {
-      "status": "error",
+      "status": "accepted",
       "file": "File:Male Malabar Trogon (crop).jpg",
-      "reason": "download failed: no download address",
-      "rejected": []
+      "from": "Image on Wikidata item Q1274580",
+      "licence": "CC BY-SA 3.0",
+      "author": "Male_Malabar_Trogon.jpg: Cks3976 (Subramanya CK <subramanya AT walkinthewild.net>) derivative work: Praveenp (Uploaded with derivativeFX)",
+      "sha1": "b98f4a5070a606416921c5cf22c7af9e395a155f",
+      "original": {
+        "width": 336,
+        "height": 651
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 248,
+          "bytes": 3974
+        },
+        {
+          "size": 480,
+          "width": 336,
+          "height": 651,
+          "bytes": 19288
+        },
+        {
+          "size": 1200,
+          "width": 336,
+          "height": 651,
+          "bytes": 19288
+        }
+      ]
     },
     "malabar-whistling-thrush": {
       "status": "rejected",
@@ -331,68 +858,420 @@
       ]
     },
     "mugger-crocodile": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Marsh crocodile - Basking in the sun.jpg",
+      "from": "Image on Wikidata item Q81207",
+      "licence": "CC BY-SA 2.0",
+      "author": "Karunakar Rayker from India",
+      "sha1": "f3b9b0612ea760e975779b94c5d0317a653c631d",
+      "original": {
+        "width": 2048,
+        "height": 1536
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 96,
+          "bytes": 4102
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 360,
+          "bytes": 69306
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 900,
+          "bytes": 433974
+        }
+      ]
     },
     "nilgiri-langur": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:NILGIRI LANGUR Trachypithecus johnii.jpg",
+      "from": "Image on Wikidata item Q103928246",
+      "licence": "CC BY-SA 4.0",
+      "author": "Anand2202",
+      "sha1": "541dd57552c1d64d2e81b6f2a83606432e37cb6b",
+      "original": {
+        "width": 4320,
+        "height": 3240
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 96,
+          "bytes": 3780
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 360,
+          "bytes": 44620
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 900,
+          "bytes": 173596
+        }
+      ]
     },
     "nilgiri-tahr": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Nilgiri tahr (Nilgiritragus hylocrius) female.jpg",
+      "from": "Image on Wikidata item Q22111959",
+      "licence": "CC BY-SA 4.0",
+      "author": "Charles J. Sharp",
+      "sha1": "ec4d18e6ecd28cccdd600f2f1555db9518fd66c9",
+      "original": {
+        "width": 5193,
+        "height": 3462
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 85,
+          "bytes": 2856
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 60428
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 800,
+          "bytes": 390628
+        }
+      ]
     },
     "oriental-darter": {
-      "status": "error",
+      "status": "accepted",
       "file": "File:Darter I IMG 8195.jpg",
-      "reason": "download failed: no download address",
-      "rejected": []
+      "from": "Image on Wikidata item Q282242",
+      "licence": "CC BY-SA 3.0",
+      "author": "J.M.Garg",
+      "sha1": "33046fc8a358976d3159513fae54717c887513d8",
+      "original": {
+        "width": 800,
+        "height": 600
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 96,
+          "bytes": 2880
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 360,
+          "bytes": 47820
+        },
+        {
+          "size": 1200,
+          "width": 800,
+          "height": 600,
+          "bytes": 117632
+        }
+      ]
     },
     "purple-frog": {
-      "status": "error",
+      "status": "accepted",
       "file": "File:Nasikabatrachus sahyadrensis.jpg",
-      "reason": "download failed: no download address",
-      "rejected": []
+      "from": "Image on Wikidata item Q311152",
+      "licence": "CC BY-SA 3.0",
+      "author": "Karthickbala at ta.wikipedia",
+      "sha1": "b4725d5e6688c5b2f8db192331cd358eb687199d",
+      "original": {
+        "width": 1699,
+        "height": 1288
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 97,
+          "bytes": 3464
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 364,
+          "bytes": 48762
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 909,
+          "bytes": 234146
+        }
+      ]
     },
     "purple-heron": {
-      "status": "error",
+      "status": "accepted",
       "file": "File:Ardea purpurea (Domaine des oiseaux).jpg",
-      "reason": "download failed: no download address",
-      "rejected": []
+      "from": "Image on Wikidata item Q160488",
+      "licence": "CC BY-SA 2.0",
+      "author": "PierreG_09",
+      "sha1": "e192bd333280d51cd4242bdccd237fec823f893f",
+      "original": {
+        "width": 900,
+        "height": 900
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "bytes": 3930
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 480,
+          "bytes": 57424
+        },
+        {
+          "size": 1200,
+          "width": 900,
+          "height": 900,
+          "bytes": 158184
+        }
+      ]
     },
     "sambar": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:A Sambal Deer at Peace.jpg",
+      "from": "Image on Wikidata item Q229337",
+      "licence": "CC BY-SA 4.0",
+      "author": "Rashityagi",
+      "sha1": "8181b03f3bc7cc00f8a42fffa466a453c6328486",
+      "original": {
+        "width": 3888,
+        "height": 2592
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 85,
+          "bytes": 3086
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 50358
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 800,
+          "bytes": 243026
+        }
+      ]
     },
     "sloth-bear": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:SlothBear.jpg",
+      "from": "Image on Wikidata item Q145016",
+      "licence": "CC BY-SA 4.0",
+      "author": "Saumitra Newalkar",
+      "sha1": "b05d1f98371df21653411f0d3abe4070fb23be8d",
+      "original": {
+        "width": 4237,
+        "height": 3178
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 96,
+          "bytes": 3416
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 360,
+          "bytes": 46608
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 900,
+          "bytes": 257628
+        }
+      ]
     },
     "smooth-coated-otter": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:2006-kabini-otter.jpg",
+      "from": "Image on Wikidata item Q754737",
+      "licence": "CC BY-SA 3.0",
+      "author": "Yathin S Krishnappa",
+      "sha1": "2648047533f170c67e071d7bd9306c42b1f02edd",
+      "original": {
+        "width": 463,
+        "height": 546
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 151,
+          "bytes": 2762
+        },
+        {
+          "size": 480,
+          "width": 463,
+          "height": 546,
+          "bytes": 38798
+        },
+        {
+          "size": 1200,
+          "width": 463,
+          "height": 546,
+          "bytes": 38798
+        }
+      ]
     },
     "spotted-deer": {
-      "status": "none",
-      "reason": "animal not resolved on Wikidata"
+      "status": "accepted",
+      "file": "File:Spotted Deer Kanha.jpg",
+      "from": "Image on Wikidata item Q232054",
+      "licence": "CC BY-SA 4.0",
+      "author": "Davidvraju",
+      "sha1": "9ba6abed2c6c84da56925007abd14673a7a7650e",
+      "original": {
+        "width": 4307,
+        "height": 2871
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 85,
+          "bytes": 2430
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 28338
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 800,
+          "bytes": 131718
+        }
+      ]
     },
     "sri-lanka-frogmouth": {
-      "status": "error",
+      "status": "accepted",
       "file": "File:Srilankan Frogmouth RJM 8824.jpg",
-      "reason": "download failed: no download address",
-      "rejected": []
+      "from": "Image on Wikidata item Q1267780",
+      "licence": "CC BY-SA 4.0",
+      "author": "Renjuuu",
+      "sha1": "4b6372d50008b11cefcafbce707290c6ad7c3463",
+      "original": {
+        "width": 5256,
+        "height": 3287
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 80,
+          "bytes": 2518
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 300,
+          "bytes": 19722
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 750,
+          "bytes": 72060
+        }
+      ]
     },
     "whimbrel": {
-      "status": "error",
+      "status": "accepted",
       "file": "File:Whimbrel Numenius phaeopus.jpg",
-      "reason": "download failed: no download address",
-      "rejected": []
+      "from": "Image on Wikidata item Q18858",
+      "licence": "CC BY-SA 2.5",
+      "author": "Andreas Trepte",
+      "sha1": "c563165bcaf30cc2de110c7315f0a1b331ee2480",
+      "original": {
+        "width": 3543,
+        "height": 2362
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 85,
+          "bytes": 2278
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 26010
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 800,
+          "bytes": 134546
+        }
+      ]
     },
     "white-bellied-treepie": {
-      "status": "error",
+      "status": "accepted",
       "file": "File:White-bellied Treepie 2.jpg",
-      "reason": "download failed: no download address",
-      "rejected": []
+      "from": "Image on Wikidata item Q1591852",
+      "licence": "CC BY-SA 4.0",
+      "author": "Vivekpuliyeri",
+      "sha1": "7f6be38290fd6d97f3d693a42ff1c065952bd059",
+      "original": {
+        "width": 1052,
+        "height": 1870
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 227,
+          "bytes": 4710
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 853,
+          "bytes": 32250
+        },
+        {
+          "size": 1200,
+          "width": 1052,
+          "height": 1870,
+          "bytes": 97184
+        }
+      ]
     }
   }
 }

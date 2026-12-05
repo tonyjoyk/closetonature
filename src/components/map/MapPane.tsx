@@ -48,6 +48,9 @@ import { LocationCard } from './LocationCard';
 import { MapKey } from './MapKey';
 import type { Engine, Mark } from './engine';
 
+/** Labels on every pin from this zoom (park zoom). Same value as engine.ts, kept here so the engine stays lazy. */
+const LABEL_ZOOM = 8;
+
 /** Town names show from this zoom; below it the state view stays calm. */
 const TOWN_ZOOM = 7.4;
 /** With the key seen on an earlier visit, the location card waits this long (LR-S4). */
@@ -90,6 +93,7 @@ export default function MapPane() {
   const controls = useRef<HTMLDivElement>(null);
   const corner = useRef<HTMLDivElement>(null);
   const zoomIn = useRef<HTMLButtonElement>(null);
+  const keyButton = useRef<HTMLButtonElement>(null);
   const engineRef = useRef<Engine | null>(null);
 
   const [marks, setMarks] = useState<Record<string, ParkMarks> | null>(null);
@@ -137,8 +141,9 @@ export default function MapPane() {
   };
   const labelWant = (slug: string, z: number): LabelWant => {
     if (slug === selectedPark.peek() || slug === focusPark || slug === hover) return 'force';
-    if (ringParks.has(slug) || z >= 8) return 'auto';
-    return 'none';
+    if (ringParks.has(slug)) return 'auto';
+    // At park zoom every pin is named (CH-10); dots only when asked.
+    return z >= LABEL_ZOOM ? 'pin' : 'none';
   };
 
   // ---------------------------------------------------------------- layout (declutter)
@@ -150,7 +155,7 @@ export default function MapPane() {
     const z = engine.zoom();
     const font = getComputedStyle(el).fontFamily;
     const parkFont = `600 13px ${font}`;
-    const bySlug = new Map(index.parks.map((p) => [p.slug, p]));
+    const bySlug = new Map<string, IndexPark>(index.parks.map((p) => [p.slug, p]));
     const input = order()
       .map((slug) => bySlug.get(slug))
       .filter((p): p is IndexPark => !!p)
@@ -545,21 +550,10 @@ export default function MapPane() {
 
       <div class="map-corner" ref={corner}>
         {status !== 'failed' && (
-          <MapKey
-            id={KEY_ID}
-            open={keyOpen.value}
-            location={locationState}
-            locating={locating.value}
-            onUseLocation={() => {
-              void requestLocation();
-            }}
-            onClose={closeKey}
-          />
-        )}
-        {status !== 'failed' && (
           <Button
             size="sm"
             class="on-map map-key-button"
+            buttonRef={keyButton}
             aria-expanded={keyOpen.value ? 'true' : 'false'}
             aria-controls={KEY_ID}
             onClick={() => {
@@ -569,6 +563,24 @@ export default function MapPane() {
           >
             {copy.key.button}
           </Button>
+        )}
+        {/* After its button, so Tab goes from the button into the open key. */}
+        {status !== 'failed' && (
+          <MapKey
+            id={KEY_ID}
+            open={keyOpen.value}
+            location={locationState}
+            locating={locating.value}
+            onUseLocation={() => {
+              void requestLocation();
+            }}
+            onClose={() => {
+              // Focus goes back to the key's button when it was inside the key (Got it, Esc).
+              const inside = document.activeElement?.closest('#' + KEY_ID);
+              closeKey();
+              if (inside) keyButton.current?.focus();
+            }}
+          />
         )}
         <p class="map-credit">
           {copy.credit.text}{' '}

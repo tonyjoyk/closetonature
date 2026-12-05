@@ -32,7 +32,8 @@ export const DOT_LABEL = { right: 11, left: -11, centreY: 0 };
 /** A place label is centred on its point. */
 export const PLACE_HEIGHT = 18;
 
-export type LabelWant = 'none' | 'auto' | 'force';
+/** none; pin: show if the park is a pin and there is room; auto: show if there is room; force: always */
+export type LabelWant = 'none' | 'pin' | 'auto' | 'force';
 export type Side = 'left' | 'right';
 
 export interface DeclutterPark {
@@ -42,7 +43,7 @@ export interface DeclutterPark {
   y: number;
   /** the park may only be a dot (the open animal is not there) */
   dotOnly?: boolean;
-  /** auto: show if there is room; force: always show */
+  /** see LabelWant */
   label?: LabelWant;
   /** label width in pixels */
   labelWidth?: number;
@@ -125,8 +126,8 @@ export function declutter(input: DeclutterInput): DeclutterResult {
   const allPins = [...pinBoxes.entries()];
   for (const p of visible) {
     const want = p.label ?? 'none';
-    if (want === 'none') continue;
     const mode = out[p.slug].mode as 'pin' | 'dot';
+    if (want === 'none' || (want === 'pin' && mode !== 'pin')) continue;
     const w = p.labelWidth ?? 80;
     const blockers = [
       ...allPins.filter(([s]) => s !== p.slug).flatMap(([, b]) => b),

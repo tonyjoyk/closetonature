@@ -13,11 +13,11 @@ import { url } from '../../lib/url';
 // 5 to 10 shows them at full size and 11 is one level of overzoom (scripts/tiles/README.md).
 export const MIN_ZOOM = 5.5;
 export const MAX_ZOOM = 11;
-/** Zoom for one park: labels show from LABEL_ZOOM. */
+/** Zoom for one park. Labels show on every pin from zoom 8 (MapPane). */
 export const PARK_ZOOM = 8.6;
-export const LABEL_ZOOM = 8;
-/** Padding when fitting parks: room for a pin above its point and a label beside it. */
-const FIT_PAD = { top: 76, bottom: 40, left: 64, right: 72 };
+/** Padding when fitting parks: room for a pin above its point, a label beside it, and the controls
+ * at the bottom right (zoom buttons and "All of Kerala"). */
+const FIT_PAD = { top: 76, bottom: 56, left: 64, right: 150 };
 
 export interface Mark {
   el: HTMLElement;
@@ -156,8 +156,8 @@ export function createEngine(container: HTMLElement, opts: { motionMs: () => num
         if (!b) return;
         const c = map.getContainer();
         const pad = { ...FIT_PAD };
-        // A narrow pane (panel open) keeps less padding at the sides.
-        if (c.clientWidth < 520) Object.assign(pad, { left: 40, right: 56 });
+        // A narrow pane (panel open) keeps less padding on the left.
+        if (c.clientWidth < 520) pad.left = 40;
         const cam = map.cameraForBounds(bounds(b), { padding: pad, maxZoom });
         if (!cam) return;
         map.easeTo({ ...cam, duration: animate ? duration() : 0 });

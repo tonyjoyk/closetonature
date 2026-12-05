@@ -18,7 +18,7 @@ export const map = {
 
   /** Accessible name of a pin or dot. It holds the count as shown on the badge (DESIGN.md MAP-1). */
   parkName: (name: string, count: number, km?: number | null) =>
-    [name, count === 0 ? 'no animals listed yet' : plural(count, 'animal', 'animals'), km != null ? aboutKm(km).toLowerCase() : '']
+    [name, count === 0 ? '0 animals listed yet' : plural(count, 'animal', 'animals'), km != null ? aboutKm(km).toLowerCase() : '']
       .filter(Boolean)
       .join(', '),
   /** Text on the label beside a pin or dot */
