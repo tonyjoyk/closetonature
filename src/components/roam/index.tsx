@@ -13,19 +13,14 @@ import { Button } from '../ui';
 /** Longest wait for the map's first idle before the roam chunk is asked for anyway. */
 const IDLE_FALLBACK_MS = 4000;
 
-/** "Pause animals", with the map controls (ACC-1, ACC-2, WCAG 2.2.2). The store remembers the choice. */
+/** "Pause animals", with the map controls (ACC-1, ACC-2, WCAG 2.2.2). The store remembers the choice.
+ * Its words say what a press does, so it needs no tooltip and its name never changes under the pointer. */
 export function PauseAnimals() {
   if (import.meta.env.PUBLIC_ROAMERS === 'off') return null;
   if (!roamOn.value) return null;
   const paused = ui.value.animalsPaused;
   return (
-    <Button
-      class="ui-tip on-map roam-pause"
-      data-tip={paused ? copy.playTip : copy.pauseTip}
-      data-tip-side="left"
-      data-paused={paused ? 'true' : 'false'}
-      onClick={() => setAnimalsPaused(!paused)}
-    >
+    <Button class="on-map roam-pause" data-paused={paused ? 'true' : 'false'} onClick={() => setAnimalsPaused(!paused)}>
       {paused ? copy.play : copy.pause}
     </Button>
   );

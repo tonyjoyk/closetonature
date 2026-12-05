@@ -1,0 +1,547 @@
+// Roaming animals on the real map (T13; test plan row "Roam integration").
+// Never over a pin or control, stay in Kerala, stop on focus, 0 frames when paused, still under
+// reduced motion, names in the accessibility tree. Plus the switch, the keyboard, the panel, the
+// filter and the month override. Rules: docs/research/2026-12-05-character-study/README.md.
+//
+// Every test asks for the animals with ?animals=on, so the file passes on a build with
+// PUBLIC_ROAMERS=on or query. On a build with PUBLIC_ROAMERS=off there are no animals and the tests skip.
+// The page hands the tests a small read-only object, window.__ctnRoam (src/components/roam/runtime.ts).
+import { readFileSync } from 'node:fs';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+
+type Animal = { slug: string; name: string; group: string; parks: string[] };
+type Park = { slug: string; name: string; lon: number; lat: number };
+const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };
+const OUTLINE = JSON.parse(readFileSync('public/geo/kerala-outline.geojson', 'utf8')) as {
+  features: { properties: { part?: string }; geometry: { type: string; coordinates: number[][][][] } }[];
+};
+const KERALA = OUTLINE.features.find((f) => f.properties.part === 'state')!.geometry.coordinates;
+
+// The eight species that have a character. Their parks are read from the published data, never listed here.
+const ROAMER_SLUGS = ['asian-elephant', 'gaur', 'nilgiri-tahr', 'lion-tailed-macaque', 'malabar-giant-squirrel', 'indian-peafowl', 'great-hornbill', 'purple-frog'];
+const ROAMERS = INDEX.animals.filter((a) => ROAMER_SLUGS.includes(a.slug));
+const bySlug = new Map(INDEX.animals.map((a) => [a.slug, a]));
+const parkBySlug = new Map(INDEX.parks.map((p) => [p.slug, p]));
+const FROG = bySlug.get('purple-frog');
+/** The park with the most roamer species outside the monsoon: the best place to see several at once. */
+const BUSY = [...INDEX.parks].sort(
+  (x, y) =>
+    ROAMERS.filter((a) => a.slug !== 'purple-frog' && a.parks.includes(y.slug)).length - ROAMERS.filter((a) => a.slug !== 'purple-frog' && a.parks.includes(x.slug)).length,
+)[0];
+
+interface Roamer {
+  id: string;
+  slug: string;
+  park: string;
+  lon: number;
+  lat: number;
+  x: number;
+  y: number;
+  state: string;
+  opacity: number;
+  speed: number;
+  pose: string;
+  box: { x: number; y: number; w: number; h: number };
+}
+interface Stats {
+  frames: number;
+  running: boolean;
+  still: boolean;
+  frameAt: number[];
+  frameMs: number[];
+  medianMs: number;
+  month: number;
+}
+type Debug = { roamers(): Roamer[]; stats(): Stats };
+declare global {
+  interface Window {
+    __ctnRoam?: Debug;
+  }
+}
+
+const map = (page: Page) => page.locator('[data-area="map"]');
+const proxies = (page: Page) => map(page).locator('button[data-roamer]');
+const roamers = (page: Page) => page.evaluate(() => window.__ctnRoam!.roamers());
+const stats = (page: Page) => page.evaluate(() => window.__ctnRoam!.stats());
+const shown = (list: Roamer[]) => list.filter((r) => r.state !== 'leave' && r.opacity > 0.05);
+
+function inKerala(lon: number, lat: number): boolean {
+  let inside = false;
+  for (const poly of KERALA) {
+    for (const ring of poly) {
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [x1, y1] = ring[i];
+        const [x2, y2] = ring[j];
+        if (y1 > lat !== y2 > lat && lon < x1 + ((lat - y1) / (y2 - y1)) * (x2 - x1)) inside = !inside;
+      }
+    }
+  }
+  return inside;
+}
+
+/** Opens the home page with the animals asked for. Returns false on a build without them. */
+async function open(page: Page, query = '', { closeHelp = true } = {}): Promise<boolean> {
+  await page.goto(`in/kerala/?animals=on${query ? `&${query}` : ''}`);
+  await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+  await expect(map(page)).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
+  if ((await page.locator('.roam-pause').count()) === 0) return false;
+  if (closeHelp) {
+    // The key opens by itself on a first visit only; the location card follows it on every visit.
+    if (await page.evaluate(() => localStorage.getItem('ctn.map.keySeen') !== '1')) await page.getByRole('button', { name: 'Got it' }).click();
+    await page.getByRole('button', { name: 'Not now' }).click();
+  }
+  await page.waitForFunction(() => !!window.__ctnRoam, null, { timeout: 20_000 });
+  return true;
+}
+
+/** Waits until at least `n` roamers are fully shown. */
+async function waitForRoamers(page: Page, n = 1): Promise<void> {
+  await page.waitForFunction((n) => window.__ctnRoam!.roamers().filter((r) => r.state !== 'leave' && r.opacity > 0.9).length >= n, n, { timeout: 30_000 });
+}
+
+/** Chooses a park, which flies the map to park zoom. */
+async function zoomTo(page: Page, park: string): Promise<void> {
+  await map(page).locator(`[data-park="${park}"]`).click();
+  await expect(page).toHaveURL(new RegExp(`park=${park}`));
+}
+
+/** Boxes of everything a roamer must keep off, in map pixels. */
+async function uiBoxes(page: Page) {
+  return page.evaluate(() => {
+    const root = document.querySelector('[data-area="map"]')!;
+    const o = root.querySelector('.map-canvas')!.getBoundingClientRect();
+    return [...root.querySelectorAll('.ui-pin, .ui-dot, .ui-maplabel, .map-controls, .map-corner, .map-card:not([hidden])')]
+      .map((el) => ({ el: `${el.className} ${el.getAttribute('data-park') ?? el.textContent?.slice(0, 20) ?? ''}`, r: el.getBoundingClientRect() }))
+      .filter((b) => b.r.width > 0 && b.r.height > 0)
+      .map((b) => ({ el: b.el, x: b.r.left - o.left, y: b.r.top - o.top, w: b.r.width, h: b.r.height }));
+  });
+}
+
+/** Watches the map for a while and lists every time a shown roamer was over a control, off the map or out of Kerala. */
+async function watch(page: Page, ms: number): Promise<{ problems: string[]; seen: number }> {
+  const problems: string[] = [];
+  let seen = 0;
+  const size = (await map(page).locator('.map-canvas').boundingBox())!;
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    const [list, boxes] = await Promise.all([roamers(page), uiBoxes(page)]);
+    for (const r of shown(list)) {
+      seen++;
+      const b = r.box;
+      for (const u of boxes) {
+        if (b.x < u.x + u.w && b.x + b.w > u.x && b.y < u.y + u.h && b.y + b.h > u.y) problems.push(`${r.slug} at ${r.park} (${r.pose}) is over "${u.el.trim()}"`);
+      }
+      if (b.x < 0 || b.y < 0 || b.x + b.w > size.width || b.y + b.h > size.height) problems.push(`${r.slug} at ${r.park} is cut by the map's edge`);
+      if (!inKerala(r.lon, r.lat)) problems.push(`${r.slug} at ${r.park} stands outside Kerala (${r.lon.toFixed(4)}, ${r.lat.toFixed(4)})`);
+      const animal = bySlug.get(r.slug);
+      if (!animal || !animal.parks.includes(r.park)) problems.push(`${r.slug} roams at ${r.park}, which the published data does not link it to`);
+    }
+    await page.waitForTimeout(200);
+  }
+  return { problems: [...new Set(problems)], seen };
+}
+
+/** Does this build have roamers at all? Asked once for each worker. */
+let built: boolean | undefined;
+async function hasRoamers(page: Page): Promise<boolean> {
+  if (built === undefined) {
+    await page.goto('in/kerala/?animals=on');
+    await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+    built = (await page.locator('.roam-pause').count()) > 0;
+  }
+  return built;
+}
+
+test.describe('roaming animals', () => {
+  test.beforeEach(async ({ page }, info) => {
+    info.setTimeout(120_000);
+    test.skip(!(await hasRoamers(page)), 'This build has PUBLIC_ROAMERS=off.');
+  });
+
+  test('the switch: ?animals=off shows no animals, no Pause control and loads no roam chunk', async ({ page }) => {
+    const asked: string[] = [];
+    page.on('request', (r) => asked.push(r.url()));
+    await page.goto('in/kerala/?animals=off');
+    await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+    await expect(map(page)).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
+    await page.waitForTimeout(3000);
+    await expect(page.locator('.roam-pause')).toHaveCount(0);
+    await expect(page.locator('.roam-canvas')).toHaveCount(0);
+    expect(asked.filter((u) => /RoamLayer|masks\.[\w-]+\.json/.test(u))).toEqual([]);
+  });
+
+  test('the roam chunk loads after the map, from this site only, and draws on a hidden canvas under the pins', async ({ page, baseURL }) => {
+    const asked: string[] = [];
+    page.on('request', (r) => asked.push(r.url()));
+    expect(await open(page)).toBe(true);
+    await waitForRoamers(page);
+    const layer = asked.findIndex((u) => /RoamLayer/.test(u));
+    const engine = asked.findIndex((u) => /engine\.[\w-]+\.js/.test(u));
+    expect(engine).toBeGreaterThan(-1);
+    expect(layer).toBeGreaterThan(engine);
+    // not in the page's HTML: it comes by dynamic import
+    const html = await page.content();
+    expect(html).not.toMatch(/<script[^>]+RoamLayer/);
+    for (const u of asked) expect(u.startsWith(baseURL!) || u.startsWith('data:') || u.startsWith('blob:'), u).toBe(true);
+
+    const canvas = page.locator('.roam-canvas');
+    await expect(canvas).toHaveCount(1);
+    await expect(canvas).toHaveAttribute('aria-hidden', 'true');
+    expect(await canvas.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe('none');
+    // BUD-8: after the map's own canvas, before every marker
+    const order = await page.evaluate(() => {
+      const layer = document.querySelector('.map-roam-layer')!;
+      const gl = document.querySelector('.maplibregl-canvas')!;
+      const pin = document.querySelector('.map-mark')!;
+      return [!!(gl.compareDocumentPosition(layer) & Node.DOCUMENT_POSITION_FOLLOWING), !!(layer.compareDocumentPosition(pin) & Node.DOCUMENT_POSITION_FOLLOWING)];
+    });
+    expect(order).toEqual([true, true]);
+    // device pixel ratio is capped at 2
+    const ratio = await canvas.evaluate((el: HTMLCanvasElement) => el.width / el.clientWidth);
+    expect(ratio).toBeLessThanOrEqual(2);
+  });
+
+  test('never over a pin, label or control; always inside Kerala; only at parks the data links (state zoom)', async ({ page }) => {
+    expect(await open(page)).toBe(true);
+    await waitForRoamers(page);
+    const { problems, seen } = await watch(page, 12_000);
+    expect(problems).toEqual([]);
+    expect(seen).toBeGreaterThan(0);
+    // BUD-1, BUD-2: at most 6 in view and 1 for each park at state zoom
+    const list = shown(await roamers(page));
+    expect(list.length).toBeLessThanOrEqual(6);
+    expect(new Set(list.map((r) => r.park)).size).toBe(list.length);
+  });
+
+  test('never over a pin, label or control; always inside Kerala (park zoom, labels on every pin)', async ({ page }) => {
+    expect(await open(page)).toBe(true);
+    await zoomTo(page, BUSY.slug);
+    await waitForRoamers(page, 2);
+    const { problems, seen } = await watch(page, 20_000);
+    expect(problems).toEqual([]);
+    expect(seen).toBeGreaterThan(20);
+    // BUD-1, BUD-2: at most 10 in view and 3 for each park at park zoom
+    const list = shown(await roamers(page));
+    expect(list.length).toBeLessThanOrEqual(10);
+    for (const p of new Set(list.map((r) => r.park))) expect(list.filter((r) => r.park === p).length).toBeLessThanOrEqual(3);
+    // BUD-6: two animals never stand on each other
+    for (const a of list) for (const b of list) if (a.id < b.id) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(64);
+  });
+
+  test('each animal is a real button named for the animal and its park', async ({ page }) => {
+    expect(await open(page)).toBe(true);
+    await zoomTo(page, BUSY.slug);
+    await waitForRoamers(page, 2);
+    const n = await proxies(page).count();
+    expect(n).toBeGreaterThanOrEqual(2);
+    for (let i = 0; i < n; i++) {
+      const b = proxies(page).nth(i);
+      const slug = (await b.getAttribute('data-animal'))!;
+      const park = (await b.getAttribute('data-at'))!;
+      const animal = bySlug.get(slug)!;
+      // ROAM-1: only at a park the published data links the animal to
+      expect(animal.parks).toContain(park);
+      // ACC-5: for example "Asian elephant at Periyar Tiger Reserve"
+      await expect(b).toHaveAccessibleName(`${animal.name} at ${parkBySlug.get(park)!.name}`);
+      await expect(b).toHaveRole('button');
+      // INT-5: the target is at least 32 by 32 px
+      const box = (await b.boundingBox())!;
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(32);
+      // reached by the arrow keys, not by Tab (plan 2.8)
+      await expect(b).toHaveAttribute('tabindex', '-1');
+    }
+    // The button sits on the drawing: its box holds the animal's feet.
+    const list = shown(await roamers(page));
+    const origin = (await map(page).locator('.map-canvas').boundingBox())!;
+    for (const r of list) {
+      const box = await map(page).locator(`button[data-roamer="${r.id}"]`).boundingBox();
+      if (!box) continue;
+      expect(Math.abs(box.x + box.width / 2 - origin.x - r.x)).toBeLessThan(40);
+      expect(Math.abs(box.y + box.height - origin.y - r.y)).toBeLessThan(30);
+    }
+  });
+
+  test('the map group stays one Tab stop; the arrow keys reach the animals after the parks', async ({ page }) => {
+    expect(await open(page)).toBe(true);
+    await zoomTo(page, BUSY.slug);
+    await waitForRoamers(page, 2);
+    await expect(map(page).locator('[data-park][tabindex="0"]')).toHaveCount(1);
+    await expect(map(page).locator('.map-canvas [tabindex="0"]')).toHaveCount(1);
+
+    // Tab order after the group: the map controls, with "Pause animals" last.
+    await map(page).locator('[data-park][tabindex="0"]').focus();
+    // ("All of Kerala" shows its tooltip while in focus, and the tooltip's words join its name.)
+    for (const name of [/^Zoom in$/, /^Zoom out$/, /^All of Kerala/, /^Pause animals$/]) {
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('button', { name })).toBeFocused();
+    }
+
+    // End goes to the last park; the next arrow goes on to the first animal.
+    await map(page).locator('[data-park][tabindex="0"]').focus();
+    await page.keyboard.press('End');
+    const lastPark = await page.evaluate(() => document.activeElement?.getAttribute('data-park'));
+    expect(lastPark).toBeTruthy();
+    await page.keyboard.press('ArrowRight');
+    await expect(proxies(page).first()).toBeFocused();
+    // INT-1: the name tag shows on focus, with the same words as the button's name.
+    const first = proxies(page).first();
+    const tag = first.locator('.roam-tag');
+    await expect(tag).toBeVisible();
+    const tagBox = (await tag.boundingBox())!;
+    const mapBox = (await map(page).locator('.map-canvas').boundingBox())!;
+    expect(tagBox.width).toBeGreaterThan(60);
+    // ACC-8: the tag stays 8 px inside the map
+    expect(tagBox.x).toBeGreaterThanOrEqual(mapBox.x + 8 - 0.5);
+    expect(tagBox.x + tagBox.width).toBeLessThanOrEqual(mapBox.x + mapBox.width - 8 + 0.5);
+    expect(tagBox.y).toBeGreaterThanOrEqual(mapBox.y);
+
+    await page.keyboard.press('ArrowRight');
+    await expect(proxies(page).nth(1)).toBeFocused();
+    await page.keyboard.press('ArrowLeft');
+    await expect(proxies(page).first()).toBeFocused();
+    // Back from the first animal to the last park.
+    await page.keyboard.press('ArrowLeft');
+    await expect(map(page).locator(`[data-park="${lastPark}"]`)).toBeFocused();
+
+    // Esc leaves the group for the controls, as it does from a park.
+    await page.keyboard.press('ArrowRight');
+    await expect(proxies(page).first()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Zoom in' })).toBeFocused();
+    await expect(page).not.toHaveURL(/in\/kerala\/[a-z-]+\//);
+  });
+
+  test('an animal in focus stops within a second and stays where it is', async ({ page }) => {
+    expect(await open(page)).toBe(true);
+    await zoomTo(page, BUSY.slug);
+    await waitForRoamers(page, 2);
+    // wait for one that is walking
+    await page.waitForFunction(() => window.__ctnRoam!.roamers().some((r) => r.speed > 2 && r.state === 'wander'), null, { timeout: 60_000 });
+    const walker = (await roamers(page)).find((r) => r.speed > 2 && r.state === 'wander')!;
+    await map(page).locator(`button[data-roamer="${walker.id}"]`).focus();
+    await page.waitForTimeout(1000); // INT-3: within 0.8 s
+    const a = (await roamers(page)).find((r) => r.id === walker.id)!;
+    expect(a.speed).toBe(0);
+    await page.waitForTimeout(2500);
+    const b = (await roamers(page)).find((r) => r.id === walker.id)!;
+    expect(b).toBeTruthy(); // BUD-9: not rotated out while in focus
+    expect(Math.hypot(b.x - a.x, b.y - a.y)).toBeLessThan(0.01);
+    // The same under the pointer.
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await map(page).locator(`button[data-roamer="${walker.id}"]`).hover();
+    await expect(map(page).locator(`button[data-roamer="${walker.id}"] .roam-tag`)).toBeVisible();
+  });
+
+  test('Enter on an animal opens its panel; with a panel open only that animal roams, at its parks', async ({ page }) => {
+    expect(await open(page)).toBe(true);
+    await zoomTo(page, BUSY.slug);
+    await waitForRoamers(page, 2);
+    const first = proxies(page).first();
+    const slug = (await first.getAttribute('data-animal'))!;
+    await first.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(new RegExp(`in/kerala/${slug}/`));
+    await expect(page.locator('#panel-name')).toBeFocused();
+    // CTX-1: every other animal has faded out 0.8 s after the map settles
+    await page.waitForTimeout(3500);
+    const list = shown(await roamers(page));
+    for (const r of list) {
+      expect(r.slug).toBe(slug);
+      expect(bySlug.get(slug)!.parks).toContain(r.park);
+    }
+    const { problems } = await watch(page, 4000);
+    expect(problems).toEqual([]);
+  });
+
+  test('an animal that has no character shows no roamers while its panel is open', async ({ page }) => {
+    const plain = INDEX.animals.find((a) => !ROAMER_SLUGS.includes(a.slug) && a.parks.length > 1)!;
+    await page.goto(`in/kerala/${plain.slug}/?animals=on`);
+    await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+    await expect(map(page)).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
+    await page.waitForFunction(() => !!window.__ctnRoam, null, { timeout: 20_000 });
+    await page.waitForTimeout(4000);
+    expect(shown(await roamers(page))).toEqual([]);
+    await expect(proxies(page)).toHaveCount(0);
+  });
+
+  test('the group filter: only matching animals roam, and none under Reptiles', async ({ page }) => {
+    expect(await open(page, 'group=reptiles')).toBe(true);
+    await zoomTo(page, BUSY.slug);
+    await page.waitForTimeout(5000);
+    expect(shown(await roamers(page))).toEqual([]); // BUD-5
+
+    expect(await open(page, 'group=birds')).toBe(true);
+    await zoomTo(page, BUSY.slug);
+    await waitForRoamers(page);
+    await page.waitForTimeout(2000);
+    for (const r of shown(await roamers(page))) expect(bySlug.get(r.slug)!.group).toBe('birds');
+  });
+
+  test('Pause animals: every animal stands still, no frame is drawn, and the choice is remembered', async ({ page }) => {
+    expect(await open(page)).toBe(true);
+    await zoomTo(page, BUSY.slug);
+    await waitForRoamers(page, 2);
+    const moving = await stats(page);
+    await page.waitForTimeout(1000);
+    expect((await stats(page)).frames).toBeGreaterThan(moving.frames);
+
+    await page.getByRole('button', { name: 'Pause animals', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Play animals', exact: true })).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('ctn.animals.paused'))).toBe('1');
+    // ACC-1: they ease to a stop (0.8 s; a bird in the air lands first), then nothing is drawn.
+    await page.waitForFunction(() => !window.__ctnRoam!.stats().running, null, { timeout: 8000 });
+    const a = await stats(page);
+    const before = await roamers(page);
+    expect(before.length).toBeGreaterThan(0);
+    await page.waitForTimeout(2500);
+    const b = await stats(page);
+    expect(b.frames - a.frames).toBe(0);
+    const after = await roamers(page);
+    for (const r of before) {
+      const s = after.find((q) => q.id === r.id)!;
+      expect(s.speed).toBe(0);
+      expect(Math.hypot(s.x - r.x, s.y - r.y)).toBe(0);
+    }
+    // paused animals keep off the controls too
+    expect((await watch(page, 600)).problems).toEqual([]);
+
+    // ACC-2: the next visit starts paused, with the animals standing on the map
+    await page.reload();
+    await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+    await expect(page.getByRole('button', { name: 'Play animals', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Not now' }).click(); // the location card comes back on every visit
+    await page.waitForFunction(() => !!window.__ctnRoam && window.__ctnRoam.roamers().some((r) => r.opacity > 0.9), null, { timeout: 30_000 });
+    await page.waitForFunction(() => !window.__ctnRoam!.stats().running, null, { timeout: 8000 });
+    const c = await stats(page);
+    await page.waitForTimeout(1500);
+    expect((await stats(page)).frames - c.frames).toBe(0);
+
+    // Play starts them again.
+    await page.getByRole('button', { name: 'Play animals', exact: true }).click();
+    expect(await page.evaluate(() => localStorage.getItem('ctn.animals.paused'))).toBe('0');
+    await page.waitForTimeout(1000);
+    expect((await stats(page)).frames).toBeGreaterThan(c.frames + 10);
+  });
+
+  test('at most 30 frames a second, and no frame while the tab is hidden', async ({ page }) => {
+    expect(await open(page)).toBe(true);
+    await zoomTo(page, BUSY.slug);
+    await waitForRoamers(page, 2);
+    await page.waitForTimeout(4000);
+    const s = await stats(page);
+    const gaps = s.frameAt.slice(-60).map((t, i, a) => (i ? t - a[i - 1] : 0)).slice(1);
+    expect(gaps.length).toBeGreaterThan(30);
+    // PERF-2: never two frames closer than a 30th of a second (a small allowance for timer rounding)
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(31);
+
+    // CTX-3: a hidden tab draws nothing; on return nothing jumps
+    const before = await roamers(page);
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await page.waitForTimeout(300);
+    const a = await stats(page);
+    await page.waitForTimeout(2000);
+    expect((await stats(page)).frames - a.frames).toBe(0);
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await page.waitForTimeout(400);
+    expect((await stats(page)).frames).toBeGreaterThan(a.frames);
+    const after = await roamers(page);
+    for (const r of before) {
+      const q = after.find((x) => x.id === r.id);
+      // 2.3 s hidden would be 23 px at full speed; the time step is capped at 0.1 s, so a few px at most
+      if (q) expect(Math.hypot(q.x - r.x, q.y - r.y)).toBeLessThan(8);
+    }
+  });
+
+  test('while the map moves the animals stay fixed to it', async ({ page }) => {
+    expect(await open(page)).toBe(true);
+    await zoomTo(page, BUSY.slug);
+    await waitForRoamers(page, 2);
+    await page.getByRole('button', { name: 'Pause animals', exact: true }).click();
+    await page.waitForFunction(() => !window.__ctnRoam!.stats().running, null, { timeout: 8000 });
+    const before = shown(await roamers(page));
+    const box = (await map(page).locator('.map-canvas').boundingBox())!;
+    // drag the map 60 px to the right from a clear spot of sea or land
+    const from = { x: box.x + 30, y: box.y + box.height - 120 };
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(from.x + 30, from.y, { steps: 4 });
+    await page.mouse.move(from.x + 60, from.y, { steps: 4 });
+    const during = await roamers(page);
+    await page.mouse.up();
+    let checked = 0;
+    for (const r of before) {
+      const q = during.find((x) => x.id === r.id);
+      if (!q) continue;
+      checked++;
+      // CTX-2: the same place on the ground, so the same shift on the screen as the map
+      expect(Math.abs(q.lon - r.lon)).toBeLessThan(1e-9);
+      expect(Math.abs(q.x - r.x - 60)).toBeLessThan(2);
+      expect(Math.abs(q.y - r.y)).toBeLessThan(2);
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  test('the purple frog roams only in the monsoon; ?month=7 shows it for a demo', async ({ page }) => {
+    test.skip(!FROG || FROG.parks.length === 0, 'The published data has no park for the purple frog.');
+    const park = FROG!.parks[0];
+    // The tests run in December (or any month): pin the month so the test holds all year.
+    expect(await open(page, 'month=12')).toBe(true);
+    await zoomTo(page, park);
+    await page.waitForTimeout(6000);
+    expect((await stats(page)).month).toBe(12);
+    expect((await roamers(page)).filter((r) => r.slug === 'purple-frog')).toEqual([]);
+
+    expect(await open(page, 'month=7')).toBe(true);
+    await zoomTo(page, park);
+    await page.waitForFunction(() => window.__ctnRoam!.roamers().some((r) => r.slug === 'purple-frog' && r.opacity > 0.9), null, { timeout: 30_000 });
+    const frog = (await roamers(page)).find((r) => r.slug === 'purple-frog')!;
+    expect(FROG!.parks).toContain(frog.park);
+    await expect(map(page).locator('button[data-animal="purple-frog"]')).toHaveAccessibleName(`Purple frog at ${parkBySlug.get(frog.park)!.name}`);
+    expect((await watch(page, 3000)).problems).toEqual([]);
+  });
+
+  test('no serious or critical axe violations with animals on the map and one in focus', async ({ page }) => {
+    expect(await open(page)).toBe(true);
+    await zoomTo(page, BUSY.slug);
+    await waitForRoamers(page, 2);
+    await proxies(page).first().focus();
+    const results = await new AxeBuilder({ page }).analyze();
+    const bad = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(bad.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+  });
+});
+
+test.describe('roaming animals under reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('they start paused and stand still as small pictures; Play is still there', async ({ page }) => {
+    test.setTimeout(120_000);
+    test.skip(!(await hasRoamers(page)), 'This build has PUBLIC_ROAMERS=off.');
+    expect(await open(page)).toBe(true);
+    // ACC-3: the control starts as paused and can still be pressed
+    await expect(page.getByRole('button', { name: 'Play animals', exact: true })).toBeVisible();
+    await zoomTo(page, BUSY.slug);
+    await page.waitForFunction(() => window.__ctnRoam!.roamers().some((r) => r.opacity > 0.9), null, { timeout: 30_000 });
+    await page.waitForFunction(() => !window.__ctnRoam!.stats().running, null, { timeout: 8000 });
+    const a = await stats(page);
+    const before = await roamers(page);
+    expect(before.length).toBeGreaterThan(0);
+    await page.waitForTimeout(2500);
+    expect((await stats(page)).frames - a.frames).toBe(0);
+    const after = await roamers(page);
+    for (const r of before) {
+      const s = after.find((q) => q.id === r.id)!;
+      expect(s).toBeTruthy(); // they do not leave or rotate
+      expect(Math.hypot(s.x - r.x, s.y - r.y)).toBe(0);
+      expect(['idle', 'pause']).toContain(s.state);
+    }
+    expect((await watch(page, 600)).problems).toEqual([]);
+  });
+});

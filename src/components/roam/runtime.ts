@@ -23,8 +23,9 @@ const GAP_PARK = 24; // park zoom: as the character study
  * stand within about 150 px of its park does not show there at all (ROAM-3). */
 const ANCHOR_STATE = 80;
 const ANCHOR_PARK = 60;
-/** The part of a dot that can be seen: its mark with halo and ring, in px. */
-const DOT_MARK = 20;
+/** The part of a dot that can be seen, in px: a 10 px mark with a 2.5 px halo, or the faded mark with its outline. */
+const DOT_MARK = 16;
+const DOT_MARK_FADED = 20;
 /** Normal and reduced frame gaps in ms (PERF-2: at most 30 frames a second; ADR: 15 when frames are slow). */
 const FRAME_MS = 1000 / 30;
 const SLOW_FRAME_MS = 1000 / 15;
@@ -84,6 +85,8 @@ interface Actor {
   prevState: string;
   special: boolean;
   glide: { p: number; seconds: number; landing: boolean; back: boolean } | null;
+  /** a wander leg that will be flown once the bird faces the right way */
+  glideWait: boolean;
   seen: number;
   /** where the button was last put */
   px: number;
@@ -356,7 +359,9 @@ export class RoamRuntime {
       masks,
       seed: this.seed,
       species: WORLD_SPECIES,
-      config: { boxW: this.box.w, boxH: this.box.h, clearance: 'box', uiGap: GAP_STATE },
+      // The roam world's own 64 px between two roamers was set for 48 px boxes. The drawings are up to
+      // 96 px long, so two animals keep a whole box apart and never stand on each other (BUD-6).
+      config: { boxW: this.box.w, boxH: this.box.h, clearance: 'box', uiGap: GAP_STATE, spacing: Math.max(64, this.box.w) },
     });
     (window as { __ctnRoam?: RoamDebug }).__ctnRoam = this.debug;
     this.lastTick = performance.now();
@@ -500,14 +505,19 @@ export class RoamRuntime {
       key += `${x},${y},${w},${h};`;
     };
     // A dot is a 32 px button around a small mark. Only the mark can be seen, so only the mark (with its
-    // halo and ring) is kept clear; with the gap on top, a roamer still never reaches the button.
-    const dots = new Set<string>();
+    // halo) is kept clear; with the gap on top, a roamer still never reaches the button. A dot that is
+    // chosen, ringed or in focus is drawn larger and keeps its whole button.
+    const marks = new Map<string, number>();
     const sig = (r: DOMRect) => `${r.left},${r.top},${r.width},${r.height}`;
-    for (const el of root.querySelectorAll('.ui-dot')) dots.add(sig(el.getBoundingClientRect()));
+    for (const el of root.querySelectorAll<HTMLElement>('.ui-dot')) {
+      const plain = !el.dataset.ring && !el.dataset.focus && !el.matches(':focus-visible');
+      const size = !plain ? 0 : el.dataset.state === 'normal' ? DOT_MARK : el.dataset.state === 'faded' ? DOT_MARK_FADED : 0;
+      if (size) marks.set(sig(el.getBoundingClientRect()), size);
+    }
     for (const r of this.handle.obstacles()) {
-      if (dots.has(sig(r)) && r.width > DOT_MARK && r.height > DOT_MARK) {
-        add(new DOMRect(r.left + (r.width - DOT_MARK) / 2, r.top + (r.height - DOT_MARK) / 2, DOT_MARK, DOT_MARK));
-      } else add(r);
+      const mark = marks.get(sig(r));
+      if (mark && r.width > mark && r.height > mark) add(new DOMRect(r.left + (r.width - mark) / 2, r.top + (r.height - mark) / 2, mark, mark));
+      else add(r);
     }
     // the visitor's own mark, which the handle's list leaves out
     for (const el of root.querySelectorAll('.map-you')) add(el.getBoundingClientRect());
@@ -593,7 +603,7 @@ export class RoamRuntime {
         const json = this.data.get(r.species);
         if (!def || !json) continue;
         const char = createCharacter(json, { size: def.size, seed: Math.floor(this.rand() * 1e6) + 1, phase: this.rand(), pixelRatio: this.dpr });
-        a = { def, char, scale: char.scaleFor(def.size), lastDistance: r.distance, lastOpacity: -1, prevState: '', special: false, glide: null, seen, px: NaN, py: NaN };
+        a = { def, char, scale: char.scaleFor(def.size), lastDistance: r.distance, lastOpacity: -1, prevState: '', special: false, glide: null, glideWait: false, seen, px: NaN, py: NaN };
         this.actors.set(r.id, a);
       }
       a.seen = seen;
@@ -621,7 +631,13 @@ export class RoamRuntime {
       }
 
       // ---- the hornbill's glide: a long enough wander leg, flown
-      if (!a.glide && entered && r.state === 'wander' && a.def.glideShare > 0 && !still && !frozen) this.mayGlide(r, a);
+      // It takes off only once it has turned to face the way it will fly and has begun to move.
+      if (entered) a.glideWait = r.state === 'wander' && a.def.glideShare > 0 && !a.glide && this.rand() < a.def.glideShare;
+      if (a.glideWait && (r.state !== 'wander' || still || r.focused)) a.glideWait = false;
+      if (a.glideWait && !frozen && r.speed > 0.6 && Math.abs(a.char.faceT) === 1 && a.char.face * Math.cos(r.heading) > 0) {
+        a.glideWait = false;
+        this.mayGlide(r, a);
+      }
       if (a.glide) {
         const gl = a.glide;
         const leg = r.state === 'wander' && !r.focused && !still;
@@ -724,7 +740,7 @@ export class RoamRuntime {
     const dx = r._tx - r.x;
     const dy = r._ty - r.y;
     const len = Math.hypot(dx, dy);
-    if (len < GLIDE_MIN_PX || this.rand() > a.def.glideShare) return;
+    if (len < GLIDE_MIN_PX) return;
     // the air above the whole path must be clear of pins, labels and controls
     const wide: Box = { fwd: Math.max(box.fwd, box.back), back: Math.max(box.fwd, box.back), up: box.up, down: box.down };
     for (let i = 0; i <= 4; i++) {

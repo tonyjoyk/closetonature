@@ -519,8 +519,6 @@ export default function MapPane() {
 
       {status !== 'failed' && (
         <div class="map-controls" ref={controls}>
-          {/* "Pause animals" (T13): shown only while the roaming animals are switched on. */}
-          <PauseAnimals />
           <IconButton
             label={copy.controls.zoomIn}
             shape="square"
@@ -551,6 +549,9 @@ export default function MapPane() {
           >
             {copy.controls.allOfKerala}
           </Button>
+          {/* "Pause animals" (T13), only while the roaming animals are switched on. Last, so the parks
+              stay one Tab stop right before "Zoom in" and Esc from a park still lands beside them. */}
+          <PauseAnimals />
         </div>
       )}
 

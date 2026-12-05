@@ -5,8 +5,6 @@ export const roam = {
   /** The control with the map controls. Its words say what a press does. */
   pause: 'Pause animals',
   play: 'Play animals',
-  pauseTip: 'Stop the animals on the map',
-  playTip: 'Let the animals on the map move',
 
   /**
    * Name of a roaming animal: its button's name for screen readers and the tag shown on focus and
