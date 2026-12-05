@@ -39,7 +39,7 @@ for (const part of chunks([...new Set([...cands.values()].flat().map((c) => c.ti
 screenAuthors(infos, table.map((a) => a.sci));
 const report = {}; const dead = new Set();
 for (const a of table) {
-  const { chosen, rejected } = choosePhoto(cands.get(a.slug), infos);
+  const { chosen, rejected } = choosePhoto(cands.get(a.slug).filter((c) => !(a.slug === 'malabar-vine-snake' && /nasuta/i.test(c.title))), infos);
   if (!chosen) { report[a.slug] = { status: 'none', rejected }; console.log(`${a.slug}: no usable Commons photo`); continue; }
   const have = [128, 480, 1200].every((w) => existsSync(`public/photos/${a.slug}-${w}.webp`));
   if (!have) {

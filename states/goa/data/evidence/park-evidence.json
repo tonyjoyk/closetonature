@@ -1,0 +1,1810 @@
+{
+ "about": "Evidence that an animal lives in a Goa park, gathered on 5 December 2026 for plan step G5. Park level only. Every URL was opened on that date. Verdicts follow the evidence ladder in docs/research/2026-12-05-species-locations/README.md, adopted by the owner for Kerala. Goa differences: tier 2 could not be applied, because iNaturalist has no boundary place for any of the six parks, so exact GBIF records inside a park circle count as tier 3; and park checklists compiled from national lists or range maps count as tier 3, not tier 1. Mhadei is a wildlife sanctuary. Proposed tiger reserve. Not notified yet.",
+ "checked_on": "2026-12-05",
+ "checked_by": "Research agent (model). Not a person; nothing here is 'checked' in the sense of build plan 2.4.",
+ "tiers": {
+  "1": "Official report or peer-reviewed paper naming the animal in the park, 15 years old or less. Confirms alone.",
+  "2": "Community records: 5 or more research-grade records with true coordinates inside the park, from 3 or more observers, in the last 10 years. Confirms alone.",
+  "3": "Supporting: tier 1 kinds older than 15 years, landscape-level official statements, secondary citations, compiled checklists, survey datasets, theses, exact community records inside a park circle. Two independent ones confirm; one gives 'likely'.",
+  "4": "Never confirms: blurred records, records with unknown precision, Wikipedia, Wikidata, range maps, model knowledge."
+ },
+ "link_types": {
+  "placeholder": "one of the 5 G1 links that hold a placeholder park because no Goa park was known (otter, monitor, mugger, dolphin, olive ridley)",
+  "threatened": "a curated link for an animal in category VU, EN or CR",
+  "curated": "any other curated link (all 80 curated links were examined)",
+  "other-park": "the evidence names one of the six Goa parks that is not on the curated list"
+ },
+ "links": [
+  {
+   "animal": "bengal-monitor",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix VII. Checklist of reptiles in Bhagwan Mahavir Wildlife Sanctuary and National Park. ... 13 Squamata Varanidae Varanus bengalensis Bengal Monitor Lizard Least Concern ... Source: Aengals et al. (2018); Sharma (1976).",
+   "checked_on": "2026-12-05",
+   "link_type": "placeholder",
+   "other_sources": [
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2470669&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "2 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 2 recorders, 2018 to 2024 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+     "year": 2020,
+     "quote": "Amongst the diversity of reptiles, the Indian Rock Python Python molurus, Indian Monitor Lizard Varanus bengalensis, and King Cobra Ophiophagus hannah are some species in the Schedule I and II of WPA, 1972.",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Placeholder park from G1; the ladder now supports it with two independent tier 3 sources: the reptile checklist in a peer-reviewed paper (compiled from national checklists, not a field survey of the park) and 2 exact GBIF records (2018 and 2024, 2 recorders) in the park circle. Both are weak. G4 shows 55 exact records across Goa, most of them 3 to 28 km from any park: the monitor lives mostly outside the parks."
+  },
+  {
+   "animal": "smooth-coated-otter",
+   "park": "salim-ali",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "placeholder",
+   "points_to_park": "none of the six: estuaries and rivers (Mandovi and Zuari estuarine complex)",
+   "other_sources": [
+    {
+     "source_title": "Seasonal diet of the smooth-coated otter in traditional brackish-water agroecosystems of Goa, India. Aquatic Ecology (2025), CC BY. Abstract read through OpenAlex",
+     "url": "https://api.openalex.org/works/doi:10.1007/s10452-025-10226-6",
+     "year": 2025,
+     "quote": "The diet of the smooth-coated otter (Lutrogale perspicillata) was assessed in a representative agro-ecosystem complex called \"Khazan Lands\", situated within the human-dominated estuarine landscape of the Zuari River of Goa, India.",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "A baseline assessment of potentially toxic elements in smooth-coated otter spraints from the estuarine landscape of Goa, India. Chemistry and Ecology (2026). Abstract read through OpenAlex",
+     "url": "https://api.openalex.org/works/doi:10.1080/02757540.2026.2630723",
+     "year": 2026,
+     "quote": "we determined the concentrations of eight potentially toxic elements ... in the faeces (spraints) of smooth-coated otters (Lutrogale perspicillata) from the Mandovi-Zuari estuarine complex, Goa, India.",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "Habitat selection of smooth-coated otters (Lutrogale perspicillata) in the peri-coastal, urbanised landscape of Goa, India. Mammal Research (2022), CC BY. Abstract read through OpenAlex",
+     "url": "https://api.openalex.org/works/doi:10.1007/s13364-022-00639-1",
+     "year": 2022,
+     "quote": "This study was aimed to assess habitat selection of threatened smooth-coated otters (Lutrogale perspicillata) in the peri-coastal landscape of Goa ... Otter presence/absence in 78 1 km2 plots across two river catchments was modelled",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "GBIF occurrence search, otter records naming Salim Ali or Chorao (Goa, since 2015)",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2433686&stateProvince=Goa&q=Salim+Ali&year=2015%2C2026&limit=5",
+     "year": 2026,
+     "quote": "0 records",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "No source places the otter in the Salim Ali Bird Sanctuary. Three recent papers (2022 to 2026, abstracts read) place it in the estuaries and brackish-water fields of the Mandovi and Zuari rivers: an estuary and river animal, not a sanctuary animal. Evidence for two inland parks is recorded separately (Mollem and Mhadei, both likely). G4: 29 Goa records, none exact."
+  },
+  {
+   "animal": "mugger-crocodile",
+   "park": "netravali",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "placeholder",
+   "points_to_park": "none of the six confirmed: rivers (Mandovi and Zuari system), per blurred community records only",
+   "other_sources": [
+    {
+     "source_title": "G4 snapshot of GBIF records in Goa for the five animals with no park (states/goa/data/sources/gbif-no-park-animals.json, fetched 5 Dec 2026)",
+     "url": "https://api.gbif.org/v1/occurrence/search",
+     "year": 2026,
+     "quote": "mugger-crocodile: 123 records in Goa, 1 exact, 88 obscured, 34 unknown; 5 obscured inside the Mhadei circle, none in Netravali",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "No source places the mugger in Netravali. No peer-reviewed or official Goa mugger study was found on an allowed host. The only park-level mention is the Mollem reptile checklist (recorded separately, likely). G4 found most Goa records, nearly all blurred, along the Mandovi and Zuari river system. Best honest answer: a river animal; no sanctuary confirmed."
+  },
+  {
+   "animal": "indian-ocean-humpback-dolphin",
+   "park": "salim-ali",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "placeholder",
+   "points_to_park": "none of the six: the coast and river mouths",
+   "other_sources": [
+    {
+     "source_title": "Comparing visual and acoustic detectability of two coastal cetacean species off Sindhudurg, India. Scientific Reports (2025), CC BY, full text via Europe PMC",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12375760/fullTextXML",
+     "year": 2025,
+     "quote": "Abundance estimation efforts for humpback dolphins using photographic mark-recapture were initiated along the coast of Goa and Gujarat in 2002",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "G4 snapshot of GBIF records in Goa for the five animals with no park (states/goa/data/sources/gbif-no-park-animals.json, fetched 5 Dec 2026)",
+     "url": "https://api.gbif.org/v1/occurrence/search",
+     "year": 2026,
+     "quote": "indian-ocean-humpback-dolphin: 25 records in Goa, 3 exact, 22 obscured; none inside any park circle",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "A sea and river-mouth animal. Nothing places it in the Salim Ali Bird Sanctuary. A 1998 paper on humpback dolphins from Goa (Marine Mammal Science) is on a host not allowed here and is older than 15 years."
+  },
+  {
+   "animal": "olive-ridley-turtle",
+   "park": "cotigao",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "placeholder",
+   "points_to_park": "none of the six: sea turtle nesting beaches on the coast (no official or peer-reviewed source read that names them)",
+   "other_sources": [
+    {
+     "source_title": "Tourism, Conservation and Coastal Livelihoods: A Study of Olive Ridley Nesting Beaches in South Goa. South India Journal of Social Sciences (2026), CC BY-NC-ND. Abstract read through OpenAlex; journal not in DOAJ, peer review not confirmed",
+     "url": "https://api.openalex.org/works/doi:10.62656/sijss.v24i5.2586",
+     "year": 2026,
+     "quote": "This paper examines the relationship between olive ridley sea turtle (Lepidochelys olivacea) conservation and a tourism-dependent community at ..., a popular sea turtle nesting beach in South Goa, in comparison with the quieter sea turtle nesting site of ... the study draws on ... Forest Department records",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "G4 snapshot of GBIF records in Goa for the five animals with no park (states/goa/data/sources/gbif-no-park-animals.json, fetched 5 Dec 2026)",
+     "url": "https://api.gbif.org/v1/occurrence/search",
+     "year": 2026,
+     "quote": "olive-ridley-turtle: 3 records in Goa, all obscured, on the coast; none inside a park circle",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Nothing places the olive ridley in Cotigao, which is an inland forest. It nests on sandy beaches. A 2026 social-science article names two South Goa nesting beaches and cites Forest Department records, but its journal is not in DOAJ and its peer review is not confirmed, so the beach names are not recorded here (rule: only an official or peer-reviewed source). Papers naming North Goa beaches are on hosts not allowed here."
+  },
+  {
+   "animal": "bengal-tiger",
+   "park": "mhadei",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "GOA MHADEI WILDLIFE SANCTUARY ... Systematic camera trapping was been carried out for the first time by the forest department as a part of AITE exercise, resulted into photo-captures of two adult tiger individuals",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "Desai et al. (2021). Diet of Leopards inhabiting protected areas and human-dominated landscapes in Goa, India. Journal of Threatened Taxa 13(9): 19239-19245. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/4618/7882",
+     "year": 2021,
+     "quote": "The presence of tigers was only reported from Mhadei Wildlife Sanctuary (WS), where leopard scats were differentiated from tiger scats",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "bengal-tiger",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "BHAGWAN MAHAVIR (MOLLEM) NATIONAL PARK ... Systematic camera trapping was carried out by the forest department for the first time as a part of the AITE exercise, resulted into photo-captures of two adult tiger individuals",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "Chawla et al. (2026). The need for rigorous peer-review of Environmental Impact Assessments: a case from the Western Ghats, India. Journal of Threatened Taxa 18(7): 29159-29180. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/10255/10901",
+     "year": 2026,
+     "quote": "The EIA documents two IUCN Endangered species - the Bengal Tiger Panthera tigris tigris and the Dhole Cuon alpinus - as well as three 'Vulnerable' species: Leopard Panthera pardus fusca, Gaur Bos gaurus, Sloth Bear Melursus ursinus, and Bonnet Macaque Macaca radiata. ... The study area includes two PAs: BMWS & NP in Goa, and KTR in Karnataka",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+     "year": 2020,
+     "quote": "Appendix III. Checklist of mammal species in Bhagwan Mahavir Sanctuary derived from open-source lists, IUCN Red List database and field-guides on Indian mammals ... 1 Carnivora Felidae Panthera tigris Bengal Tiger Endangered I",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "The same 2022 survey found no tiger at Bondla (171 trap nights), Cotigao (81) or Netravali (542). Tiger is not on those parks' lists."
+  },
+  {
+   "animal": "leopard",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Leopards in India, 2022 (NTCA and Wildlife Institute of India, 2024)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/Leopard_status_2022_ISBN_corrected_1.pdf",
+   "year": 2024,
+   "quote": "the Goa Forest Department sampled 5 sites using camera traps that yielded 219 photo-captures of 30 individual leopards ... Table IV.1: Goa | Mollem | 28 camera points | Mt+1 8",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "Chawla et al. (2026). The need for rigorous peer-review of Environmental Impact Assessments: a case from the Western Ghats, India. Journal of Threatened Taxa 18(7): 29159-29180. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/10255/10901",
+     "year": 2026,
+     "quote": "The EIA documents two IUCN Endangered species - the Bengal Tiger Panthera tigris tigris and the Dhole Cuon alpinus - as well as three 'Vulnerable' species: Leopard Panthera pardus fusca, Gaur Bos gaurus, Sloth Bear Melursus ursinus, and Bonnet Macaque Macaca radiata. ... The study area includes two PAs: BMWS & NP in Goa, and KTR in Karnataka",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "Chawla et al. (2026). The need for rigorous peer-review of Environmental Impact Assessments: a case from the Western Ghats, India. Journal of Threatened Taxa 18(7): 29159-29180. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/10255/10901",
+     "year": 2026,
+     "quote": "Appendix II. Large mammal rail kill records from the existing railway line ... 26.vii.2018 | Five animals killed on railway tracks in five years at Mahavir Sanctuary | Sloth Bear, Leopard, Gaur | ... Bhagwan Mahavir Wildlife Sanctuary",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+     "year": 2020,
+     "quote": "Appendix III. Checklist of mammal species in Bhagwan Mahavir Sanctuary derived from open-source lists, IUCN Red List database and field-guides on Indian mammals ... 2 Carnivora Felidae Panthera pardus Common Leopard Vulnerable I",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Mt+1 in Table IV.1 is the number of individual leopards caught on camera at the site; the five Goa rows (1, 2, 14, 8, 5) add up to the 30 individuals in the text."
+  },
+  {
+   "animal": "leopard",
+   "park": "mhadei",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Leopards in India, 2022 (NTCA and Wildlife Institute of India, 2024)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/Leopard_status_2022_ISBN_corrected_1.pdf",
+   "year": 2024,
+   "quote": "the Goa Forest Department sampled 5 sites using camera traps that yielded 219 photo-captures of 30 individual leopards ... Table IV.1: Goa | Mhadei | 418 km2 | 32 camera points | Mt+1 14 | density 7.3 (2.31) per 100 km2",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Mt+1 in Table IV.1 is the number of individual leopards caught on camera at the site; the five Goa rows (1, 2, 14, 8, 5) add up to the 30 individuals in the text."
+  },
+  {
+   "animal": "leopard",
+   "park": "netravali",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Leopards in India, 2022 (NTCA and Wildlife Institute of India, 2024)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/Leopard_status_2022_ISBN_corrected_1.pdf",
+   "year": 2024,
+   "quote": "the Goa Forest Department sampled 5 sites using camera traps that yielded 219 photo-captures of 30 individual leopards ... Table IV.1: Goa | Netravalli | 23 camera points | Mt+1 5",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Mt+1 in Table IV.1 is the number of individual leopards caught on camera at the site; the five Goa rows (1, 2, 14, 8, 5) add up to the 30 individuals in the text."
+  },
+  {
+   "animal": "leopard",
+   "park": "bondla",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Leopards in India, 2022 (NTCA and Wildlife Institute of India, 2024)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/Leopard_status_2022_ISBN_corrected_1.pdf",
+   "year": 2024,
+   "quote": "the Goa Forest Department sampled 5 sites using camera traps that yielded 219 photo-captures of 30 individual leopards ... Table IV.1: Goa | Bondla | 5 camera points | Mt+1 1",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Mt+1 in Table IV.1 is the number of individual leopards caught on camera at the site; the five Goa rows (1, 2, 14, 8, 5) add up to the 30 individuals in the text. Bondla's one leopard is from 5 camera points."
+  },
+  {
+   "animal": "sloth-bear",
+   "park": "mhadei",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Habitat Suitability Assessment for Sloth Bears across Tiger Landscapes in India (NTCA and Wildlife Institute of India, July 2026)",
+   "url": "https://ntca.gov.in/wp-content/uploads/2026/07/Habitat-Suitability-Assessment-for-Sloth-Bears-across-Tiger-Landscapes-in-India_29-July-2026_compressed-1.pdf",
+   "year": 2026,
+   "quote": "Sloth bears inhabit the dense moist deciduous forests of Mhadei and Mollem, where continuous forest cover and rugged terrain provide suitable habitat.",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "A habitat-model report, but the sentence states presence. The report is 'All rights reserved'; we store the fact and one short quote with credit, as the NTCA website policy allows."
+  },
+  {
+   "animal": "dhole",
+   "park": "mhadei",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached."
+  },
+  {
+   "animal": "dhole",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix III. Checklist of mammal species in Bhagwan Mahavir Sanctuary derived from open-source lists, IUCN Red List database and field-guides on Indian mammals ... 6 Carnivora Canidae Cuon alpinus Dhole Endangered II",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "Chawla et al. (2026). The need for rigorous peer-review of Environmental Impact Assessments: a case from the Western Ghats, India. Journal of Threatened Taxa 18(7): 29159-29180. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/10255/10901",
+     "year": 2026,
+     "quote": "The EIA documents two IUCN Endangered species - the Bengal Tiger Panthera tigris tigris and the Dhole Cuon alpinus - as well as three 'Vulnerable' species: Leopard Panthera pardus fusca, Gaur Bos gaurus, Sloth Bear Melursus ursinus, and Bonnet Macaque Macaca radiata. ... The study area includes two PAs: BMWS & NP in Goa, and KTR in Karnataka",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Two independent tier 3 sources: a compiled checklist (2020) and camera traps in a 2025 assessment that covered Mollem together with Kali Tiger Reserve in Karnataka (cited in a 2026 paper). Neither is a park-only dhole record."
+  },
+  {
+   "animal": "gaur",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Gad and Shyama (2009). Studies on the food and feeding habits of Gaur Bos gaurus in two protected areas of Goa. Journal of Threatened Taxa 1(2): 128-130. CC BY",
+   "url": "https://threatenedtaxa.org/JoTT/article/download/323/497",
+   "year": 2009,
+   "quote": "Bhagvan Mahaveer Wildlife Sanctuary and Mollem National Park provide good habitat ... Bhagvan Mahaveer Wildlife Sanctuary (133 km2) and Mollem National park (107 km2) ... were selected as the study area.",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+     "year": 2020,
+     "quote": "Gad & Shyama (2009) found that Gaur Bos gaurus was widespread and fed on 32 plant species belonging to 17 plant families in the PA.",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "Chawla et al. (2026). The need for rigorous peer-review of Environmental Impact Assessments: a case from the Western Ghats, India. Journal of Threatened Taxa 18(7): 29159-29180. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/10255/10901",
+     "year": 2026,
+     "quote": "The EIA documents two IUCN Endangered species - the Bengal Tiger Panthera tigris tigris and the Dhole Cuon alpinus - as well as three 'Vulnerable' species: Leopard Panthera pardus fusca, Gaur Bos gaurus, Sloth Bear Melursus ursinus, and Bonnet Macaque Macaca radiata. ... The study area includes two PAs: BMWS & NP in Goa, and KTR in Karnataka",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "Chawla et al. (2026). The need for rigorous peer-review of Environmental Impact Assessments: a case from the Western Ghats, India. Journal of Threatened Taxa 18(7): 29159-29180. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/10255/10901",
+     "year": 2026,
+     "quote": "Appendix II. Large mammal rail kill records from the existing railway line ... 26.vii.2018 | Five animals killed on railway tracks in five years at Mahavir Sanctuary | Sloth Bear, Leopard, Gaur | ... Bhagwan Mahavir Wildlife Sanctuary",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "The 2009 field study is older than 15 years, so tier 3. Independent support: camera traps and rail kill reports at Bhagwan Mahavir (2026 paper). GBIF has no exact Goa park record (blurred)."
+  },
+  {
+   "animal": "gaur",
+   "park": "bondla",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached. The 2005 NCF transects at this site recorded no gaur."
+  },
+  {
+   "animal": "gaur",
+   "park": "netravali",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached. The 2005 NCF transects at this site recorded no gaur."
+  },
+  {
+   "animal": "gaur",
+   "park": "mhadei",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached. The 2005 NCF transects at this site recorded no gaur."
+  },
+  {
+   "animal": "four-horned-antelope",
+   "park": "cotigao",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached."
+  },
+  {
+   "animal": "four-horned-antelope",
+   "park": "netravali",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached. The only park-level mention found is the Mollem mammal checklist (recorded separately, likely)."
+  },
+  {
+   "animal": "indian-pangolin",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix III. Checklist of mammal species in Bhagwan Mahavir Sanctuary derived from open-source lists, IUCN Red List database and field-guides on Indian mammals ... 24 Pholidota Manidae Manis crassicaudata Indian Pangolin Endangered I",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "Chawla et al. (2026). The need for rigorous peer-review of Environmental Impact Assessments: a case from the Western Ghats, India. Journal of Threatened Taxa 18(7): 29159-29180. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/10255/10901",
+     "year": 2026,
+     "quote": "Punjabi et al. (2020) compiled a list of 81 mammalian species from BMWS & NP alone, including the 'Endangered' Indian Pangolin Manis crassicaudata",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "The 2026 paper restates the 2020 checklist, so it is not independent."
+  },
+  {
+   "animal": "indian-pangolin",
+   "park": "cotigao",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached."
+  },
+  {
+   "animal": "indian-pangolin",
+   "park": "mhadei",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached."
+  },
+  {
+   "animal": "sambar",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix III. Checklist of mammal species in Bhagwan Mahavir Sanctuary derived from open-source lists, IUCN Red List database and field-guides on Indian mammals ... 19 Cetartiodactyla Cervidae Rusa unicolor Sambar Vulnerable III",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "Desai et al. (2021). Diet of Leopards inhabiting protected areas and human-dominated landscapes in Goa, India. Journal of Threatened Taxa 13(9): 19239-19245. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/4618/7882",
+     "year": 2021,
+     "quote": "Scat analysis of 55 scats collected from these areas ... Sambar (4.1%)",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "The leopard diet study pools all Goa protected areas, so it does not name Mollem."
+  },
+  {
+   "animal": "bonnet-macaque",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+   "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2436612&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+   "year": 2026,
+   "quote": "24 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 14 recorders, 2021 to 2026 (mostly iNaturalist research grade)",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+     "year": 2020,
+     "quote": "Sengupta & Radhakrishna (2013) encountered a higher number of Bonnet Macaques Macaca radiata in BMWS & NP as compared to other parts of Goa.",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "Chawla et al. (2026). The need for rigorous peer-review of Environmental Impact Assessments: a case from the Western Ghats, India. Journal of Threatened Taxa 18(7): 29159-29180. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/10255/10901",
+     "year": 2026,
+     "quote": "The EIA documents two IUCN Endangered species - the Bengal Tiger Panthera tigris tigris and the Dhole Cuon alpinus - as well as three 'Vulnerable' species: Leopard Panthera pardus fusca, Gaur Bos gaurus, Sloth Bear Melursus ursinus, and Bonnet Macaque Macaca radiata. ... The study area includes two PAs: BMWS & NP in Goa, and KTR in Karnataka",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Exact community records (tier 3, inside the park circle, not the boundary) plus a peer-reviewed citation of a 2013 field study at the park."
+  },
+  {
+   "animal": "bonnet-macaque",
+   "park": "mhadei",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2005,
+   "quote": "hbs_mammal_data.csv: \"GA\",\"MADEI\",14/02/2005,10,\"BONNETS\",0",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "One 2005 survey record; GBIF has no exact record in the Mhadei circle."
+  },
+  {
+   "animal": "black-footed-grey-langur",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix III. Checklist of mammal species in Bhagwan Mahavir Sanctuary derived from open-source lists, IUCN Red List database and field-guides on Indian mammals ... 25 Primates Cercopithecidae Semnopithecus hypoleucos Black-footed Gray Langur Vulnerable II",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=4267224&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "3 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 2 recorders, 2025 to 2026 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "black-footed-grey-langur",
+   "park": "bondla",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+   "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=4267224&geoDistance=15.4268%2C74.1136%2C1.6km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C1599.999&limit=100",
+   "year": 2026,
+   "quote": "3 records with coordinate uncertainty under 1,600 m inside the park circle since 2015, from 3 recorders, 2024 to 2026 (mostly iNaturalist research grade)",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "The 2005 NCF survey recorded 'Common langur Semnopithecus entellus' at Bondla, the older name for grey langurs; not counted because the name does not match."
+  },
+  {
+   "animal": "grey-slender-loris",
+   "park": "mhadei",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Distribution Patterns and Habitat Suitability of Malabar Slender Lorises in Mhadei Wildlife Sanctuary, India (Central Washington University thesis, 2025). Abstract read through OpenAlex",
+   "url": "https://api.openalex.org/works/W7111537594",
+   "year": 2025,
+   "quote": "Mhadei Wildlife Sanctuary in the state of Goa hosts a population of slender lorises. ... Using 16 occurrence records of slender loris observations, I constructed a MaxEnt species distribution model",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "A university thesis, so tier 3, not tier 1. Full text on a host not allowed here."
+  },
+  {
+   "animal": "grey-slender-loris",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix III. Checklist of mammal species in Bhagwan Mahavir Sanctuary derived from open-source lists, IUCN Red List database and field-guides on Indian mammals ... 27 Primates Lorisidae Loris lydekkerianus Slender Loris Least Concern I",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "The 2026 EIA review notes the loris was missed by the 2025 camera traps, which is about method, not absence."
+  },
+  {
+   "animal": "grey-slender-loris",
+   "park": "cotigao",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+   "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=7262073&geoDistance=14.976%2C74.206%2C5.3km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+   "year": 2026,
+   "quote": "1 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 1 recorders, 2025 to 2025 (mostly iNaturalist research grade)",
+   "checked_on": "2026-12-05",
+   "link_type": "curated"
+  },
+  {
+   "animal": "indian-muntjac",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix III. Checklist of mammal species in Bhagwan Mahavir Sanctuary derived from open-source lists, IUCN Red List database and field-guides on Indian mammals ... 21 Cetartiodactyla Cervidae Muntiacus vaginalis Northern Red Muntjac Least Concern III",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "Desai et al. (2021). Diet of Leopards inhabiting protected areas and human-dominated landscapes in Goa, India. Journal of Threatened Taxa 13(9): 19239-19245. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/4618/7882",
+     "year": 2021,
+     "quote": "Analysis of scats collected from PAs revealed the presence of only wild prey (Indian Crested Porcupine, Wild Boar, Northern Red Muntjac, Chital ...)",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "The leopard diet study pools all Goa protected areas."
+  },
+  {
+   "animal": "spotted-deer",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix III. Checklist of mammal species in Bhagwan Mahavir Sanctuary derived from open-source lists, IUCN Red List database and field-guides on Indian mammals ... 20 Cetartiodactyla Cervidae Axis axis Chital Least Concern III",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2440934&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "1 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 1 recorders, 2024 to 2024 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "spotted-deer",
+   "park": "bondla",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2005,
+   "quote": "hbs_mammal_data.csv: \"GA\",\"BONDLA\",08/02/2005,1,\"CHITAL\",50",
+   "checked_on": "2026-12-05",
+   "link_type": "curated"
+  },
+  {
+   "animal": "malabar-giant-squirrel",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix III. Checklist of mammal species in Bhagwan Mahavir Sanctuary derived from open-source lists, IUCN Red List database and field-guides on Indian mammals ... 29 Rodentia Sciuridae Ratufa indica Indian Giant Squirrel Least Concern II",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+     "url": "https://zenodo.org/records/3965815",
+     "year": 2005,
+     "quote": "hbs_mammal_data.csv: \"GA\",\"MOLLEM\",10/02/2005,4,\"MGS\",20",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2437565&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "15 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 13 recorders, 2015 to 2026 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "malabar-giant-squirrel",
+   "park": "bondla",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Factors influencing nesting tree selection by the Indian giant squirrel (Ratufa indica) in the forest areas of Bondla Zoological Park, Goa, India. Mammalian Biology (2025), CC BY. Abstract read through OpenAlex; full text is on a host not allowed here",
+   "url": "https://api.openalex.org/works/doi:10.1007/s42991-025-00512-z",
+   "year": 2025,
+   "quote": "The present study was conducted to assess the parameters contributing to the nesting tree selection by the species in the moist deciduous forests of Bondla Zoological Park, Goa, India.",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+     "url": "https://zenodo.org/records/3965815",
+     "year": 2005,
+     "quote": "hbs_mammal_data.csv: \"GA\",\"BONDLA\",08/02/2005,1,\"MGS\",20",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2437565&geoDistance=15.4268%2C74.1136%2C1.6km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C1599.999&limit=100",
+     "year": 2026,
+     "quote": "1 records with coordinate uncertainty under 1,600 m inside the park circle since 2015, from 1 recorders, 2020 to 2020 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "The 2025 paper names Bondla Zoological Park, which lies in the sanctuary; counted as tier 3. With the 2005 survey and one exact record, three tier 3 sources."
+  },
+  {
+   "animal": "malabar-giant-squirrel",
+   "park": "mhadei",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2005,
+   "quote": "hbs_mammal_data.csv: \"GA\",\"MADEI\",14/02/2005,10,\"MGS\",30",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2437565&geoDistance=15.5717%2C74.1708%2C8.2km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "1 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 1 recorders, 2024 to 2024 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "great-hornbill",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix I. Checklist of birds in Bhagwan Mahavir Sanctuary and National Park. The List is compiled from data available on eBird (2017) from multiple hotspots and checklist locations within BMWS NP and Rahmani et al. (2016). ... 106 Great Hornbill Buceros bicornis NT 1 R",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "great-hornbill",
+   "park": "netravali",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+   "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2476012&geoDistance=15.1085%2C74.2561%2C8.2km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+   "year": 2026,
+   "quote": "1 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 1 recorders, 2023 to 2023 (mostly iNaturalist research grade)",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "The 2005 NCF survey recorded no great hornbill at any Goa site."
+  },
+  {
+   "animal": "great-hornbill",
+   "park": "mhadei",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached. The 2005 NCF survey recorded no great hornbill at any Goa site."
+  },
+  {
+   "animal": "malabar-grey-hornbill",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix I. Checklist of birds in Bhagwan Mahavir Sanctuary and National Park. The List is compiled from data available on eBird (2017) from multiple hotspots and checklist locations within BMWS NP and Rahmani et al. (2016). ... 108 Malabar Grey Hornbill Ocyceros griseus WG 1 R",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+     "url": "https://zenodo.org/records/3965815",
+     "year": 2005,
+     "quote": "hbs_bird_data.csv: \"GA\",\"MOLLEM\",10/02/2005,4,\"MGH\",100,",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2475924&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "13 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 7 recorders, 2015 to 2026 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "malabar-grey-hornbill",
+   "park": "bondla",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2005,
+   "quote": "hbs_bird_data.csv: \"GA\",\"BONDLA\",08/02/2005,1,\"MGH\",50,",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2475924&geoDistance=15.4268%2C74.1136%2C1.6km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C1599.999&limit=100",
+     "year": 2026,
+     "quote": "1 records with coordinate uncertainty under 1,600 m inside the park circle since 2015, from 1 recorders, 2024 to 2024 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "malabar-grey-hornbill",
+   "park": "mhadei",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2005,
+   "quote": "hbs_bird_data.csv: \"GA\",\"MADEI\",14/02/2005,10,\"MGH\",0,",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "malabar-pied-hornbill",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix I. Checklist of birds in Bhagwan Mahavir Sanctuary and National Park. The List is compiled from data available on eBird (2017) from multiple hotspots and checklist locations within BMWS NP and Rahmani et al. (2016). ... 107 Malabar Pied Hornbill Anthracoceros coronatus NT 1 R",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+     "url": "https://zenodo.org/records/3965815",
+     "year": 2005,
+     "quote": "hbs_bird_data.csv: \"GA\",\"MOLLEM\",11/02/2005,5,\"MPH\",0,",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "malabar-pied-hornbill",
+   "park": "bondla",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached. The 2005 NCF survey recorded it at Mollem, Mhadei and Cotigao, not Bondla."
+  },
+  {
+   "animal": "crested-serpent-eagle",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix I. Checklist of birds in Bhagwan Mahavir Sanctuary and National Park. The List is compiled from data available on eBird (2017) from multiple hotspots and checklist locations within BMWS NP and Rahmani et al. (2016). ... 75 Crested Serpent Eagle Spilornis cheela 1 R",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+     "url": "https://zenodo.org/records/3965815",
+     "year": 2005,
+     "quote": "hbs_bird_adlib.csv: \"GA\",\"MOLLEM\",2005-02-10,0,\"CS EAGLE\",",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2480433&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "2 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 2 recorders, 2026 to 2026 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "crested-serpent-eagle",
+   "park": "mhadei",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2005,
+   "quote": "hbs_bird_adlib.csv: \"GA\",\"MADEI\",2005-02-14,0,\"CS EAGLE\",",
+   "checked_on": "2026-12-05",
+   "link_type": "curated"
+  },
+  {
+   "animal": "crested-serpent-eagle",
+   "park": "bondla",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2005,
+   "quote": "hbs_bird_adlib.csv: \"GA\",\"BONDLA\",2005-02-08,0,\"CS EAGLE\",",
+   "checked_on": "2026-12-05",
+   "link_type": "curated"
+  },
+  {
+   "animal": "flame-throated-bulbul",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix I. Checklist of birds in Bhagwan Mahavir Sanctuary and National Park. The List is compiled from data available on eBird (2017) from multiple hotspots and checklist locations within BMWS NP and Rahmani et al. (2016). ... 232 Flame-throated Bulbul Pycnonotus melanicterus gularis WG 4 R",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=6085868&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "10 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 7 recorders, 2015 to 2025 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "flame-throated-bulbul",
+   "park": "bondla",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2005,
+   "quote": "hbs_bird_data.csv: \"GA\",\"BONDLA\",08/02/2005,1,\"RT BULB\",0,",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "The 2005 survey used the older name Black-crested Bulbul Pycnonotus melanicterus; the 2020 Mollem checklist lists the flame-throated bulbul as Pycnonotus melanicterus gularis, the same name group."
+  },
+  {
+   "animal": "grey-junglefowl",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix I. Checklist of birds in Bhagwan Mahavir Sanctuary and National Park. The List is compiled from data available on eBird (2017) from multiple hotspots and checklist locations within BMWS NP and Rahmani et al. (2016). ... 4 Grey Junglefowl Gallus sonneratii 2 R",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+     "url": "https://zenodo.org/records/3965815",
+     "year": 2005,
+     "quote": "hbs_bird_data.csv: \"GA\",\"MOLLEM\",12/02/2005,7,\"GR JFOWL\",0,\"m&f\"",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "grey-junglefowl",
+   "park": "bondla",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2005,
+   "quote": "hbs_bird_adlib.csv: \"GA\",\"BONDLA\",2005-02-07,0,\"GR JFOWL\",",
+   "checked_on": "2026-12-05",
+   "link_type": "curated"
+  },
+  {
+   "animal": "malabar-parakeet",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix I. Checklist of birds in Bhagwan Mahavir Sanctuary and National Park. The List is compiled from data available on eBird (2017) from multiple hotspots and checklist locations within BMWS NP and Rahmani et al. (2016). ... 144 Malabar Parakeet Psittacula columboides WG 4 R",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+     "url": "https://zenodo.org/records/3965815",
+     "year": 2005,
+     "quote": "hbs_bird_data.csv: \"GA\",\"MOLLEM\",13/02/2005,9,\"BW PKEET\",0,",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5229054&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "5 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 5 recorders, 2018 to 2024 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "malabar-parakeet",
+   "park": "mhadei",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached. The 2005 NCF survey recorded it at Mollem, Cotigao and Netravali, not Mhadei."
+  },
+  {
+   "animal": "malabar-trogon",
+   "park": "cotigao",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2005,
+   "quote": "hbs_bird_data.csv: \"GA\",\"COTIGAO\",18/02/2005,13,\"TROGON\",0,",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5232051&geoDistance=14.976%2C74.206%2C5.3km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "2 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 2 recorders, 2025 to 2026 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "malabar-trogon",
+   "park": "bondla",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached. The 2005 NCF survey recorded it at Mollem, Mhadei, Cotigao and Netravali, not Bondla."
+  },
+  {
+   "animal": "malabar-whistling-thrush",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix I. Checklist of birds in Bhagwan Mahavir Sanctuary and National Park. The List is compiled from data available on eBird (2017) from multiple hotspots and checklist locations within BMWS NP and Rahmani et al. (2016). ... 275 Malabar Whistling Thrush Myophonus horsfieldii 4 R",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+     "url": "https://zenodo.org/records/3965815",
+     "year": 2005,
+     "quote": "hbs_bird_data.csv: \"GA\",\"MOLLEM\",12/02/2005,7,\"MW THR\",50,",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5789039&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "4 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 4 recorders, 2020 to 2025 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "malabar-whistling-thrush",
+   "park": "bondla",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2005,
+   "quote": "hbs_bird_adlib.csv: \"GA\",\"BONDLA\",2005-02-08,0,\"MW THR\",",
+   "checked_on": "2026-12-05",
+   "link_type": "curated"
+  },
+  {
+   "animal": "malabar-whistling-thrush",
+   "park": "netravali",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2005,
+   "quote": "hbs_bird_data.csv: \"GA\",\"NETRAVALI\",19/02/2005,15,\"MW THR\",10,",
+   "checked_on": "2026-12-05",
+   "link_type": "curated"
+  },
+  {
+   "animal": "sri-lanka-frogmouth",
+   "park": "bondla",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Mahabal, Thakur and Patil (2016). Distribution records and extended range of the Sri Lanka Frogmouth in the Western Ghats, India: a review from 1862 to 2015. Journal of Threatened Taxa 8(11): 9289-9305. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/2775/3768",
+   "year": 2016,
+   "quote": "Table 1 ... Goa ... Bondla WS, North Goa District ... (1) February 1996 (2) between 1996 and 2000 ... two birds; Bondla WS, North Goa District ... 12.ii.2004 and 08.ii.2005 ... Singles and Pair ... eBird Basic Dataset (2015)",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+     "url": "https://zenodo.org/records/3965815",
+     "year": 2005,
+     "quote": "hbs_bird_adlib.csv: \"GA\",\"BONDLA\",2005-02-07,0,\"C FROG\",\"lots of birds calling\"",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "sri-lanka-frogmouth",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Mahabal, Thakur and Patil (2016). Distribution records and extended range of the Sri Lanka Frogmouth in the Western Ghats, India: a review from 1862 to 2015. Journal of Threatened Taxa 8(11): 9289-9305. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/2775/3768",
+   "year": 2016,
+   "quote": "Table 1 ... Bhagwan Mahaveer WS and Mollem NP, South Goa ... D 2003; O 2007; F,Ap 2009; O 2010; J,Au 2011; J 2013; J 2014 ... Singles, Pairs and Three ... By 9 contributors, eBird Basic Dataset (2015)",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+     "year": 2020,
+     "quote": "Appendix I. Checklist of birds in Bhagwan Mahavir Sanctuary and National Park. The List is compiled from data available on eBird (2017) from multiple hotspots and checklist locations within BMWS NP and Rahmani et al. (2016). ... 15 Sri Lanka Frogmouth Batrachostomus moniliger 1 R",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2497135&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "8 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 6 recorders, 2015 to 2025 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "malayan-night-heron",
+   "park": "netravali",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached. The only park-level record found is the Mollem bird checklist (recorded separately)."
+  },
+  {
+   "animal": "lesser-whistling-duck",
+   "park": "salim-ali",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "No source names this bird in the Salim Ali Bird Sanctuary. The sanctuary's own bird list (Goa Forest Department) and eBird hotspot lists could not be reached; GBIF holds hundreds of eBird records near the sanctuary but without a coordinate uncertainty, which never count. The Mollem bird checklist lists it (recorded separately). One iNaturalist record (via GBIF) mentions Salim Ali in its text but its point lies outside the park circle; not counted."
+  },
+  {
+   "animal": "oriental-darter",
+   "park": "salim-ali",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "No source names this bird in the Salim Ali Bird Sanctuary. The sanctuary's own bird list (Goa Forest Department) and eBird hotspot lists could not be reached; GBIF holds hundreds of eBird records near the sanctuary but without a coordinate uncertainty, which never count. The Mollem bird checklist lists it (recorded separately). One iNaturalist record (via GBIF) mentions Salim Ali in its text but its point lies outside the park circle; not counted. The 2005 NCF survey saw it at Mhadei."
+  },
+  {
+   "animal": "white-bellied-sea-eagle",
+   "park": "salim-ali",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "No source names this bird in the Salim Ali Bird Sanctuary. The sanctuary's own bird list (Goa Forest Department) and eBird hotspot lists could not be reached; GBIF holds hundreds of eBird records near the sanctuary but without a coordinate uncertainty, which never count. The Mollem bird checklist lists it (recorded separately). The 2005 NCF survey saw it at Mhadei."
+  },
+  {
+   "animal": "hump-nosed-pit-viper",
+   "park": "cotigao",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Sawant, Jadhav and Shyama (2010). Distribution and abundance of pit vipers (Reptilia: Viperidae) along the Western Ghats of Goa, India. Journal of Threatened Taxa 2(10): 1199-1204",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/544/933",
+   "year": 2010,
+   "quote": "Table 3. Observation of pit vipers in different study sites ... CWS [Cotigao Wildlife Sanctuary] T. malabaricus 7.75 (3.4), T. gramineus 7.25 (1.4), H. hypnale 9.5 (4.4)",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2443917&geoDistance=14.976%2C74.206%2C5.3km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "5 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 5 recorders, 2015 to 2026 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "The 2010 survey is older than 15 years (tier 3); with 5 exact records from 5 recorders, two independent tier 3 sources."
+  },
+  {
+   "animal": "hump-nosed-pit-viper",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Sawant, Jadhav and Shyama (2010). Distribution and abundance of pit vipers (Reptilia: Viperidae) along the Western Ghats of Goa, India. Journal of Threatened Taxa 2(10): 1199-1204",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/544/933",
+   "year": 2010,
+   "quote": "Table 3. Observation of pit vipers in different study sites ... BMWS & NP T. malabaricus 3.5 (0.5), T. gramineus 3.75 (2.1), H. hypnale 14.5 (5.2)",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2443917&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "38 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 26 recorders, 2017 to 2026 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+     "year": 2020,
+     "quote": "Appendix VII. Checklist of reptiles in Bhagwan Mahavir Wildlife Sanctuary and National Park. ... 26 Squamata Viperidae Hypnale hypnale Not Evaluated ... Source: Aengals et al. (2018); Sharma (1976).",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "hump-nosed-pit-viper",
+   "park": "mhadei",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Sawant, Jadhav and Shyama (2010). Distribution and abundance of pit vipers (Reptilia: Viperidae) along the Western Ghats of Goa, India. Journal of Threatened Taxa 2(10): 1199-1204",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/544/933",
+   "year": 2010,
+   "quote": "Table 3. Observation of pit vipers in different study sites ... MWS [Mhadei Wildlife Sanctuary] T. malabaricus 8 (5), T. gramineus 5.25 (3.3), H. hypnale 9.75 (4.8)",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "GBIF has no exact record in the Mhadei circle."
+  },
+  {
+   "animal": "malabar-pit-viper",
+   "park": "cotigao",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Sawant, Jadhav and Shyama (2010). Distribution and abundance of pit vipers (Reptilia: Viperidae) along the Western Ghats of Goa, India. Journal of Threatened Taxa 2(10): 1199-1204",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/544/933",
+   "year": 2010,
+   "quote": "Table 3. Observation of pit vipers in different study sites ... CWS [Cotigao Wildlife Sanctuary] T. malabaricus 7.75 (3.4), T. gramineus 7.25 (1.4), H. hypnale 9.5 (4.4)",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=9370234&geoDistance=14.976%2C74.206%2C5.3km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "1 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 1 recorders, 2026 to 2026 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "malabar-pit-viper",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Sawant, Jadhav and Shyama (2010). Distribution and abundance of pit vipers (Reptilia: Viperidae) along the Western Ghats of Goa, India. Journal of Threatened Taxa 2(10): 1199-1204",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/544/933",
+   "year": 2010,
+   "quote": "Table 3. Observation of pit vipers in different study sites ... BMWS & NP T. malabaricus 3.5 (0.5), T. gramineus 3.75 (2.1), H. hypnale 14.5 (5.2)",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=9370234&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "11 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 2 recorders, 2017 to 2019 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+     "year": 2020,
+     "quote": "Appendix VII. Checklist of reptiles in Bhagwan Mahavir Wildlife Sanctuary and National Park. ... 28 Squamata Viperidae Trimeresurus malabaricus Malabar Pit Viper Least Concern ... Source: Aengals et al. (2018); Sharma (1976).",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "malabar-pit-viper",
+   "park": "mhadei",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Sawant, Jadhav and Shyama (2010). Distribution and abundance of pit vipers (Reptilia: Viperidae) along the Western Ghats of Goa, India. Journal of Threatened Taxa 2(10): 1199-1204",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/544/933",
+   "year": 2010,
+   "quote": "Table 3. Observation of pit vipers in different study sites ... MWS [Mhadei Wildlife Sanctuary] T. malabaricus 8 (5), T. gramineus 5.25 (3.3), H. hypnale 9.75 (4.8)",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=9370234&geoDistance=15.5717%2C74.1708%2C8.2km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "5 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 1 recorders, 2017 to 2017 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "The 5 exact records all come from one recorder in 2017, so they are weak support."
+  },
+  {
+   "animal": "indian-rock-python",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix VII. Checklist of reptiles in Bhagwan Mahavir Wildlife Sanctuary and National Park. ... 23 Squamata Pythonidae Python molurus Rock Python Near Threatened I ... Source: Aengals et al. (2018); Sharma (1976).",
+   "checked_on": "2026-12-05",
+   "link_type": "curated"
+  },
+  {
+   "animal": "indian-rock-python",
+   "park": "mhadei",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached."
+  },
+  {
+   "animal": "king-cobra",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix VII. Checklist of reptiles in Bhagwan Mahavir Wildlife Sanctuary and National Park. ... 33 Squamata Elapidae Ophiophagus hannah King Cobra Vulnerable II ... Source: Aengals et al. (2018); Sharma (1976).",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "Snakes on Trains: Railways May Sway Goa's King Cobra Distribution. Biotropica (2026), CC BY. Abstract read through OpenAlex",
+     "url": "https://api.openalex.org/works/doi:10.1111/btp.70157",
+     "year": 2026,
+     "quote": "The combination of rescue records, verified sightings, local reports, and historical data allowed us to document a total of 47 georeferenced localities where O. kaalinga has been found in the state, with 18 localities in North Goa District and 29 in South Goa District.",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "The 2026 paper (abstract only) does not name parks. The Western Ghats king cobra is now Ophiophagus kaalinga."
+  },
+  {
+   "animal": "king-cobra",
+   "park": "mhadei",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached. The 2026 king cobra paper names no park in its abstract."
+  },
+  {
+   "animal": "bicoloured-frog",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix VIII. Checklist of amphibians in Bhagwan Mahavir Wildlife Sanctuary and National Park. ... 31 Anura Ranidae Clinotarsus curtipes Bicoloured Frog Near Threatened ... Source: Dinesh et al. (2020); Kulkarni et al. (2013); Gosavi et al. (2020)",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "Compiled from state and national checklists."
+  },
+  {
+   "animal": "bicoloured-frog",
+   "park": "netravali",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "Gawas, Sawal and Sawant (2026). Community structure and environmental determinants of amphibians in the Western Ghats watersheds of eastern Goa, India. Journal of Threatened Taxa 18(8): 29459-29469. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/10360/10955",
+     "year": 2026,
+     "quote": "Table 2 ... W1 to W12 ... 13 Clinotarsus curtipes* 0 0 1 0 0 0 0 0 0 0 0 0",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached. A 2026 monsoon survey found it in one watershed only (W3, Madhei river - Satrem tributary basin) and not in W8, the Netravali river basin. Not treated as contradicted, because the survey is not of the sanctuary itself."
+  },
+  {
+   "animal": "malabar-gliding-frog",
+   "park": "mhadei",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+   "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5217302&geoDistance=15.5717%2C74.1708%2C8.2km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+   "year": 2026,
+   "quote": "1 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 1 recorders, 2026 to 2026 (mostly iNaturalist research grade)",
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "Gawas, Sawal and Sawant (2026). Community structure and environmental determinants of amphibians in the Western Ghats watersheds of eastern Goa, India. Journal of Threatened Taxa 18(8): 29459-29469. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/10360/10955",
+     "year": 2026,
+     "quote": "Table 2 ... W1 to W12 ... 20 Rhacophorus malabaricus* 1 1 1 0 1 0 1 0 1 0 1 0",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "The 2026 amphibian survey records it in W2 (Kotrachi Nadi basin) and W3 (Madhei river - Satrem tributary basin), but its sites cannot be placed inside the sanctuary, so it is not counted."
+  },
+  {
+   "animal": "malabar-gliding-frog",
+   "park": "bondla",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached."
+  },
+  {
+   "animal": "malabar-tree-toad",
+   "park": "cotigao",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "curated",
+   "other_sources": [
+    {
+     "source_title": "Gawas, Sawal and Sawant (2026). Community structure and environmental determinants of amphibians in the Western Ghats watersheds of eastern Goa, India. Journal of Threatened Taxa 18(8): 29459-29469. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/10360/10955",
+     "year": 2026,
+     "quote": "Table 2 ... W1 to W12 ... 2 Pedostibes tuberculosus* 0 0 1 1 0 1 0 0 1 0 0 0",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: NTCA reports (tiger, leopard, sloth bear), JoTT through OpenAlex and Crossref, Zenodo, Europe PMC, the NCF hornbill survey data (2005 Goa sites), GBIF exact records in the park circle. iNaturalist has no boundary place for this park. The Goa Forest Department site and eBird could not be reached. The 2026 amphibian survey did not find it in W11 (Talpona river basin, Cotigao-Ravon dongor hill range). The tree toad is listed for Mollem (recorded separately, likely)."
+  },
+  {
+   "animal": "leopard",
+   "park": "cotigao",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Leopards in India, 2022 (NTCA and Wildlife Institute of India, 2024)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/Leopard_status_2022_ISBN_corrected_1.pdf",
+   "year": 2024,
+   "quote": "the Goa Forest Department sampled 5 sites using camera traps that yielded 219 photo-captures of 30 individual leopards ... Table IV.1: Goa | Cotigao | 7 camera points | Mt+1 2",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. Mt+1 in Table IV.1 is the number of individual leopards caught on camera at the site; the five Goa rows (1, 2, 14, 8, 5) add up to the 30 individuals in the text."
+  },
+  {
+   "animal": "sloth-bear",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Habitat Suitability Assessment for Sloth Bears across Tiger Landscapes in India (NTCA and Wildlife Institute of India, July 2026)",
+   "url": "https://ntca.gov.in/wp-content/uploads/2026/07/Habitat-Suitability-Assessment-for-Sloth-Bears-across-Tiger-Landscapes-in-India_29-July-2026_compressed-1.pdf",
+   "year": 2026,
+   "quote": "Sloth bears inhabit the dense moist deciduous forests of Mhadei and Mollem ... Very highly suitable habitats are located in and around Mollem national park",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "other_sources": [
+    {
+     "source_title": "Chawla et al. (2026). The need for rigorous peer-review of Environmental Impact Assessments: a case from the Western Ghats, India. Journal of Threatened Taxa 18(7): 29159-29180. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/10255/10901",
+     "year": 2026,
+     "quote": "Appendix II. Large mammal rail kill records from the existing railway line ... 26.vii.2018 | Five animals killed on railway tracks in five years at Mahavir Sanctuary | Sloth Bear, Leopard, Gaur | ... Bhagwan Mahavir Wildlife Sanctuary",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "Chawla et al. (2026). The need for rigorous peer-review of Environmental Impact Assessments: a case from the Western Ghats, India. Journal of Threatened Taxa 18(7): 29159-29180. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/10255/10901",
+     "year": 2026,
+     "quote": "The EIA documents two IUCN Endangered species - the Bengal Tiger Panthera tigris tigris and the Dhole Cuon alpinus - as well as three 'Vulnerable' species: Leopard Panthera pardus fusca, Gaur Bos gaurus, Sloth Bear Melursus ursinus, and Bonnet Macaque Macaca radiata. ... The study area includes two PAs: BMWS & NP in Goa, and KTR in Karnataka",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+     "year": 2020,
+     "quote": "Appendix III. Checklist of mammal species in Bhagwan Mahavir Sanctuary derived from open-source lists, IUCN Red List database and field-guides on Indian mammals ... 8 Carnivora Ursidae Melursus ursinus Sloth Bear Vulnerable I",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Not on the curated list (G1 dropped it from Netravali; Mollem was never listed). The same report rates Cotigao and Netravali as highly suitable habitat, which is not presence."
+  },
+  {
+   "animal": "sri-lanka-frogmouth",
+   "park": "netravali",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Mahabal, Thakur and Patil (2016). Distribution records and extended range of the Sri Lanka Frogmouth in the Western Ghats, India: a review from 1862 to 2015. Journal of Threatened Taxa 8(11): 9289-9305. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/2775/3768",
+   "year": 2016,
+   "quote": "Table 1 ... Netravali WS, South Goa ... 23.ix.2014 ... Pair ... eBird Basic Dataset (2015)",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. A peer-reviewed review compiling eBird and published records."
+  },
+  {
+   "animal": "sri-lanka-frogmouth",
+   "park": "cotigao",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Mahabal, Thakur and Patil (2016). Distribution records and extended range of the Sri Lanka Frogmouth in the Western Ghats, India: a review from 1862 to 2015. Journal of Threatened Taxa 8(11): 9289-9305. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/2775/3768",
+   "year": 2016,
+   "quote": "Table 1 ... Cotigao WS, South Goa ... 07.i.2015 ... Pair ... eBird Basic Dataset (2015)",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. A peer-reviewed review compiling eBird and published records."
+  },
+  {
+   "animal": "sri-lanka-frogmouth",
+   "park": "mhadei",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Mahabal, Thakur and Patil (2016). Distribution records and extended range of the Sri Lanka Frogmouth in the Western Ghats, India: a review from 1862 to 2015. Journal of Threatened Taxa 8(11): 9289-9305. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/2775/3768",
+   "year": 2016,
+   "quote": "Table 1 ... Mhadei WS ... North Goa District ... 29.i.2015 ... Single ... eBird Basic Dataset (2015)",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. A peer-reviewed review compiling eBird and published records."
+  },
+  {
+   "animal": "malabar-trogon",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix I. Checklist of birds in Bhagwan Mahavir Sanctuary and National Park. The List is compiled from data available on eBird (2017) from multiple hotspots and checklist locations within BMWS NP and Rahmani et al. (2016). ... 105 Malabar Trogon Harpactes fasciatus 4 R",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "other_sources": [
+    {
+     "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; Goa sites surveyed February 2005), Zenodo, CC0",
+     "url": "https://zenodo.org/records/3965815",
+     "year": 2005,
+     "quote": "hbs_bird_data.csv: \"GA\",\"MOLLEM\",10/02/2005,4,\"TROGON\",0,\"1fem, 1younger?\"",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5232051&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "5 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 5 recorders, 2015 to 2025 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Not on the curated list; G4 suggested it from community records."
+  },
+  {
+   "animal": "malabar-gliding-frog",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix VIII. Checklist of amphibians in Bhagwan Mahavir Wildlife Sanctuary and National Park. ... 25 Anura Rhacophoridae Rhacophorus malabaricus Malabar Gliding Frog Least Concern ... Source: Dinesh et al. (2020); Kulkarni et al. (2013); Gosavi et al. (2020)",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "other_sources": [
+    {
+     "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+     "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5217302&geoDistance=15.3736%2C74.2586%2C8.8km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C4999.999&limit=100",
+     "year": 2026,
+     "quote": "13 records with coordinate uncertainty under 5 km inside the park circle since 2015, from 12 recorders, 2015 to 2026 (mostly iNaturalist research grade)",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Not on the curated list; G4 suggested it from community records."
+  },
+  {
+   "animal": "bonnet-macaque",
+   "park": "bondla",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "GBIF occurrence search: records with known, small uncertainty inside the park circle (radius from the park's area), not captive",
+   "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2436612&geoDistance=15.4268%2C74.1136%2C1.6km&year=2015%2C2026&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT&coordinateUncertaintyInMeters=0%2C1599.999&limit=100",
+   "year": 2026,
+   "quote": "4 records with coordinate uncertainty under 1,600 m inside the park circle since 2015, from 3 recorders, 2024 to 2026 (mostly iNaturalist research grade)",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list; G4 suggested it from community records."
+  },
+  {
+   "animal": "malabar-tree-toad",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix VIII. Checklist of amphibians in Bhagwan Mahavir Wildlife Sanctuary and National Park. ... 3 Anura Bufonidae Pedostibes tuberculosus Malabar Tree Toad Endangered ... Source: Dinesh et al. (2020); Kulkarni et al. (2013); Gosavi et al. (2020)",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list."
+  },
+  {
+   "animal": "four-horned-antelope",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix III. Checklist of mammal species in Bhagwan Mahavir Sanctuary derived from open-source lists, IUCN Red List database and field-guides on Indian mammals ... 18 Cetartiodactyla Bovidae Tetracerus quadricornis Four-horned antelope Vulnerable I",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list."
+  },
+  {
+   "animal": "smooth-coated-otter",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix III. Checklist of mammal species in Bhagwan Mahavir Sanctuary derived from open-source lists, IUCN Red List database and field-guides on Indian mammals ... 13 Carnivora Mustelidae Lutrogale perspicillata Smooth-coated Otter Vulnerable II",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "other_sources": [
+    {
+     "source_title": "Chawla et al. (2026). The need for rigorous peer-review of Environmental Impact Assessments: a case from the Western Ghats, India. Journal of Threatened Taxa 18(7): 29159-29180. CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/10255/10901",
+     "year": 2026,
+     "quote": "Punjabi et al. (2020) compiled a list of 81 mammalian species from BMWS & NP alone, including ... two 'Vulnerable' species of otters, the Small-clawed Otter Aonyx cinereus and the Smooth-coated Otter Lutrogale perspicillata.",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Not on the curated list. The 2026 paper restates the 2020 checklist, so one source only."
+  },
+  {
+   "animal": "smooth-coated-otter",
+   "park": "mhadei",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Krupa et al. (2017) reported two sympatric otter species, the Asian Small-clawed Otter Aonyx cinereus and Smooth-coated Otter Lutrogale perspicillata in the buffer region of Mhadei WS, which adjoins BMWS & NP.",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. A citation of a field study in the sanctuary's buffer, not inside it."
+  },
+  {
+   "animal": "mugger-crocodile",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix VII. Checklist of reptiles in Bhagwan Mahavir Wildlife Sanctuary and National Park. ... 52 Crocodylia Crocodylidae Crocodylus palustris Mugger or Marsh Crocodile Vulnerable I ... Source: Aengals et al. (2018); Sharma (1976).",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. Compiled from national checklists, not a field record; treat with care."
+  },
+  {
+   "animal": "lesser-whistling-duck",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix I. Checklist of birds in Bhagwan Mahavir Sanctuary and National Park. The List is compiled from data available on eBird (2017) from multiple hotspots and checklist locations within BMWS NP and Rahmani et al. (2016). ... 1 Lesser Whistling Duck Dendrocygna javanica 4 R",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. A park checklist compiled from eBird and a published bird atlas."
+  },
+  {
+   "animal": "oriental-darter",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix I. Checklist of birds in Bhagwan Mahavir Sanctuary and National Park. The List is compiled from data available on eBird (2017) from multiple hotspots and checklist locations within BMWS NP and Rahmani et al. (2016). ... 59 Oriental Darter Anhinga melanogaster NT 4 R",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. A park checklist compiled from eBird and a published bird atlas."
+  },
+  {
+   "animal": "white-bellied-sea-eagle",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix I. Checklist of birds in Bhagwan Mahavir Sanctuary and National Park. The List is compiled from data available on eBird (2017) from multiple hotspots and checklist locations within BMWS NP and Rahmani et al. (2016). ... 90 White-bellied Sea Eagle Haliaeetus leucogaster 1 R",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. A park checklist compiled from eBird and a published bird atlas."
+  },
+  {
+   "animal": "malayan-night-heron",
+   "park": "bhagwan-mahaveer-mollem",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Punjabi et al. (2020). On the inadequacy of environment impact assessments for projects in Bhagwan Mahavir Wildlife Sanctuary and National Park of Goa, India: a peer review. Journal of Threatened Taxa 12(18): 17387-17454. CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/7212",
+   "year": 2020,
+   "quote": "Appendix I. Checklist of birds in Bhagwan Mahavir Sanctuary and National Park. The List is compiled from data available on eBird (2017) from multiple hotspots and checklist locations within BMWS NP and Rahmani et al. (2016). ... 46 Malayan Night Heron Gorsachius melanolophus 4 R",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. A park checklist compiled from eBird and a published bird atlas."
+  }
+ ]
+}
