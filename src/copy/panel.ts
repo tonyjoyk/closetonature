@@ -22,7 +22,8 @@ export const scoreWords = {
     EW: 'Extinct in the wild',
     DD: 'Not assessed yet',
     NE: 'Not assessed yet',
-    none: 'Not assessed yet',
+    /** no category found on Wikidata or iNaturalist: a statement about our sources, not about the Red List (review F4) */
+    none: 'No risk category yet',
     held: 'Being checked',
   },
   trend: {
@@ -197,7 +198,9 @@ export const places = {
   /** after the source's name: its year, or what the records are */
   sourceYear: (year: number) => `, ${year}`,
   communityRecords: (people: number, since: number | null) => `, by ${plural(people, 'person', 'people')}${since ? ` since ${since}` : ''}`,
-  gbifRecords: (records: number, since: number | null) => `, ${plural(records, 'record', 'records')} near the park${since ? ` since ${since}` : ''}`,
+  /** the park's counting distance comes from the data (review F3); without it, "near the park" */
+  gbifRecords: (records: number, since: number | null, radiusKm: number | null) =>
+    `, ${plural(records, 'record', 'records')} ${radiusKm ? `within ${radiusKm} km of` : 'near'} the park${since ? ` since ${since}` : ''}`,
   end: '.',
   howWeConfirm: 'How we confirm a park',
   /** a light entry with no park link: sightings are blurred and no source names a park yet */
@@ -217,6 +220,8 @@ export const howToSpot = {
   none: 'We have not written how to spot this animal yet.',
   waysHeading: 'Ways to look for it',
   waysIntro: 'Visits with a guide or the Forest Department are listed first.',
+  /** under the heading when the rows are drafts (review F10) */
+  waysDraft: 'Draft, not checked yet: ideas from general knowledge, not from a source.',
   checkOpen: 'Check the park is open',
   checkOpenLabel: (park: string) => `Check the park is open, ${park}`,
   riskLabel: 'Riskier way to see it',

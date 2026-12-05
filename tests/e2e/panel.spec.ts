@@ -198,6 +198,23 @@ test.describe('animal panel', () => {
     await expect(page.locator('#panel-name')).toBeFocused();
   });
 
+  test('a relative adds a history step: Back returns to the animal you were reading, Close to the list (review F9)', async ({ page }) => {
+    test.skip(!WITH_RELATIVE, 'no relative in the guide');
+    const { a, rel } = WITH_RELATIVE!;
+    await openFromTile(page, a.slug);
+    await page.locator('#relatives').getByRole('link', { name: new RegExp(rel!.name) }).click();
+    await expect(page.locator('#panel-name')).toHaveText(rel!.name);
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${BASE}in/kerala/${a.slug}/$`));
+    await expect(page.locator('#panel-name')).toHaveText(a.name);
+
+    await page.goForward();
+    await expect(page.locator('#panel-name')).toHaveText(rel!.name);
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${BASE}in/kerala/$`));
+    await expect(panel(page)).toHaveCount(0);
+  });
+
   test('Draft shows once, in the section bar, and its note opens by keyboard (copy review)', async ({ page }) => {
     await page.goto(`in/kerala/${MAIN.slug}/`);
     await hydrated(page);
@@ -215,6 +232,13 @@ test.describe('animal panel', () => {
     await page.keyboard.press('Escape');
     await expect(note).toHaveAttribute('aria-expanded', 'false');
     await expect(note).toBeFocused();
+  });
+
+  test('draft ways to look for it say they are drafts, under their heading (review F10)', async ({ page }) => {
+    const withWays = INDEX.animals.find((a) => PUB(a.slug).ways_to_see?.status === 'draft' && PUB(a.slug).ways_to_see.value.length > 0);
+    test.skip(!withWays, 'no draft ways in the data');
+    await page.goto(`in/kerala/${withWays!.slug}/#how-to-spot`);
+    await expect(page.locator('#ways-h + .ap-ways-draft')).toHaveText('Draft, not checked yet: ideas from general knowledge, not from a source.');
   });
 
   test('a fact the audit holds back says "Being checked", not "Not assessed yet" (copy review M2)', async ({ page }) => {
@@ -270,6 +294,13 @@ test.describe('where in Kerala: link labels', () => {
     const none = pick('unconfirmed');
     await page.goto(`in/kerala/${none.a.slug}/#places`);
     await expect(page.locator(`#places li[data-place="${none.l.park}"] .ap-place-evidence`)).toHaveText('No source for this park yet.');
+  });
+
+  test('a park that rests on GBIF records says how far the count reaches, from the park data (review F3)', async ({ page }) => {
+    const { a, l } = pick('likely', ['gbif']);
+    const radius = (INDEX as unknown as { parks: { slug: string; radiusKm: number }[] }).parks.find((p) => p.slug === l.park)!.radiusKm;
+    await page.goto(`in/kerala/${a.slug}/#places`);
+    await expect(page.locator(`#places li[data-place="${l.park}"] .ap-place-evidence`)).toContainText(new RegExp(`records? within ${radius} km of the park`));
   });
 
   test('the purple frog is at Idukki Wildlife Sanctuary, probably, with an honest note', async ({ page }) => {

@@ -37,8 +37,12 @@ describe('score words', () => {
     expect(riskWord('EW')).toBe('Extinct in the wild');
   });
 
-  it('says "Not assessed yet" when there is no assessment (CH-37)', () => {
-    for (const c of ['DD', 'NE', null, undefined] as const) expect(riskWord(c)).toBe('Not assessed yet');
+  it('says "Not assessed yet" for the Red List\'s own data deficient and not evaluated (CH-37)', () => {
+    for (const c of ['DD', 'NE'] as const) expect(riskWord(c)).toBe('Not assessed yet');
+  });
+
+  it('says "No risk category yet" when we found no category, a statement about our sources (review F4)', () => {
+    for (const c of [null, undefined] as const) expect(riskWord(c)).toBe('No risk category yet');
   });
 
   it('says "Being checked" for a fact the audit holds back, never "Not assessed yet" (copy review M2)', () => {

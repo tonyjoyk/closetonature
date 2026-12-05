@@ -29,7 +29,7 @@ export function riskNumber(category: RiskCategory | null | undefined): number | 
 }
 
 /**
- * The risk word: "Vulnerable". No category, data deficient and not evaluated read "Not assessed yet".
+ * The risk word: "Vulnerable". Data deficient and not evaluated read "Not assessed yet"; no category found reads "No risk category yet" (review F4).
  * A category the build holds back because the audit disputes it reads "Being checked" (copy review M2).
  */
 export function riskWord(category: RiskCategory | null | undefined, held = false): string {

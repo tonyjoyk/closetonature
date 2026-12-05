@@ -42,7 +42,7 @@ describe('light tile words', () => {
   it('shows the kind word and the risk word, never a spotting word', () => {
     expect(list.lightWords('viper', 'VU')).toBe('Viper · Vulnerable');
     expect(list.lightWords(null, 'LC')).toBe('Not threatened');
-    expect(list.lightWords('tree or bush frog', null)).toBe('Tree or bush frog · Not assessed yet');
+    expect(list.lightWords('tree or bush frog', null)).toBe('Tree or bush frog · No risk category yet');
   });
 
   it('names a kind in the heading', () => {

@@ -183,6 +183,21 @@ describe('build on the repo data', () => {
     expect(r.version.links.confirmed + r.version.links.likely + r.version.links.unconfirmed).toBe(r.animals.reduce((n: number, a: { parks: unknown[] }) => n + a.parks.length, 0));
   });
 
+  it('counts every GBIF link at the radius the index publishes, so the panel line "within N km" is true (review F3)', () => {
+    const r = buildData(loadInputs());
+    const report = JSON.parse(readFileSync(join('data', 'sources', 'gbif-report.json'), 'utf8')) as { counts: Record<string, Record<string, { radius_km?: number }>> };
+    const radius = new Map(r.index.parks.map((p: { slug: string; radiusKm: number }) => [p.slug, p.radiusKm]));
+    let seen = 0;
+    for (const a of r.animals as { slug: string; parks: { park: string; evidence: { kind: string } | null; also: { kind: string } | null }[] }[]) {
+      for (const l of a.parks) {
+        if (l.evidence?.kind !== 'gbif' && l.also?.kind !== 'gbif') continue;
+        seen++;
+        expect(report.counts[a.slug]?.[l.park]?.radius_km, `${a.slug} at ${l.park}`).toBe(radius.get(l.park));
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
   it('fails on an animal with no published park', () => {
     const inputs = loadInputs();
     // Remove one park file so the animal points at a park that is not published.
@@ -200,6 +215,8 @@ describe('hardening, 5 Dec 2026 (copy review and data audit)', () => {
     expect(plainCredit('derivative work: Snowmanradio (talk) Ocyceros_griseus_-India-6.jpg: Lip Kee Yap')).toBe('Lip Kee Yap, edited by Snowmanradio');
     expect(plainCredit('Male_Malabar_Trogon.jpg: Cks3976 (Subramanya CK) derivative work: Praveenp (Uploaded with derivativeFX)')).toBe('Cks3976 (Subramanya CK), edited by Praveenp');
     expect(plainCredit('Steve Garvie from Dunfermline, Fife, Scotland')).toBe('Steve Garvie from Dunfermline, Fife, Scotland');
+    // Review F8: a photographer's notice becomes the name alone.
+    expect(plainCredit('This Photo was taken by A. B. Person. Feel free to use my photos, but please mention me as the author.')).toBe('A. B. Person');
   });
 
   it('marks facts hidden by a dispute as held, in the detail and the index (copy review M2)', () => {

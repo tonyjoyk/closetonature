@@ -12,6 +12,15 @@ const version = loadVersion();
 const { facts } = version;
 const animals = loadAnimals();
 
+// The photo's source page: Wikimedia Commons or iNaturalist, read from the link's host (review F1).
+const photoLinkLabel = (href: string): string => {
+  try {
+    return /(^|\.)inaturalist\.org$/.test(new URL(href).hostname) ? t.photoINat : t.photoFile;
+  } catch {
+    return t.photoFile;
+  }
+};
+
 // Date a source was fetched, from version.json. Looks the source up by a word in its name.
 const fetched = (word: string): string | null => {
   const d = version.sources.find((s) => s.name.toLowerCase().includes(word))?.retrieved;
@@ -116,7 +125,7 @@ const withoutPhoto = animals.length - withPhoto.length;
             <li data-animal={a.slug}>
               <strong>{a.name.value}</strong>
               {t.photoBy(p.author, p.licence)}.{' '}
-              <a href={p.file_page}>{t.photoFile}</a>
+              <a href={p.file_page}>{photoLinkLabel(p.file_page)}</a>
               {p.licence_url && <>{' · '}<a href={p.licence_url}>{t.photoLicence}</a></>}
             </li>
           );

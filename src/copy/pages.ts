@@ -54,7 +54,7 @@ export const howWeScore = {
   },
   risk: {
     heading: 'Risk of extinction',
-    lead: 'This is how close the animal is to dying out worldwide. It comes from the IUCN Red List category, which we read from Wikidata. Each category has one number.',
+    lead: 'This is how close the animal is to dying out worldwide. It comes from the IUCN Red List category, which we read from Wikidata or, for a few animals, from iNaturalist. Each category has one number.',
     rows: [
       [scoreWords.risk.LC, '1'],
       ['Near threatened', '3'],
@@ -63,7 +63,8 @@ export const howWeScore = {
       ['Critically endangered', '9'],
       ['Extinct in the wild', '10'],
     ] as const,
-    unknown: 'If the animal has not been assessed, or there is too little data, we say "Not assessed yet" and show no number.',
+    unknown: 'If the Red List has not assessed the animal, or has too little data, we say "Not assessed yet" and show no number.',
+    noCategory: 'If we have not found a category for the animal yet, we say "No risk category yet" and show no number. It may still have one.',
     held: 'If the category we found may not fit the animal, we say "Being checked" and show no number until a person checks it. The king cobra is an example: in 2024 the king cobras of the Western Ghats were named a species of their own, and the category we found is for the older, wider species.',
     note: '"Risk" is about the animal, not about danger to you.',
   },
@@ -86,11 +87,16 @@ export const howWeScore = {
         'Listed in a source, or Recorded on a source',
         'An official report or a study names the animal in this park, or several people have recorded it there. Two weaker sources that agree also count. We name each source and its year.',
       ],
-      ['Probably here, not confirmed yet', 'One source points to this park, such as a report on the wider forest around it, but that is not enough on its own.'],
+      [
+        'Probably here, not confirmed yet',
+        'A few people have recorded the animal near this park, or one report points to it, such as a report on the wider forest around it. That is not enough on its own. Each park says what the evidence is.',
+      ],
       ['No source for this park yet', 'We have not found a source that names the animal in this park. It is on our draft list, so we show it with this label.'],
     ] as const,
     about: 'These labels are about our sources. "Probably here" does not mean the animal is rare there.',
-    gbif: 'GBIF is a worldwide database of wildlife records. We count only records placed inside the park.',
+    /** smallest and largest counting distance, read from the parks in the data */
+    gbif: (smallestKm: string, largestKm: string) =>
+      `GBIF is a worldwide database of wildlife records. We count records within a set distance of each park, from ${smallestKm} km for the smallest parks to ${largestKm} km for the largest. So a record we count may lie outside the park, near its edge.`,
     note: 'Records with hidden or rough locations never count. If a source says the animal is not in a park, we leave that park out.',
     checked: 'A research pass matched the sources to the parks. A person has not checked the matches yet. We opened every source on 5 Dec 2026.',
     sourcesLink: 'The sources we use for parks',
@@ -116,7 +122,7 @@ export const sources = {
   draftDate: 'Draft',
   rows: {
     names: { what: 'Names and Wikipedia links', source: 'Wikidata' },
-    risk: { what: 'Risk of extinction', source: 'IUCN Red List category, which we read from Wikidata. We keep no IUCN files.' },
+    risk: { what: 'Risk of extinction', source: 'IUCN Red List category, which we read from Wikidata or, for a few animals, from iNaturalist. We keep no IUCN files.' },
     places: {
       what: 'Where animals live',
       source: 'Our own draft lists of parks, compared with the evidence sources listed below. A person has not checked the matches yet.',
@@ -127,7 +133,7 @@ export const sources = {
       source: 'Written by the project from general knowledge',
       licence: 'Our own text, CC BY 4.0',
     },
-    photos: { what: 'Photos', source: 'Wikimedia Commons, one per animal. Credits are listed below.', licence: 'CC0, public domain, CC BY or CC BY-SA, shown with each photo' },
+    photos: { what: 'Photos', source: 'Wikimedia Commons and iNaturalist, one per animal. Credits are listed below.', licence: 'CC0, public domain, CC BY or CC BY-SA, shown with each photo' },
     map: {
       what: 'Map',
       source: 'ESA WorldCover land cover and Terrain Tiles elevation. Credits are listed below.',
@@ -150,12 +156,13 @@ export const sources = {
     'We changed the data: we drew it as a relief map and faded the land outside Kerala.',
   ],
   photoHeading: 'Photo credits',
-  photoIntro: "The photo in each animal's panel and on its pin.",
+  photoIntro: "The photo in each animal's panel and on its pin. We made each photo smaller. Tiles and pins show part of it.",
   photoNone: (animals: number) =>
     animals === 0 ? 'There are no animals yet.' : `No animal has a photo yet. ${plural(animals, 'animal shows', 'animals show')} "No photo yet".`,
   photoMissing: (n: number) => `${plural(n, 'animal has', 'animals have')} no photo yet.`,
   photoBy: (author: string, licence: string) => `Photo by ${author}, ${licence}`,
   photoFile: 'File page on Wikimedia Commons',
+  photoINat: 'Photo page on iNaturalist',
   photoLicence: 'Licence',
   softwareHeading: 'Software and fonts',
   software:

@@ -185,25 +185,38 @@ export function startUrlSync(): () => void {
 
 // ---------------------------------------------------------------- actions (contract)
 
-/** Opens an animal and pushes its page URL. Returns false for an unknown slug. */
-export function openAnimalBySlug(slug: string): boolean {
+type HistoryMark = { mark?: string; depth?: number } | null;
+
+/**
+ * Opens an animal and pushes its page URL. Returns false for an unknown slug.
+ * `step`: a link inside the panel (a relative) adds a history step, so Back returns to the animal
+ * the visitor was reading (final review F9). The entry counts its animal steps, so Close still
+ * returns to where the panel was opened.
+ */
+export function openAnimalBySlug(slug: string, opts: { step?: boolean } = {}): boolean {
   if (!animalsBySlug.value.has(slug)) return false;
   if (openAnimal.value === slug) return true;
   const wasOpen = openAnimal.value !== null;
   openAnimal.value = slug;
   focusAnimal.value = null;
-  // Switching animals replaces the entry, so Back and Close always return to where the panel was opened.
-  if (wasOpen) writeUrl('replace');
-  else writeUrl('push', { mark: HISTORY_MARK });
+  if (wasOpen && opts.step) {
+    const st = (hasWindow() ? history.state : null) as HistoryMark;
+    // Came in on an animal's own page (no mark): Close goes to the home page, as before.
+    writeUrl('push', st?.mark === HISTORY_MARK ? { mark: HISTORY_MARK, depth: (st.depth ?? 1) + 1 } : null);
+  } else if (wasOpen) {
+    // Switching animals from the list replaces the entry, so Back and Close return to where the panel was opened.
+    writeUrl('replace');
+  } else writeUrl('push', { mark: HISTORY_MARK, depth: 1 });
   return true;
 }
 
-/** Closes the panel and returns to the previous URL (plan 2.3). */
+/** Closes the panel and returns to the previous URL (plan 2.3), past any steps between animals. */
 export function closePanel(): void {
   if (openAnimal.value === null) return;
-  const opened = hasWindow() && (history.state as { mark?: string } | null)?.mark === HISTORY_MARK;
+  const st = (hasWindow() ? history.state : null) as HistoryMark;
+  const opened = st?.mark === HISTORY_MARK;
   openAnimal.value = null;
-  if (opened) history.back();
+  if (opened) history.go(-(st.depth ?? 1));
   else writeUrl('push'); // came in on the animal's page: go to the home page
 }
 

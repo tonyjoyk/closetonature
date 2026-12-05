@@ -69,7 +69,9 @@ test.describe('sources and licences', () => {
       await expect(item).toContainText(a.name.value);
       await expect(item).toContainText(a.photo.value.author);
       await expect(item).toContainText(a.photo.value.licence);
-      await expect(item.getByRole('link', { name: 'File page on Wikimedia Commons' })).toHaveAttribute('href', a.photo.value.file_page);
+      // The link names the site it goes to (review F1).
+      const label = new URL(a.photo.value.file_page).hostname.endsWith('inaturalist.org') ? 'Photo page on iNaturalist' : 'File page on Wikimedia Commons';
+      await expect(item.getByRole('link', { name: label })).toHaveAttribute('href', a.photo.value.file_page);
     }
   });
 
@@ -169,6 +171,17 @@ test.describe('park evidence on the static pages', () => {
     const parks = page.getByRole('region', { name: 'Where each animal lives' });
     for (const label of ['Listed in a source', 'Probably here, not confirmed yet', 'No source for this park yet']) await expect(parks).toContainText(label);
     await expect(parks.getByRole('link', { name: 'The sources we use for parks' })).toHaveAttribute('href', `${BASE}sources/#evidence`);
+    // Review F2: records are counted within a distance of the park, read from the park data, not "inside" it.
+    const radii = (JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')).parks as { radiusKm: number }[]).map((p) => p.radiusKm);
+    await expect(parks).not.toContainText('inside the park');
+    await expect(parks).toContainText(`from ${Math.min(...radii)} km for the smallest parks to ${Math.max(...radii)} km for the largest`);
+  });
+
+  test('both pages name iNaturalist beside Wikidata as a source of risk categories (review F6)', async ({ page }) => {
+    await page.goto('how-we-score/');
+    await expect(page.getByRole('region', { name: 'Risk of extinction' })).toContainText('Wikidata or, for a few animals, from iNaturalist');
+    await page.goto('sources/');
+    await expect(page.locator('main')).toContainText('Wikidata or, for a few animals, from iNaturalist');
   });
 
   test('Sources lists the evidence sources with their licences and link counts', async ({ page }) => {

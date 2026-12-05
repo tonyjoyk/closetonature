@@ -219,7 +219,8 @@ export default function Panel() {
 
   const onOpenAnimal = (s: string, e: MouseEvent) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (openAnimalBySlug(s)) e.preventDefault();
+    // A relative adds a history step: Back returns to this animal (review F9).
+    if (openAnimalBySlug(s, { step: true })) e.preventDefault();
   };
 
   const onShowPark = (park: string) => selectPark(park);

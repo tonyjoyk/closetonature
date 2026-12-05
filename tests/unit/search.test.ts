@@ -147,7 +147,7 @@ describe('list words (CH-20)', () => {
   it('turns the Red List category into words, never a number', () => {
     expect(list.tileWords(9, 'LC')).toBe('Easy to spot · Not threatened');
     expect(list.tileWords(4, 'EN')).toBe('Hard to spot · Endangered');
-    expect(list.tileWords(null, null)).toBe('Not assessed yet');
+    expect(list.tileWords(null, null)).toBe('No risk category yet');
     // T12: one source for score words (lib/scores.ts). CH-37 and the How we score page say "Not assessed yet" for data deficient.
     expect(list.riskWord('DD')).toBe('Not assessed yet');
     // Copy review M2: a category the audit holds back is being checked, not unassessed.

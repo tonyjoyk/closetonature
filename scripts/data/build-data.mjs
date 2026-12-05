@@ -117,6 +117,10 @@ export function plainCredit(author) {
   let a = String(author ?? '').replace(/\s+/g, ' ').trim();
   const assumed = /^No machine-readable author provided\.\s*(.+?)\s+assumed\b.*$/i.exec(a);
   if (assumed) a = assumed[1];
+  // A photographer's notice that starts "This Photo was taken by X." and goes on with requests: the name is
+  // the credit (final review F8). The full notice stays in data/sources/commons.json and on the file page.
+  const takenBy = /^this (?:photo|image|picture) (?:was )?taken by (.+?[^\s.]{2})\.(?:\s|$)/i.exec(a);
+  if (takenBy) return takenBy[1].trim();
   // "derivative work: A (talk) Original.jpg: B" and "Original.jpg: B derivative work: A (...)"
   const strip = (x) => x.replace(/\((?:talk|Uploaded with derivativeFX)\)/gi, '').replace(/\s+/g, ' ').trim();
   const before = /^derivative work:\s*(.+?)\s+\S+\.(?:jpe?g|png|tiff?|gif|webp):\s*(.+)$/i.exec(a);

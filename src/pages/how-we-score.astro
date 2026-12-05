@@ -4,6 +4,11 @@ import PageShell from '../components/states/PageShell.astro';
 import { howWeScore as t } from '../copy/pages';
 import { titles } from '../copy/site';
 import { url } from '../lib/url';
+import { loadIndex } from '../lib/published';
+
+// The GBIF counting distance, smallest and largest, read from the parks (review F2).
+const radii = loadIndex().parks.map((p) => p.radiusKm);
+const km = (n: number) => String(Math.round(n * 10) / 10);
 ---
 <PageShell title={titles.howWeScore} canonicalPath="how-we-score/">
   <h1>{t.heading}</h1>
@@ -29,6 +34,7 @@ import { url } from '../lib/url';
         {t.risk.rows.map(([name, n]) => <li><span>{name}</span><span>{n}</span></li>)}
       </ul>
       <p>{t.risk.unknown}</p>
+      <p>{t.risk.noCategory}</p>
       <p>{t.risk.held}</p>
       <p class="doc-small">{t.risk.note}</p>
     </section>
@@ -51,7 +57,7 @@ import { url } from '../lib/url';
       {t.parks.labels.map(([name, line]) => <li><span>{name}</span><span class="doc-plain">{line}</span></li>)}
     </ul>
     <p>{t.parks.about}</p>
-    <p class="doc-small">{t.parks.gbif} {t.parks.note} {t.parks.checked} <a class="ui-link" href={url('sources/#evidence')}>{t.parks.sourcesLink}</a></p>
+    <p class="doc-small">{t.parks.gbif(km(Math.min(...radii)), km(Math.max(...radii)))} {t.parks.note} {t.parks.checked} <a class="ui-link" href={url('sources/#evidence')}>{t.parks.sourcesLink}</a></p>
   </section>
 
   <p class="doc-small">{t.footer} <a class="ui-link" href={url('sources/')}>{t.sourcesLink}</a></p>

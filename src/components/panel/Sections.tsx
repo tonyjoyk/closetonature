@@ -171,12 +171,12 @@ type ParkLink = PublishedAnimal['parks'][number];
 type LinkSource = NonNullable<ParkLink['evidence']>;
 
 /** One source: its name as a link, then its year, or what its records are. */
-function SourceText({ src }: { src: LinkSource }) {
+function SourceText({ src, radiusKm = null }: { src: LinkSource; radiusKm?: number | null }) {
   const tail =
     src.kind === 'community'
       ? placesCopy.communityRecords(src.observers ?? 0, src.since)
       : src.kind === 'gbif'
-        ? placesCopy.gbifRecords(src.records ?? 0, src.since)
+        ? placesCopy.gbifRecords(src.records ?? 0, src.since, radiusKm)
         : placesCopy.sourceYear(src.year);
   return (
     <>
@@ -192,18 +192,19 @@ function SourceText({ src }: { src: LinkSource }) {
 const isRecords = (src: LinkSource) => src.kind === 'community' || src.kind === 'gbif';
 
 /** How sure we are of one park, in words, with the source (evidence ladder). */
-function LinkEvidence({ link }: { link: ParkLink }) {
+/** radiusKm: the park's GBIF counting distance, so a count says how far it reaches (review F3). */
+function LinkEvidence({ link, radiusKm }: { link: ParkLink; radiusKm: number | null }) {
   const e = link.evidence;
   if (link.status === 'confirmed' && e) {
     return (
       <p class="ap-place-evidence" data-status="confirmed">
         {isRecords(e) ? placesCopy.recordedOn : placesCopy.listedIn}
-        <SourceText src={e} />
+        <SourceText src={e} radiusKm={radiusKm} />
         {link.also && (
           <>
             {placesCopy.andThen}
             {isRecords(link.also) ? placesCopy.andRecordedOn : placesCopy.andListedIn}
-            <SourceText src={link.also} />
+            <SourceText src={link.also} radiusKm={radiusKm} />
           </>
         )}
         {placesCopy.end}
@@ -214,7 +215,7 @@ function LinkEvidence({ link }: { link: ParkLink }) {
     return (
       <p class="ap-place-evidence" data-status="likely">
         <span class="ap-place-status">{placesCopy.likely}</span> {placesCopy.basedOn}
-        <SourceText src={e} />
+        <SourceText src={e} radiusKm={radiusKm} />
         {placesCopy.end}
       </p>
     );
@@ -249,7 +250,7 @@ function Places({ animal, park, onShowPark }: Pick<SectionsProps, 'animal' | 'pa
                   <ShowOnMap park={p.slug} name={p.name} onShowPark={onShowPark} />
                 </span>
               </div>
-              <LinkEvidence link={r} />
+              <LinkEvidence link={r} radiusKm={p.radiusKm ?? null} />
               {r.note && <p class="ap-place-note">{r.note}</p>}
             </li>
           );
@@ -296,6 +297,9 @@ function HowToSpot({ animal, park }: Pick<SectionsProps, 'animal' | 'park'>) {
           <Heading id="ways-h" level={4}>
             {spotCopy.waysHeading}
           </Heading>
+          {/* Review F10: the rows read as facts, so say plainly under the heading that they are drafts.
+              Not a Draft tag on the heading: the panel shows the tag once, in the section bar (copy review). */}
+          {anyDraft(animal.ways_to_see) && <p class="ap-ways-draft ui-small ui-quiet">{spotCopy.waysDraft}</p>}
           <ul class="ap-ways">
             {ways.map((w, i) => {
               const p = w.park ? park(w.park) : undefined;
