@@ -281,7 +281,8 @@ if (want('gifs')) {
   await gif(`${id}-walk`, FPS, nWalk, (n) => {
     const { pose, data } = window.R;
     const g = data.gait;
-    window.G = { a: pose({ move: 0 }), b: pose({ move: 0 }), dt: 1 / 20, sub: 6, X: 0, i: 0 };
+    const T = g.stride / g.speed;
+    window.G = { a: pose({ move: 0 }), b: pose({ move: 0 }), dt: T * Math.max(1, Math.round(n / (T * 20))) / n, sub: 6, X: 0, i: 0 }; // whole cycles, so the GIF loops
   }, (i) => {
     const { canvas, flat, LOW, FOREST, data, cfg } = window.R;
     const G = window.G, g = data.gait, W = cfg.walkGif, sc = W.size / data.height;
