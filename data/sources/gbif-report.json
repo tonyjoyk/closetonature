@@ -322,6 +322,589 @@
       "name": "Dendrocitta leucogastra",
       "rank": "SPECIES",
       "matchStatus": "ACCEPTED"
+    },
+    "anamala-pit-viper": {
+      "scientific_name": "Craspedocephalus anamallensis",
+      "status": "resolved",
+      "key": 11461362,
+      "name": "Craspedocephalus anamallensis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "anils-bush-frog": {
+      "scientific_name": "Raorchestes anili",
+      "status": "resolved",
+      "key": 5785846,
+      "name": "Raorchestes anili",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "asian-fairy-bluebird": {
+      "scientific_name": "Irena puella",
+      "status": "resolved",
+      "key": 2488929,
+      "name": "Irena puella",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "asian-palm-civet": {
+      "scientific_name": "Paradoxurus hermaphroditus",
+      "status": "resolved",
+      "key": 2434708,
+      "name": "Paradoxurus hermaphroditus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "beautiful-dancing-frog": {
+      "scientific_name": "Micrixalus adonis",
+      "status": "resolved",
+      "key": 10245146,
+      "name": "Micrixalus adonis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "black-coral-snake": {
+      "scientific_name": "Calliophis nigrescens",
+      "status": "resolved",
+      "key": 5227092,
+      "name": "Calliophis nigrescens",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "black-footed-grey-langur": {
+      "scientific_name": "Semnopithecus hypoleucos",
+      "status": "resolved",
+      "key": 4267224,
+      "name": "Semnopithecus hypoleucos",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "black-hooded-oriole": {
+      "scientific_name": "Oriolus xanthornus",
+      "status": "resolved",
+      "key": 2488963,
+      "name": "Oriolus xanthornus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "black-rumped-flameback": {
+      "scientific_name": "Dinopium benghalense",
+      "status": "resolved",
+      "key": 5228816,
+      "name": "Dinopium benghalense",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "blue-tailed-bee-eater": {
+      "scientific_name": "Merops philippinus",
+      "status": "resolved",
+      "key": 2475452,
+      "name": "Merops philippinus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "brahminy-kite": {
+      "scientific_name": "Haliastur indus",
+      "status": "resolved",
+      "key": 2480437,
+      "name": "Haliastur indus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "brown-fish-owl": {
+      "scientific_name": "Ketupa zeylonensis",
+      "status": "resolved",
+      "key": 5232229,
+      "name": "Ketupa zeylonensis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "changeable-hawk-eagle": {
+      "scientific_name": "Nisaetus cirrhatus",
+      "status": "resolved",
+      "key": 5788501,
+      "name": "Nisaetus cirrhatus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "chequered-keelback": {
+      "scientific_name": "Fowlea piscator",
+      "status": "resolved",
+      "key": 2454880,
+      "name": "Fowlea piscator",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "chestnut-headed-bee-eater": {
+      "scientific_name": "Merops leschenaulti",
+      "status": "resolved",
+      "key": 2475392,
+      "name": "Merops leschenaulti",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "common-green-forest-lizard": {
+      "scientific_name": "Calotes calotes",
+      "status": "resolved",
+      "key": 2465877,
+      "name": "Calotes calotes",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "common-kingfisher": {
+      "scientific_name": "Alcedo atthis",
+      "status": "resolved",
+      "key": 2475532,
+      "name": "Alcedo atthis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "common-krait": {
+      "scientific_name": "Bungarus caeruleus",
+      "status": "resolved",
+      "key": 9133009,
+      "name": "Bungarus caeruleus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "crested-honey-buzzard": {
+      "scientific_name": "Pernis ptilorhynchus",
+      "status": "resolved",
+      "key": 5793241,
+      "name": "Pernis ptilorhynchus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "crimson-backed-sunbird": {
+      "scientific_name": "Leptocoma minima",
+      "status": "resolved",
+      "key": 6088706,
+      "name": "Leptocoma minima",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "elliots-forest-lizard": {
+      "scientific_name": "Monilesaurus ellioti",
+      "status": "resolved",
+      "key": 10436204,
+      "name": "Monilesaurus ellioti",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "flame-throated-bulbul": {
+      "scientific_name": "Rubigula gularis",
+      "status": "resolved",
+      "key": 6085868,
+      "name": "Rubigula gularis",
+      "rank": "SPECIES",
+      "matchStatus": "SYNONYM"
+    },
+    "fungoid-frog": {
+      "scientific_name": "Hylarana malabaricus",
+      "status": "unresolved",
+      "reason": "GBIF has no exact match for \"Hylarana malabaricus\" (match type FUZZY)"
+    },
+    "golden-fronted-leafbird": {
+      "scientific_name": "Chloropsis aurifrons",
+      "status": "resolved",
+      "key": 5230726,
+      "name": "Chloropsis aurifrons",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "greater-racket-tailed-drongo": {
+      "scientific_name": "Dicrurus paradiseus",
+      "status": "resolved",
+      "key": 2493969,
+      "name": "Dicrurus paradiseus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "grey-fronted-green-pigeon": {
+      "scientific_name": "Treron affinis",
+      "status": "resolved",
+      "key": 6101234,
+      "name": "Treron affinis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "grey-slender-loris": {
+      "scientific_name": "Loris lydekkerianus",
+      "status": "resolved",
+      "key": 7262073,
+      "name": "Loris lydekkerianus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "hump-nosed-viper": {
+      "scientific_name": "Hypnale hypnale",
+      "status": "resolved",
+      "key": 2443917,
+      "name": "Hypnale hypnale",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "indian-black-turtle": {
+      "scientific_name": "Melanochelys trijuga",
+      "status": "resolved",
+      "key": 2443552,
+      "name": "Melanochelys trijuga",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "indian-brown-mongoose": {
+      "scientific_name": "Urva fusca",
+      "status": "resolved",
+      "key": 2434249,
+      "name": "Urva fusca",
+      "rank": "SPECIES",
+      "matchStatus": "SYNONYM"
+    },
+    "indian-cobra": {
+      "scientific_name": "Naja naja",
+      "status": "resolved",
+      "key": 2470351,
+      "name": "Naja naja",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "indian-crested-porcupine": {
+      "scientific_name": "Hystrix indica",
+      "status": "resolved",
+      "key": 5219884,
+      "name": "Hystrix indica",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "indian-grey-mongoose": {
+      "scientific_name": "Urva edwardsii",
+      "status": "resolved",
+      "key": 2434286,
+      "name": "Urva edwardsii",
+      "rank": "SPECIES",
+      "matchStatus": "SYNONYM"
+    },
+    "indian-paradise-flycatcher": {
+      "scientific_name": "Terpsiphone paradisi",
+      "status": "resolved",
+      "key": 2486687,
+      "name": "Terpsiphone paradisi",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "indian-spotted-chevrotain": {
+      "scientific_name": "Moschiola indica",
+      "status": "resolved",
+      "key": 5787125,
+      "name": "Moschiola indica",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "jayarams-bush-frog": {
+      "scientific_name": "Raorchestes jayarami",
+      "status": "resolved",
+      "key": 10753565,
+      "name": "Raorchestes jayarami",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "jungle-owlet": {
+      "scientific_name": "Glaucidium radiatum",
+      "status": "resolved",
+      "key": 5232083,
+      "name": "Glaucidium radiatum",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "jungle-palm-squirrel": {
+      "scientific_name": "Funambulus tristriatus",
+      "status": "resolved",
+      "key": 2437245,
+      "name": "Funambulus tristriatus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "kallar-dancing-frog": {
+      "scientific_name": "Micrixalus herrei",
+      "status": "resolved",
+      "key": 5785055,
+      "name": "Micrixalus herrei",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "kerala-warty-frog": {
+      "scientific_name": "Minervarya keralensis",
+      "status": "resolved",
+      "key": 10802825,
+      "name": "Minervarya keralensis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "large-scaled-pit-viper": {
+      "scientific_name": "Craspedocephalus macrolepis",
+      "status": "resolved",
+      "key": 11910812,
+      "name": "Craspedocephalus macrolepis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "malabar-barbet": {
+      "scientific_name": "Psilopogon malabaricus",
+      "status": "resolved",
+      "key": 8157718,
+      "name": "Psilopogon malabaricus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "malabar-torrent-toad": {
+      "scientific_name": "Blaira ornata",
+      "status": "unresolved",
+      "reason": "GBIF has no exact match for \"Blaira ornata\" (match type NONE)"
+    },
+    "malabar-vine-snake": {
+      "scientific_name": "Ahaetulla malabarica",
+      "status": "resolved",
+      "key": 10826619,
+      "name": "Ahaetulla malabarica",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "nilgiri-flowerpecker": {
+      "scientific_name": "Dicaeum concolor",
+      "status": "resolved",
+      "key": 2484722,
+      "name": "Dicaeum concolor",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "nilgiri-keelback": {
+      "scientific_name": "Sahyadriophis beddomei",
+      "status": "unresolved",
+      "reason": "GBIF has no exact match for \"Sahyadriophis beddomei\" (match type NONE)"
+    },
+    "northern-red-muntjac": {
+      "scientific_name": "Muntiacus vaginalis",
+      "status": "resolved",
+      "key": 4262429,
+      "name": "Muntiacus vaginalis",
+      "rank": "SPECIES",
+      "matchStatus": "SYNONYM"
+    },
+    "orange-minivet": {
+      "scientific_name": "Pericrocotus flammeus",
+      "status": "resolved",
+      "key": 2486819,
+      "name": "Pericrocotus flammeus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "oriental-rat-snake": {
+      "scientific_name": "Ptyas mucosa",
+      "status": "resolved",
+      "key": 5224052,
+      "name": "Ptyas mucosa",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "painted-globular-frog": {
+      "scientific_name": "Uperodon taprobanicus",
+      "status": "resolved",
+      "key": 9649901,
+      "name": "Uperodon taprobanicus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "peninsular-rock-agama": {
+      "scientific_name": "Psammophilus dorsalis",
+      "status": "resolved",
+      "key": 5226018,
+      "name": "Psammophilus dorsalis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "plum-headed-parakeet": {
+      "scientific_name": "Psittacula cyanocephala",
+      "status": "resolved",
+      "key": 5229044,
+      "name": "Psittacula cyanocephala",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "red-whiskered-bulbul": {
+      "scientific_name": "Pycnonotus jocosus",
+      "status": "resolved",
+      "key": 2486151,
+      "name": "Pycnonotus jocosus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "russells-viper": {
+      "scientific_name": "Daboia russelii",
+      "status": "resolved",
+      "key": 8602156,
+      "name": "Daboia russelii",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "skittering-frog": {
+      "scientific_name": "Euphlyctis cyanophlyctis",
+      "status": "resolved",
+      "key": 2430513,
+      "name": "Euphlyctis cyanophlyctis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "spotted-earth-snake": {
+      "scientific_name": "Uropeltis maculata",
+      "status": "resolved",
+      "key": 9493543,
+      "name": "Uropeltis maculata",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "stripe-necked-mongoose": {
+      "scientific_name": "Urva vitticollis",
+      "status": "resolved",
+      "key": 2434293,
+      "name": "Urva vitticollis",
+      "rank": "SPECIES",
+      "matchStatus": "SYNONYM"
+    },
+    "travancore-wolf-snake": {
+      "scientific_name": "Lycodon travancoricus",
+      "status": "resolved",
+      "key": 5222793,
+      "name": "Lycodon travancoricus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "trinket-snake": {
+      "scientific_name": "Coelognathus helena",
+      "status": "resolved",
+      "key": 5224312,
+      "name": "Coelognathus helena",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "two-lined-black-earth-snake": {
+      "scientific_name": "Melanophidium bilineatum",
+      "status": "resolved",
+      "key": 2448724,
+      "name": "Melanophidium bilineatum",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "urban-golden-backed-frog": {
+      "scientific_name": "Hylarana urbis",
+      "status": "resolved",
+      "key": 10809402,
+      "name": "Hylarana urbis",
+      "rank": "SPECIES",
+      "matchStatus": "SYNONYM"
+    },
+    "variable-bush-frog": {
+      "scientific_name": "Raorchestes akroparallagi",
+      "status": "resolved",
+      "key": 10868137,
+      "name": "Raorchestes akroparallagi",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "vernal-hanging-parrot": {
+      "scientific_name": "Loriculus vernalis",
+      "status": "resolved",
+      "key": 2479399,
+      "name": "Loriculus vernalis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "vub-night-frog": {
+      "scientific_name": "Nyctibatrachus vrijeuni",
+      "status": "resolved",
+      "key": 10751028,
+      "name": "Nyctibatrachus vrijeuni",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "walls-vine-snake": {
+      "scientific_name": "Ahaetulla isabellina",
+      "status": "resolved",
+      "key": 10797449,
+      "name": "Ahaetulla isabellina",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "wayanad-bush-frog": {
+      "scientific_name": "Pseudophilautus wynaadensis",
+      "status": "resolved",
+      "key": 5785955,
+      "name": "Pseudophilautus wynaadensis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "wayanad-night-frog": {
+      "scientific_name": "Nyctibatrachus grandis",
+      "status": "resolved",
+      "key": 10885079,
+      "name": "Nyctibatrachus grandis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "western-ghats-flying-lizard": {
+      "scientific_name": "Draco dussumieri",
+      "status": "resolved",
+      "key": 5226166,
+      "name": "Draco dussumieri",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "western-tree-frog": {
+      "scientific_name": "Polypedates occidentalis",
+      "status": "resolved",
+      "key": 2423789,
+      "name": "Polypedates occidentalis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "white-cheeked-barbet": {
+      "scientific_name": "Psilopogon viridis",
+      "status": "resolved",
+      "key": 7796884,
+      "name": "Psilopogon viridis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "white-throated-kingfisher": {
+      "scientific_name": "Halcyon smyrnensis",
+      "status": "resolved",
+      "key": 5228328,
+      "name": "Halcyon smyrnensis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "wild-boar": {
+      "scientific_name": "Sus scrofa",
+      "status": "resolved",
+      "key": 7705930,
+      "name": "Sus scrofa",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "wynad-keelback": {
+      "scientific_name": "Amphiesma monticola",
+      "status": "resolved",
+      "key": 9487120,
+      "name": "Amphiesma monticola",
+      "rank": "SPECIES",
+      "matchStatus": "SYNONYM"
+    },
+    "yellow-browed-bulbul": {
+      "scientific_name": "Acritillas indica",
+      "status": "resolved",
+      "key": 6100817,
+      "name": "Acritillas indica",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
     }
   },
   "counts": {
@@ -8815,16 +9398,2675 @@
         "position_from": "wikidata",
         "radius_km": 10
       }
+    },
+    "anamala-pit-viper": {
+      "periyar": {
+        "total": 24,
+        "captive": 0,
+        "managed": 0,
+        "precise": 6,
+        "obscured": 6,
+        "unknown_precision": 12,
+        "precise_limit_m": 5000,
+        "kept": 6,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 25,
+        "captive": 0,
+        "managed": 0,
+        "precise": 22,
+        "obscured": 0,
+        "unknown_precision": 3,
+        "precise_limit_m": 5000,
+        "kept": 22,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "vazhachal-athirappilly": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "precise": 1,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 1,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "precise": 1,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 1,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "anils-bush-frog": {
+      "periyar": {
+        "total": 18,
+        "captive": 0,
+        "managed": 0,
+        "precise": 15,
+        "obscured": 0,
+        "unknown_precision": 3,
+        "precise_limit_m": 5000,
+        "kept": 15,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "aralam": {
+        "total": 10,
+        "captive": 0,
+        "managed": 0,
+        "precise": 7,
+        "obscured": 2,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 7,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "asian-fairy-bluebird": {
+      "periyar": {
+        "total": 1119,
+        "captive": 0,
+        "managed": 0,
+        "precise": 15,
+        "obscured": 3,
+        "unknown_precision": 1101,
+        "precise_limit_m": 5000,
+        "kept": 15,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 493,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 489,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 2270,
+        "captive": 0,
+        "managed": 0,
+        "precise": 67,
+        "obscured": 2,
+        "unknown_precision": 2201,
+        "precise_limit_m": 5000,
+        "kept": 67,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "idukki": {
+        "total": 115,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 115,
+        "precise_limit_m": 5000,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "asian-palm-civet": {
+      "thattekad": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "beautiful-dancing-frog": {},
+    "black-coral-snake": {},
+    "black-footed-grey-langur": {
+      "wayanad": {
+        "total": 6,
+        "captive": 0,
+        "managed": 0,
+        "precise": 5,
+        "obscured": 1,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 5,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      }
+    },
+    "black-hooded-oriole": {
+      "periyar": {
+        "total": 620,
+        "captive": 0,
+        "managed": 0,
+        "precise": 6,
+        "obscured": 0,
+        "unknown_precision": 614,
+        "precise_limit_m": 5000,
+        "kept": 6,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 2383,
+        "captive": 0,
+        "managed": 0,
+        "precise": 23,
+        "obscured": 3,
+        "unknown_precision": 2357,
+        "precise_limit_m": 5000,
+        "kept": 23,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 402,
+        "captive": 0,
+        "managed": 0,
+        "precise": 6,
+        "obscured": 0,
+        "unknown_precision": 396,
+        "precise_limit_m": 5000,
+        "kept": 6,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "black-rumped-flameback": {
+      "periyar": {
+        "total": 1513,
+        "captive": 0,
+        "managed": 0,
+        "precise": 15,
+        "obscured": 2,
+        "unknown_precision": 1496,
+        "precise_limit_m": 5000,
+        "kept": 15,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 462,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 458,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 2818,
+        "captive": 0,
+        "managed": 0,
+        "precise": 66,
+        "obscured": 8,
+        "unknown_precision": 2744,
+        "precise_limit_m": 5000,
+        "kept": 66,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 297,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 294,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      }
+    },
+    "blue-tailed-bee-eater": {
+      "thattekad": {
+        "total": 863,
+        "captive": 0,
+        "managed": 0,
+        "precise": 21,
+        "obscured": 3,
+        "unknown_precision": 839,
+        "precise_limit_m": 5000,
+        "kept": 21,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "vazhachal-athirappilly": {
+        "total": 17,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 14,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "brahminy-kite": {
+      "periyar": {
+        "total": 608,
+        "captive": 0,
+        "managed": 0,
+        "precise": 15,
+        "obscured": 2,
+        "unknown_precision": 591,
+        "precise_limit_m": 5000,
+        "kept": 15,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 1343,
+        "captive": 0,
+        "managed": 0,
+        "precise": 29,
+        "obscured": 15,
+        "unknown_precision": 1299,
+        "precise_limit_m": 5000,
+        "kept": 29,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "vazhachal-athirappilly": {
+        "total": 232,
+        "captive": 0,
+        "managed": 0,
+        "precise": 5,
+        "obscured": 0,
+        "unknown_precision": 227,
+        "precise_limit_m": 5000,
+        "kept": 5,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 81,
+        "captive": 0,
+        "managed": 0,
+        "precise": 5,
+        "obscured": 1,
+        "unknown_precision": 75,
+        "precise_limit_m": 5000,
+        "kept": 5,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 317,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 3,
+        "unknown_precision": 311,
+        "precise_limit_m": 1000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 1
+      }
+    },
+    "brown-fish-owl": {
+      "periyar": {
+        "total": 186,
+        "captive": 0,
+        "managed": 0,
+        "precise": 7,
+        "obscured": 1,
+        "unknown_precision": 178,
+        "precise_limit_m": 5000,
+        "kept": 7,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 101,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 98,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 489,
+        "captive": 0,
+        "managed": 0,
+        "precise": 15,
+        "obscured": 0,
+        "unknown_precision": 474,
+        "precise_limit_m": 5000,
+        "kept": 15,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 195,
+        "captive": 0,
+        "managed": 0,
+        "precise": 10,
+        "obscured": 0,
+        "unknown_precision": 185,
+        "precise_limit_m": 5000,
+        "kept": 10,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "changeable-hawk-eagle": {
+      "periyar": {
+        "total": 210,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 2,
+        "unknown_precision": 206,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 171,
+        "captive": 0,
+        "managed": 0,
+        "precise": 5,
+        "obscured": 0,
+        "unknown_precision": 166,
+        "precise_limit_m": 5000,
+        "kept": 5,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 367,
+        "captive": 0,
+        "managed": 0,
+        "precise": 8,
+        "obscured": 1,
+        "unknown_precision": 358,
+        "precise_limit_m": 5000,
+        "kept": 8,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 36,
+        "captive": 0,
+        "managed": 0,
+        "precise": 6,
+        "obscured": 2,
+        "unknown_precision": 28,
+        "precise_limit_m": 5000,
+        "kept": 6,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "chinnar": {
+        "total": 325,
+        "captive": 0,
+        "managed": 0,
+        "precise": 11,
+        "obscured": 0,
+        "unknown_precision": 314,
+        "precise_limit_m": 5000,
+        "kept": 11,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "chequered-keelback": {
+      "thattekad": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "precise": 1,
+        "obscured": 1,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 1,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "chestnut-headed-bee-eater": {
+      "periyar": {
+        "total": 910,
+        "captive": 0,
+        "managed": 0,
+        "precise": 17,
+        "obscured": 1,
+        "unknown_precision": 892,
+        "precise_limit_m": 5000,
+        "kept": 17,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 1381,
+        "captive": 0,
+        "managed": 0,
+        "precise": 27,
+        "obscured": 0,
+        "unknown_precision": 1354,
+        "precise_limit_m": 5000,
+        "kept": 27,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "vazhachal-athirappilly": {
+        "total": 265,
+        "captive": 0,
+        "managed": 0,
+        "precise": 5,
+        "obscured": 0,
+        "unknown_precision": 260,
+        "precise_limit_m": 5000,
+        "kept": 5,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 436,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 1,
+        "unknown_precision": 431,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 149,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 146,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "idukki": {
+        "total": 137,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 1,
+        "unknown_precision": 132,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "common-green-forest-lizard": {
+      "periyar": {
+        "total": 6,
+        "captive": 0,
+        "managed": 0,
+        "precise": 5,
+        "obscured": 0,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 5,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 13,
+        "captive": 0,
+        "managed": 0,
+        "precise": 8,
+        "obscured": 1,
+        "unknown_precision": 4,
+        "precise_limit_m": 5000,
+        "kept": 8,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 2,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 0,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "common-kingfisher": {
+      "periyar": {
+        "total": 576,
+        "captive": 0,
+        "managed": 0,
+        "precise": 7,
+        "obscured": 1,
+        "unknown_precision": 568,
+        "precise_limit_m": 5000,
+        "kept": 7,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 1617,
+        "captive": 0,
+        "managed": 0,
+        "precise": 51,
+        "obscured": 3,
+        "unknown_precision": 1563,
+        "precise_limit_m": 5000,
+        "kept": 51,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 264,
+        "captive": 0,
+        "managed": 0,
+        "precise": 7,
+        "obscured": 0,
+        "unknown_precision": 257,
+        "precise_limit_m": 5000,
+        "kept": 7,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 181,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 178,
+        "precise_limit_m": 1000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 1
+      }
+    },
+    "common-krait": {},
+    "crested-honey-buzzard": {
+      "periyar": {
+        "total": 518,
+        "captive": 0,
+        "managed": 0,
+        "precise": 18,
+        "obscured": 2,
+        "unknown_precision": 498,
+        "precise_limit_m": 5000,
+        "kept": 18,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 1199,
+        "captive": 0,
+        "managed": 0,
+        "precise": 48,
+        "obscured": 1,
+        "unknown_precision": 1150,
+        "precise_limit_m": 5000,
+        "kept": 48,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 152,
+        "captive": 0,
+        "managed": 0,
+        "precise": 5,
+        "obscured": 0,
+        "unknown_precision": 147,
+        "precise_limit_m": 5000,
+        "kept": 5,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 150,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 148,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "idukki": {
+        "total": 65,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 63,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "crimson-backed-sunbird": {
+      "periyar": {
+        "total": 771,
+        "captive": 0,
+        "managed": 0,
+        "precise": 14,
+        "obscured": 1,
+        "unknown_precision": 756,
+        "precise_limit_m": 5000,
+        "kept": 14,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 2342,
+        "captive": 0,
+        "managed": 0,
+        "precise": 37,
+        "obscured": 2,
+        "unknown_precision": 2303,
+        "precise_limit_m": 5000,
+        "kept": 37,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 914,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 911,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "idukki": {
+        "total": 164,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 164,
+        "precise_limit_m": 5000,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "elliots-forest-lizard": {
+      "periyar": {
+        "total": 7,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 3,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "vazhachal-athirappilly": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 11,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 5,
+        "unknown_precision": 2,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "flame-throated-bulbul": {
+      "periyar": {
+        "total": 279,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 2,
+        "unknown_precision": 273,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 343,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 340,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 3169,
+        "captive": 0,
+        "managed": 0,
+        "precise": 85,
+        "obscured": 2,
+        "unknown_precision": 3082,
+        "precise_limit_m": 5000,
+        "kept": 85,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "idukki": {
+        "total": 48,
+        "captive": 0,
+        "managed": 0,
+        "precise": 1,
+        "obscured": 0,
+        "unknown_precision": 47,
+        "precise_limit_m": 5000,
+        "kept": 1,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "golden-fronted-leafbird": {
+      "periyar": {
+        "total": 655,
+        "captive": 0,
+        "managed": 0,
+        "precise": 22,
+        "obscured": 0,
+        "unknown_precision": 633,
+        "precise_limit_m": 5000,
+        "kept": 22,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 2445,
+        "captive": 0,
+        "managed": 0,
+        "precise": 49,
+        "obscured": 1,
+        "unknown_precision": 2395,
+        "precise_limit_m": 5000,
+        "kept": 49,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "vazhachal-athirappilly": {
+        "total": 130,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 126,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "idukki": {
+        "total": 131,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 129,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "greater-racket-tailed-drongo": {
+      "periyar": {
+        "total": 3451,
+        "captive": 0,
+        "managed": 0,
+        "precise": 43,
+        "obscured": 5,
+        "unknown_precision": 3403,
+        "precise_limit_m": 5000,
+        "kept": 43,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 1086,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 1083,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 5759,
+        "captive": 0,
+        "managed": 0,
+        "precise": 108,
+        "obscured": 7,
+        "unknown_precision": 5644,
+        "precise_limit_m": 5000,
+        "kept": 108,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 642,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 638,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "mangalavanam": {
+        "total": 98,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 96,
+        "precise_limit_m": 200,
+        "kept": 2,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 0.2
+      }
+    },
+    "grey-fronted-green-pigeon": {
+      "periyar": {
+        "total": 702,
+        "captive": 0,
+        "managed": 0,
+        "precise": 6,
+        "obscured": 1,
+        "unknown_precision": 695,
+        "precise_limit_m": 5000,
+        "kept": 6,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 334,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 330,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 1712,
+        "captive": 0,
+        "managed": 0,
+        "precise": 44,
+        "obscured": 1,
+        "unknown_precision": 1667,
+        "precise_limit_m": 5000,
+        "kept": 44,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "grey-slender-loris": {
+      "thattekad": {
+        "total": 15,
+        "captive": 0,
+        "managed": 0,
+        "precise": 12,
+        "obscured": 3,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 12,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "hump-nosed-viper": {
+      "parambikulam": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 17,
+        "captive": 0,
+        "managed": 0,
+        "precise": 11,
+        "obscured": 2,
+        "unknown_precision": 4,
+        "precise_limit_m": 5000,
+        "kept": 11,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 8,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 4,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 9,
+        "captive": 0,
+        "managed": 0,
+        "precise": 8,
+        "obscured": 1,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 8,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "indian-black-turtle": {
+      "periyar": {
+        "total": 15,
+        "captive": 0,
+        "managed": 0,
+        "precise": 11,
+        "obscured": 1,
+        "unknown_precision": 3,
+        "precise_limit_m": 5000,
+        "kept": 11,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 7,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 3,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "indian-brown-mongoose": {
+      "eravikulam": {
+        "total": 9,
+        "captive": 0,
+        "managed": 0,
+        "precise": 9,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 9,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "indian-cobra": {
+      "periyar": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      }
+    },
+    "indian-crested-porcupine": {
+      "periyar": {
+        "total": 18,
+        "captive": 0,
+        "managed": 0,
+        "precise": 14,
+        "obscured": 2,
+        "unknown_precision": 2,
+        "precise_limit_m": 5000,
+        "kept": 14,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      }
+    },
+    "indian-grey-mongoose": {
+      "periyar": {
+        "total": 7,
+        "captive": 0,
+        "managed": 0,
+        "precise": 7,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 7,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "eravikulam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "precise": 1,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 1,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "indian-paradise-flycatcher": {
+      "periyar": {
+        "total": 486,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 483,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 1923,
+        "captive": 0,
+        "managed": 0,
+        "precise": 26,
+        "obscured": 0,
+        "unknown_precision": 1897,
+        "precise_limit_m": 5000,
+        "kept": 26,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 268,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 264,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "indian-spotted-chevrotain": {
+      "periyar": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 1,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      }
+    },
+    "jayarams-bush-frog": {
+      "periyar": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      }
+    },
+    "jungle-owlet": {
+      "periyar": {
+        "total": 1500,
+        "captive": 0,
+        "managed": 0,
+        "precise": 21,
+        "obscured": 1,
+        "unknown_precision": 1478,
+        "precise_limit_m": 5000,
+        "kept": 21,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 1888,
+        "captive": 0,
+        "managed": 0,
+        "precise": 37,
+        "obscured": 3,
+        "unknown_precision": 1848,
+        "precise_limit_m": 5000,
+        "kept": 37,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 83,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 81,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      }
+    },
+    "jungle-palm-squirrel": {
+      "periyar": {
+        "total": 21,
+        "captive": 0,
+        "managed": 0,
+        "precise": 20,
+        "obscured": 1,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 20,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 33,
+        "captive": 0,
+        "managed": 0,
+        "precise": 23,
+        "obscured": 0,
+        "unknown_precision": 10,
+        "precise_limit_m": 5000,
+        "kept": 23,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "kallar-dancing-frog": {},
+    "kerala-warty-frog": {
+      "periyar": {
+        "total": 13,
+        "captive": 0,
+        "managed": 0,
+        "precise": 7,
+        "obscured": 0,
+        "unknown_precision": 6,
+        "precise_limit_m": 5000,
+        "kept": 7,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 6,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 1,
+        "unknown_precision": 2,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 3,
+        "precise_limit_m": 5000,
+        "kept": 0,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "large-scaled-pit-viper": {},
+    "malabar-barbet": {
+      "periyar": {
+        "total": 1797,
+        "captive": 0,
+        "managed": 0,
+        "precise": 13,
+        "obscured": 0,
+        "unknown_precision": 1784,
+        "precise_limit_m": 5000,
+        "kept": 13,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 2343,
+        "captive": 0,
+        "managed": 0,
+        "precise": 50,
+        "obscured": 0,
+        "unknown_precision": 2293,
+        "precise_limit_m": 5000,
+        "kept": 50,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "malabar-vine-snake": {
+      "aralam": {
+        "total": 12,
+        "captive": 0,
+        "managed": 0,
+        "precise": 8,
+        "obscured": 2,
+        "unknown_precision": 2,
+        "precise_limit_m": 5000,
+        "kept": 8,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "nilgiri-flowerpecker": {
+      "periyar": {
+        "total": 2485,
+        "captive": 0,
+        "managed": 0,
+        "precise": 10,
+        "obscured": 0,
+        "unknown_precision": 2475,
+        "precise_limit_m": 5000,
+        "kept": 10,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 2086,
+        "captive": 0,
+        "managed": 0,
+        "precise": 39,
+        "obscured": 1,
+        "unknown_precision": 2046,
+        "precise_limit_m": 5000,
+        "kept": 39,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 370,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 368,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "northern-red-muntjac": {
+      "periyar": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 1,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "chinnar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "precise": 1,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 1,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "orange-minivet": {
+      "periyar": {
+        "total": 1926,
+        "captive": 0,
+        "managed": 0,
+        "precise": 32,
+        "obscured": 3,
+        "unknown_precision": 1891,
+        "precise_limit_m": 5000,
+        "kept": 32,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 792,
+        "captive": 0,
+        "managed": 0,
+        "precise": 5,
+        "obscured": 1,
+        "unknown_precision": 786,
+        "precise_limit_m": 5000,
+        "kept": 5,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 2522,
+        "captive": 0,
+        "managed": 0,
+        "precise": 64,
+        "obscured": 1,
+        "unknown_precision": 2457,
+        "precise_limit_m": 5000,
+        "kept": 64,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 604,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 1,
+        "unknown_precision": 599,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 329,
+        "captive": 0,
+        "managed": 0,
+        "precise": 8,
+        "obscured": 0,
+        "unknown_precision": 321,
+        "precise_limit_m": 5000,
+        "kept": 8,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 611,
+        "captive": 0,
+        "managed": 0,
+        "precise": 6,
+        "obscured": 0,
+        "unknown_precision": 605,
+        "precise_limit_m": 5000,
+        "kept": 6,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "idukki": {
+        "total": 235,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 1,
+        "unknown_precision": 232,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "oriental-rat-snake": {
+      "periyar": {
+        "total": 11,
+        "captive": 0,
+        "managed": 0,
+        "precise": 9,
+        "obscured": 0,
+        "unknown_precision": 2,
+        "precise_limit_m": 5000,
+        "kept": 9,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 7,
+        "captive": 0,
+        "managed": 0,
+        "precise": 7,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 7,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "painted-globular-frog": {
+      "parambikulam": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      }
+    },
+    "peninsular-rock-agama": {
+      "thattekad": {
+        "total": 16,
+        "captive": 0,
+        "managed": 0,
+        "precise": 14,
+        "obscured": 0,
+        "unknown_precision": 2,
+        "precise_limit_m": 5000,
+        "kept": 14,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "vazhachal-athirappilly": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 13,
+        "captive": 0,
+        "managed": 0,
+        "precise": 6,
+        "obscured": 0,
+        "unknown_precision": 7,
+        "precise_limit_m": 5000,
+        "kept": 6,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "plum-headed-parakeet": {
+      "periyar": {
+        "total": 823,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 819,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 2107,
+        "captive": 0,
+        "managed": 0,
+        "precise": 38,
+        "obscured": 2,
+        "unknown_precision": 2067,
+        "precise_limit_m": 5000,
+        "kept": 38,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 504,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 502,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 214,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 211,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "red-whiskered-bulbul": {
+      "periyar": {
+        "total": 3478,
+        "captive": 0,
+        "managed": 0,
+        "precise": 38,
+        "obscured": 4,
+        "unknown_precision": 3436,
+        "precise_limit_m": 5000,
+        "kept": 38,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 821,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 818,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 3631,
+        "captive": 0,
+        "managed": 0,
+        "precise": 43,
+        "obscured": 1,
+        "unknown_precision": 3587,
+        "precise_limit_m": 5000,
+        "kept": 43,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 1121,
+        "captive": 0,
+        "managed": 0,
+        "precise": 7,
+        "obscured": 0,
+        "unknown_precision": 1114,
+        "precise_limit_m": 5000,
+        "kept": 7,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 589,
+        "captive": 0,
+        "managed": 0,
+        "precise": 5,
+        "obscured": 0,
+        "unknown_precision": 584,
+        "precise_limit_m": 5000,
+        "kept": 5,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 767,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 765,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 1154,
+        "captive": 0,
+        "managed": 0,
+        "precise": 19,
+        "obscured": 1,
+        "unknown_precision": 1134,
+        "precise_limit_m": 5000,
+        "kept": 19,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 181,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 178,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "idukki": {
+        "total": 515,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 1,
+        "unknown_precision": 512,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "russells-viper": {},
+    "skittering-frog": {
+      "thattekad": {
+        "total": 8,
+        "captive": 0,
+        "managed": 0,
+        "precise": 7,
+        "obscured": 0,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 7,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "precise": 1,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 1,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      }
+    },
+    "spotted-earth-snake": {},
+    "stripe-necked-mongoose": {
+      "periyar": {
+        "total": 11,
+        "captive": 0,
+        "managed": 0,
+        "precise": 5,
+        "obscured": 4,
+        "unknown_precision": 2,
+        "precise_limit_m": 5000,
+        "kept": 5,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      }
+    },
+    "travancore-wolf-snake": {
+      "periyar": {
+        "total": 10,
+        "captive": 0,
+        "managed": 0,
+        "precise": 7,
+        "obscured": 0,
+        "unknown_precision": 3,
+        "precise_limit_m": 5000,
+        "kept": 7,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 1,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "trinket-snake": {
+      "periyar": {
+        "total": 6,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 2,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      }
+    },
+    "two-lined-black-earth-snake": {},
+    "urban-golden-backed-frog": {
+      "thattekad": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "variable-bush-frog": {
+      "aralam": {
+        "total": 15,
+        "captive": 0,
+        "managed": 0,
+        "precise": 8,
+        "obscured": 6,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 8,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "vernal-hanging-parrot": {
+      "periyar": {
+        "total": 1893,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 1889,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 774,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 770,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 2909,
+        "captive": 0,
+        "managed": 0,
+        "precise": 43,
+        "obscured": 1,
+        "unknown_precision": 2865,
+        "precise_limit_m": 5000,
+        "kept": 43,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 681,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 679,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "chinnar": {
+        "total": 377,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 375,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "vub-night-frog": {},
+    "walls-vine-snake": {
+      "periyar": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 2,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 1,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 18,
+        "captive": 0,
+        "managed": 0,
+        "precise": 13,
+        "obscured": 2,
+        "unknown_precision": 3,
+        "precise_limit_m": 5000,
+        "kept": 13,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "wayanad-bush-frog": {
+      "periyar": {
+        "total": 16,
+        "captive": 0,
+        "managed": 0,
+        "precise": 11,
+        "obscured": 1,
+        "unknown_precision": 4,
+        "precise_limit_m": 5000,
+        "kept": 11,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "precise": 1,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 1,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 17,
+        "captive": 0,
+        "managed": 0,
+        "precise": 12,
+        "obscured": 5,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 12,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 11,
+        "captive": 0,
+        "managed": 0,
+        "precise": 7,
+        "obscured": 3,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 7,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "wayanad-night-frog": {},
+    "western-ghats-flying-lizard": {
+      "periyar": {
+        "total": 8,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 2,
+        "unknown_precision": 2,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 33,
+        "captive": 0,
+        "managed": 0,
+        "precise": 28,
+        "obscured": 2,
+        "unknown_precision": 3,
+        "precise_limit_m": 5000,
+        "kept": 28,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "vazhachal-athirappilly": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 1,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "precise": 1,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 1,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "western-tree-frog": {
+      "periyar": {
+        "total": 14,
+        "captive": 0,
+        "managed": 0,
+        "precise": 11,
+        "obscured": 0,
+        "unknown_precision": 3,
+        "precise_limit_m": 5000,
+        "kept": 11,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 7,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 3,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "white-cheeked-barbet": {
+      "periyar": {
+        "total": 5095,
+        "captive": 0,
+        "managed": 0,
+        "precise": 20,
+        "obscured": 2,
+        "unknown_precision": 5073,
+        "precise_limit_m": 5000,
+        "kept": 20,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 5068,
+        "captive": 0,
+        "managed": 0,
+        "precise": 84,
+        "obscured": 6,
+        "unknown_precision": 4978,
+        "precise_limit_m": 5000,
+        "kept": 84,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 1049,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 1046,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "chinnar": {
+        "total": 639,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 636,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 528,
+        "captive": 0,
+        "managed": 0,
+        "precise": 5,
+        "obscured": 0,
+        "unknown_precision": 523,
+        "precise_limit_m": 5000,
+        "kept": 5,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "idukki": {
+        "total": 517,
+        "captive": 0,
+        "managed": 0,
+        "precise": 1,
+        "obscured": 2,
+        "unknown_precision": 514,
+        "precise_limit_m": 5000,
+        "kept": 1,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "white-throated-kingfisher": {
+      "periyar": {
+        "total": 2592,
+        "captive": 0,
+        "managed": 0,
+        "precise": 21,
+        "obscured": 2,
+        "unknown_precision": 2569,
+        "precise_limit_m": 5000,
+        "kept": 21,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "thattekad": {
+        "total": 3472,
+        "captive": 0,
+        "managed": 0,
+        "precise": 64,
+        "obscured": 2,
+        "unknown_precision": 3406,
+        "precise_limit_m": 5000,
+        "kept": 64,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 532,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 0,
+        "unknown_precision": 528,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 373,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 370,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 411,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 1,
+        "unknown_precision": 407,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 140,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 138,
+        "precise_limit_m": 1000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 1
+      }
+    },
+    "wild-boar": {
+      "periyar": {
+        "total": 38,
+        "captive": 0,
+        "managed": 0,
+        "precise": 26,
+        "obscured": 10,
+        "unknown_precision": 2,
+        "precise_limit_m": 5000,
+        "kept": 26,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 14,
+        "captive": 0,
+        "managed": 0,
+        "precise": 8,
+        "obscured": 0,
+        "unknown_precision": 6,
+        "precise_limit_m": 5000,
+        "kept": 8,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 1,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "chinnar": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      }
+    },
+    "wynad-keelback": {
+      "periyar": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "precise": 4,
+        "obscured": 1,
+        "unknown_precision": 0,
+        "precise_limit_m": 5000,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      }
+    },
+    "yellow-browed-bulbul": {
+      "periyar": {
+        "total": 2109,
+        "captive": 0,
+        "managed": 0,
+        "precise": 21,
+        "obscured": 2,
+        "unknown_precision": 2086,
+        "precise_limit_m": 5000,
+        "kept": 21,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 916,
+        "captive": 0,
+        "managed": 0,
+        "precise": 9,
+        "obscured": 0,
+        "unknown_precision": 907,
+        "precise_limit_m": 5000,
+        "kept": 9,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 3325,
+        "captive": 0,
+        "managed": 0,
+        "precise": 77,
+        "obscured": 4,
+        "unknown_precision": 3244,
+        "precise_limit_m": 5000,
+        "kept": 77,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 145,
+        "captive": 0,
+        "managed": 0,
+        "precise": 3,
+        "obscured": 0,
+        "unknown_precision": 142,
+        "precise_limit_m": 5000,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "idukki": {
+        "total": 278,
+        "captive": 0,
+        "managed": 0,
+        "precise": 2,
+        "obscured": 1,
+        "unknown_precision": 275,
+        "precise_limit_m": 5000,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
     }
   },
-  "gbif_only": {
-    "indian-peafowl": [
-      "thattekad",
-      "vazhachal-athirappilly"
-    ],
-    "oriental-darter": [
-      "vazhachal-athirappilly"
-    ]
-  },
+  "gbif_only": {},
   "errors": []
 }

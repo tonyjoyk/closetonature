@@ -731,6 +731,333 @@
       "kadalundi": 0,
       "chulannur": 0,
       "mangalavanam": 0
+    },
+    "anamala-pit-viper": {
+      "periyar": 6,
+      "thattekad": 22,
+      "vazhachal-athirappilly": 1,
+      "eravikulam": 1,
+      "peechi-vazhani": 2
+    },
+    "anils-bush-frog": {
+      "periyar": 15,
+      "aralam": 7
+    },
+    "asian-fairy-bluebird": {
+      "periyar": 15,
+      "parambikulam": 4,
+      "thattekad": 67,
+      "idukki": 0
+    },
+    "asian-palm-civet": {
+      "thattekad": 3
+    },
+    "beautiful-dancing-frog": {},
+    "black-coral-snake": {},
+    "black-footed-grey-langur": {
+      "wayanad": 5
+    },
+    "black-hooded-oriole": {
+      "periyar": 6,
+      "thattekad": 23,
+      "chinnar": 6
+    },
+    "black-rumped-flameback": {
+      "periyar": 15,
+      "parambikulam": 4,
+      "thattekad": 66,
+      "wayanad": 3
+    },
+    "blue-tailed-bee-eater": {
+      "thattekad": 21,
+      "vazhachal-athirappilly": 3
+    },
+    "brahminy-kite": {
+      "periyar": 15,
+      "thattekad": 29,
+      "vazhachal-athirappilly": 5,
+      "neyyar": 5,
+      "kadalundi": 3
+    },
+    "brown-fish-owl": {
+      "periyar": 7,
+      "parambikulam": 3,
+      "thattekad": 15,
+      "chinnar": 10
+    },
+    "changeable-hawk-eagle": {
+      "periyar": 2,
+      "parambikulam": 5,
+      "thattekad": 8,
+      "wayanad": 6,
+      "chinnar": 11
+    },
+    "chequered-keelback": {
+      "thattekad": 1
+    },
+    "chestnut-headed-bee-eater": {
+      "periyar": 17,
+      "thattekad": 27,
+      "vazhachal-athirappilly": 5,
+      "chinnar": 4,
+      "aralam": 3,
+      "idukki": 4
+    },
+    "common-green-forest-lizard": {
+      "periyar": 5,
+      "thattekad": 8,
+      "chinnar": 3,
+      "eravikulam": 0,
+      "neyyar": 2
+    },
+    "common-kingfisher": {
+      "periyar": 7,
+      "thattekad": 51,
+      "chinnar": 7,
+      "kadalundi": 3
+    },
+    "common-krait": {},
+    "crested-honey-buzzard": {
+      "periyar": 18,
+      "thattekad": 48,
+      "wayanad": 5,
+      "vazhachal-athirappilly": 2,
+      "idukki": 2
+    },
+    "crimson-backed-sunbird": {
+      "periyar": 14,
+      "thattekad": 37,
+      "aralam": 3,
+      "idukki": 0
+    },
+    "elliots-forest-lizard": {
+      "periyar": 4,
+      "thattekad": 4,
+      "vazhachal-athirappilly": 2,
+      "aralam": 4
+    },
+    "flame-throated-bulbul": {
+      "periyar": 4,
+      "parambikulam": 3,
+      "thattekad": 85,
+      "idukki": 1
+    },
+    "golden-fronted-leafbird": {
+      "periyar": 22,
+      "thattekad": 49,
+      "vazhachal-athirappilly": 4,
+      "idukki": 2
+    },
+    "greater-racket-tailed-drongo": {
+      "periyar": 43,
+      "parambikulam": 3,
+      "thattekad": 108,
+      "wayanad": 4,
+      "mangalavanam": 2
+    },
+    "grey-fronted-green-pigeon": {
+      "periyar": 6,
+      "parambikulam": 4,
+      "thattekad": 44
+    },
+    "grey-slender-loris": {
+      "thattekad": 12
+    },
+    "hump-nosed-viper": {
+      "parambikulam": 3,
+      "thattekad": 11,
+      "aralam": 4,
+      "neyyar": 3,
+      "peechi-vazhani": 8
+    },
+    "indian-black-turtle": {
+      "periyar": 11,
+      "thattekad": 4
+    },
+    "indian-brown-mongoose": {
+      "eravikulam": 9
+    },
+    "indian-cobra": {
+      "periyar": 4
+    },
+    "indian-crested-porcupine": {
+      "periyar": 14
+    },
+    "indian-grey-mongoose": {
+      "periyar": 7,
+      "eravikulam": 1
+    },
+    "indian-paradise-flycatcher": {
+      "periyar": 3,
+      "thattekad": 26,
+      "chinnar": 4
+    },
+    "indian-spotted-chevrotain": {
+      "periyar": 3
+    },
+    "jayarams-bush-frog": {
+      "periyar": 3
+    },
+    "jungle-owlet": {
+      "periyar": 21,
+      "thattekad": 37,
+      "wayanad": 2
+    },
+    "jungle-palm-squirrel": {
+      "periyar": 20,
+      "thattekad": 23
+    },
+    "kallar-dancing-frog": {},
+    "kerala-warty-frog": {
+      "periyar": 7,
+      "parambikulam": 3,
+      "thattekad": 3,
+      "shendurney": 0,
+      "neyyar": 2
+    },
+    "large-scaled-pit-viper": {},
+    "malabar-barbet": {
+      "periyar": 13,
+      "thattekad": 50
+    },
+    "malabar-vine-snake": {
+      "aralam": 8
+    },
+    "nilgiri-flowerpecker": {
+      "periyar": 10,
+      "thattekad": 39,
+      "eravikulam": 2
+    },
+    "northern-red-muntjac": {
+      "periyar": 4,
+      "chinnar": 1
+    },
+    "orange-minivet": {
+      "periyar": 32,
+      "parambikulam": 5,
+      "thattekad": 64,
+      "wayanad": 4,
+      "vazhachal-athirappilly": 8,
+      "chinnar": 6,
+      "idukki": 2
+    },
+    "oriental-rat-snake": {
+      "periyar": 9,
+      "thattekad": 7
+    },
+    "painted-globular-frog": {
+      "parambikulam": 4
+    },
+    "peninsular-rock-agama": {
+      "thattekad": 14,
+      "vazhachal-athirappilly": 0,
+      "chinnar": 6
+    },
+    "plum-headed-parakeet": {
+      "periyar": 4,
+      "thattekad": 38,
+      "wayanad": 2,
+      "vazhachal-athirappilly": 3
+    },
+    "red-whiskered-bulbul": {
+      "periyar": 38,
+      "parambikulam": 3,
+      "thattekad": 43,
+      "wayanad": 7,
+      "vazhachal-athirappilly": 5,
+      "chinnar": 2,
+      "eravikulam": 19,
+      "peechi-vazhani": 3,
+      "idukki": 2
+    },
+    "russells-viper": {},
+    "skittering-frog": {
+      "thattekad": 7,
+      "wayanad": 1
+    },
+    "spotted-earth-snake": {},
+    "stripe-necked-mongoose": {
+      "periyar": 5
+    },
+    "travancore-wolf-snake": {
+      "periyar": 7,
+      "thattekad": 2
+    },
+    "trinket-snake": {
+      "periyar": 4
+    },
+    "two-lined-black-earth-snake": {},
+    "urban-golden-backed-frog": {
+      "thattekad": 2
+    },
+    "variable-bush-frog": {
+      "aralam": 8
+    },
+    "vernal-hanging-parrot": {
+      "periyar": 4,
+      "parambikulam": 4,
+      "thattekad": 43,
+      "wayanad": 2,
+      "chinnar": 2
+    },
+    "vub-night-frog": {},
+    "walls-vine-snake": {
+      "periyar": 2,
+      "parambikulam": 3,
+      "thattekad": 13
+    },
+    "wayanad-bush-frog": {
+      "periyar": 11,
+      "parambikulam": 1,
+      "thattekad": 12,
+      "aralam": 7,
+      "peechi-vazhani": 3
+    },
+    "wayanad-night-frog": {},
+    "western-ghats-flying-lizard": {
+      "periyar": 4,
+      "thattekad": 28,
+      "vazhachal-athirappilly": 3,
+      "aralam": 2,
+      "neyyar": 1
+    },
+    "western-tree-frog": {
+      "periyar": 11,
+      "thattekad": 4,
+      "aralam": 3
+    },
+    "white-cheeked-barbet": {
+      "periyar": 20,
+      "thattekad": 84,
+      "wayanad": 3,
+      "chinnar": 3,
+      "eravikulam": 5,
+      "idukki": 1
+    },
+    "white-throated-kingfisher": {
+      "periyar": 21,
+      "thattekad": 64,
+      "wayanad": 4,
+      "vazhachal-athirappilly": 3,
+      "chinnar": 3,
+      "kadalundi": 2
+    },
+    "wild-boar": {
+      "periyar": 26,
+      "parambikulam": 8,
+      "thattekad": 2,
+      "wayanad": 3,
+      "chinnar": 2
+    },
+    "wynad-keelback": {
+      "periyar": 4
+    },
+    "yellow-browed-bulbul": {
+      "periyar": 21,
+      "parambikulam": 9,
+      "thattekad": 77,
+      "eravikulam": 3,
+      "idukki": 2
     }
   }
 }
