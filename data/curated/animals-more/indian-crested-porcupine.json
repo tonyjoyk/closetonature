@@ -51,18 +51,18 @@
   },
   "photo": {
     "value": {
-      "file_page": "https://commons.wikimedia.org/wiki/File:Hystrix_indica_(Indian_Crested_Porcupine)_at_IG_Zoological_park,_Visakhapatnam_03.JPG",
-      "author": "Adityamadhav83",
-      "credit_short": "Adityamadhav83, CC BY-SA 3.0",
-      "licence": "CC BY-SA 3.0",
-      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      "file_page": "https://www.inaturalist.org/observations/253405948",
+      "author": "Ramesh Shenai",
+      "credit_short": "Ramesh Shenai, CC BY 4.0",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "status": "sourced",
-    "basis": "Image on Wikidata item Q741524; author and licence read from the Commons file page.",
+    "basis": "Replaced on 2026-12-05 after the independent audit (the old photo was taken in a zoo); No usable photo on Wikimedia Commons; iNaturalist observation 253405948, photo 453726451. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
     "source": {
-      "name": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Hystrix_indica_(Indian_Crested_Porcupine)_at_IG_Zoological_park,_Visakhapatnam_03.JPG",
-      "licence": "CC BY-SA 3.0",
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/observations/253405948",
+      "licence": "CC BY 4.0",
       "retrieved": "2026-12-05"
     }
   }

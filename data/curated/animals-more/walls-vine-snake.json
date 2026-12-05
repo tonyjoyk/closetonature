@@ -43,18 +43,18 @@
   },
   "photo": {
     "value": {
-      "file_page": "https://commons.wikimedia.org/wiki/File:Green_vine.jpg",
-      "author": "Gladwin John",
-      "credit_short": "Gladwin John, CC BY-SA 4.0",
-      "licence": "CC BY-SA 4.0",
-      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      "file_page": "https://www.inaturalist.org/observations/40519646",
+      "author": "Simon Tonge",
+      "credit_short": "Simon Tonge, CC0 1.0",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "status": "sourced",
-    "basis": "Image on Wikidata item Q102109396; author and licence read from the Commons file page.",
+    "basis": "Replaced on 2026-12-05 after the independent audit (the old photo could not be tied to this species; this one is research grade, 7 agreeing identifications, Kerala); No usable photo on Wikimedia Commons; iNaturalist observation 40519646, photo 64213830. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
     "source": {
-      "name": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Green_vine.jpg",
-      "licence": "CC BY-SA 4.0",
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/observations/40519646",
+      "licence": "CC0 1.0",
       "retrieved": "2026-12-05"
     }
   }

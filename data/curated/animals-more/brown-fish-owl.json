@@ -54,18 +54,18 @@
   },
   "photo": {
     "value": {
-      "file_page": "https://commons.wikimedia.org/wiki/File:Brown_fishing_owl.jpg",
-      "author": "Somaskanda",
-      "credit_short": "Somaskanda, CC BY-SA 3.0",
-      "licence": "CC BY-SA 3.0",
-      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      "file_page": "https://www.inaturalist.org/observations/311639850",
+      "author": "Rejoice Gassah",
+      "credit_short": "Rejoice Gassah, CC BY 4.0",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "status": "sourced",
-    "basis": "Image on Wikidata item Q828255; author and licence read from the Commons file page.",
+    "basis": "Replaced on 2026-12-05 after the independent audit (the old photo had a photographer name on it); No usable photo on Wikimedia Commons; iNaturalist observation 311639850, photo 562592558. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
     "source": {
-      "name": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Brown_fishing_owl.jpg",
-      "licence": "CC BY-SA 3.0",
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/observations/311639850",
+      "licence": "CC BY 4.0",
       "retrieved": "2026-12-05"
     }
   }

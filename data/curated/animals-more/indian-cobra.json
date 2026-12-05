@@ -52,18 +52,18 @@
   },
   "photo": {
     "value": {
-      "file_page": "https://commons.wikimedia.org/wiki/File:Cobra_hood.jpg",
-      "author": "Saleem Hameed",
-      "credit_short": "Saleem Hameed, CC BY 2.5",
-      "licence": "CC BY 2.5",
-      "licence_url": "https://creativecommons.org/licenses/by/2.5"
+      "file_page": "https://www.inaturalist.org/observations/166424686",
+      "author": "renjus box",
+      "credit_short": "renjus box, CC BY 4.0",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "status": "sourced",
-    "basis": "Image on Wikidata item Q192754; author and licence read from the Commons file page.",
+    "basis": "Replaced on 2026-12-05 after the independent audit (the old photo had a photographer name on it and was tiny); No usable photo on Wikimedia Commons; iNaturalist observation 166424686, photo 288197416. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
     "source": {
-      "name": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Cobra_hood.jpg",
-      "licence": "CC BY 2.5",
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/observations/166424686",
+      "licence": "CC BY 4.0",
       "retrieved": "2026-12-05"
     }
   }

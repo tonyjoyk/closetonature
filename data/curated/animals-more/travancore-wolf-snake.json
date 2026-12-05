@@ -53,18 +53,18 @@
   },
   "photo": {
     "value": {
-      "file_page": "https://www.inaturalist.org/observations/281550793",
-      "author": "R K",
-      "credit_short": "R K, CC BY 4.0",
-      "licence": "CC BY 4.0",
-      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+      "file_page": "https://www.inaturalist.org/observations/178041246",
+      "author": "Vijay Karthick",
+      "credit_short": "Vijay Karthick, CC0 1.0",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "status": "sourced",
-    "basis": "Wikimedia Commons refused the file download repeatedly (HTTP 429) on 2026-12-05, so an iNaturalist photo is used; iNaturalist observation 281550793, photo 505783547. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
+    "basis": "Replaced on 2026-12-05 after the independent audit (the old photo showed the snake in a tub); No usable photo on Wikimedia Commons; iNaturalist observation 178041246, photo 309736695. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
     "source": {
       "name": "iNaturalist",
-      "url": "https://www.inaturalist.org/observations/281550793",
-      "licence": "CC BY 4.0",
+      "url": "https://www.inaturalist.org/observations/178041246",
+      "licence": "CC0 1.0",
       "retrieved": "2026-12-05"
     }
   }

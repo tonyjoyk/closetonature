@@ -53,17 +53,17 @@
   },
   "photo": {
     "value": {
-      "file_page": "https://www.inaturalist.org/observations/231824481",
-      "author": "Navaneeth Sini George",
-      "credit_short": "Navaneeth Sini George, CC BY 4.0",
+      "file_page": "https://www.inaturalist.org/observations/8271648",
+      "author": "Suhel Quader",
+      "credit_short": "Suhel Quader, CC BY 4.0",
       "licence": "CC BY 4.0",
       "licence_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "status": "sourced",
-    "basis": "Wikimedia Commons refused the file download repeatedly (HTTP 429) on 2026-12-05, so an iNaturalist photo is used; iNaturalist observation 231824481, photo 411788875. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
+    "basis": "Replaced on 2026-12-05 after the independent audit (the old photo showed a dead animal); No usable photo on Wikimedia Commons; iNaturalist observation 8271648, photo 10971491. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
     "source": {
       "name": "iNaturalist",
-      "url": "https://www.inaturalist.org/observations/231824481",
+      "url": "https://www.inaturalist.org/observations/8271648",
       "licence": "CC BY 4.0",
       "retrieved": "2026-12-05"
     }

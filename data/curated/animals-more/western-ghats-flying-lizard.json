@@ -56,18 +56,18 @@
   },
   "photo": {
     "value": {
-      "file_page": "https://commons.wikimedia.org/wiki/File:Draco_dussumieri.jpg",
-      "author": "Prashanthns",
-      "credit_short": "Prashanthns, CC BY-SA 4.0",
-      "licence": "CC BY-SA 4.0",
-      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      "file_page": "https://www.inaturalist.org/observations/109133975",
+      "author": "Afsar Nayakkan",
+      "credit_short": "Afsar Nayakkan, CC BY 4.0",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "status": "sourced",
-    "basis": "Image on Wikidata item Q3014692; author and licence read from the Commons file page.",
+    "basis": "Replaced on 2026-12-05 after the independent audit (the old photo showed a dead, pinned specimen); No usable photo on Wikimedia Commons; iNaturalist observation 109133975, photo 183880121. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
     "source": {
-      "name": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Draco_dussumieri.jpg",
-      "licence": "CC BY-SA 4.0",
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/observations/109133975",
+      "licence": "CC BY 4.0",
       "retrieved": "2026-12-05"
     }
   }
