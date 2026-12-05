@@ -53,6 +53,9 @@ export default function Panel() {
   const [current, setCurrent] = useState<SectionId>('overview');
   const [copied, setCopied] = useState<null | 'ok' | 'failed'>(null);
   const copyTimer = useRef<number | undefined>(undefined);
+  // Slide in only when opened in the browser, not on a page that arrives with the panel open.
+  const enter = useRef(false);
+  if (!slug) enter.current = hydrated;
 
   // Data: keep the page's own record, or fetch it.
   useEffect(() => {
@@ -205,7 +208,7 @@ export default function Panel() {
   const name = animal?.name.value ?? index.name;
 
   return (
-    <section ref={root} class="panel animal-panel" id="animal-panel" aria-label={panelText.region} data-area="panel" data-enter={hydrated ? 'true' : undefined}>
+    <section ref={root} class="panel animal-panel" id="animal-panel" aria-label={panelText.region} data-area="panel" data-enter={enter.current ? 'true' : undefined}>
       <div class="ap-closebar">
         <button type="button" class="ui-btn ap-close" onClick={() => closePanel()}>
           {panelText.close} <span aria-hidden="true">{panelText.closeGlyph}</span>

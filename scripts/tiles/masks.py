@@ -97,10 +97,10 @@ def hillshade(g, dem, exaggeration, az=315, alt=45):
 def kerala_area_coarse():
     """Binary Kerala area on the coarse grid, with the gaps closed.
 
-    The outline leaves out the Mahe enclave and runs inside some backwaters; a
-    5.6 km closing fills those so they are drawn like the rest of the state
-    (as in the mockups). Then the state reaches out to the sea the data shows,
-    so a coast that is a little inland in the outline does not leave a pale strip."""
+    The outline runs inside some backwaters; a 5.6 km closing, kept only where the
+    land cover is water, fills those lakes so they are drawn like the rest of the
+    state. Unlike the mockups, the Mahe enclave (Puducherry) and bends in the land
+    border are not filled: at zoom 11 the fill showed past the border line."""
     def run():
         g = COARSE
         _, lc = load(g)
@@ -109,8 +109,8 @@ def kerala_area_coarse():
         r = int(round(g.cells(5.6)))
         yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
         closed = binary_closing(np.pad(k, r), structure=(xx ** 2 + yy ** 2 <= r * r))[r:-r, r:-r]
-        return (closed & ~sea) | k
-    return cached(COARSE, 'kclosed', run).astype(bool)
+        return (closed & ~sea & (lc == 80)) | k          # fill lakes only, never land-border bends
+    return cached(COARSE, 'kclosed2', run).astype(bool)
 
 
 def kerala_mask(g, sea, feather_km=0.35, coast_km=1.5):
@@ -125,7 +125,8 @@ def kerala_mask(g, sea, feather_km=0.35, coast_km=1.5):
             k = kerala_area_coarse()
         else:
             kc = to_grid(COARSE, kerala_area_coarse().astype(np.float32), g) > 0.5
-            k = k | (kc & ~sea)
+            _, lc = load(g)
+            k = k | (kc & ~sea & (lc == 80))
         # coast reach: cells outside k within coast_km of k, where the sea is nearer than foreign land
         dist_k = distance_transform_edt(~k)                    # cells to Kerala
         foreign = ~k & ~sea
@@ -142,4 +143,4 @@ def kerala_mask(g, sea, feather_km=0.35, coast_km=1.5):
         num = gaussian_filter((k & ~sea).astype(np.float32), s)
         den = gaussian_filter(land, s)
         return np.where(den > 1e-3, num / np.maximum(den, 1e-3), 0).clip(0, 1).astype(np.float32)
-    return cached(g, f'keff_{feather_km}_{coast_km}', run)
+    return cached(g, f'keff2_{feather_km}_{coast_km}', run)
