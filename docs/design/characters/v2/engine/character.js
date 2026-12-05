@@ -413,8 +413,15 @@ export class Character {
     // the downstroke is quicker than the upstroke
     const beat = Math.sin(this.flap - 0.35 * Math.sin(this.flap));
     const w = lerp(gl.soar ?? 0.2, beat, this.flapAmt);
-    ch[CI[gl.wing[0]]] += open * (1 + w) / 2;
-    ch[CI[gl.wing[1]]] += open * (1 - w) / 2;
+    if (gl.wing[2]) {
+      // three outlines: raised, lowered, and level between them (so the wing never folds flat mid-beat)
+      ch[CI[gl.wing[0]]] += open * Math.max(0, w);
+      ch[CI[gl.wing[1]]] += open * Math.max(0, -w);
+      ch[CI[gl.wing[2]]] += open * (1 - Math.abs(w));
+    } else {
+      ch[CI[gl.wing[0]]] += open * (1 + w) / 2;
+      ch[CI[gl.wing[1]]] += open * (1 - w) / 2;
+    }
     const pose = this.rig.poses[gl.pose], fl = gl.flare && this.rig.poses[gl.flare];
     const kf = fl ? flare * open : 0;
     for (let i = 0; i < pose.length; i++) ch[i] += pose[i] * fly * (1 - 0.6 * kf) + (fl ? fl[i] * kf : 0);

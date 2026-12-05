@@ -15,6 +15,8 @@ const BODY = [[18, -63.5], [24.5, -56], [25.5, -46], [20, -38], [10, -34.5], [-8
 const MANE = hd([[39.5, -83], [33.5, -85], [27, -83.5], [21.5, -81.5], [17.5, -76], [12.5, -72.5], [16, -66.5], [13, -61], [19, -58], [20.5, -52], [27, -54], [32, -49.5], [37.5, -53], [42.5, -54.5], [44.5, -60], [45, -67], [44.5, -76]]);
 const SKULL = hd([[40.5, -85.5], [35, -89.5], [28, -90], [21.5, -87.5], [16.5, -82], [14.5, -74], [18, -66], [30, -62], [42, -70], [43.8, -79]]);
 const FACE = hd(scaleAbout([[36, -81.5], [40.5, -81], [44, -77.5], [45.6, -73], [47.8, -69.2], [51, -65.4], [50.8, -61], [47, -58.4], [41.5, -59], [37.5, -62], [35, -67], [34.6, -74.5]], [41, -70], 1.1));
+// sitting: the haunch rounds out and down onto the ground (same points as BODY)
+const BODY_SIT = BODY.map(([x, y]) => (x === -8 ? [-10, -34] : x === -25 ? [-30, -14] : x === -35 ? [-44, -24] : x === -38.5 ? [-43, -44] : [x, y]));
 const TAIL_C = shift([[-34, -65], [-41.5, -75], [-50, -82.5], [-59, -83], [-65.5, -76], [-67.5, -66]], -1, 8);
 const TAIL_W = [6.4, 5.2, 4.4, 4, 3.8, 3.8];
 
@@ -65,9 +67,9 @@ const data = {
   },
   bones: [
     { id: 'root', parent: null, pivot: [0, 0] },
-    { id: 'hips', parent: 'root', pivot: [-27, -48], limit: { rot: [-40, 6] } },
+    { id: 'hips', parent: 'root', pivot: [-27, -48], limit: { rot: [-44, 6] } },
     { id: 'chest', parent: 'root', pivot: [17, -48], limit: { rot: [-36, 6] } },
-    { id: 'head', parent: 'chest', pivot: NECK, limit: { rot: [-25, 55] } },
+    { id: 'head', parent: 'chest', pivot: NECK, limit: { rot: [-25, 60] } },
   ],
   legs: [
     legDef('legNH', 'hips', HIND, 0, 0, { lift: 4.6, fold: 14, heel: 30 }),
@@ -83,7 +85,7 @@ const data = {
     { id: 'tailTuft', surface: 'tuft', bind: 'tail.4', d: blob(tube(shift([[-67, -70], [-68.4, -62], [-67.6, -53.5]], -1, 8), [4.8, 9.4, 3.2])) },
     { id: 'legFH', surface: 'far', bind: { chain: 'legFH' }, d: blob(far(legOutline(HIND_C, HIND_W, { ...FOOT, startCap: 0.2 }), FAR.hx)) },
     { id: 'legFF', surface: 'far', bind: { chain: 'legFF' }, d: blob(far(legOutline(FORE_C, FORE_W, { ...HAND, startCap: 0.2 }), FAR.fx)) },
-    { id: 'body', surface: 'near', bind: BODY_BIND, d: blob(BODY) },
+    { id: 'body', surface: 'near', bind: BODY_BIND, d: blob(BODY), shapes: { sit: blob(BODY_SIT) } },
     { id: 'legNH', surface: 'near', bind: { chain: 'legNH' }, d: blob(legOutline(HIND_C, HIND_W, FOOT)) },
     { id: 'legNF', surface: 'near', bind: { chain: 'legNF' }, d: blob(legOutline(FORE_C, FORE_W, HAND)) },
     { id: 'skull', surface: 'near', bind: 'head', d: blob(SKULL) },
@@ -107,10 +109,10 @@ const data = {
     tailLow: { chains: { tail: [-4, -6, -8, -8, -6] } },
     lookUpPose: { bones: { head: { rot: -10, y: -0.5 }, chest: { rot: -1 } } },
     lookDown: { bones: { head: { rot: 5 } } },
-    sitHalf: { bones: { hips: { x: 5, y: 9, rot: -14 }, chest: { x: -1, y: 0.5, rot: -13 }, head: { rot: 14 } }, chains: { tail: [-3, -5, -6, -5, -3] } },
-    sit: { bones: { hips: { x: 12, y: 21, rot: -34 }, chest: { x: -2, y: 1, rot: -30 }, head: { rot: 30 } }, chains: { tail: [-6, -10, -12, -10, -6] } },
-    groomA: { bones: { hips: { x: 12, y: 21, rot: -34 }, chest: { x: -2, y: 1.6, rot: -28 }, head: { rot: 50, y: 1 } }, chains: { tail: [-4, -8, -10, -8, -4] } },
-    groomB: { bones: { hips: { x: 12, y: 21, rot: -34 }, chest: { x: -2, y: 1.3, rot: -29 }, head: { rot: 44, y: 0.6 } }, chains: { tail: [-5, -9, -12, -12, -8] } },
+    sitHalf: { bones: { hips: { x: 1, y: 8, rot: -16 }, chest: { x: -1, y: 0.5, rot: -14 }, head: { rot: 14 } }, morph: { 'body:sit': 0.35 }, chains: { tail: [-3, -5, -6, -5, -3] } },
+    sit: { bones: { hips: { x: 2, y: 17, rot: -38 }, chest: { x: -3, y: 1, rot: -32 }, head: { rot: 32 } }, morph: { 'body:sit': 1 }, chains: { tail: [-6, -10, -12, -10, -6] } },
+    groomA: { bones: { hips: { x: 2, y: 17, rot: -38 }, chest: { x: -3, y: 1.6, rot: -30 }, head: { rot: 52, y: 1 } }, morph: { 'body:sit': 1 }, chains: { tail: [-4, -8, -10, -8, -4] } },
+    groomB: { bones: { hips: { x: 2, y: 17, rot: -38 }, chest: { x: -3, y: 1.3, rot: -31 }, head: { rot: 45, y: 0.6 } }, morph: { 'body:sit': 1 }, chains: { tail: [-5, -9, -12, -12, -8] } },
   },
   clips: {
     tailCurl: { kind: 'idle', weight: 3, keys: [{ t: 0, pose: 'zero' }, { t: 0.9, pose: 'tailUp' }, { t: 1.9, pose: 'tailLow' }, { t: 3, pose: 'zero' }] },

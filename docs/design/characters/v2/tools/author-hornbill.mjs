@@ -44,23 +44,24 @@ const unfly = (pts) => turn(pts, C, -FLY);
 const WINGS = {
   folded: { L: [[11, -57.5], [-1, -58], [-13, -52], [-23, -42], [-31, -33]], T: [[15, -44], [7, -35.5], [-3, -29], [-14, -24], [-26, -21]], tip: [-35, -24] },
   up: { L: unfly([[14, -47], [14, -66], [9, -88], [0, -106], [-11, -118]]), T: unfly([[-18, -44], [-23, -58], [-24, -76], [-24, -94], [-22, -110]]), tip: unfly([[-19, -121]])[0] },
+  level: { L: unfly([[14, -46], [15.5, -53], [11.5, -60], [3, -65], [-8, -67]]), T: unfly([[-18, -43], [-24.5, -44.5], [-27.5, -49], [-27.5, -56], [-23.5, -62.5]]), tip: unfly([[-17, -67]])[0] },
   down: { L: unfly([[14, -44], [16, -30], [13, -15], [7, -3], [-1, 5]]), T: unfly([[-18, -42], [-22, -30], [-22, -17], [-19, -6], [-13, 2]]), tip: unfly([[-8, 8]])[0] },
 };
 const wingOutline = (w) => blob([...w.L, w.tip, ...[...w.T].reverse()]);
 // a band between two shares of the way from the trailing to the leading edge
 const wingBand = (w, a, b) => blob([...mixPts(w.T, w.L, b), ...mixPts(w.T, w.L, a).reverse()]);
 const far = (w, dx, dy, k = 1) => ({ L: shift(turn(w.L, C, 0, k), dx, dy), T: shift(turn(w.T, C, 0, k), dx, dy), tip: shift(turn([w.tip], C, 0, k), dx, dy)[0] });
-const wingPart = (id, surface, f, extra = {}) => ({ id, surface, bind: 'body', d: f(WINGS.folded), shapes: { up: f(WINGS.up), down: f(WINGS.down) }, ...extra });
-const FARW = { folded: far(WINGS.folded, 2, 2, 0.7), up: far(WINGS.up, 7, -1), down: far(WINGS.down, 6, -2, 0.9) };
+const wingPart = (id, surface, f, extra = {}) => ({ id, surface, bind: 'body', d: f(WINGS.folded), shapes: { up: f(WINGS.up), down: f(WINGS.down), level: f(WINGS.level) }, ...extra });
+const FARW = { folded: far(WINGS.folded, 2, 2, 0.7), up: far(WINGS.up, 7, -1), down: far(WINGS.down, 6, -2, 0.9), level: far(WINGS.level, 7, -2) };
 
 const LEG = { hip: [1, -24], knee: [-4.5, -13], ankle: [0.5, -2.5], toe: [7, 0] };
 const legTube = (dx, dy) => shift(tube([[2, -28], [0, -20], [-4.5, -13], [-1.6, -7.5], [0.5, -3]], [10, 8, 4.6, 3.8, 3.8], { startCap: 0.3 }), dx, dy);
 const foot = (dx, dy) => shift([[-0.4, -4.8], [4, -3.6], [9, -2.4], [12.6, -1.8], [13.6, 0, 'c'], [6, 0], [0, 0], [-5, 0, 'c'], [-5, -1.4], [-2, -2.8]], dx, dy);
-const TUCK = unfly([[-25, -20]])[0];
+const TUCK = unfly([[-29, -19]])[0];
 const leg = (id, dx, dy) => ({
   id, parent: 'body',
   joints: { hip: [LEG.hip[0] + dx, LEG.hip[1] + dy], knee: [LEG.knee[0] + dx, LEG.knee[1] + dy], ankle: [LEG.ankle[0] + dx, LEG.ankle[1] + dy], toe: [LEG.toe[0] + dx, dy] },
-  bend: -1, blend: [3, 1.6], limit: { flex: [0, 150] }, lift: 5.5, fold: 30, heel: 0, tuck: [TUCK[0] + dx, TUCK[1] + dy], tuckRot: 62,
+  bend: -1, blend: [3, 1.6], limit: { flex: [0, 150] }, lift: 5.5, fold: 30, heel: 0, tuck: [TUCK[0] + dx, TUCK[1] + dy], tuckRot: 100,
 });
 const FAR = [3.2, -1.2];
 
@@ -78,7 +79,7 @@ const data = {
   schema: 1,
   id: 'hornbill',
   name: 'Great hornbill',
-  about: 'Local units: origin on the ground under the feet, +x forward, +y down. Angles in degrees, positive = clockwise on screen. Body plan: hopper on two feet (gait.hop) that can also fly (glide, state "glide"). The wing has three outlines: folded, and the two ends of a wing beat.',
+  about: 'Local units: origin on the ground under the feet, +x forward, +y down. Angles in degrees, positive = clockwise on screen. Body plan: hopper on two feet (gait.hop) that can also fly (glide, state "glide"). The wing has three outlines: folded, and the two ends of a wing beat with the level wing between them.',
   height: 94,
   sizes: { map: 48, ui: 160 },
   palette: { day, dusk },
@@ -116,7 +117,7 @@ const data = {
   legs: [leg('legN', 0, 0), leg('legF', FAR[0], FAR[1])],
   chains: [],
   parts: [
-    wingPart('wingF', 'farWing', (w) => wingOutline(far(w, 0, 0)), { d: wingOutline(FARW.folded), shapes: { up: wingOutline(FARW.up), down: wingOutline(FARW.down) }, follows: 'wing' }),
+    wingPart('wingF', 'farWing', (w) => wingOutline(far(w, 0, 0)), { d: wingOutline(FARW.folded), shapes: { up: wingOutline(FARW.up), down: wingOutline(FARW.down), level: wingOutline(FARW.level) }, follows: 'wing' }),
     { id: 'legF', surface: 'far', bind: { chain: 'legF' }, d: blob(legTube(...FAR)) },
     { id: 'footF', surface: 'far', bind: 'legF.foot', d: blob(foot(...FAR)) },
     { id: 'tail', surface: 'tail', bind: 'tail', d: blob(TAIL) },
@@ -175,8 +176,8 @@ const data = {
     hop: { clip: 'hop', takeoff: 0.19, land: 0.45, height: 7.5, trigger: 0.5, legs: { legN: [0.2, 0.45], legF: [0.19, 0.44] } },
   },
   glide: {
-    about: 'State "glide": pass glide = share of the flight done (0..1). height: how far it climbs. pose: the level flying pose. flare: the pose just before landing. wing: the two morph channels of a wing beat. flap.rate in beats per second; it flaps until `until`, soars, and flaps again from `again`.',
-    height: 44, speed: 55, pose: 'fly', flare: 'flare', wing: ['wing:up', 'wing:down'],
+    about: 'State "glide": pass glide = share of the flight done (0..1). height: how far it climbs. pose: the level flying pose. flare: the pose just before landing. wing: the morph channels of a wing beat (raised, lowered, level). flap.rate in beats per second; it flaps until `until`, soars, and flaps again from `again`.',
+    height: 44, speed: 55, pose: 'fly', flare: 'flare', wing: ['wing:up', 'wing:down', 'wing:level'],
     flap: { rate: 1.7, until: 0.42, again: 0.84, bob: 1.6 }, soar: 0.5, rise: 0.32, fall: 0.3, flareAt: 0.74, tuckAt: 12, ease: 1.4,
   },
   springs: {
