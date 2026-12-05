@@ -139,3 +139,11 @@ export function scaleSpecies(data, K) {
   const sh = data.shadow; Object.assign(sh, { x: n(sh.x), y: n(sh.y), rx: n(sh.rx), ry: n(sh.ry) }); Object.assign(sh.foot, { rx: n(sh.foot.rx), ry: n(sh.foot.ry), dx: n(sh.foot.dx), dy: n(sh.foot.dy) });
   return data;
 }
+
+// A soft paw as its own rigid outline round the ankle (bind it to the foot
+// bone, on the same surface as the leg, so the two are filled as one shape).
+// Used where a short, thick leg would fold over a sole drawn into its outline.
+export function pawFoot([ax, ay], w, { toe = 5, heel = 0.8, ground = 0 } = {}) {
+  const front = ax + w / 2 + toe, back = ax - w / 2 - heel, h = ground - ay;
+  return [[back, ground - 1.5], [back + 1.5, ground, 'c'], [front - 1.8, ground, 'c'], [front, ground - 1.4], [front - 2.2, ground - h * 0.72], [ax + w / 2 + 0.4, ay - 0.6], [ax, ay - w * 0.42], [ax - w / 2 - 0.2, ay - 0.4]];
+}

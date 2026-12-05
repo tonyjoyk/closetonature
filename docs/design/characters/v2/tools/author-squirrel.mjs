@@ -1,7 +1,7 @@
 // Authoring aid for data/squirrel.json (schema 1). Run: node tools/author-squirrel.mjs
 // Silhouette marks: the long bushy tail carried up behind, a low hunched
 // body, a round head with tufted ears, and maroon above with cream below.
-import { blob, tube, ellipse, shift, legOutline, legDef, eyeParts, duskOf, writeSpecies, scaleSpecies, ABOUT } from './quadruped-lib.mjs';
+import { blob, tube, ellipse, shift, pawFoot, legDef, eyeParts, duskOf, writeSpecies, scaleSpecies, ABOUT } from './quadruped-lib.mjs';
 
 // ---------------------------------------------------------------- outlines
 const BODY = [[19, -31], [24, -23], [21.5, -13.5], [10, -9.2], [-6, -8.6], [-20, -10], [-28.5, -17], [-30, -27], [-24.5, -35.5], [-13, -40], [0, -39.5], [11, -36]];
@@ -14,12 +14,15 @@ const TAIL_W = [11, 17.5, 21.5, 22.5, 19.5, 13.5];
 
 // arm: the elbow points back; leg: the knee points forward under a big thigh
 const FORE = { hip: [14, -19], knee: [13, -11], ankle: [14.8, -3.6], toe: [20.2, 0], bend: -1, blend: [4, 1.5], flex: [0, 120] };
-const HIND = { hip: [-15, -16.5], knee: [-12.6, -10], ankle: [-15.4, -4], toe: [-6.8, 0], bend: 1, blend: [3.4, 2.6], flex: [0, 150] };
-const FORE_C = [[14.4, -26], [14, -19], [13.4, -15], [13, -11], [13.8, -7], [14.8, -4.4], [15.4, -2.4]];
-const FORE_W = [10.5, 9, 7, 6, 5.4, 5, 5];
-const HIND_C = [[-17.5, -29], [-15, -16.5], [-13.4, -13], [-12.6, -10], [-13.8, -7], [-15.2, -4.6], [-15.4, -2.4]];
-const HIND_W = [20, 13, 9.4, 7.6, 6.4, 5.6, 5.2];
-const HAND = { toe: 4.6, heel: 0.6, paw: true }, FOOT = { toe: 7, heel: 1, paw: true, instep: [0.9, 2] };
+const HIND = { hip: [-15, -16.5], knee: [-12.6, -10], ankle: [-15.4, -4], toe: [-6.8, 0], bend: 1, blend: [3.2, 1.5], flex: [0, 150] };
+const FORE_C = [[14.4, -26], [14, -19], [13.4, -15], [13, -11], [13.8, -7], [14.8, -4]];
+const FORE_W = [10.5, 9, 7, 6, 5.4, 5];
+const HIND_C = [[-17.5, -29], [-15, -16.5], [-13.4, -13], [-12.6, -10], [-13.8, -7], [-15.2, -4.2]];
+const HIND_W = [20, 12, 8.4, 7, 6, 5.4];
+const HAND = { toe: 4.6, heel: 0.6 }, FOOT = { toe: 7, heel: 1 };
+const legTube = (c, w, cap = 0.5) => tube(c, w, { startCap: cap });
+const hand = (dx = 0, dy = 0) => blob(shift(pawFoot(FORE.ankle, 5.2, HAND), dx, dy));
+const foot = (dx = 0, dy = 0) => blob(shift(pawFoot(HIND.ankle, 5.6, FOOT), dx, dy));
 const FAR = { fx: 3.6, hx: 4, y: -1.4 };
 
 // ------------------------------------------------------------------ palette
@@ -74,15 +77,19 @@ const data = {
   ],
   parts: [
     { id: 'tail', surface: 'tail', bind: { chain: 'tail' }, d: blob(tube(TAIL_C, TAIL_W, { startCap: 0.2 })) },
-    { id: 'legFH', surface: 'far', bind: { chain: 'legFH' }, d: blob(far(legOutline(HIND_C, HIND_W, { ...FOOT, startCap: 0.2 }), FAR.hx)) },
-    { id: 'legFF', surface: 'creamFar', bind: { chain: 'legFF' }, d: blob(far(legOutline(FORE_C, FORE_W, { ...HAND, startCap: 0.2 }), FAR.fx)) },
+    { id: 'legFH', surface: 'far', bind: { chain: 'legFH' }, d: blob(far(legTube(HIND_C, HIND_W, 0.2), FAR.hx)) },
+    { id: 'footFH', surface: 'far', bind: 'legFH.foot', d: foot(FAR.hx, FAR.y) },
+    { id: 'legFF', surface: 'creamFar', bind: { chain: 'legFF' }, d: blob(far(legTube(FORE_C, FORE_W, 0.2), FAR.fx)) },
+    { id: 'handFF', surface: 'creamFar', bind: 'legFF.foot', d: hand(FAR.fx, FAR.y) },
     { id: 'earF', surface: 'far', bind: 'earF', d: blob(shift(EAR, 3.4, -0.6)) },
     { id: 'body', surface: 'near', bind: BODY_BIND, d: blob(BODY) },
-    { id: 'legNH', surface: 'near', bind: { chain: 'legNH' }, d: blob(legOutline(HIND_C, HIND_W, FOOT)) },
+    { id: 'legNH', surface: 'near', bind: { chain: 'legNH' }, d: blob(legTube(HIND_C, HIND_W)) },
+    { id: 'footNH', surface: 'near', bind: 'legNH.foot', d: foot() },
     { id: 'head', surface: 'near', bind: 'head', d: blob(HEAD) },
     { id: 'haunchForm', surface: 'form', over: 'near', bind: BODY_BIND, d: blob([[-5, -30], [-1, -22], [-2.4, -14], [-8, -8], [-5.4, -15], [-5, -22], [-7.4, -28]]) },
     { id: 'belly', surface: 'cream', bind: BODY_BIND, d: blob(BELLY) },
-    { id: 'legNF', surface: 'cream', bind: { chain: 'legNF' }, d: blob(legOutline(FORE_C, FORE_W, { ...HAND, startCap: 0.3 })) },
+    { id: 'legNF', surface: 'cream', bind: { chain: 'legNF' }, d: blob(legTube(FORE_C, FORE_W, 0.3)) },
+    { id: 'handNF', surface: 'cream', bind: 'legNF.foot', d: hand() },
     { id: 'cheek', surface: 'cream', bind: 'head', d: blob(CHEEK) },
     { id: 'earN', surface: 'ear', bind: 'earN', d: blob(EAR) },
     { id: 'nose', surface: 'nose', bind: 'head', minPx: 70, d: ellipse(42.4, -27, 1.5, 1.3) },
