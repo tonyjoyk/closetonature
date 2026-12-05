@@ -96,7 +96,7 @@ export const howWeScore = {
     about: 'These labels are about our sources. "Probably here" does not mean the animal is rare there.',
     /** smallest and largest counting distance, read from the parks in the data */
     gbif: (smallestKm: string, largestKm: string) =>
-      `GBIF is a worldwide database of wildlife records. We count records within a set distance of each park, from ${smallestKm} km for the smallest parks to ${largestKm} km for the largest. So a record we count may lie outside the park, near its edge.`,
+      `GBIF is a worldwide database of wildlife records. We count records within a set distance of each park, from ${smallestKm} km for the smallest parks to ${largestKm} km for the largest. So a record we count may lie outside the park.`,
     note: 'Records with hidden or rough locations never count. If a source says the animal is not in a park, we leave that park out.',
     checked: 'A research pass matched the sources to the parks. A person has not checked the matches yet. We opened every source on 5 Dec 2026.',
     sourcesLink: 'The sources we use for parks',
