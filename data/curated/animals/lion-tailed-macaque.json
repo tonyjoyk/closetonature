@@ -8,10 +8,9 @@
   "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."},
   "spotting": {"value": {"score": 5, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: troops are found in a few rainforest patches and move high in the canopy."},
   "best_chance": {"value": {"park": "silent-valley", "months": [12, 1, 2, 3, 4], "time_of_day": "morning"}, "status": "draft", "basis": "Silent Valley is the best known home of this monkey, and the dry months are best for visits, from general knowledge."},
-  "how_to_spot": {"value": ["Best time: Morning, when troops feed in fruiting trees.", "Season: December to April, outside the heavy monsoon.", "Look for: A black monkey with a silver mane around its face, high in tall rainforest trees.", "Listen for: Loud whooping calls from the adult males.", "Bring: Binoculars. Wear dull colours and talk quietly."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "how_to_spot": {"value": ["Best time: Morning, when troops feed in fruiting trees.", "Season: December to April, outside the heavy monsoon.", "Look for: A black monkey with a silver mane around its face, high in tall rainforest trees.", "Listen for: Loud whooping calls from the adult males.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
   "ways_to_see": { "value": [
     {"kind": "guided-walk", "text": "Guided visit to Sairandhri in Silent Valley", "park": "silent-valley", "risky": false},
-    {"kind": "jeep-safari", "text": "Jeep safari in Parambikulam", "park": "parambikulam", "risky": false},
     {"kind": "guided-walk", "text": "Guided nature walk at Periyar", "park": "periyar", "risky": false}
   ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
   "parks": {"value": ["silent-valley", "parambikulam", "periyar"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},

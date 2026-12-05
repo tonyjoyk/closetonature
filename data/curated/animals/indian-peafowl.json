@@ -8,11 +8,10 @@
   "risk_category": {"value": "LC", "status": "sourced", "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Q61865", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
   "trend": {"value": {"direction": "rising", "scope": "india"}, "status": "draft", "basis": "Bird surveys in India report that peafowl numbers have grown and spread, including into Kerala, from general knowledge."},
   "spotting": {"value": {"score": 9, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: large, loud and common in the drier parks and farmland."},
-  "best_chance": {"value": {"park": "chulannur", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "time_of_day": "Early morning or late afternoon"}, "status": "draft", "basis": "Chulannur is a sanctuary set up for peafowl, and the birds live there all year, from general knowledge."},
+  "best_chance": {"value": {"park": "chulannur", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "time_of_day": "early morning or late afternoon"}, "status": "draft", "basis": "Chulannur is a sanctuary set up for peafowl, and the birds live there all year, from general knowledge."},
   "how_to_spot": {"value": ["Best time: Early morning or late afternoon, when peafowl come out to feed.", "Season: All year. Males show their long tails most in the breeding season.", "Look for: The blue male with his long green tail, or the brown female, walking at the edge of open ground.", "Listen for: A loud, high call that sounds like \"may-awe\".", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of peafowl."},
   "ways_to_see": { "value": [
-    {"kind": "trek", "text": "Guided trek at Chinnar Wildlife Sanctuary.", "park": "chinnar", "risky": false},
-    {"kind": "jeep-safari", "text": "Safari drive inside Parambikulam Tiger Reserve.", "park": "parambikulam", "risky": false}
+    {"kind": "trek", "text": "Guided trek in Chinnar", "park": "chinnar", "risky": false}
   ], "status": "draft", "basis": "Common ways visitors see peafowl in Kerala parks, from general knowledge; no operator, price or timing is implied."},
   "parks": {"value": ["chulannur", "peechi-vazhani", "chinnar", "parambikulam", "wayanad"], "status": "draft", "basis": "Drier parks and the peafowl sanctuary at Chulannur, from general knowledge."},
   "favourite_food": {"value": "Seeds, grain and insects, and sometimes small lizards and snakes.", "status": "draft", "basis": "General knowledge of its diet."},

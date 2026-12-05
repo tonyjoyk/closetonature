@@ -19,7 +19,7 @@ test.describe('how we score', () => {
     await page.goto('how-we-score/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('How we score animals');
     for (const h of ['Chance of spotting', 'Risk of extinction', 'Population trend']) await expect(page.getByRole('heading', { level: 2, name: h })).toBeVisible();
-    await expect(page.getByText('an editor’s estimate from 1 to 10')).toBeVisible();
+    await expect(page.getByText("an editor's estimate from 1 to 10")).toBeVisible();
     await expect(page.getByText('Critically endangered')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Sources and licences' })).toHaveAttribute('href', `${BASE}sources/`);
     await expect(page.getByRole('link', { name: '← Back to the map' })).toHaveAttribute('href', `${BASE}in/kerala/`);
@@ -34,7 +34,12 @@ test.describe('sources and licences', () => {
     const { draft, sourced, checked } = VERSION.facts;
     await expect(page.getByTestId('fact-counts')).toHaveText(`Facts so far: ${draft} draft, ${sourced} from a named source, ${checked} checked by a person.`);
     const wikidata = VERSION.sources.find((s: { name: string }) => /wikidata/i.test(s.name));
-    if (wikidata) await expect(page.getByRole('row', { name: /Names and Wikipedia links/ })).toContainText(wikidata.retrieved);
+    // Dates read as words, "5 Dec 2026" (copy review C9).
+    const words = (iso: string) => {
+      const [y, m, d] = iso.split('-').map(Number);
+      return `${d} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${y}`;
+    };
+    if (wikidata) await expect(page.getByRole('row', { name: /Names and Wikipedia links/ })).toContainText(words(wikidata.retrieved));
     await expect(page.getByRole('row', { name: /Risk of extinction/ })).toContainText('CC0 1.0');
   });
 
@@ -162,14 +167,14 @@ test.describe('park evidence on the static pages', () => {
   test('How we score explains the three park labels', async ({ page }) => {
     await page.goto('how-we-score/');
     const parks = page.getByRole('region', { name: 'Where each animal lives' });
-    for (const label of ['Listed in a source', 'Probably here, not yet confirmed', 'Park not confirmed yet']) await expect(parks).toContainText(label);
+    for (const label of ['Listed in a source', 'Probably here, not confirmed yet', 'No source for this park yet']) await expect(parks).toContainText(label);
     await expect(parks.getByRole('link', { name: 'The sources we use for parks' })).toHaveAttribute('href', `${BASE}sources/#evidence`);
   });
 
   test('Sources lists the evidence sources with their licences and link counts', async ({ page }) => {
     await page.goto('sources/');
     const { confirmed, likely, unconfirmed } = VERSION.links;
-    await expect(page.locator('#evidence + p')).toContainText(`${confirmed} park links are confirmed`);
+    await expect(page.locator('#evidence + p')).toContainText(`${confirmed} animal and park pairs are confirmed`);
     const rows = page.getByTestId('evidence-sources').locator('tbody tr');
     await expect(rows).toHaveCount(VERSION.evidence_sources.length);
     for (const s of VERSION.evidence_sources) {

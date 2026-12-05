@@ -134,8 +134,8 @@ describe('list words (CH-20)', () => {
     expect([10, 8, 7, 5, 4, 3, 2, 1].map(list.spotWord)).toEqual([
       'Easy to spot',
       'Easy to spot',
-      'Good chance',
-      'Good chance',
+      'Fairly easy to spot',
+      'Fairly easy to spot',
       'Hard to spot',
       'Hard to spot',
       'Very hard to spot',
@@ -145,11 +145,20 @@ describe('list words (CH-20)', () => {
   });
 
   it('turns the Red List category into words, never a number', () => {
-    expect(list.tileWords(9, 'LC')).toBe('Easy to spot · Low risk');
+    expect(list.tileWords(9, 'LC')).toBe('Easy to spot · Not threatened');
     expect(list.tileWords(4, 'EN')).toBe('Hard to spot · Endangered');
     expect(list.tileWords(null, null)).toBe('Not assessed yet');
     // T12: one source for score words (lib/scores.ts). CH-37 and the How we score page say "Not assessed yet" for data deficient.
     expect(list.riskWord('DD')).toBe('Not assessed yet');
+    // Copy review M2: a category the audit holds back is being checked, not unassessed.
+    expect(list.tileWords(1, 'VU', true)).toBe('Very hard to spot · Risk being checked');
+  });
+
+  it('says how many parks are confirmed in one honest phrase (copy review M3)', () => {
+    expect(list.livesIn(2, 2)).toBe('Lives in 2 parks');
+    expect(list.livesIn(5, 4)).toBe('5 parks, 4 confirmed');
+    expect(list.livesIn(3, 0)).toBe('3 parks, none confirmed yet');
+    expect(list.livesIn(1, 0)).toBe('1 park, not confirmed yet');
   });
 
   it('writes the heading by scope', () => {

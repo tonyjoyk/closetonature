@@ -3,6 +3,7 @@
 // Plain markup from the published record. Behaviour (scrolling, focus, URL) lives in Panel.tsx.
 import type { ComponentChildren } from 'preact';
 import {
+  scoreWords,
   bestChance as bestCopy,
   footer as footerCopy,
   howToSpot as spotCopy,
@@ -17,8 +18,6 @@ import type { IndexAnimal, IndexPark, PublishedAnimal } from '../../lib/types';
 import { animalUrl, url } from '../../lib/url';
 import { Popover, ScoreCard, Tag } from '../ui';
 import { anyDraft, lastCheck, monthsText, nameKey, orderParks, orderWays, sourcesOf, splitRow } from './format';
-
-type Fact = { status: 'draft' | 'sourced' | 'checked' } | null | undefined;
 
 export interface SectionsProps {
   animal: PublishedAnimal;
@@ -47,11 +46,15 @@ export function NewTab() {
 
 const DraftTag = ({ show }: { show: boolean }) => (show ? <Tag>{panelText.draft}</Tag> : null);
 
-function Heading({ id, children, draft, level = 3, extra }: { id: string; children: ComponentChildren; draft?: Fact[]; level?: 3 | 4; extra?: ComponentChildren }) {
+/**
+ * Section headings carry no Draft tag (copy review, "How much Draft is on a screen"): the panel says
+ * "Draft, not checked yet" once, in the sticky section bar, with the detail one tap away.
+ */
+function Heading({ id, children, level = 3, extra }: { id: string; children: ComponentChildren; level?: 3 | 4; extra?: ComponentChildren }) {
   const H = level === 3 ? 'h3' : 'h4';
   return (
     <H id={id} class={level === 3 ? 'ap-h3' : 'ap-h4'} tabIndex={-1}>
-      {children} <DraftTag show={!!draft && anyDraft(...draft)} />
+      {children}
       {extra}
     </H>
   );
@@ -71,6 +74,7 @@ function ShowOnMap({ park, name, onShowPark }: { park: string; name: string; onS
 function Scores({ animal, onJump }: Pick<SectionsProps, 'animal' | 'onJump'>) {
   const spot = animal.spotting?.value.score ?? null;
   const category = animal.risk?.value.category ?? null;
+  const held = (f: 'spotting' | 'risk' | 'trend') => !!animal.held?.includes(f);
   const risk = animal.risk ? (animal.risk.value.number ?? riskNumber(category)) : null;
   const trend = animal.trend?.value ?? null;
   const info = (copy: { infoLabel: string; infoTitle: string; info: string[] }, align: 'start' | 'end') => (
@@ -90,7 +94,7 @@ function Scores({ animal, onJump }: Pick<SectionsProps, 'animal' | 'onJump'>) {
       <ScoreCard
         id="score-spot"
         label={scoreCards.spot.label}
-        word={spotWord(spot)}
+        word={spotWord(spot, held('spotting'))}
         value={spot}
         readout={spot !== null ? outOfTen(spot) : undefined}
         info={info(scoreCards.spot, 'start')}
@@ -105,25 +109,26 @@ function Scores({ animal, onJump }: Pick<SectionsProps, 'animal' | 'onJump'>) {
             <DraftTag show={anyDraft(animal.spotting)} />
           </>
         }
+        note={held('spotting') ? scoreWords.heldNote.spot : undefined}
       />
       <ScoreCard
         id="score-risk"
         label={scoreCards.risk.label}
-        word={riskWord(category)}
+        word={riskWord(category, held('risk'))}
         value={risk}
         readout={risk !== null ? outOfTen(risk) : undefined}
         info={info(scoreCards.risk, 'end')}
         action={anyDraft(animal.risk) ? <DraftTag show /> : undefined}
-        note={animal.risk ? (animal.risk.status === 'draft' ? scoreCards.risk.draftNote : scoreCards.risk.note) : undefined}
+        note={held('risk') ? scoreWords.heldNote.risk : animal.risk ? (animal.risk.status === 'draft' ? scoreCards.risk.draftNote : scoreCards.risk.note) : undefined}
       />
       <ScoreCard
         id="score-trend"
         label={scoreCards.trend.label}
-        word={trendWord(trend?.direction)}
+        word={trendWord(trend?.direction, held('trend'))}
         value={null}
         info={info(scoreCards.trend, 'end')}
         action={anyDraft(animal.trend) ? <DraftTag show /> : undefined}
-        note={trendScopeWord(trend?.scope) ?? undefined}
+        note={held('trend') ? scoreWords.heldNote.trend : (trendScopeWord(trend?.scope) ?? undefined)}
       />
     </div>
   );
@@ -135,13 +140,16 @@ function BestChance({ animal, park, onShowPark }: Pick<SectionsProps, 'animal' |
   const p = park(b.value.park);
   if (!p) return null;
   const months = monthsText(b.value.months, bestCopy.allYear);
+  // A best park that no source confirms says so on the same line (copy review M8).
+  const status = animal.parks.find((l) => l.park === p.slug)?.status ?? 'unconfirmed';
+  const caveat = status === 'likely' ? bestCopy.likely : status === 'unconfirmed' ? bestCopy.unconfirmed : null;
   return (
-    <div class="ui-callout ap-best">
+    <div class="ui-callout ap-best" data-status={status}>
       <p>
         <strong>{bestCopy.label}</strong> {bestCopy.line(p.shortName, months, b.value.time_of_day ?? null)}
+        {caveat && <> {caveat}</>}
       </p>
       <span class="ap-best-more">
-        <DraftTag show={anyDraft(b)} />
         <ShowOnMap park={p.slug} name={p.name} onShowPark={onShowPark} />
       </span>
     </div>
@@ -196,7 +204,7 @@ function LinkEvidence({ link }: { link: ParkLink }) {
   if (link.status === 'likely' && e) {
     return (
       <p class="ap-place-evidence" data-status="likely">
-        <strong class="ap-place-status">{placesCopy.likely}</strong> {placesCopy.basedOn}
+        <span class="ap-place-status">{placesCopy.likely}</span> {placesCopy.basedOn}
         <SourceText src={e} />
         {placesCopy.end}
       </p>
@@ -204,7 +212,7 @@ function LinkEvidence({ link }: { link: ParkLink }) {
   }
   return (
     <p class="ap-place-evidence" data-status="unconfirmed">
-      <strong class="ap-place-status">{placesCopy.unconfirmed}</strong>
+      <span class="ap-place-status">{placesCopy.unconfirmed}</span>
     </p>
   );
 }
@@ -213,11 +221,10 @@ function Places({ animal, park, onShowPark }: Pick<SectionsProps, 'animal' | 'pa
   const best = animal.best_chance?.value.park ?? null;
   const nameOf = (slug: string) => park(slug)?.name ?? slug;
   const rows = orderParks(animal.parks, best, nameOf).filter((r) => park(r.park));
-  // Links the ladder has not confirmed are not checked facts yet: the heading carries the Draft tag.
-  const notConfirmed = animal.parks.some((r) => r.status !== 'confirmed');
+  // No Draft tag here (copy review M14): each row says how sure we are.
   return (
     <section class="ap-section" id="places" aria-labelledby="places-h">
-      <Heading id="places-h" draft={[{ status: notConfirmed ? 'draft' : 'sourced' }]}>
+      <Heading id="places-h">
         {placesCopy.heading}
       </Heading>
       <ul class="ap-places">
@@ -255,7 +262,7 @@ function HowToSpot({ animal, park }: Pick<SectionsProps, 'animal' | 'park'>) {
   return (
     <section class="ap-section" id="how-to-spot" aria-labelledby="how-to-spot-h">
       <div class="ui-callout ap-spot">
-        <Heading id="how-to-spot-h" draft={[animal.how_to_spot]}>
+        <Heading id="how-to-spot-h">
           {spotCopy.heading}
         </Heading>
         {rows.length ? (
@@ -276,7 +283,7 @@ function HowToSpot({ animal, park }: Pick<SectionsProps, 'animal' | 'park'>) {
       </div>
       {ways.length > 0 && (
         <>
-          <Heading id="ways-h" level={4} draft={[animal.ways_to_see]}>
+          <Heading id="ways-h" level={4}>
             {spotCopy.waysHeading}
           </Heading>
           <ul class="ap-ways">
@@ -322,10 +329,14 @@ function Trend({ animal }: Pick<SectionsProps, 'animal'>) {
   const food = animal.favourite_food;
   return (
     <section class="ap-section" id="trend" aria-labelledby="trend-h">
-      <Heading id="trend-h" draft={[animal.trend]}>
+      <Heading id="trend-h">
         {trendSection.heading}
       </Heading>
-      {t ? (
+      {animal.held?.includes('trend') ? (
+        <p>
+          <strong>{trendSection.heldLead}</strong> {trendSection.held}
+        </p>
+      ) : t ? (
         <p>
           <strong>{trendSection.lead[t.direction][t.scope]}</strong> {trendSection.scope[t.scope]} {trendSection.noChart}
         </p>
@@ -336,7 +347,7 @@ function Trend({ animal }: Pick<SectionsProps, 'animal'>) {
       )}
       {food && (
         <>
-          <Heading id="food-h" draft={[food]}>
+          <Heading id="food-h">
             {moreCopy.foodHeading}
           </Heading>
           <p>{food.value}</p>
@@ -362,7 +373,7 @@ function Relatives({ animal, animals, onOpenAnimal }: Pick<SectionsProps, 'anima
     <section class="ap-section" id="relatives" aria-labelledby={rel ? 'relatives-h' : 'also-h'}>
       {rel && (
         <>
-          <Heading id="relatives-h" draft={[rel]}>
+          <Heading id="relatives-h">
             {moreCopy.relativesHeading}
           </Heading>
           <ul class="ap-chips">
@@ -384,7 +395,7 @@ function Relatives({ animal, animals, onOpenAnimal }: Pick<SectionsProps, 'anima
       )}
       {also && (
         <>
-          <Heading id="also-h" draft={[also]}>
+          <Heading id="also-h">
             {moreCopy.alsoHeading}
           </Heading>
           <ul class="ap-chips">

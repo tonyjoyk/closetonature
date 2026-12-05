@@ -7,10 +7,9 @@
   "risk_category": {"value": "LC", "status": "sourced", "basis": "IUCN Red List status (P141) on Wikidata item Q232054, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q232054.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
   "spotting": {"value": {"score": 8, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: herds are common in the open forests of Wayanad and Parambikulam."},
   "best_chance": {"value": {"park": "wayanad", "months": [10, 11, 12, 1], "time_of_day": "early morning or late afternoon"}, "status": "draft", "basis": "The months after the monsoon are a good time for safaris in Wayanad, from general knowledge."},
-  "how_to_spot": {"value": ["Best time: Early morning and late afternoon.", "Season: October to January.", "Look for: A golden brown deer covered in white spots, often in herds at forest edges.", "Listen for: A sharp alarm bark when a predator is near.", "Bring: Binoculars. Wear dull colours and talk quietly."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "how_to_spot": {"value": ["Best time: Early morning and late afternoon.", "Season: October to January.", "Look for: A golden brown deer covered in white spots, often in herds at forest edges.", "Listen for: A sharp alarm bark when a predator is near.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
   "ways_to_see": { "value": [
-    {"kind": "jeep-safari", "text": "Jeep safari in Wayanad", "park": "wayanad", "risky": false},
-    {"kind": "jeep-safari", "text": "Jeep safari in Parambikulam", "park": "parambikulam", "risky": false}
+    {"kind": "jeep-safari", "text": "Jeep safari in Wayanad", "park": "wayanad", "risky": false}
   ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
   "parks": {"value": ["wayanad", "parambikulam", "chinnar"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},
   "favourite_food": {"value": "Grass, plus leaves and fallen fruit.", "status": "draft", "basis": "General knowledge of its diet."},

@@ -7,11 +7,11 @@
   "wikipedia": {"value": "https://en.wikipedia.org/wiki/Blue-winged_parakeet", "status": "sourced", "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q1007526", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
   "risk_category": {"value": "LC", "status": "sourced", "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Q1007526", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
   "spotting": {"value": {"score": 6, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: often seen flying over in noisy groups in forest parks."},
-  "best_chance": {"value": {"park": "thattekad", "months": [11, 12, 1, 2, 3, 4], "time_of_day": "7 to 10 am"}, "status": "draft", "basis": "Thattekad is a well-known site for it, from general knowledge."},
-  "how_to_spot": {"value": ["Best time: 7 to 10 am, when flocks move between trees.", "Season: November to April, in the dry season.", "Look for: A blue-grey parakeet with a long tail, often in small flocks.", "Listen for: Harsh, screeching calls as a flock flies over.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of the bird and its habits."},
+  "best_chance": {"value": {"park": "thattekad", "months": [11, 12, 1, 2, 3, 4], "time_of_day": "morning"}, "status": "draft", "basis": "Thattekad is a well-known site for it, from general knowledge."},
+  "how_to_spot": {"value": ["Best time: Morning, when flocks move between trees.", "Season: November to April, in the dry season.", "Look for: A blue-grey parakeet with a long tail, often in small flocks.", "Listen for: Harsh, screeching calls as a flock flies over.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of the bird and its habits."},
   "ways_to_see": { "value": [
-    {"kind": "guided-walk", "text": "Guided bird walk at Thattekad Bird Sanctuary.", "park": "thattekad", "risky": false},
-    {"kind": "guided-walk", "text": "Guided nature walk at Periyar Tiger Reserve.", "park": "periyar", "risky": false}
+    {"kind": "guided-walk", "text": "Guided bird walk in Thattekad", "park": "thattekad", "risky": false},
+    {"kind": "guided-walk", "text": "Guided nature walk in Periyar", "park": "periyar", "risky": false}
   ], "status": "draft", "basis": "Common ways birders see it, from general knowledge; no operator, price or timing is implied."},
   "parks": {"value": ["thattekad", "periyar", "parambikulam", "silent-valley", "aralam"], "status": "draft", "basis": "Forest parks of the Western Ghats in Kerala, from general knowledge."},
   "favourite_food": {"value": "Seeds, fruit and flowers.", "status": "draft", "basis": "General knowledge of its diet."},

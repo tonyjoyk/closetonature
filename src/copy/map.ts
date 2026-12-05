@@ -54,7 +54,7 @@ export const map = {
     button: 'Map key',
     title: 'Map key',
     pin: 'Each pin is a park or sanctuary. The photo shows the easiest animal to see there.',
-    count: 'The number is how many animals live there.',
+    count: 'The number is how many animals we list there.',
     dot: 'Small dots are parks too. Zoom in or choose one to see it.',
     ring: 'A dashed ring marks the parks of the animal you are looking at.',
     you: 'The dot with a white ring is you.',
@@ -71,7 +71,7 @@ export const map = {
     finding: 'Finding you',
     notNow: 'Not now',
     outside: "You're outside Kerala. We're starting with Kerala, so here is what lives there.",
-    failed: 'We could not find your location. The list stays sorted as it was.',
+    failed: "We couldn't find your location. The list stays sorted as it was.",
     close: 'Close',
   },
 };

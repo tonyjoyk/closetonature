@@ -28,13 +28,17 @@ export function riskNumber(category: RiskCategory | null | undefined): number | 
   return RISK_TABLE[category] ?? null;
 }
 
-/** The risk word: "Vulnerable". No category, data deficient and not evaluated read "Not assessed yet". */
-export function riskWord(category: RiskCategory | null | undefined): string {
+/**
+ * The risk word: "Vulnerable". No category, data deficient and not evaluated read "Not assessed yet".
+ * A category the build holds back because the audit disputes it reads "Being checked" (copy review M2).
+ */
+export function riskWord(category: RiskCategory | null | undefined, held = false): string {
+  if (held) return scoreWords.risk.held;
   if (!category) return scoreWords.risk.none;
   return scoreWords.risk[category];
 }
 
-/** Spotting bands (CH-20): 8 to 10 easy, 5 to 7 good chance, 3 to 4 hard, 1 to 2 very hard. */
+/** Spotting bands (CH-20): 8 to 10 easy, 5 to 7 fairly easy, 3 to 4 hard, 1 to 2 very hard. */
 export function spotBand(score: number | null | undefined): SpotBand | null {
   if (score === null || score === undefined || !Number.isFinite(score) || score < 1) return null;
   const s = Math.min(10, Math.round(score));
@@ -44,14 +48,16 @@ export function spotBand(score: number | null | undefined): SpotBand | null {
   return 'very-hard';
 }
 
-/** The spotting word: "Hard to spot". No score reads "No score yet". */
-export function spotWord(score: number | null | undefined): string {
+/** The spotting word: "Hard to spot". No score reads "No score yet"; a held score "Being checked". */
+export function spotWord(score: number | null | undefined, held = false): string {
+  if (held) return scoreWords.spot.held;
   const band = spotBand(score);
   return band ? scoreWords.spot[band] : scoreWords.spot.none;
 }
 
-/** The trend word (LR-S7: a direction, never a number): "Falling". No trend reads "No trend yet". */
-export function trendWord(direction: TrendDirection | null | undefined): string {
+/** The trend word (LR-S7: a direction, never a number): "Falling". No trend reads "No trend yet"; a held trend "Being checked". */
+export function trendWord(direction: TrendDirection | null | undefined, held = false): string {
+  if (held) return scoreWords.trend.held;
   return direction ? scoreWords.trend[direction] : scoreWords.trend.none;
 }
 

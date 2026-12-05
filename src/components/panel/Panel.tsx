@@ -8,7 +8,8 @@ import type { PublishedAnimal } from '../../lib/types';
 import { animalUrl, url } from '../../lib/url';
 import { details, EMBED_ID, loadDetail, primeDetail, readEmbedded } from '../../state/panel';
 import { closePanel, data, focusAnimal, getAnimal, getPark, openAnimal, openAnimalBySlug, selectPark, setUi } from '../../state/store';
-import { Button, Menu, NoPhoto, SectionBar } from '../ui';
+import { Button, Menu, NoPhoto, Popover, SectionBar, Tag } from '../ui';
+import { partsByStatus } from './format';
 import { NewTab, OutArrow, Sections } from './Sections';
 import { serverDetail } from './serverData';
 import './panel.css';
@@ -48,6 +49,26 @@ function embedJson(a: PublishedAnimal): string {
 function fitPhoto(img: HTMLImageElement | null) {
   if (!img || !img.complete || !img.naturalWidth) return;
   img.dataset.fit = img.naturalWidth / img.naturalHeight < 1.4 ? 'contain' : 'cover';
+}
+
+/**
+ * The panel's one Draft line (copy review, "How much Draft is on a screen"). A Tag in the sticky section
+ * bar, so it stays in view while the panel scrolls. It opens on click or Enter, never on hover, and says
+ * which parts of this page are drafts. Its name starts with the visible word (WCAG 2.5.3).
+ */
+function DraftNote({ animal }: { animal: PublishedAnimal }) {
+  const t = panelText.draftStatus;
+  const { draft, sourced } = partsByStatus(animal);
+  return (
+    <span class="ap-draft">
+      <Popover label={t.label} title={t.title} trigger={<Tag>{panelText.draftStatus.tag}</Tag>} triggerKind="tag" align="end" lazy>
+        <p>{t.lead}</p>
+        {draft.length > 0 && <p>{t.draftParts(draft.map((k) => t.parts[k]))}</p>}
+        {sourced.length > 0 && <p>{t.sourcedParts(sourced.map((k) => t.parts[k]))}</p>}
+        <p>{t.places}</p>
+      </Popover>
+    </span>
+  );
 }
 
 export default function Panel() {
@@ -300,7 +321,7 @@ export default function Panel() {
       </div>
 
       <div class="ap-bar">
-        <SectionBar label={panelText.sectionsLabel} items={sections} current={current} onSelect={onJump} />
+        <SectionBar label={panelText.sectionsLabel} items={sections} current={current} onSelect={onJump} end={animal?.draft ? <DraftNote animal={animal} /> : undefined} />
       </div>
 
       {animal ? (

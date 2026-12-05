@@ -7,11 +7,10 @@
   "wikipedia": {"value": "https://en.wikipedia.org/wiki/Grey_junglefowl", "status": "sourced", "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q304434", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
   "risk_category": {"value": "LC", "status": "sourced", "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Q304434", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
   "spotting": {"value": {"score": 7, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: common in forest parks and often seen at the edge of forest roads."},
-  "best_chance": {"value": {"park": "periyar", "months": [11, 12, 1, 2, 3, 4], "time_of_day": "6 to 9 am"}, "status": "draft", "basis": "It is common in Periyar, from general knowledge."},
-  "how_to_spot": {"value": ["Best time: 6 to 9 am, when it feeds in the open.", "Season: All year. November to April is easiest for walking.", "Look for: A wild chicken. The male is grey with a red comb and a long, dark, curved tail.", "Listen for: A loud, broken crow, unlike a farm rooster.", "Bring: Binoculars. Walk quietly, as it runs into cover."], "status": "draft", "basis": "General knowledge of the bird and its habits."},
+  "best_chance": {"value": {"park": "periyar", "months": [11, 12, 1, 2, 3, 4], "time_of_day": "early morning"}, "status": "draft", "basis": "It is common in Periyar, from general knowledge."},
+  "how_to_spot": {"value": ["Best time: Early morning, when it feeds in the open.", "Season: All year. November to April is easiest for walking.", "Look for: A wild chicken. The male is grey with a red comb and a long, dark, curved tail.", "Listen for: A loud, broken crow, unlike a farm rooster.", "Bring: Binoculars. Walk quietly, as it runs into cover."], "status": "draft", "basis": "General knowledge of the bird and its habits."},
   "ways_to_see": { "value": [
-    {"kind": "guided-walk", "text": "Guided nature walk at Periyar Tiger Reserve.", "park": "periyar", "risky": false},
-    {"kind": "jeep-safari", "text": "Safari drive inside Parambikulam Tiger Reserve.", "park": "parambikulam", "risky": false}
+    {"kind": "guided-walk", "text": "Guided nature walk in Periyar", "park": "periyar", "risky": false}
   ], "status": "draft", "basis": "Common ways visitors see it, from general knowledge; no operator, price or timing is implied."},
   "parks": {"value": ["periyar", "parambikulam", "thattekad", "wayanad", "chinnar"], "status": "draft", "basis": "Forest parks across Kerala, from general knowledge."},
   "favourite_food": {"value": "Seeds, berries and insects.", "status": "draft", "basis": "General knowledge of its diet."},

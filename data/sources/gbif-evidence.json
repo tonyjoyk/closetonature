@@ -34,12 +34,13 @@
       "aralam": 0,
       "eravikulam": 0,
       "shendurney": 0,
-      "kumarakom": 35,
+      "kumarakom": 0,
       "neyyar": 0,
       "peechi-vazhani": 0,
       "kadalundi": 0,
       "chulannur": 0,
-      "mangalavanam": 7
+      "mangalavanam": 0,
+      "idukki": 0
     },
     "bengal-tiger": {
       "periyar": 0,
@@ -88,12 +89,13 @@
       "aralam": 0,
       "eravikulam": 0,
       "shendurney": 0,
-      "kumarakom": 25,
+      "kumarakom": 0,
       "neyyar": 0,
       "peechi-vazhani": 0,
-      "kadalundi": 3,
+      "kadalundi": 0,
       "chulannur": 0,
-      "mangalavanam": 10
+      "mangalavanam": 0,
+      "idukki": 0
     },
     "bonnet-macaque": {
       "periyar": 75,
@@ -232,12 +234,13 @@
       "aralam": 0,
       "eravikulam": 0,
       "shendurney": 0,
-      "kumarakom": 4,
+      "kumarakom": 0,
       "neyyar": 0,
       "peechi-vazhani": 2,
-      "kadalundi": 9,
-      "chulannur": 2,
-      "mangalavanam": 23
+      "kadalundi": 0,
+      "chulannur": 0,
+      "mangalavanam": 0,
+      "idukki": 0
     },
     "indian-peafowl": {
       "periyar": 2,
@@ -250,12 +253,13 @@
       "aralam": 0,
       "eravikulam": 2,
       "shendurney": 2,
-      "kumarakom": 1,
+      "kumarakom": 0,
       "neyyar": 0,
       "peechi-vazhani": 1,
-      "kadalundi": 3,
-      "chulannur": 10,
-      "mangalavanam": 8
+      "kadalundi": 0,
+      "chulannur": 0,
+      "mangalavanam": 0,
+      "idukki": 0
     },
     "indian-rock-python": {
       "periyar": 0,
@@ -556,12 +560,13 @@
       "aralam": 0,
       "eravikulam": 0,
       "shendurney": 0,
-      "kumarakom": 96,
+      "kumarakom": 0,
       "neyyar": 2,
       "peechi-vazhani": 0,
-      "kadalundi": 42,
-      "chulannur": 1,
-      "mangalavanam": 40
+      "kadalundi": 1,
+      "chulannur": 0,
+      "mangalavanam": 0,
+      "idukki": 0
     },
     "purple-frog": {
       "periyar": 0,
@@ -592,12 +597,13 @@
       "aralam": 0,
       "eravikulam": 0,
       "shendurney": 0,
-      "kumarakom": 69,
+      "kumarakom": 0,
       "neyyar": 0,
       "peechi-vazhani": 0,
       "kadalundi": 0,
       "chulannur": 0,
-      "mangalavanam": 24
+      "mangalavanam": 0,
+      "idukki": 0
     },
     "sambar": {
       "periyar": 1,
@@ -703,9 +709,10 @@
       "kumarakom": 0,
       "neyyar": 0,
       "peechi-vazhani": 0,
-      "kadalundi": 3,
+      "kadalundi": 1,
       "chulannur": 0,
-      "mangalavanam": 7
+      "mangalavanam": 0,
+      "idukki": 0
     },
     "white-bellied-treepie": {
       "periyar": 48,

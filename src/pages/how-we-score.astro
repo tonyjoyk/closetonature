@@ -29,6 +29,7 @@ import { url } from '../lib/url';
         {t.risk.rows.map(([name, n]) => <li><span>{name}</span><span>{n}</span></li>)}
       </ul>
       <p>{t.risk.unknown}</p>
+      <p>{t.risk.held}</p>
       <p class="doc-small">{t.risk.note}</p>
     </section>
 
@@ -39,6 +40,7 @@ import { url } from '../lib/url';
         {t.trend.rows.map(([name, line]) => <li><span>{name}</span><span class="doc-plain">{line}</span></li>)}
       </ul>
       <p class="doc-small">{t.trend.unknown}</p>
+      <p class="doc-small">{t.trend.held}</p>
     </section>
   </div>
 
@@ -48,7 +50,8 @@ import { url } from '../lib/url';
     <ul class="doc-rows">
       {t.parks.labels.map(([name, line]) => <li><span>{name}</span><span class="doc-plain">{line}</span></li>)}
     </ul>
-    <p class="doc-small">{t.parks.note} <a class="ui-link" href={url('sources/#evidence')}>{t.parks.sourcesLink}</a></p>
+    <p>{t.parks.about}</p>
+    <p class="doc-small">{t.parks.gbif} {t.parks.note} {t.parks.checked} <a class="ui-link" href={url('sources/#evidence')}>{t.parks.sourcesLink}</a></p>
   </section>
 
   <p class="doc-small">{t.footer} <a class="ui-link" href={url('sources/')}>{t.sourcesLink}</a></p>

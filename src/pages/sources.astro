@@ -13,8 +13,10 @@ const { facts } = version;
 const animals = loadAnimals();
 
 // Date a source was fetched, from version.json. Looks the source up by a word in its name.
-const fetched = (word: string): string | null =>
-  version.sources.find((s) => s.name.toLowerCase().includes(word))?.retrieved ?? null;
+const fetched = (word: string): string | null => {
+  const d = version.sources.find((s) => s.name.toLowerCase().includes(word))?.retrieved;
+  return d ? formatDate(d) : null;
+};
 const wikidata = fetched('wikidata');
 const gbif = fetched('gbif');
 const commons = fetched('commons');

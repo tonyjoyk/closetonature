@@ -7,11 +7,11 @@
   "wikipedia": {"value": "https://en.wikipedia.org/wiki/Malabar_whistling_thrush", "status": "sourced", "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q1063234", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
   "risk_category": {"value": "LC", "status": "sourced", "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Q1063234", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
   "spotting": {"value": {"score": 6, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: often heard and fairly often seen near forest streams."},
-  "best_chance": {"value": {"park": "periyar", "months": [11, 12, 1, 2, 3, 4], "time_of_day": "6 to 8 am"}, "status": "draft", "basis": "It is common along streams in hill forest such as Periyar, from general knowledge."},
-  "how_to_spot": {"value": ["Best time: 6 to 8 am, when it sings.", "Season: All year. November to April is easiest for walking.", "Look for: A dark blue-black bird with a shiny blue patch on the shoulder, hopping on rocks by streams.", "Listen for: A loud, tuneful whistle that sounds like a boy whistling.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of the bird, which is known locally as the whistling schoolboy."},
+  "best_chance": {"value": {"park": "periyar", "months": [11, 12, 1, 2, 3, 4], "time_of_day": "early morning"}, "status": "draft", "basis": "It is common along streams in hill forest such as Periyar, from general knowledge."},
+  "how_to_spot": {"value": ["Best time: Early morning, when it sings.", "Season: All year. November to April is easiest for walking.", "Look for: A dark blue-black bird with a shiny blue patch on the shoulder, hopping on rocks by streams.", "Listen for: A loud, tuneful whistle that sounds like a boy whistling.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of the bird, which is known locally as the whistling schoolboy."},
   "ways_to_see": { "value": [
-    {"kind": "guided-walk", "text": "Guided nature walk at Periyar Tiger Reserve.", "park": "periyar", "risky": false},
-    {"kind": "other", "text": "Visit the tourist zone of Eravikulam National Park.", "park": "eravikulam", "risky": false}
+    {"kind": "guided-walk", "text": "Guided nature walk in Periyar", "park": "periyar", "risky": false},
+    {"kind": "other", "text": "Visit the tourist zone of Eravikulam", "park": "eravikulam", "risky": false}
   ], "status": "draft", "basis": "Common ways visitors meet this bird, from general knowledge; no operator, price or timing is implied."},
   "parks": {"value": ["periyar", "eravikulam", "silent-valley", "parambikulam", "thattekad"], "status": "draft", "basis": "Hill forest parks with streams, from general knowledge."},
   "favourite_food": {"value": "Snails, insects, crabs and small frogs.", "status": "draft", "basis": "General knowledge of its diet."},

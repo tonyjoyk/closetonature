@@ -580,6 +580,30 @@ a.ui-chip:hover {
   padding: 0;
   list-style: none;
 }
+.ui-sectionbar[data-end='true'] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.ui-sectionbar-end {
+  flex: none;
+}
+/* A Tag that opens a note: the Tag look, at a size a finger can hit. */
+.ui-tag-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ui-tag-btn:hover .ui-tag,
+.ui-tag-btn[aria-expanded='true'] .ui-tag {
+  border-style: solid;
+}
 .ui-sectionbar a {
   display: inline-flex;
   align-items: center;

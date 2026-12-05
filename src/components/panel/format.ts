@@ -112,3 +112,31 @@ export const anyDraft = (...fs: (Fact | null | undefined)[]): boolean => fs.some
 
 /** Normalised name, to match a relative's name with an animal in the guide. */
 export const nameKey = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** The parts of an animal's page, for the one Draft note in the section bar. Order follows the page. */
+export const PART_KEYS = [
+  'name',
+  'photo',
+  'spotting',
+  'risk',
+  'trend',
+  'best_chance',
+  'how_to_spot',
+  'ways_to_see',
+  'favourite_food',
+  'relatives',
+  'also_found_in',
+] as const;
+export type PartKey = (typeof PART_KEYS)[number];
+
+/** Which parts are drafts and which come from a named source or a check. Park links are left out: each row says how sure we are. */
+export function partsByStatus(a: PublishedAnimal): { draft: PartKey[]; sourced: PartKey[] } {
+  const draft: PartKey[] = [];
+  const sourced: PartKey[] = [];
+  for (const k of PART_KEYS) {
+    const f = a[k] as Fact | null | undefined;
+    if (!f) continue;
+    (f.status === 'draft' ? draft : sourced).push(k);
+  }
+  return { draft, sourced };
+}

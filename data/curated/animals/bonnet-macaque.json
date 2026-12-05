@@ -8,7 +8,7 @@
   "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."},
   "spotting": {"value": {"score": 8, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: troops are common at forest edges, picnic spots and roadsides."},
   "best_chance": {"value": {"park": "vazhachal-athirappilly", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "time_of_day": "daytime"}, "status": "draft", "basis": "Troops live near the waterfalls all year, from general knowledge."},
-  "how_to_spot": {"value": ["Best time: Any time of day.", "Season: All year.", "Look for: A brown monkey with a cap of hair parted in the middle.", "Listen for: Chattering and squeals from the troop.", "Bring: Bags you can close. Do not feed the monkeys."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "how_to_spot": {"value": ["Best time: Any time of day.", "Season: All year.", "Look for: A brown monkey with a cap of hair parted in the middle.", "Listen for: Chattering and squeals from the troop.", "Bring: Bags you can close."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
   "ways_to_see": { "value": [
     {"kind": "viewpoint", "text": "Viewpoints at Athirappilly and Vazhachal falls", "park": "vazhachal-athirappilly", "risky": false},
     {"kind": "guided-walk", "text": "Guided bird walk at Thattekad", "park": "thattekad", "risky": false},

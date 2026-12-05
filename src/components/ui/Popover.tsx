@@ -15,12 +15,14 @@ export interface PopoverProps {
   /** which edge of the button the popover lines up with */
   align?: 'start' | 'end';
   side?: 'bottom' | 'top';
-  /** round 32 px (i) button, or a text button */
-  triggerKind?: 'icon' | 'text';
+  /** round 32 px (i) button, a text button, or a Tag (the trigger is the Tag, for example Draft) */
+  triggerKind?: 'icon' | 'text' | 'tag';
   defaultOpen?: boolean;
+  /** render the note only while it is open, so its words are not on the page twice when closed */
+  lazy?: boolean;
 }
 
-export function Popover({ label, trigger = 'i', title, children, align = 'end', side = 'bottom', triggerKind = 'icon', defaultOpen = false }: PopoverProps) {
+export function Popover({ label, trigger = 'i', title, children, align = 'end', side = 'bottom', triggerKind = 'icon', defaultOpen = false, lazy = false }: PopoverProps) {
   const [open, setOpen] = useState(defaultOpen);
   const root = useRef<HTMLSpanElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -36,7 +38,7 @@ export function Popover({ label, trigger = 'i', title, children, align = 'end', 
       <button
         ref={button}
         type="button"
-        class={triggerKind === 'icon' ? 'ui-btn ui-btn--icon ui-btn--sm' : 'ui-btn ui-btn--sm'}
+        class={triggerKind === 'icon' ? 'ui-btn ui-btn--icon ui-btn--sm' : triggerKind === 'tag' ? 'ui-tag-btn' : 'ui-btn ui-btn--sm'}
         aria-label={label}
         aria-expanded={open ? 'true' : 'false'}
         aria-controls={id}
@@ -45,8 +47,8 @@ export function Popover({ label, trigger = 'i', title, children, align = 'end', 
         <span aria-hidden="true">{trigger}</span>
       </button>
       <div class="ui-pop-panel" id={id} role="group" aria-label={label} hidden={!open}>
-        {title && <p class="ui-pop-title">{title}</p>}
-        {children}
+        {(open || !lazy) && title && <p class="ui-pop-title">{title}</p>}
+        {(open || !lazy) && children}
       </div>
     </span>
   );

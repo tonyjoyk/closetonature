@@ -7,12 +7,11 @@
   "wikipedia": {"value": "https://en.wikipedia.org/wiki/Crested_serpent_eagle", "status": "sourced", "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q431212", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
   "risk_category": {"value": "LC", "status": "sourced", "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Q431212", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
   "spotting": {"value": {"score": 7, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: a common eagle, often seen soaring or perched over forest."},
-  "best_chance": {"value": {"park": "periyar", "months": [11, 12, 1, 2, 3, 4], "time_of_day": "9 am to noon"}, "status": "draft", "basis": "It is common in Periyar and soars once the air warms up, from general knowledge."},
-  "how_to_spot": {"value": ["Best time: 9 am to noon, when it soars on warm air.", "Season: All year. November to April is easiest for walking.", "Look for: A dark brown eagle with a broad white band across its wings and tail as it soars.", "Listen for: A loud, ringing \"kee-kee-kee\" whistle, often heard before you see it.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of the bird and its habits."},
+  "best_chance": {"value": {"park": "periyar", "months": [11, 12, 1, 2, 3, 4], "time_of_day": "late morning"}, "status": "draft", "basis": "It is common in Periyar and soars once the air warms up, from general knowledge."},
+  "how_to_spot": {"value": ["Best time: Late morning, when it soars on warm air.", "Season: All year. November to April is easiest for walking.", "Look for: A dark brown eagle with a broad white band across its wings and tail as it soars.", "Listen for: A loud, ringing \"kee-kee-kee\" whistle, often heard before you see it.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of the bird and its habits."},
   "ways_to_see": { "value": [
-    {"kind": "boat", "text": "Boat ride on the lake at Periyar Tiger Reserve.", "park": "periyar", "risky": false},
-    {"kind": "jeep-safari", "text": "Safari drive inside Parambikulam Tiger Reserve.", "park": "parambikulam", "risky": false},
-    {"kind": "guided-walk", "text": "Guided bird walk at Thattekad Bird Sanctuary.", "park": "thattekad", "risky": false}
+    {"kind": "boat", "text": "Boat ride on Periyar lake", "park": "periyar", "risky": false},
+    {"kind": "guided-walk", "text": "Guided bird walk in Thattekad", "park": "thattekad", "risky": false}
   ], "status": "draft", "basis": "Common ways visitors see it, from general knowledge; no operator, price or timing is implied."},
   "parks": {"value": ["periyar", "parambikulam", "thattekad", "wayanad", "silent-valley"], "status": "draft", "basis": "Forest parks across Kerala, from general knowledge."},
   "favourite_food": {"value": "Snakes, and also lizards and frogs.", "status": "draft", "basis": "General knowledge of its diet."},

@@ -346,6 +346,9 @@ export const ParkLink = z
   })
   .refine((l) => (l.status === 'unconfirmed') === (l.evidence === null), { message: 'Only an unconfirmed link has no evidence.' });
 
+/** Facts the build hides because the blind audit disputes them. The site says "Being checked". */
+export const HeldFields = z.array(z.enum(['best_chance', 'risk', 'spotting', 'trend'])).min(1);
+
 export const PublishedAnimal = z.strictObject({
   slug: Slug,
   group: Group,
@@ -374,6 +377,7 @@ export const PublishedAnimal = z.strictObject({
   favourite_food: pubFact(Text).nullable(),
   relatives: pubFact(z.array(Text).max(MAX_RELATIVES)).nullable(),
   also_found_in: pubFact(z.array(Text).max(MAX_ALSO_FOUND_IN)).nullable(),
+  held: HeldFields.optional(), // disputed facts, hidden until a person checks them
   draft: z.boolean(), // true if any published fact is draft
 });
 
@@ -389,6 +393,7 @@ export const IndexAnimal = z.strictObject({
   parks: z.array(ParkSlug).min(1),
   // How many of those parks are confirmed by the evidence ladder (the tile's short form).
   parks_confirmed: z.number().int().min(0),
+  held: HeldFields.optional(),
   draft: z.boolean(),
 });
 

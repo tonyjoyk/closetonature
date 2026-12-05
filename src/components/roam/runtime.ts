@@ -29,10 +29,11 @@ const UI_GAP = 12;
  */
 const MIN_WALKABLE = 0.08;
 /** How far a home ring's centre may be from its park, as the roam world's anchorMax (px at state zoom;
- * it grows with the ring). Park zoom is tighter than the roam world's own 80, so an animal that cannot
- * stand within about 150 px of its park does not show there at all (ROAM-3). */
+ * it grows with the ring). Park zoom is tighter than the roam world's own 80: an animal that cannot
+ * stand within about 110 px of its park does not show there, so each one reads as "lives at the park
+ * beside it" (ROAM-3, NEV-6). */
 const ANCHOR_STATE = 80;
-const ANCHOR_PARK = 60;
+const ANCHOR_PARK = 44;
 /** The part of a dot that can be seen, in px: a 10 px mark with a 2.5 px halo, or the faded mark with its outline. */
 const DOT_MARK = 16;
 const DOT_MARK_FADED = 20;
@@ -56,6 +57,8 @@ const POSE_GAP = 6;
 /** Shares of a flight, as in hornbill.json: the climb ends at RISE, the level part at LEVEL_END. */
 const RISE = 0.32;
 const LEVEL_END = 0.7;
+/** A pause longer than any the roam world plans (its longest is 7 s). */
+const LONG_PAUSE_S = 7.5;
 const FRAME_LOG = 300;
 
 // ---------------------------------------------------------------- types
@@ -93,7 +96,9 @@ interface Actor {
   lastDistance: number;
   lastOpacity: number;
   prevState: string;
-  special: boolean;
+  /** the signature clip: not now, waiting for the animal to stand, or playing */
+  special: 'no' | 'wait' | 'play';
+  specialIdle: number;
   glide: { p: number; seconds: number; landing: boolean; back: boolean } | null;
   /** a wander leg that will be flown once the bird faces the right way */
   glideWait: boolean;
@@ -121,6 +126,7 @@ export interface RoamDebug {
     fans: number;
     glides: number;
     specials: number;
+    skips: { kind: number; wait: number; time: number; room: number };
   };
   roamers(): {
     id: string;
@@ -199,6 +205,8 @@ export class RoamRuntime {
   private frameMs: number[] = [];
   private frameAt: number[] = [];
   private counts = { fans: 0, glides: 0, specials: 0 };
+  /** why a signature clip did not start: not this idle's kind, not due yet, too short an idle, no room */
+  private skips = { kind: 0, wait: 0, time: 0, room: 0 };
   private fanDue = new Map<string, number>(); // park|slug -> active seconds when the next fan may start
   private fanBy: string | null = null;
 
@@ -370,8 +378,18 @@ export class RoamRuntime {
       seed: this.seed,
       species: WORLD_SPECIES,
       // The roam world's own 64 px between two roamers was set for 48 px boxes. The drawings are up to
-      // 96 px long, so two animals keep a whole box apart and never stand on each other (BUD-6).
-      config: { boxW: this.box.w, boxH: this.box.h, clearance: 'box', uiGap: UI_GAP, spacing: Math.max(64, this.box.w), minWalkable: MIN_WALKABLE },
+      // 96 px long, so two animals keep a whole box apart and never stand on each other (BUD-6). A home
+      // ring is 140 px across at park zoom: with that spacing it holds one animal that can still walk,
+      // so each park shows one at a time (BUD-2 allows up to 3) and the rotation brings the others.
+      config: {
+        boxW: this.box.w,
+        boxH: this.box.h,
+        clearance: 'box',
+        uiGap: UI_GAP,
+        spacing: Math.max(64, this.box.w),
+        perParkPark: 1,
+        minWalkable: MIN_WALKABLE,
+      },
     });
     (window as { __ctnRoam?: RoamDebug }).__ctnRoam = this.debug;
     this.lastTick = performance.now();
@@ -612,7 +630,7 @@ export class RoamRuntime {
         const json = this.data.get(r.species);
         if (!def || !json) continue;
         const char = createCharacter(json, { size: def.size, seed: Math.floor(this.rand() * 1e6) + 1, phase: this.rand(), pixelRatio: this.dpr });
-        a = { def, char, scale: char.scaleFor(def.size), lastDistance: r.distance, lastOpacity: -1, prevState: '', special: false, glide: null, glideWait: false, seen, px: NaN, py: NaN };
+        a = { def, char, scale: char.scaleFor(def.size), lastDistance: r.distance, lastOpacity: -1, prevState: '', special: 'no', specialIdle: 0, glide: null, glideWait: false, seen, px: NaN, py: NaN };
         this.actors.set(r.id, a);
       }
       a.seen = seen;
@@ -621,22 +639,32 @@ export class RoamRuntime {
       const entered = r.state !== a.prevState;
       const input: CharacterInput = { moved, speed: r.speed, heading: r.heading, scale: a.scale };
 
-      // ---- signature clips (INT, LOOK): only with time and room, the peafowl's fan on its own slow timer
+      // ---- signature clips: only with time and room, the peafowl's fan on its own slow timer
+      const endSpecial = () => {
+        a.special = 'no';
+        if (this.fanBy === r.id) this.fanBy = null;
+      };
       if (r.state !== 'idle' || still) {
-        if (a.special && this.fanBy === r.id) this.fanBy = null;
-        a.special = false;
+        if (a.special !== 'no') endSpecial();
       } else if (entered && !frozen && this.maySpecial(r, a)) {
-        a.special = true;
-        a.char.done = false;
+        // The engine drops a clip that is asked for while the animal still moves, so wait for it to stand.
+        a.special = 'wait';
+        a.specialIdle = 0;
         this.counts.specials++;
         if (a.def.rareSpecial) {
           this.fanBy = r.id;
           this.counts.fans++;
           this.fanDue.set(`${r.park}|${r.species}`, this.activeSeconds + FAN_GAP_S[0] + this.rand() * (FAN_GAP_S[1] - FAN_GAP_S[0]));
         }
-      } else if (a.special && a.char.done) {
-        a.special = false;
-        if (this.fanBy === r.id) this.fanBy = null;
+      } else if (a.special === 'wait' && r.speed === 0) {
+        a.special = 'play';
+      } else if (a.special === 'play') {
+        if (a.char.done) endSpecial();
+        else if (!a.char.clip && !a.char.pending) {
+          // nothing is playing and nothing will: let go
+          a.specialIdle += dt;
+          if (a.specialIdle > 0.5) endSpecial();
+        }
       }
 
       // ---- the hornbill's glide: a long enough wander leg, flown
@@ -669,16 +697,18 @@ export class RoamRuntime {
         }
       }
       if (!a.glide) {
-        if (a.special) input.state = 'special';
+        if (a.special === 'play') input.state = 'special';
         else if (still) input.state = r.speed > 0 ? 'walk' : 'pause';
         else if (r.state === 'idle') input.state = 'idle';
-        else if (r.state === 'pause') input.state = 'pause';
+        // An animal with no room to walk waits in 'pause' for as long as it stands there. After a
+        // while it gets its small idles too, so it does not look frozen.
+        else if (r.state === 'pause') input.state = r.stateTime > LONG_PAUSE_S ? 'idle' : 'pause';
         else input.state = r.speed > 0 ? 'walk' : 'pause';
       }
       // The engine lets a clip run to its end. Under Pause, hover or focus it must come to rest within
       // 0.8 s, so the adapter fades the clip itself (engine field clipAmtT; see README.md, "Adapter notes").
       const c = a.char as Character & { clipAmtT?: number };
-      if ((still || r.focused) && !a.special && c.clip && typeof c.clipAmtT === 'number') {
+      if ((still || r.focused) && a.special === 'no' && c.clip && typeof c.clipAmtT === 'number') {
         c.pending = null;
         c.clipAmtT = Math.max(0, c.clipAmtT - dt / EASE_S);
       }
@@ -726,8 +756,10 @@ export class RoamRuntime {
 
   private maySpecial(r: Roamer, a: Actor): boolean {
     const e = a.def.extents;
-    // time: the world's own idle timer says how long the animal will stand (see README.md, "Adapter notes")
-    if (typeof r._timer !== 'number' || r._timer < e.specialSeconds + SPECIAL_LEAD) return false;
+    const no = (why: 'time' | 'kind' | 'wait' | 'room') => {
+      this.skips[why]++;
+      return false;
+    };
     if (r.focused || r.displaced) return false;
     if (a.def.rareSpecial) {
       // The fan is a rare treat: one bird at a time, minutes apart for each bird, never soon after it appears.
@@ -737,10 +769,12 @@ export class RoamRuntime {
         due = this.activeSeconds + FAN_GAP_S[0] + this.rand() * (FAN_GAP_S[1] - FAN_GAP_S[0]);
         this.fanDue.set(k, due);
       }
-      if (this.fanBy || this.activeSeconds < due) return false;
-    } else if (r.idleKind !== 'special') return false;
+      if (this.fanBy || this.activeSeconds < due) return no('wait');
+    } else if (r.idleKind !== 'special') return no('kind');
+    // time: the world's own idle timer says how long the animal will stand (see README.md, "Adapter notes")
+    if (typeof r._timer !== 'number' || r._timer < e.specialSeconds + SPECIAL_LEAD) return no('time');
     // room: the clip reaches further than the walking box (the macaque's seated tail, the open fan)
-    return this.clear(this.poseBox(r, a, e.specialBox), POSE_GAP);
+    return this.clear(this.poseBox(r, a, e.specialBox), POSE_GAP) || no('room');
   }
 
   private mayGlide(r: Roamer, a: Actor): void {
@@ -867,12 +901,13 @@ export class RoamRuntime {
       month: this.ctx.month ?? 0,
       loaded: [...this.data.keys()],
       ...this.counts,
+      skips: { ...this.skips },
     }),
     roamers: () =>
       (this.world?.roamers ?? []).flatMap((r) => {
         const a = this.actors.get(r.id);
         if (!a) return [];
-        const pose = a.glide ? 'glide' : a.special ? 'special' : 'base';
+        const pose = a.glide ? 'glide' : a.special !== 'no' ? 'special' : 'base';
         const e = a.def.extents;
         const box = pose === 'glide' ? e.glideBox! : pose === 'special' ? e.specialBox : e.base;
         const right = a.char.face >= 0;

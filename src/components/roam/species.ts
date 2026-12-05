@@ -60,14 +60,14 @@ const LINKS: Record<string, [string, string]> = {
 // 'special' plays the signature clip when there is time and room for it. The upper end of each range
 // is long enough for the signature clip to finish.
 const IDLE: Record<string, { idle: [number, number]; idles: string[] }> = {
-  elephant: { idle: [6, 12], idles: ['idle', 'idle', 'special'] },
+  elephant: { idle: [7, 13], idles: ['idle', 'special'] },
   gaur: { idle: [5, 9], idles: ['idle', 'special'] },
   tahr: { idle: [5, 9], idles: ['idle', 'special'] },
-  macaque: { idle: [6, 13], idles: ['idle', 'special'] },
+  macaque: { idle: [7, 14], idles: ['idle', 'special'] },
   squirrel: { idle: [4, 7.5], idles: ['idle', 'special'] },
   hornbill: { idle: [4, 8], idles: ['idle', 'special'] },
   // The fan is not an idle kind: it runs on its own timer (fan.ts), a few minutes apart.
-  peafowl: { idle: [6, 16], idles: ['idle'] },
+  peafowl: { idle: [8, 18], idles: ['idle'] },
   purplefrog: { idle: [5, 10], idles: ['idle', 'idle', 'special'] },
 };
 

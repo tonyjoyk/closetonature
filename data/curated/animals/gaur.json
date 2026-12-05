@@ -8,10 +8,9 @@
   "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the worldwide population as decreasing, from general knowledge."},
   "spotting": {"value": {"score": 7, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: herds graze in the open at Periyar, Parambikulam and Wayanad."},
   "best_chance": {"value": {"park": "periyar", "months": [2, 3, 4, 5], "time_of_day": "early morning or late afternoon"}, "status": "draft", "basis": "Gaur graze on the open lake shore in the dry months, from general knowledge."},
-  "how_to_spot": {"value": ["Best time: Early morning and late afternoon, when herds graze in the open.", "Season: February to May, when herds come to grassy banks near water.", "Look for: Dark brown bulls with white lower legs, as if wearing socks.", "Listen for: Loud snorts when a herd is startled.", "Bring: Binoculars. Wear dull colours and talk quietly."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "how_to_spot": {"value": ["Best time: Early morning and late afternoon, when herds graze in the open.", "Season: February to May, when herds come to grassy banks near water.", "Look for: Dark brown bulls with white lower legs, as if wearing socks.", "Listen for: Loud snorts when a herd is startled.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
   "ways_to_see": { "value": [
     {"kind": "boat", "text": "Boat ride on Periyar lake", "park": "periyar", "risky": false},
-    {"kind": "jeep-safari", "text": "Jeep safari in Parambikulam", "park": "parambikulam", "risky": false},
     {"kind": "jeep-safari", "text": "Jeep safari in Wayanad", "park": "wayanad", "risky": false}
   ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
   "parks": {"value": ["periyar", "parambikulam", "wayanad", "eravikulam", "chinnar"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},

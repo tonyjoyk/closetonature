@@ -6,7 +6,6 @@
 // Focus, tap or hover on a tile sets focusAnimal, which the map uses to show that animal's parks.
 import './list.css';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { site } from '../../copy/site';
 import { list as copy } from '../../copy/list';
 import type { IndexAnimal } from '../../lib/types';
 import { GROUPS, animalUrl, url, type Group, type Sort } from '../../lib/url';
@@ -63,6 +62,8 @@ export default function ListPane() {
   const c = counts.value;
   const focused = focusAnimal.value;
   const s = sort.value;
+  // While every animal is a draft, the line above the tiles says so once and the tiles carry no tag.
+  const allDraft = (data.value?.animals ?? []).every((x) => x.draft);
   const located = typeof userLocation.value === 'object' && userLocation.value !== null;
 
   const heading = copy.heading(animals.length, g, park?.name ?? null, q);
@@ -158,7 +159,7 @@ export default function ListPane() {
       </div>
 
       <div class="list-sub">
-        {!compact && <p class="demo-line">{site.demoLine}</p>}
+        {!compact && <p class="demo-line">{copy.demoLine(allDraft)}</p>}
         <span class="list-sort">
           <Menu
             label={copy.sortLabel}
@@ -222,9 +223,9 @@ export default function ListPane() {
                 href={animalUrl(a.slug)}
                 slug={a.slug}
                 name={a.name}
-                words={copy.tileWords(a.spot, a.risk.category)}
+                words={copy.tileWords(a.spot, a.risk.category, !!a.held?.includes('risk'))}
                 meta={copy.livesIn(a.parks.length, a.parks_confirmed)}
-                tag={a.draft ? <Tag>{copy.draft}</Tag> : undefined}
+                tag={a.draft && !allDraft ? <Tag>{copy.draft}</Tag> : undefined}
                 photo={photoOf(a)}
                 noPhotoLabel={copy.noPhoto}
                 current={open === a.slug}

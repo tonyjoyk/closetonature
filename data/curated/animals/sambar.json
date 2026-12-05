@@ -8,11 +8,10 @@
   "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."},
   "spotting": {"value": {"score": 7, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: sambar often graze on the shores of Periyar lake."},
   "best_chance": {"value": {"park": "periyar", "months": [2, 3, 4, 5], "time_of_day": "early morning or dusk"}, "status": "draft", "basis": "Deer come to the lake shore in the dry months, from general knowledge."},
-  "how_to_spot": {"value": ["Best time: Early morning and dusk.", "Season: February to May, when deer stay close to water.", "Look for: A large dark brown deer; stags have big branched antlers.", "Listen for: A loud, honking bell call when it senses danger.", "Bring: Binoculars. Wear dull colours and talk quietly."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "how_to_spot": {"value": ["Best time: Early morning and dusk.", "Season: February to May, when deer stay close to water.", "Look for: A large dark brown deer; stags have big branched antlers.", "Listen for: A loud, honking bell call when it senses danger.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
   "ways_to_see": { "value": [
     {"kind": "boat", "text": "Boat ride on Periyar lake", "park": "periyar", "risky": false},
-    {"kind": "jeep-safari", "text": "Jeep safari in Wayanad", "park": "wayanad", "risky": false},
-    {"kind": "jeep-safari", "text": "Jeep safari in Parambikulam", "park": "parambikulam", "risky": false}
+    {"kind": "jeep-safari", "text": "Jeep safari in Wayanad", "park": "wayanad", "risky": false}
   ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
   "parks": {"value": ["periyar", "wayanad", "parambikulam"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},
   "favourite_food": {"value": "Grass, leaves, fruit and bark.", "status": "draft", "basis": "General knowledge of its diet."},

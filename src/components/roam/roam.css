@@ -71,8 +71,3 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-
-/* "Pause animals" sits with the map controls and looks like "All of Kerala". */
-.roam-pause {
-  min-width: 0;
-}

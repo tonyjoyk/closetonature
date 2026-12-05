@@ -1,7 +1,6 @@
 // Roaming animals: the small part that is in the first view (T13, plan 2.6).
 // The engine, the roam world and the frame loop are in RoamLayer.tsx, which comes in by dynamic
 // import after the map's first idle. With PUBLIC_ROAMERS=off the import is not in the build at all.
-import './roam.css';
 import type { ComponentType } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { roam as copy } from '../../copy/roam';

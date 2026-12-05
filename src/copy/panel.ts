@@ -7,13 +7,14 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 export const scoreWords = {
   spot: {
     easy: 'Easy to spot',
-    good: 'Good chance',
+    good: 'Fairly easy to spot',
     hard: 'Hard to spot',
     'very-hard': 'Very hard to spot',
     none: 'No score yet',
+    held: 'Being checked',
   },
   risk: {
-    LC: 'Low risk',
+    LC: 'Not threatened',
     NT: 'Near threatened',
     VU: 'Vulnerable',
     EN: 'Endangered',
@@ -22,18 +23,26 @@ export const scoreWords = {
     DD: 'Not assessed yet',
     NE: 'Not assessed yet',
     none: 'Not assessed yet',
+    held: 'Being checked',
   },
   trend: {
     rising: 'Rising',
     stable: 'Stable',
     falling: 'Falling',
     none: 'No trend yet',
+    held: 'Being checked',
   },
   trendScope: {
     worldwide: 'Worldwide',
     india: 'Across India',
   },
   outOfTen: (n: number) => `${n} out of 10`,
+  /** the quiet line under "Being checked": why a disputed fact is hidden (copy review M2) */
+  heldNote: {
+    spot: 'Our two estimates disagree.',
+    risk: 'The category we found may not fit this animal.',
+    trend: 'Our sources disagree.',
+  },
 };
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -45,18 +54,17 @@ export const panelText = {
   closeGlyph: '✕',
   newTab: '(opens in a new tab)',
   loading: 'Loading this animal.',
-  loadFailed: 'We could not load this animal. Please try again.',
   tryAgain: 'Try again',
 
   // Top of the panel (CH-26)
   photoCredit: (author: string, licence: string) => `Photo: ${author}, ${licence}`,
-  photoAlt: (name: string) => `A ${name.toLowerCase()} in the wild`,
+  photoAlt: (name: string) => name,
   noPhoto: 'No photo yet',
   morePhotos: 'More photos on Wikipedia',
   nameOnWikipedia: (name: string) => `${name} on Wikipedia`,
   copyLink: 'Copy link',
   linkCopied: 'Link copied.',
-  copyFailed: 'We could not copy the link. You can copy it from the address bar.',
+  copyFailed: "We couldn't copy the link. You can copy it from the address bar.",
   moreActions: 'More actions',
   menu: {
     copyLink: 'Copy link',
@@ -75,6 +83,33 @@ export const panelText = {
   },
 
   draft: 'Draft',
+  /**
+   * The one Draft line of the panel (copy review, "How much Draft is on a screen"): a tag in the sticky
+   * section bar that opens a note. The tag's name starts with its visible word (WCAG 2.5.3).
+   */
+  draftStatus: {
+    /** the visible word; the arrow says it opens, like the sort menu */
+    tag: 'Draft ▾',
+    label: 'Draft, not checked yet. What this means',
+    title: 'Draft, not checked yet',
+    lead: 'Facts marked Draft were written for this demo from general knowledge. Nobody has checked them yet.',
+    draftParts: (parts: string[]) => `Draft on this page: ${monthWords.list(parts)}.`,
+    sourcedParts: (parts: string[]) => `Read from a named source: ${monthWords.list(parts)}.`,
+    places: 'Where in Kerala: each park says how sure we are.',
+    parts: {
+      name: 'the name',
+      photo: 'the photo',
+      spotting: 'chance of spotting',
+      risk: 'risk of extinction',
+      trend: 'population trend',
+      best_chance: 'best chance',
+      how_to_spot: 'how to spot it',
+      ways_to_see: 'ways to look for it',
+      favourite_food: 'favourite food',
+      relatives: 'close relatives',
+      also_found_in: 'also found in',
+    },
+  },
 };
 
 /** The three score cards (CH-27). Each (i) opens on click or Enter. */
@@ -86,7 +121,7 @@ export const scoreCards = {
     infoLabel: 'About the chance of spotting',
     infoTitle: 'How we work out this score',
     info: [
-      'This is our estimate. In this demo, an editor gave each animal a score from 1 to 10, based on how often visitors see it in its parks.',
+      'This is our estimate. In this demo, an editor gave each animal a score from 1 to 10. It is a guess at how often visitors see the animal. Nobody has checked it yet.',
       'It is not a promise. Wild animals move around, so you may not see one even on a good day.',
     ],
   },
@@ -96,7 +131,7 @@ export const scoreCards = {
     infoTitle: 'What this means',
     info: [
       'This is the risk to the animal, not a danger to you. It comes from the IUCN Red List, the worldwide list of animals at risk.',
-      'Each Red List group gets one number: Low risk 1, Near threatened 3, Vulnerable 5, Endangered 7, Critically endangered 9. A higher number means closer to dying out in the wild.',
+      'Each Red List group gets one number: Not threatened 1, Near threatened 3, Vulnerable 5, Endangered 7, Critically endangered 9. A higher number means closer to dying out in the wild.',
     ],
     note: 'IUCN Red List, worldwide',
     draftNote: 'Our draft, not read from the Red List yet',
@@ -107,7 +142,7 @@ export const scoreCards = {
     infoTitle: 'Whose trend this is',
     info: [
       'This says whether the number of these animals is going up, staying the same or going down.',
-      'The line under the word says whose trend it is: worldwide or across India. We do not have counts for Kerala yet, so there is no number and no chart.',
+      "The line under the word says whose trend it is: worldwide or across India. We don't have counts for Kerala yet, so there is no number and no chart.",
     ],
   },
   howWeScore: 'How we score',
@@ -116,7 +151,14 @@ export const scoreCards = {
 /** Best chance line (CH-28). */
 export const bestChance = {
   label: 'Best chance:',
-  line: (park: string, months: string, time: string | null) => `${park}, ${months}${time ? `, ${time}` : ''}.`,
+  /** "Mangalavanam. All year, around dusk." (copy review M13) */
+  line: (park: string, months: string, time: string | null) => {
+    const when = `${months}${time ? `, ${time}` : ''}`;
+    return `${park}. ${when.charAt(0).toUpperCase()}${when.slice(1)}.`;
+  },
+  /** after the line, when the park itself is not confirmed by a source (copy review M8) */
+  likely: 'This park is probably right, but not confirmed yet.',
+  unconfirmed: 'We have no source for this park yet.',
   allYear: 'all year',
   showOnMap: 'Show on map',
   showParkOnMap: (park: string) => ` (${park})`,
@@ -130,12 +172,11 @@ export const monthWords = {
 
 /**
  * Where in Kerala (CH-30, LR-S7). Each park says how sure we are, by the evidence ladder (owner, 5 Dec 2026):
- * confirmed links name their source with its year, likely links say "Probably here, not yet confirmed",
- * and links with no evidence yet say "Park not confirmed yet".
+ * confirmed links name their source with its year, likely links say "Probably here, not confirmed yet",
+ * and links with no evidence yet say "No source for this park yet" (copy review C4, M7).
  */
 export const places = {
   heading: 'Where in Kerala',
-  intro: (n: number) => `Lives in ${plural(n, 'park', 'parks')} in Kerala.`,
   bestChance: 'Best chance',
   showOnMap: 'Show on map',
   showParkOnMap: (park: string) => ` (${park})`,
@@ -146,9 +187,9 @@ export const places = {
   andThen: ', and ',
   andListedIn: 'listed in ',
   andRecordedOn: 'recorded on ',
-  likely: 'Probably here, not yet confirmed.',
+  likely: 'Probably here, not confirmed yet.',
   basedOn: 'Based on ',
-  unconfirmed: 'Park not confirmed yet.',
+  unconfirmed: 'No source for this park yet.',
   /** after the source's name: its year, or what the records are */
   sourceYear: (year: number) => `, ${year}`,
   communityRecords: (people: number, since: number | null) => `, by ${plural(people, 'person', 'people')}${since ? ` since ${since}` : ''}`,
@@ -161,7 +202,7 @@ export const places = {
 export const howToSpot = {
   heading: 'How to spot it',
   none: 'We have not written how to spot this animal yet.',
-  waysHeading: 'Ways to see it',
+  waysHeading: 'Ways to look for it',
   waysIntro: 'Visits with a guide or the Forest Department are listed first.',
   checkOpen: 'Check the park is open',
   checkOpenLabel: (park: string) => `Check the park is open, ${park}`,
@@ -180,9 +221,11 @@ export const trendSection = {
     worldwide: 'This is the trend for the whole species, in every country where it lives.',
     india: 'This is the trend across India.',
   },
-  noChart: 'We do not have counts for Kerala yet, so there is no chart.',
+  noChart: "We don't have counts for Kerala yet, so there is no chart.",
   noneLead: 'No trend yet.',
-  none: 'We do not know yet whether numbers are going up or down.',
+  none: "We don't know yet whether numbers are going up or down.",
+  heldLead: 'Being checked.',
+  held: 'Our sources disagree about this trend, so we show none until a person checks it.',
 };
 
 /** Favourite food (CH-34), relatives and places (CH-33). */
@@ -199,7 +242,7 @@ export const more = {
 export const footer = {
   sources: (names: string[], date: string | null) => `Sources: ${monthWords.list(names)}.${date ? ` Read on ${date}.` : ''}`,
   noSources: 'No fact on this page comes from a named source yet.',
-  draft: 'Draft. Not checked yet.',
+  draft: 'Draft, not checked yet.',
   draftMore: 'Facts marked Draft were written for this demo from general knowledge. Nobody has checked them yet.',
   checked: (date: string, name: string) => `Checked ${date} by ${name}.`,
   sourcesLink: 'Sources and licences',

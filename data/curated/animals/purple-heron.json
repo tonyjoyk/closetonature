@@ -8,11 +8,11 @@
   "risk_category": {"value": "LC", "status": "sourced", "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Q160488", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
   "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the worldwide population as decreasing, from general knowledge."},
   "spotting": {"value": {"score": 6, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: fairly common in wetlands, but it often hides in reeds."},
-  "best_chance": {"value": {"park": "kumarakom", "months": [11, 12, 1, 2, 3], "time_of_day": "6 to 9 am"}, "status": "draft", "basis": "Kumarakom is a wetland park with many herons, from general knowledge; the months are a rough guide."},
-  "how_to_spot": {"value": ["Best time: 6 to 9 am, when it hunts at the water edge.", "Season: November to March is a good time for waterbirds.", "Look for: A tall, thin heron with a rusty brown neck striped with black, standing still in reeds.", "Listen for: A harsh croak when it takes off.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of the bird and its habits."},
+  "best_chance": {"value": {"park": "kumarakom", "months": [11, 12, 1, 2, 3], "time_of_day": "early morning"}, "status": "draft", "basis": "Kumarakom is a wetland park with many herons, from general knowledge; the months are a rough guide."},
+  "how_to_spot": {"value": ["Best time: Early morning, when it hunts at the water edge.", "Season: November to March is a good time for waterbirds.", "Look for: A tall, thin heron with a rusty brown neck striped with black, standing still in reeds.", "Listen for: A harsh croak when it takes off.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of the bird and its habits."},
   "ways_to_see": { "value": [
-    {"kind": "guided-walk", "text": "Walk the trail through Kumarakom Bird Sanctuary.", "park": "kumarakom", "risky": false},
-    {"kind": "viewpoint", "text": "Watch the mangroves from the edge of Mangalavanam Bird Sanctuary.", "park": "mangalavanam", "risky": false}
+    {"kind": "guided-walk", "text": "Walk the trail through Kumarakom", "park": "kumarakom", "risky": false},
+    {"kind": "viewpoint", "text": "Watch the mangroves from the edge of Mangalavanam", "park": "mangalavanam", "risky": false}
   ], "status": "draft", "basis": "Common ways visitors see waterbirds in these parks, from general knowledge; no operator, price or timing is implied."},
   "parks": {"value": ["kumarakom", "thattekad", "mangalavanam", "kadalundi"], "status": "draft", "basis": "Wetland parks where herons gather, from general knowledge."},
   "favourite_food": {"value": "Fish, frogs and insects.", "status": "draft", "basis": "General knowledge of its diet."},

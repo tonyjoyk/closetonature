@@ -29,7 +29,7 @@ describe('risk table (LR-S6)', () => {
 
 describe('score words', () => {
   it('names each risk category in words', () => {
-    expect(riskWord('LC')).toBe('Low risk');
+    expect(riskWord('LC')).toBe('Not threatened');
     expect(riskWord('NT')).toBe('Near threatened');
     expect(riskWord('VU')).toBe('Vulnerable');
     expect(riskWord('EN')).toBe('Endangered');
@@ -41,6 +41,14 @@ describe('score words', () => {
     for (const c of ['DD', 'NE', null, undefined] as const) expect(riskWord(c)).toBe('Not assessed yet');
   });
 
+  it('says "Being checked" for a fact the audit holds back, never "Not assessed yet" (copy review M2)', () => {
+    expect(riskWord(null, true)).toBe('Being checked');
+    expect(riskWord('VU', true)).toBe('Being checked');
+    expect(spotWord(null, true)).toBe('Being checked');
+    expect(trendWord(null, true)).toBe('Being checked');
+    expect(trendWord(null)).toBe('No trend yet');
+  });
+
   it('puts spotting scores in four bands (CH-20)', () => {
     const words = Array.from({ length: 10 }, (_, i) => spotWord(i + 1));
     expect(words).toEqual([
@@ -48,9 +56,9 @@ describe('score words', () => {
       'Very hard to spot',
       'Hard to spot',
       'Hard to spot',
-      'Good chance',
-      'Good chance',
-      'Good chance',
+      'Fairly easy to spot',
+      'Fairly easy to spot',
+      'Fairly easy to spot',
       'Easy to spot',
       'Easy to spot',
       'Easy to spot',

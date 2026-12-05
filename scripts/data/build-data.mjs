@@ -102,6 +102,29 @@ export function mergeFields(curated, fromSources, allowed, warnings, label) {
 }
 
 /**
+ * A photo credit as a person would write it (copy review M11). Wikimedia Commons sometimes gives machine
+ * text instead of a name: "No machine-readable author provided. X assumed (based on copyright claims).",
+ * or "derivative work: A (talk) File.jpg: B". Keeps the people's names, drops the rest. Any other credit
+ * is returned unchanged.
+ * @param {string} author
+ */
+export function plainCredit(author) {
+  let a = String(author ?? '').replace(/\s+/g, ' ').trim();
+  const assumed = /^No machine-readable author provided\.\s*(.+?)\s+assumed\b.*$/i.exec(a);
+  if (assumed) a = assumed[1];
+  // "derivative work: A (talk) Original.jpg: B" and "Original.jpg: B derivative work: A (...)"
+  const strip = (x) => x.replace(/\((?:talk|Uploaded with derivativeFX)\)/gi, '').replace(/\s+/g, ' ').trim();
+  const before = /^derivative work:\s*(.+?)\s+\S+\.(?:jpe?g|png|tiff?|gif|webp):\s*(.+)$/i.exec(a);
+  if (before) return `${strip(before[2])}, edited by ${strip(before[1])}`;
+  const after = /^\S+\.(?:jpe?g|png|tiff?|gif|webp):\s*(.+?)\s+derivative work:\s*(.+)$/i.exec(a);
+  if (after) return `${strip(after[1])}, edited by ${strip(after[2])}`;
+  return a;
+}
+
+/** Disputed fields that the build hides, by their name in the published record (copy review M2). */
+const HELD_FIELDS = { risk_category: 'risk', trend: 'trend', spotting: 'spotting', best_chance: 'best_chance' };
+
+/**
  * Animal-to-park links by the evidence ladder (owner's decision, 5 Dec 2026; scripts/data/evidence-ladder.mjs).
  * Every park on the author's list is a candidate. Each gets a status: confirmed (with its source), likely
  * (with its source) or unconfirmed (no evidence yet, shown as "Park not confirmed yet"). A link the evidence
@@ -274,14 +297,18 @@ export function buildData(inputs) {
     // Disputed facts are not published (plan 2.4).
     const mine = disputes.filter((d) => d.animal === slug);
     const disputedParks = new Set(mine.filter((d) => d.field === 'parks' && d.park).map((d) => d.park));
+    // A hidden fact is "held": the site says it is being checked, not that nobody has assessed it.
+    const held = [];
     for (const d of mine) {
       if (d.field === 'parks' && d.park) continue;
       if (['slug', 'group', 'scientific_name', 'common_name', 'parks'].includes(d.field)) {
         warnings.push(`${slug}: dispute on "${d.field}" cannot hide the field; it needs a person to resolve it.`);
         continue;
       }
+      if (a[d.field] !== undefined && HELD_FIELDS[d.field] && !held.includes(HELD_FIELDS[d.field])) held.push(HELD_FIELDS[d.field]);
       delete a[d.field];
     }
+    held.sort();
 
     // Unknown parks.
     for (const p of a.parks.value) if (!parks.has(p)) errors.push(`${file}: links to unknown park "${p}".`);
@@ -310,6 +337,7 @@ export function buildData(inputs) {
     const photo = a.photo
       ? publishFact(a.photo, counts, {
           ...a.photo.value,
+          author: plainCredit(a.photo.value.author),
           src: { s128: `photos/${slug}-128.webp`, s480: `photos/${slug}-480.webp`, s1200: `photos/${slug}-1200.webp` },
         })
       : null;
@@ -356,6 +384,7 @@ export function buildData(inputs) {
       favourite_food: publishFact(a.favourite_food, counts),
       relatives: publishFact(a.relatives, counts),
       also_found_in: publishFact(a.also_found_in, counts),
+      ...(held.length ? { held } : {}),
       draft: false,
     };
     detail.draft = Object.values(detail).some((v) => v && typeof v === 'object' && !Array.isArray(v) && v.status === 'draft') || parkLinks.some((l) => l.status !== 'confirmed');
@@ -405,6 +434,7 @@ export function buildData(inputs) {
       photo: a.photo ? { s128: a.photo.value.src.s128, s480: a.photo.value.src.s480, alt: a.photo.value.alt ?? a.name.value } : null,
       parks: a.parks.map((l) => l.park),
       parks_confirmed: a.parks.filter((l) => l.status === 'confirmed').length,
+      ...(a.held ? { held: a.held } : {}),
       draft: a.draft,
     })),
     parks: [...parks.values()]

@@ -667,17 +667,17 @@
         "radius_km": 10
       },
       "kumarakom": {
-        "total": 46,
+        "total": 0,
         "captive": 0,
         "managed": 0,
-        "precise": 35,
-        "obscured": 2,
-        "unknown_precision": 9,
-        "precise_limit_m": 5000,
-        "kept": 35,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 200,
+        "kept": 0,
         "curated": true,
         "position_from": "curated",
-        "radius_km": 10
+        "radius_km": 0.2
       },
       "neyyar": {
         "total": 0,
@@ -712,13 +712,39 @@
         "precise": 0,
         "obscured": 0,
         "unknown_precision": 0,
-        "precise_limit_m": 5000,
+        "precise_limit_m": 1000,
         "kept": 0,
         "curated": false,
         "position_from": "wikidata",
-        "radius_km": 10
+        "radius_km": 1
       },
       "chulannur": {
+        "total": 0,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 1100,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 1.1
+      },
+      "mangalavanam": {
+        "total": 0,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 200,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 0.2
+      },
+      "idukki": {
         "total": 0,
         "captive": 0,
         "managed": 0,
@@ -728,20 +754,7 @@
         "precise_limit_m": 5000,
         "kept": 0,
         "curated": false,
-        "position_from": "wikidata",
-        "radius_km": 10
-      },
-      "mangalavanam": {
-        "total": 10,
-        "captive": 0,
-        "managed": 0,
-        "precise": 7,
-        "obscured": 1,
-        "unknown_precision": 2,
-        "precise_limit_m": 5000,
-        "kept": 7,
-        "curated": false,
-        "position_from": "wikidata",
+        "position_from": "curated",
         "radius_km": 10
       }
     },
@@ -1297,17 +1310,17 @@
         "radius_km": 10
       },
       "kumarakom": {
-        "total": 737,
+        "total": 0,
         "captive": 0,
         "managed": 0,
-        "precise": 25,
-        "obscured": 1,
-        "unknown_precision": 711,
-        "precise_limit_m": 5000,
-        "kept": 25,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 200,
+        "kept": 0,
         "curated": true,
         "position_from": "curated",
-        "radius_km": 10
+        "radius_km": 0.2
       },
       "neyyar": {
         "total": 1,
@@ -1336,42 +1349,55 @@
         "radius_km": 10
       },
       "kadalundi": {
-        "total": 66,
-        "captive": 0,
-        "managed": 0,
-        "precise": 3,
-        "obscured": 0,
-        "unknown_precision": 63,
-        "precise_limit_m": 5000,
-        "kept": 3,
-        "curated": false,
-        "position_from": "wikidata",
-        "radius_km": 10
-      },
-      "chulannur": {
-        "total": 20,
+        "total": 26,
         "captive": 0,
         "managed": 0,
         "precise": 0,
         "obscured": 0,
-        "unknown_precision": 20,
-        "precise_limit_m": 5000,
+        "unknown_precision": 26,
+        "precise_limit_m": 1000,
         "kept": 0,
         "curated": false,
         "position_from": "wikidata",
-        "radius_km": 10
+        "radius_km": 1
       },
-      "mangalavanam": {
-        "total": 2081,
+      "chulannur": {
+        "total": 0,
         "captive": 0,
         "managed": 0,
-        "precise": 10,
+        "precise": 0,
         "obscured": 0,
-        "unknown_precision": 2071,
-        "precise_limit_m": 5000,
-        "kept": 10,
+        "unknown_precision": 0,
+        "precise_limit_m": 1100,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 1.1
+      },
+      "mangalavanam": {
+        "total": 11,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 11,
+        "precise_limit_m": 200,
+        "kept": 0,
         "curated": true,
         "position_from": "wikidata",
+        "radius_km": 0.2
+      },
+      "idukki": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 1,
+        "precise_limit_m": 5000,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
         "radius_km": 10
       }
     },
@@ -2977,17 +3003,17 @@
         "radius_km": 10
       },
       "kumarakom": {
-        "total": 10,
+        "total": 0,
         "captive": 0,
         "managed": 0,
-        "precise": 4,
+        "precise": 0,
         "obscured": 0,
-        "unknown_precision": 6,
-        "precise_limit_m": 5000,
-        "kept": 4,
+        "unknown_precision": 0,
+        "precise_limit_m": 200,
+        "kept": 0,
         "curated": true,
         "position_from": "curated",
-        "radius_km": 10
+        "radius_km": 0.2
       },
       "neyyar": {
         "total": 0,
@@ -3016,42 +3042,55 @@
         "radius_km": 10
       },
       "kadalundi": {
-        "total": 9,
+        "total": 0,
         "captive": 0,
         "managed": 0,
-        "precise": 9,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 1000,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 1
+      },
+      "chulannur": {
+        "total": 0,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 1100,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 1.1
+      },
+      "mangalavanam": {
+        "total": 0,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 200,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 0.2
+      },
+      "idukki": {
+        "total": 0,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
         "obscured": 0,
         "unknown_precision": 0,
         "precise_limit_m": 5000,
-        "kept": 9,
+        "kept": 0,
         "curated": false,
-        "position_from": "wikidata",
-        "radius_km": 10
-      },
-      "chulannur": {
-        "total": 4,
-        "captive": 0,
-        "managed": 0,
-        "precise": 2,
-        "obscured": 0,
-        "unknown_precision": 2,
-        "precise_limit_m": 5000,
-        "kept": 2,
-        "curated": false,
-        "position_from": "wikidata",
-        "radius_km": 10
-      },
-      "mangalavanam": {
-        "total": 32,
-        "captive": 0,
-        "managed": 0,
-        "precise": 23,
-        "obscured": 1,
-        "unknown_precision": 8,
-        "precise_limit_m": 5000,
-        "kept": 23,
-        "curated": false,
-        "position_from": "wikidata",
+        "position_from": "curated",
         "radius_km": 10
       }
     },
@@ -3187,17 +3226,17 @@
         "radius_km": 10
       },
       "kumarakom": {
-        "total": 8,
+        "total": 0,
         "captive": 0,
         "managed": 0,
-        "precise": 1,
+        "precise": 0,
         "obscured": 0,
-        "unknown_precision": 7,
-        "precise_limit_m": 5000,
-        "kept": 1,
+        "unknown_precision": 0,
+        "precise_limit_m": 200,
+        "kept": 0,
         "curated": false,
         "position_from": "curated",
-        "radius_km": 10
+        "radius_km": 0.2
       },
       "neyyar": {
         "total": 26,
@@ -3226,42 +3265,55 @@
         "radius_km": 10
       },
       "kadalundi": {
-        "total": 24,
+        "total": 0,
         "captive": 0,
         "managed": 0,
-        "precise": 3,
+        "precise": 0,
         "obscured": 0,
-        "unknown_precision": 21,
-        "precise_limit_m": 5000,
-        "kept": 3,
+        "unknown_precision": 0,
+        "precise_limit_m": 1000,
+        "kept": 0,
         "curated": false,
         "position_from": "wikidata",
-        "radius_km": 10
+        "radius_km": 1
       },
       "chulannur": {
-        "total": 965,
+        "total": 41,
         "captive": 0,
         "managed": 0,
-        "precise": 10,
+        "precise": 0,
         "obscured": 0,
-        "unknown_precision": 955,
-        "precise_limit_m": 5000,
-        "kept": 10,
+        "unknown_precision": 41,
+        "precise_limit_m": 1100,
+        "kept": 0,
         "curated": true,
         "position_from": "wikidata",
-        "radius_km": 10
+        "radius_km": 1.1
       },
       "mangalavanam": {
-        "total": 76,
+        "total": 1,
         "captive": 0,
         "managed": 0,
-        "precise": 8,
+        "precise": 0,
         "obscured": 0,
-        "unknown_precision": 68,
-        "precise_limit_m": 5000,
-        "kept": 8,
+        "unknown_precision": 1,
+        "precise_limit_m": 200,
+        "kept": 0,
         "curated": false,
         "position_from": "wikidata",
+        "radius_km": 0.2
+      },
+      "idukki": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 3,
+        "precise_limit_m": 5000,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
         "radius_km": 10
       }
     },
@@ -6757,17 +6809,17 @@
         "radius_km": 10
       },
       "kumarakom": {
-        "total": 1841,
+        "total": 1,
         "captive": 0,
         "managed": 0,
-        "precise": 96,
-        "obscured": 9,
-        "unknown_precision": 1736,
-        "precise_limit_m": 5000,
-        "kept": 96,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 1,
+        "precise_limit_m": 200,
+        "kept": 0,
         "curated": true,
         "position_from": "curated",
-        "radius_km": 10
+        "radius_km": 0.2
       },
       "neyyar": {
         "total": 24,
@@ -6796,42 +6848,55 @@
         "radius_km": 10
       },
       "kadalundi": {
-        "total": 132,
-        "captive": 0,
-        "managed": 0,
-        "precise": 42,
-        "obscured": 0,
-        "unknown_precision": 90,
-        "precise_limit_m": 5000,
-        "kept": 42,
-        "curated": false,
-        "position_from": "wikidata",
-        "radius_km": 10
-      },
-      "chulannur": {
-        "total": 41,
+        "total": 47,
         "captive": 0,
         "managed": 0,
         "precise": 1,
         "obscured": 0,
-        "unknown_precision": 40,
-        "precise_limit_m": 5000,
+        "unknown_precision": 46,
+        "precise_limit_m": 1000,
         "kept": 1,
         "curated": false,
         "position_from": "wikidata",
-        "radius_km": 10
+        "radius_km": 1
       },
-      "mangalavanam": {
-        "total": 3167,
+      "chulannur": {
+        "total": 0,
         "captive": 0,
         "managed": 0,
-        "precise": 40,
-        "obscured": 1,
-        "unknown_precision": 3126,
-        "precise_limit_m": 5000,
-        "kept": 40,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 1100,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 1.1
+      },
+      "mangalavanam": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 4,
+        "precise_limit_m": 200,
+        "kept": 0,
         "curated": true,
         "position_from": "wikidata",
+        "radius_km": 0.2
+      },
+      "idukki": {
+        "total": 13,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 13,
+        "precise_limit_m": 5000,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
         "radius_km": 10
       }
     },
@@ -7177,17 +7242,17 @@
         "radius_km": 10
       },
       "kumarakom": {
-        "total": 2252,
+        "total": 1,
         "captive": 0,
         "managed": 0,
-        "precise": 69,
-        "obscured": 5,
-        "unknown_precision": 2178,
-        "precise_limit_m": 5000,
-        "kept": 69,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 1,
+        "precise_limit_m": 200,
+        "kept": 0,
         "curated": true,
         "position_from": "curated",
-        "radius_km": 10
+        "radius_km": 0.2
       },
       "neyyar": {
         "total": 2,
@@ -7216,42 +7281,55 @@
         "radius_km": 10
       },
       "kadalundi": {
-        "total": 118,
+        "total": 44,
         "captive": 0,
         "managed": 0,
         "precise": 0,
         "obscured": 0,
-        "unknown_precision": 118,
-        "precise_limit_m": 5000,
+        "unknown_precision": 44,
+        "precise_limit_m": 1000,
         "kept": 0,
         "curated": true,
         "position_from": "wikidata",
-        "radius_km": 10
+        "radius_km": 1
       },
       "chulannur": {
-        "total": 80,
+        "total": 0,
         "captive": 0,
         "managed": 0,
         "precise": 0,
         "obscured": 0,
-        "unknown_precision": 80,
-        "precise_limit_m": 5000,
+        "unknown_precision": 0,
+        "precise_limit_m": 1100,
         "kept": 0,
         "curated": false,
         "position_from": "wikidata",
-        "radius_km": 10
+        "radius_km": 1.1
       },
       "mangalavanam": {
-        "total": 2804,
+        "total": 6,
         "captive": 0,
         "managed": 0,
-        "precise": 24,
-        "obscured": 1,
-        "unknown_precision": 2779,
-        "precise_limit_m": 5000,
-        "kept": 24,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 6,
+        "precise_limit_m": 200,
+        "kept": 0,
         "curated": true,
         "position_from": "wikidata",
+        "radius_km": 0.2
+      },
+      "idukki": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 2,
+        "precise_limit_m": 5000,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
         "radius_km": 10
       }
     },
@@ -8437,17 +8515,17 @@
         "radius_km": 10
       },
       "kumarakom": {
-        "total": 1,
+        "total": 0,
         "captive": 0,
         "managed": 0,
         "precise": 0,
         "obscured": 0,
-        "unknown_precision": 1,
-        "precise_limit_m": 5000,
+        "unknown_precision": 0,
+        "precise_limit_m": 200,
         "kept": 0,
         "curated": false,
         "position_from": "curated",
-        "radius_km": 10
+        "radius_km": 0.2
       },
       "neyyar": {
         "total": 0,
@@ -8476,19 +8554,45 @@
         "radius_km": 10
       },
       "kadalundi": {
-        "total": 101,
+        "total": 89,
         "captive": 0,
         "managed": 0,
-        "precise": 3,
-        "obscured": 0,
-        "unknown_precision": 98,
-        "precise_limit_m": 5000,
-        "kept": 3,
+        "precise": 1,
+        "obscured": 2,
+        "unknown_precision": 86,
+        "precise_limit_m": 1000,
+        "kept": 1,
         "curated": true,
         "position_from": "wikidata",
-        "radius_km": 10
+        "radius_km": 1
       },
       "chulannur": {
+        "total": 0,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 1100,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 1.1
+      },
+      "mangalavanam": {
+        "total": 0,
+        "captive": 0,
+        "managed": 0,
+        "precise": 0,
+        "obscured": 0,
+        "unknown_precision": 0,
+        "precise_limit_m": 200,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 0.2
+      },
+      "idukki": {
         "total": 0,
         "captive": 0,
         "managed": 0,
@@ -8498,20 +8602,7 @@
         "precise_limit_m": 5000,
         "kept": 0,
         "curated": false,
-        "position_from": "wikidata",
-        "radius_km": 10
-      },
-      "mangalavanam": {
-        "total": 188,
-        "captive": 0,
-        "managed": 0,
-        "precise": 7,
-        "obscured": 0,
-        "unknown_precision": 181,
-        "precise_limit_m": 5000,
-        "kept": 7,
-        "curated": false,
-        "position_from": "wikidata",
+        "position_from": "curated",
         "radius_km": 10
       }
     },
@@ -8727,52 +8818,12 @@
     }
   },
   "gbif_only": {
-    "bengal-monitor": [
-      "mangalavanam"
-    ],
-    "black-crowned-night-heron": [
-      "kadalundi"
-    ],
-    "crested-serpent-eagle": [
-      "vazhachal-athirappilly",
-      "chinnar",
-      "shendurney"
-    ],
-    "grizzled-giant-squirrel": [
-      "thattekad"
-    ],
-    "indian-bullfrog": [
-      "kadalundi",
-      "mangalavanam"
-    ],
     "indian-peafowl": [
       "thattekad",
-      "vazhachal-athirappilly",
-      "kadalundi",
-      "mangalavanam"
-    ],
-    "malabar-giant-squirrel": [
-      "chinnar",
-      "aralam",
-      "eravikulam",
-      "shendurney"
-    ],
-    "malabar-gliding-frog": [
-      "peechi-vazhani"
-    ],
-    "malabar-grey-hornbill": [
-      "wayanad",
-      "neyyar"
+      "vazhachal-athirappilly"
     ],
     "oriental-darter": [
-      "vazhachal-athirappilly",
-      "kadalundi"
-    ],
-    "spotted-deer": [
-      "thattekad"
-    ],
-    "whimbrel": [
-      "mangalavanam"
+      "vazhachal-athirappilly"
     ]
   },
   "errors": []

@@ -10,7 +10,7 @@ export const REASONS = [
 
 export const flag = {
   title: (animal: string | null) => (animal ? `Flag ${animal} for review` : 'Flag for review'),
-  intro: 'Tell us what looks wrong. We check every flag.',
+  intro: 'Tell us what looks wrong. We read every flag.',
   close: 'Close',
   reasonLegend: 'What looks wrong?',
   noteLabel: 'Add a note',
@@ -28,12 +28,12 @@ export const flag = {
     'Your note goes into a spreadsheet that only the project owner can open. Your email is optional and is deleted once the flag is closed.',
   githubNote: 'This opens GitHub. You need a GitHub account.',
   githubPrivacy: 'Your note will be public on GitHub. We leave your email out.',
-  failed: 'We could not send your note. Please try again.',
-  limit: 'You have already sent 5 notes in the last hour. Please try again later.',
-  sentTitle: 'Thanks. We got your note.',
-  sentBody: "We'll check it and fix anything that's wrong.",
+  failed: "We couldn't send your flag. Please try again.",
+  limit: "You've already sent 5 flags in the last hour. Please try again later.",
+  sentTitle: 'Thanks. We got your flag.',
+  sentBody: "We'll look at it and fix what is wrong.",
   githubOpenedTitle: 'GitHub is open in a new tab.',
-  githubOpenedBody: 'Your note is not sent until you submit it there.',
+  githubOpenedBody: "Your flag isn't sent until you submit it there.",
   honeypotLabel: 'Website',
 };
 

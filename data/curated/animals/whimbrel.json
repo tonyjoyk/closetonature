@@ -8,10 +8,10 @@
   "risk_category": {"value": "LC", "status": "sourced", "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Q18858", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
   "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."},
   "spotting": {"value": {"score": 5, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: a winter visitor, fairly easy to see on the Kadalundi mudflats at low tide in season."},
-  "best_chance": {"value": {"park": "kadalundi", "months": [9, 10, 11, 12, 1, 2, 3, 4], "time_of_day": "Low tide, in the morning"}, "status": "draft", "basis": "It visits Kerala coasts outside its northern breeding season, and Kadalundi is known for shorebirds, from general knowledge."},
+  "best_chance": {"value": {"park": "kadalundi", "months": [9, 10, 11, 12, 1, 2, 3, 4], "time_of_day": "low tide, in the morning"}, "status": "draft", "basis": "It visits Kerala coasts outside its northern breeding season, and Kadalundi is known for shorebirds, from general knowledge."},
   "how_to_spot": {"value": ["Best time: Low tide in the morning, when the mudflats are open.", "Season: September to April, when it visits from the far north.", "Look for: A brown shorebird with a long bill that curves down, probing the mud for crabs.", "Listen for: A fast, rippling whistle of about seven notes.", "Bring: Binoculars, and a tide table."], "status": "draft", "basis": "General knowledge of the bird and its habits."},
   "ways_to_see": { "value": [
-    {"kind": "viewpoint", "text": "Watch the estuary and mudflats at Kadalundi Bird Sanctuary.", "park": "kadalundi", "risky": false}
+    {"kind": "viewpoint", "text": "Watch the estuary and mudflats at Kadalundi", "park": "kadalundi", "risky": false}
   ], "status": "draft", "basis": "Kadalundi is where most visitors see shorebirds on this coast, from general knowledge; no operator, price or timing is implied."},
   "parks": {"value": ["kadalundi"], "status": "draft", "basis": "Kadalundi is the shorebird site among the parks in this demo, from general knowledge."},
   "favourite_food": {"value": "Small crabs and worms from the mud.", "status": "draft", "basis": "General knowledge of its diet."},

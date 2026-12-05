@@ -8,7 +8,7 @@ import { expect, test, type Page, type Request } from '@playwright/test';
 
 const ENDPOINT = 'https://flags.test/exec';
 const ANIMAL_PATH = 'in/kerala/great-hornbill/';
-const THANKS = 'Thanks. We got your note.';
+const THANKS = 'Thanks. We got your flag.';
 
 interface Mock {
   posts: Request[];
@@ -65,7 +65,7 @@ test.describe('flag for review', () => {
     await dialog(page).getByRole('button', { name: 'Send' }).click();
 
     await expect(page.locator('.flag-notice-slot').filter({ hasText: THANKS })).toBeVisible();
-    await expect(page.locator('.flag-notice-slot')).toContainText("We'll check it and fix anything that's wrong.");
+    await expect(page.locator('.flag-notice-slot')).toContainText("We'll look at it and fix what is wrong.");
     await expect(dialog(page)).toBeHidden();
 
     expect(mock.posts).toHaveLength(1);
@@ -104,7 +104,7 @@ test.describe('flag for review', () => {
     const send = dialog(page).getByRole('button', { name: 'Send' });
     for (let i = 0; i < 3; i++) {
       await send.click();
-      await expect(page.getByRole('alert').filter({ hasText: 'We could not send your note. Please try again.' })).toBeVisible();
+      await expect(page.getByRole('alert').filter({ hasText: "We couldn't send your flag. Please try again." })).toBeVisible();
       await expect(page.getByLabel('Add a note')).toHaveValue('Keep this note.');
       await expect(page.getByText(THANKS)).toHaveCount(0);
       await expect(dialog(page)).toBeVisible();
@@ -162,7 +162,7 @@ test.describe('flag for review', () => {
     await openForm(page);
     await page.getByLabel('Add a note').fill('Sixth note.');
     await dialog(page).getByRole('button', { name: 'Send' }).click();
-    await expect(page.getByRole('alert')).toContainText('You have already sent 5 notes in the last hour.');
+    await expect(page.getByRole('alert')).toContainText("You've already sent 5 flags in the last hour.");
     await expect(page.getByLabel('Add a note')).toHaveValue('Sixth note.');
     await expect(page.getByText(THANKS)).toHaveCount(0);
     expect(mock.posts).toHaveLength(0);
@@ -182,7 +182,7 @@ test.describe('flag for review', () => {
     await page.evaluate(() => document.dispatchEvent(new CustomEvent('ctn:open-flag')));
     await page.getByLabel('Add a note').fill('Note 6');
     await dialog(page).getByRole('button', { name: 'Send' }).click();
-    await expect(page.getByRole('alert')).toContainText('already sent 5 notes');
+    await expect(page.getByRole('alert')).toContainText('already sent 5 flags');
     expect(mock.posts).toHaveLength(5);
     // An hour later the browser may send again.
     await page.evaluate(() => {
@@ -222,7 +222,7 @@ test.describe('flag for review', () => {
 
     await expect(page.getByText(THANKS)).toHaveCount(0);
     await expect(page.locator('.flag-notice-slot')).toContainText('GitHub is open in a new tab.');
-    await expect(page.locator('.flag-notice-slot')).toContainText('Your note is not sent until you submit it there.');
+    await expect(page.locator('.flag-notice-slot')).toContainText("Your flag isn't sent until you submit it there.");
   });
 
   test('Esc closes the form and leaves the panel open', async ({ page }) => {

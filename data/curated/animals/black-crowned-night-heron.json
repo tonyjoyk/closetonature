@@ -8,11 +8,11 @@
   "risk_category": {"value": "LC", "status": "sourced", "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Q126216", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
   "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the worldwide population as decreasing, from general knowledge."},
   "spotting": {"value": {"score": 7, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: easy to see at a known roost such as Mangalavanam, harder elsewhere."},
-  "best_chance": {"value": {"park": "mangalavanam", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "time_of_day": "Around dusk, when birds leave the roost"}, "status": "draft", "basis": "Mangalavanam is known for its night heron roost, from general knowledge."},
+  "best_chance": {"value": {"park": "mangalavanam", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "time_of_day": "around dusk, when birds leave their resting place"}, "status": "draft", "basis": "Mangalavanam is known for its night heron roost, from general knowledge."},
   "how_to_spot": {"value": ["Best time: Around dusk, when the herons fly out to feed.", "Season: All year.", "Look for: A stocky heron with a black cap and back, grey wings and red eyes, hunched in trees by day.", "Listen for: A short, flat \"quark\" as it flies over at dusk.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of the bird and its habits."},
   "ways_to_see": { "value": [
-    {"kind": "viewpoint", "text": "Watch the mangroves from the edge of Mangalavanam Bird Sanctuary.", "park": "mangalavanam", "risky": false},
-    {"kind": "guided-walk", "text": "Walk the trail through Kumarakom Bird Sanctuary.", "park": "kumarakom", "risky": false}
+    {"kind": "viewpoint", "text": "Watch the mangroves from the edge of Mangalavanam", "park": "mangalavanam", "risky": false},
+    {"kind": "guided-walk", "text": "Walk the trail through Kumarakom", "park": "kumarakom", "risky": false}
   ], "status": "draft", "basis": "Common ways visitors see it, from general knowledge; no operator, price or timing is implied."},
   "parks": {"value": ["mangalavanam", "kumarakom"], "status": "draft", "basis": "Wetland parks with heron roosts, from general knowledge."},
   "favourite_food": {"value": "Fish, frogs and crabs.", "status": "draft", "basis": "General knowledge of its diet."},

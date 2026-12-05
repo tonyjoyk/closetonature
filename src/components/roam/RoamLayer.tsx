@@ -2,6 +2,7 @@
 // engine and the roam world are never in the first view. It starts the runtime on the map's roam
 // layer and renders one real button per roamer (INT-2, INT-5, ACC-5), reached by the arrow keys
 // inside the map group, after the parks (plan 2.8, LR-S3). The canvas itself is hidden from screen readers.
+import './roam.css';
 import { createPortal } from 'preact/compat';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { roam as copy } from '../../copy/roam';

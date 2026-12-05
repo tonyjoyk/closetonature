@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildData, ladderLinks, loadInputs, mergeFields } from '../../scripts/data/build-data.mjs';
+import { buildData, ladderLinks, loadInputs, mergeFields, plainCredit } from '../../scripts/data/build-data.mjs';
 import { CuratedAnimal, RISK_NUMBER, fact, linkFact } from '../../scripts/data/schema.mjs';
 import { z } from 'zod';
 
@@ -181,5 +181,40 @@ describe('build on the repo data', () => {
     const r = buildData(inputs);
     expect(r.errors.join('\n')).toMatch(/unknown park "kumarakom"/);
     expect(r.errors.join('\n')).toMatch(/no published park/);
+  });
+});
+
+describe('hardening, 5 Dec 2026 (copy review and data audit)', () => {
+  it('turns Commons machine text into plain photo credits (copy review M11)', () => {
+    expect(plainCredit('No machine-readable author provided. M.arunprasad assumed (based on copyright claims).')).toBe('M.arunprasad');
+    expect(plainCredit('derivative work: Snowmanradio (talk) Ocyceros_griseus_-India-6.jpg: Lip Kee Yap')).toBe('Lip Kee Yap, edited by Snowmanradio');
+    expect(plainCredit('Male_Malabar_Trogon.jpg: Cks3976 (Subramanya CK) derivative work: Praveenp (Uploaded with derivativeFX)')).toBe('Cks3976 (Subramanya CK), edited by Praveenp');
+    expect(plainCredit('Steve Garvie from Dunfermline, Fife, Scotland')).toBe('Steve Garvie from Dunfermline, Fife, Scotland');
+  });
+
+  it('marks facts hidden by a dispute as held, in the detail and the index (copy review M2)', () => {
+    const r = buildData(loadInputs());
+    const cobra = r.animals.find((a: { slug: string }) => a.slug === 'king-cobra')!;
+    expect(cobra.risk).toBeNull();
+    expect(cobra.held).toEqual(['risk']);
+    expect(r.index.animals.find((a: { slug: string }) => a.slug === 'king-cobra')!.held).toEqual(['risk']);
+    // An animal with nothing hidden carries no held list.
+    expect(r.animals.find((a: { slug: string }) => a.slug === 'gaur')!.held).toBeUndefined();
+  });
+
+  it('gives the four small sanctuaries a radius near their real size (data audit, fact 2)', () => {
+    const r = buildData(loadInputs());
+    const radius = (slug: string) => r.index.parks.find((p: { slug: string }) => p.slug === slug)!.radiusKm;
+    for (const slug of ['mangalavanam', 'kumarakom']) expect(radius(slug)).toBeLessThanOrEqual(0.5);
+    for (const slug of ['kadalundi', 'chulannur']) expect(radius(slug)).toBeLessThanOrEqual(2);
+  });
+
+  it('names no Parambikulam safari or boat ride that nobody has confirmed (data audit, facts 4 and 5)', () => {
+    const r = buildData(loadInputs());
+    for (const a of r.animals) {
+      for (const w of a.ways_to_see?.value ?? []) {
+        if (w.park === 'parambikulam') expect(['jeep-safari', 'boat'], `${a.slug}: ${w.text}`).not.toContain(w.kind);
+      }
+    }
   });
 });

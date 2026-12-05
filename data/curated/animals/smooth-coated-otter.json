@@ -8,7 +8,7 @@
   "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."},
   "spotting": {"value": {"score": 3, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: otters are sometimes seen from the boats on Periyar lake."},
   "best_chance": {"value": {"park": "periyar", "months": [2, 3, 4, 5], "time_of_day": "early morning"}, "status": "draft", "basis": "Otters hunt along the lake edges, and the dry months are the busiest boating season, from general knowledge."},
-  "how_to_spot": {"value": ["Best time: Early morning.", "Season: February to May.", "Look for: A family group swimming with heads up, or sleek brown bodies on rocks at the water's edge.", "Listen for: High chirps and whistles between family members.", "Bring: Binoculars. Wear dull colours and talk quietly."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "how_to_spot": {"value": ["Best time: Early morning.", "Season: February to May.", "Look for: A family group swimming with heads up, or sleek brown bodies on rocks at the water's edge.", "Listen for: High chirps and whistles between family members.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
   "ways_to_see": { "value": [
     {"kind": "boat", "text": "Boat ride on Periyar lake", "park": "periyar", "risky": false}
   ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },

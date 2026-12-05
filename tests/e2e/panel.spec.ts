@@ -77,7 +77,7 @@ test.describe('animal panel', () => {
       await expect(page.getByText(text, { exact: false }).first()).toBeVisible();
     }
     const pub = PUB(MAIN.slug);
-    if (pub.draft) await expect(page.getByText('Draft. Not checked yet.')).toBeVisible();
+    if (pub.draft) await expect(page.getByText('Draft, not checked yet.')).toBeVisible();
     const body = ((await page.locator('body').innerText()) + (await page.title())).toLowerCase();
     expect(SCIENTIFIC.filter((s) => body.includes(s))).toEqual([]);
     await ctx.close();
@@ -197,6 +197,35 @@ test.describe('animal panel', () => {
     await expect(page.locator('#panel-name')).toBeFocused();
   });
 
+  test('Draft shows once, in the section bar, and its note opens by keyboard (copy review)', async ({ page }) => {
+    await page.goto(`in/kerala/${MAIN.slug}/`);
+    await hydrated(page);
+    const panel = page.locator('#animal-panel');
+    // No section heading carries a Draft tag; only the bar and the score cards do.
+    await expect(panel.locator('h3 .ui-tag, h4 .ui-tag')).toHaveCount(0);
+    const note = panel.getByRole('button', { name: 'Draft, not checked yet. What this means' });
+    await expect(note).toHaveAttribute('aria-expanded', 'false');
+    await note.focus();
+    await page.keyboard.press('Enter');
+    await expect(note).toHaveAttribute('aria-expanded', 'true');
+    const box = panel.getByRole('group', { name: 'Draft, not checked yet. What this means' });
+    await expect(box).toContainText('Nobody has checked them yet.');
+    await expect(box).toContainText('Draft on this page:');
+    await page.keyboard.press('Escape');
+    await expect(note).toHaveAttribute('aria-expanded', 'false');
+    await expect(note).toBeFocused();
+  });
+
+  test('a fact the audit holds back says "Being checked", not "Not assessed yet" (copy review M2)', async ({ page }) => {
+    const held = INDEX.animals.find((a) => (a as { held?: string[] }).held?.includes('risk'));
+    test.skip(!held, 'no held risk category in the data');
+    await page.goto(`in/kerala/${held!.slug}/`);
+    await expect(page.locator('#score-risk-label').locator('xpath=ancestor::section[1]')).toContainText('Being checked');
+    await page.goto('in/kerala/');
+    await hydrated(page);
+    await expect(page.locator(`a.tile[data-slug="${held!.slug}"] .tile-words`)).toContainText('Risk being checked');
+  });
+
   test('axe finds no serious issue with a popover open, or with the menu open', async ({ page }) => {
     await page.goto(`in/kerala/${MAIN.slug}/`);
     await hydrated(page);
@@ -232,14 +261,14 @@ test.describe('where in Kerala: link labels', () => {
     await expect(row.getByRole('link', { name: new RegExp(`^${name}`) })).toHaveAttribute('href', l.evidence!.url);
   });
 
-  test('a likely park says "Probably here, not yet confirmed", and an unconfirmed park says so', async ({ page }) => {
+  test('a likely park says "Probably here, not confirmed yet", and an unconfirmed park says so', async ({ page }) => {
     const likely = pick('likely', ['report', 'paper', 'survey', 'gbif', 'community']);
     await page.goto(`in/kerala/${likely.a.slug}/#places`);
-    await expect(page.locator(`#places li[data-place="${likely.l.park}"] .ap-place-evidence`)).toContainText('Probably here, not yet confirmed. Based on');
+    await expect(page.locator(`#places li[data-place="${likely.l.park}"] .ap-place-evidence`)).toContainText('Probably here, not confirmed yet. Based on');
 
     const none = pick('unconfirmed');
     await page.goto(`in/kerala/${none.a.slug}/#places`);
-    await expect(page.locator(`#places li[data-place="${none.l.park}"] .ap-place-evidence`)).toHaveText('Park not confirmed yet.');
+    await expect(page.locator(`#places li[data-place="${none.l.park}"] .ap-place-evidence`)).toHaveText('No source for this park yet.');
   });
 
   test('the purple frog is at Idukki Wildlife Sanctuary, probably, with an honest note', async ({ page }) => {
@@ -247,10 +276,10 @@ test.describe('where in Kerala: link labels', () => {
     const rows = page.locator('#places li[data-place]');
     await expect(rows).toHaveCount(1);
     await expect(rows.first()).toContainText('Idukki Wildlife Sanctuary');
-    await expect(rows.first()).toContainText('Probably here, not yet confirmed.');
+    await expect(rows.first()).toContainText('Probably here, not confirmed yet.');
     await expect(rows.first().locator('.ap-place-note')).toContainText('unlikely to see one');
     await page.goto('in/kerala/');
     await hydrated(page);
-    await expect(page.locator('a.tile[data-slug="purple-frog"] .tile-meta')).toContainText('Lives in 1 park, not confirmed yet');
+    await expect(page.locator('a.tile[data-slug="purple-frog"] .tile-meta')).toContainText('1 park, not confirmed yet');
   });
 });

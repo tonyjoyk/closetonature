@@ -52,12 +52,12 @@ These are for whoever owns `docs/design/characters/`. None of them changes a ven
 2. **No idle length in the output.** A signature clip must finish before the animal walks on. The adapter reads `_timer` and plays the clip only when enough time is left.
 3. **The engine cannot stop a clip.** Under Pause, or when an animal is in focus, a running idle must come to rest within 0.8 s. The adapter lowers the engine's `clipAmtT` itself.
 4. **One clearance box for all species, and a fixed 64 px spacing by default.** Both were sized for a 48 by 40 px animal. The adapter passes a larger box and spacing through `config`.
-5. **Config changed while running.** `config.anchorMax` is set for each zoom band, so that at park zoom an animal that cannot stand within about 150 px of its park does not show.
+5. **Config changed while running.** `config.anchorMax` is set for each zoom band, so that at park zoom an animal that cannot stand within about 110 px of its park does not show.
 6. **Rebuild after a view change.** The roam world rebuilds its grid in one frame of 30 to 60 ms, half a second after the map settles.
 
 ## What to know about the state view
 
-At the first view of all of Kerala the pins fill the strip of land. With an honest box there is clear land for two animals only: one at the north tip and one in the south. The location card covers the northern one while it is open. From one zoom step in, 4 to 7 show.
+At the first view of all of Kerala the pins fill the strip of land. With an honest box there is clear land for two animals only: one at the north tip and one in the south. The location card covers the northern one while it is open. At park zoom 3 to 5 show, one for each park that has clear land within about 110 px.
 
 ## Checks
 

@@ -53,16 +53,30 @@ export const list = {
   noPhoto: 'No photo yet',
   draft: 'Draft',
   /**
-   * The tile's short form of the evidence ladder: how many of the parks are confirmed by a named source.
-   * "Lives in 2 parks", "Lives in 4 parks, 2 confirmed", "Lives in 1 park, not confirmed yet".
+   * The line above the tiles. While every animal is a draft, it says so once and the tiles carry no tag
+   * (copy review, "How much Draft is on a screen"). When checking starts, the drafts get a tag again.
+   */
+  demoLine: (allDraft: boolean) =>
+    allDraft ? 'This is a demo. Every animal here is a draft. Nobody has checked the facts yet.' : 'This is a demo. Facts marked Draft are not checked yet.',
+  /**
+   * The tile's short form of the evidence ladder, honest in one breath (copy review M3):
+   * "Lives in 2 parks" only when a source confirms each one, else "5 parks, 4 confirmed" or
+   * "3 parks, none confirmed yet".
    */
   livesIn: (parks: number, confirmed: number = parks) =>
-    `Lives in ${plural(parks, 'park', 'parks')}${confirmed >= parks ? '' : confirmed === 0 ? ', not confirmed yet' : `, ${confirmed} confirmed`}`,
+    confirmed >= parks
+      ? `Lives in ${plural(parks, 'park', 'parks')}`
+      : confirmed === 0
+        ? parks === 1
+          ? '1 park, not confirmed yet'
+          : `${plural(parks, 'park', 'parks')}, none confirmed yet`
+        : `${plural(parks, 'park', 'parks')}, ${confirmed} confirmed`,
   /** CH-20: tile words come from the one source the panel uses (src/lib/scores.ts, words in copy/panel.ts). */
   spotWord: (spot: number | null) => (spotBand(spot) ? spotWord(spot) : null),
-  riskWord: (category: RiskCategory) => riskWord(category),
-  tileWords: (spot: number | null, category: RiskCategory) =>
-    [list.spotWord(spot), list.riskWord(category)].filter(Boolean).join(' · '),
+  /** A tile has no label, so a held category names what is being checked. */
+  riskWord: (category: RiskCategory, held = false) => (held ? 'Risk being checked' : riskWord(category)),
+  tileWords: (spot: number | null, category: RiskCategory, held = false) =>
+    [list.spotWord(spot), list.riskWord(category, held)].filter(Boolean).join(' · '),
 
   /** CH-5: one line at the top of the list when the visitor's place is outside Kerala */
   outsideKerala: "You're outside Kerala. We're starting with Kerala, so here is what lives there.",

@@ -6,10 +6,9 @@
   "common_name": {"value": "Mugger crocodile", "status": "draft", "basis": "Common English name used in Kerala, from general knowledge. The English label of Wikidata item Q81207 is \"Indus Crocodile\", so it is not sourced."},
   "risk_category": {"value": "VU", "status": "sourced", "basis": "IUCN Red List status (P141) on Wikidata item Q81207, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q81207.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
   "spotting": {"value": {"score": 3, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: a few wild muggers live in the rivers and reservoirs of Chinnar and Parambikulam."},
-  "how_to_spot": {"value": ["Best time: Late morning, when crocodiles bask on banks and rocks.", "Season: The dry months, when water levels are low.", "Look for: A broad snout and a dark back lying still on a sandbank or a rock in the river.", "Bring: Binoculars. Wear dull colours and talk quietly."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "how_to_spot": {"value": ["Best time: Late morning, when crocodiles bask on banks and rocks.", "Season: The dry months, when water levels are low.", "Look for: A broad snout and a dark back lying still on a sandbank or a rock in the river.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
   "ways_to_see": { "value": [
-    {"kind": "guided-walk", "text": "Guided trek along the river in Chinnar", "park": "chinnar", "risky": false},
-    {"kind": "boat", "text": "Boat ride on the Parambikulam reservoir", "park": "parambikulam", "risky": false}
+    {"kind": "guided-walk", "text": "Guided trek along the river in Chinnar", "park": "chinnar", "risky": false}
   ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
   "parks": {"value": ["parambikulam", "chinnar"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},
   "favourite_food": {"value": "Fish, plus birds and mammals that come to drink.", "status": "draft", "basis": "General knowledge of its diet."},

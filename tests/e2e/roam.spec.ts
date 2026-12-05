@@ -100,10 +100,15 @@ async function waitForRoamers(page: Page, n = 1): Promise<void> {
   await page.waitForFunction((n) => window.__ctnRoam!.roamers().filter((r) => r.state !== 'leave' && r.opacity > 0.9).length >= n, n, { timeout: 30_000 });
 }
 
-/** Chooses a park, which flies the map to park zoom. */
+/**
+ * Chooses a park, which flies the map to park zoom, and waits for the animals to settle in the new
+ * view. While the map moves, roamers stay fixed to the ground (CTX-2); half a second after it stops,
+ * those that no longer fit fade out over 0.8 s and new ones walk in.
+ */
 async function zoomTo(page: Page, park: string): Promise<void> {
   await map(page).locator(`[data-park="${park}"]`).click();
   await expect(page).toHaveURL(new RegExp(`park=${park}`));
+  await page.waitForTimeout(2500);
 }
 
 /** Boxes of everything a roamer must keep off, in map pixels. */
@@ -233,24 +238,31 @@ test.describe('roaming animals', () => {
     expect(await open(page)).toBe(true);
     await zoomTo(page, BUSY.slug);
     await waitForRoamers(page, 2);
-    const n = await proxies(page).count();
-    expect(n).toBeGreaterThanOrEqual(2);
-    for (let i = 0; i < n; i++) {
-      const b = proxies(page).nth(i);
-      const slug = (await b.getAttribute('data-animal'))!;
-      const park = (await b.getAttribute('data-at'))!;
+    // Animals come and go, so each button is looked up by its own id.
+    const ids = await proxies(page).evaluateAll((els) => els.map((el) => el.getAttribute('data-roamer')!));
+    expect(ids.length).toBeGreaterThanOrEqual(2);
+    let checked = 0;
+    for (const id of ids) {
+      const b = map(page).locator(`button[data-roamer="${id}"]`);
+      const attrs = await b.evaluateAll((els) => els.map((el) => [el.getAttribute('data-animal')!, el.getAttribute('data-at')!, el.getAttribute('tabindex')!]));
+      if (attrs.length === 0) continue; // it has walked out
+      const [slug, park, tabindex] = attrs[0];
       const animal = bySlug.get(slug)!;
       // ROAM-1: only at a park the published data links the animal to
       expect(animal.parks).toContain(park);
+      // reached by the arrow keys, not by Tab (plan 2.8)
+      expect(tabindex).toBe('-1');
+      if ((await b.count()) === 0) continue;
       // ACC-5: for example "Asian elephant at Periyar Tiger Reserve"
       await expect(b).toHaveAccessibleName(`${animal.name} at ${parkBySlug.get(park)!.name}`);
       await expect(b).toHaveRole('button');
       // INT-5: the target is at least 32 by 32 px
-      const box = (await b.boundingBox())!;
+      const box = await b.boundingBox();
+      if (!box) continue;
       expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(32);
-      // reached by the arrow keys, not by Tab (plan 2.8)
-      await expect(b).toHaveAttribute('tabindex', '-1');
+      checked++;
     }
+    expect(checked).toBeGreaterThanOrEqual(2);
     // The button sits on the drawing: its box holds the animal's feet.
     const list = shown(await roamers(page));
     const origin = (await map(page).locator('.map-canvas').boundingBox())!;

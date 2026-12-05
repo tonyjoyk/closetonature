@@ -8,7 +8,7 @@
   "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."},
   "spotting": {"value": {"score": 6, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: Chinnar is known for this squirrel, which lives in the trees along its rivers."},
   "best_chance": {"value": {"park": "chinnar", "months": [1, 2, 3, 4, 5], "time_of_day": "morning"}, "status": "draft", "basis": "Chinnar lies in a rain shadow and the dry months suit visits, from general knowledge."},
-  "how_to_spot": {"value": ["Best time: Morning, when it feeds in riverside trees.", "Season: January to May.", "Look for: A large grey squirrel with a speckled back and a pale bushy tail, in tall trees along the river.", "Listen for: Loud, chattering alarm calls.", "Bring: Binoculars. Wear dull colours and talk quietly."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "how_to_spot": {"value": ["Best time: Morning, when it feeds in riverside trees.", "Season: January to May.", "Look for: A large grey squirrel with a speckled back and a pale bushy tail, in tall trees along the river.", "Listen for: Loud, chattering alarm calls.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
   "ways_to_see": { "value": [
     {"kind": "guided-walk", "text": "Guided trek in Chinnar", "park": "chinnar", "risky": false}
   ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },

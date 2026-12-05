@@ -5,5 +5,5 @@
   "short_name": {"value": "Kumarakom", "status": "draft", "basis": "Short name used on map pins in the design screens."},
   "kind": {"value": "bird-sanctuary", "status": "draft", "basis": "Kumarakom is a bird sanctuary, from general knowledge."},
   "position": {"value": {"lon": 76.43, "lat": 9.62}, "status": "draft", "basis": "Approximate point on the Vembanad lake shore at Kumarakom, from the design example data. Wikidata item Q6443537 gives 76.52, 9.50, inland and south of Kottayam, which looks wrong."},
-  "radius_km": {"value": 10, "status": "draft", "basis": "Rough radius for the GBIF evidence step, for a protected area of a few square kilometres on the lake shore, from general knowledge; kept within the plan's range of 10 to 25 km."}
+  "radius_km": {"value": 0.2, "status": "sourced", "basis": "Radius of a circle with the same area as the sanctuary, 14 acres (5.7 hectares, about 0.13 km), raised to the schema's 0.2 km floor. Area from the English Wikipedia article. The park point itself is still draft.", "source": {"name": "English Wikipedia", "url": "https://en.wikipedia.org/wiki/Kumarakom_Bird_Sanctuary", "licence": "CC BY-SA 4.0", "retrieved": "2026-12-05"}}
 }
