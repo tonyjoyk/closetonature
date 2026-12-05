@@ -2,8 +2,15 @@
 //   PERF-3  one frame for 10 roamers takes less than 4 ms (median of 300 frames)
 //   size    the roam chunk is 40 KB gzip or less
 // Skips on a build with PUBLIC_ROAMERS=off. Numbers are printed, so the task report can quote them.
+import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
+
+// The park with the most roamer species: choosing it shows the most animals at once.
+const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as { animals: { slug: string; parks: string[] }[]; parks: { slug: string }[] };
+const ROAMER_SLUGS = ['asian-elephant', 'gaur', 'nilgiri-tahr', 'lion-tailed-macaque', 'malabar-giant-squirrel', 'indian-peafowl', 'great-hornbill'];
+const roamersAt = (park: string) => INDEX.animals.filter((a) => ROAMER_SLUGS.includes(a.slug) && a.parks.includes(park)).length;
+const BUSY = [...INDEX.parks].sort((x, y) => roamersAt(y.slug) - roamersAt(x.slug))[0].slug;
 
 const FRAME_BUDGET_MS = 4;
 const CHUNK_BUDGET_BYTES = 40 * 1024;
@@ -46,8 +53,7 @@ test.describe('roam performance', () => {
   test('live frames at park zoom: median under 4 ms', async ({ page }) => {
     test.setTimeout(120_000);
     test.skip(!(await open(page)), 'This build has PUBLIC_ROAMERS=off.');
-    // the park in the middle of the densest group of pins
-    await page.locator('[data-area="map"] [data-park]').first().click();
+    await page.locator(`[data-area="map"] [data-park="${BUSY}"]`).click();
     await page.waitForFunction(() => (window as unknown as { __ctnRoam: Debug }).__ctnRoam.roamers().filter((r) => r.opacity > 0.9).length >= 2, null, { timeout: 30_000 });
     const d = await debug(page);
     const start = (await d.evaluate((d) => d.stats())).frames;

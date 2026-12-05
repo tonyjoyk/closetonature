@@ -15,9 +15,19 @@ import { linkedParks, speciesByPark } from './links';
 import { ROAMERS, SPECIAL_LEAD, WORLD_SPECIES, clearanceBox, inSeason, type Box, type RoamerDef } from './species';
 
 // ---------------------------------------------------------------- tuning
-/** Gap between a roamer's whole drawn box and every pin, dot, label, control and card (BUD-7). */
-const GAP_STATE = 12; // state zoom: the coordinator's default of 5 Dec 2026
-const GAP_PARK = 24; // park zoom: as the character study
+/**
+ * Gap between a roamer's whole drawn box and every pin, dot, label, control and card (BUD-7), at every
+ * zoom. The character study asks for 24 px around a 48 by 40 px box; the drawings are up to 96 by 55 px,
+ * so 12 px around the true box keeps an animal at least as far from a pin as that rule did.
+ * 12 px is also the coordinator's default for state zoom (roam README, 5 Dec 2026).
+ */
+const UI_GAP = 12;
+/**
+ * Share of a home ring an animal must be able to stand on (the roam world's own value is 0.15).
+ * At the state view the pins leave two small clear patches of land, at the north tip and in the south.
+ * 0.08 lets a ring use the southern one, so one animal still shows while the location card covers the north.
+ */
+const MIN_WALKABLE = 0.08;
 /** How far a home ring's centre may be from its park, as the roam world's anchorMax (px at state zoom;
  * it grows with the ring). Park zoom is tighter than the roam world's own 80, so an animal that cannot
  * stand within about 150 px of its park does not show there at all (ROAM-3). */
@@ -361,7 +371,7 @@ export class RoamRuntime {
       species: WORLD_SPECIES,
       // The roam world's own 64 px between two roamers was set for 48 px boxes. The drawings are up to
       // 96 px long, so two animals keep a whole box apart and never stand on each other (BUD-6).
-      config: { boxW: this.box.w, boxH: this.box.h, clearance: 'box', uiGap: GAP_STATE, spacing: Math.max(64, this.box.w) },
+      config: { boxW: this.box.w, boxH: this.box.h, clearance: 'box', uiGap: UI_GAP, spacing: Math.max(64, this.box.w), minWalkable: MIN_WALKABLE },
     });
     (window as { __ctnRoam?: RoamDebug }).__ctnRoam = this.debug;
     this.lastTick = performance.now();
@@ -446,9 +456,8 @@ export class RoamRuntime {
     ctx.focusId = this.focusId ?? this.hoverId;
     ctx.openAnimal = inputs.openAnimal;
     ctx.month = inputs.month ?? new Date().getMonth() + 1;
-    // The gap to the UI follows the roam world's own zoom bands: 12 px at state zoom, 24 px at park zoom.
+    // Park zoom keeps a home ring nearer its park than the roam world's own limit (see ANCHOR_PARK).
     const t = clamp((ctx.zoom - world.config.zoomState) / (world.config.zoomPark - world.config.zoomState), 0, 1);
-    world.config.uiGap = t >= 0.5 ? GAP_PARK : GAP_STATE;
     world.config.anchorMax = t >= 0.5 ? ANCHOR_PARK : ANCHOR_STATE;
 
     const list = world.step(dt, ctx);
