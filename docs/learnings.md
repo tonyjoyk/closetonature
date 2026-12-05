@@ -6,6 +6,8 @@ Related: [decisions.md](decisions.md) (what was decided and where it is recorded
 
 ## Data and sources
 
+- **A new animal needs the sighting-count step, not only a record file.** The 74 "More to spot" records were written with parks chosen from exact sighting counts, but the build reads those counts from `data/sources/gbif-evidence.json`, which only held the 40 featured animals. Every new park link came out as "No source for this park yet". *Now:* after adding animals, run `node scripts/fetch/gbif.mjs --only <slugs>` before the build, and look at one new animal's page before publishing.
+- **Some animals have no usable photo, and they are left out.** Two candidates had only a photo with no author on its file page; one download was refused six times. *Now:* no credited photo means no entry (the build's photo rule); the dropped names are listed in `data/curated/animals-more/NOTES-M3a.md` to try again.
 - **Sightings of threatened animals are blurred on purpose.** iNaturalist hides the exact place of threatened species by about 31 km, and those records flow into GBIF. All purple frog records, 62 of 65 elephant records at Periyar and all 69 gaur records were blurred. *Now:* only exact-location records count as evidence; blurred and unknown-precision records are counted separately and never confirm a park. Published park checklists and official reports are the main evidence for threatened animals (the evidence ladder, `docs/research/2026-12-05-species-locations/`).
 - **One source of truth for a park link is not enough.** A GBIF-only rule left 24 links blocked and one animal with no park. *Now:* the evidence ladder decides, every link is shown with an honest label, and nothing is hidden unless a source contradicts it.
 - **Wikidata coordinates can be badly wrong.** Thattekad was 49 km off, Kumarakom 16.6 km, Neyyar 17.6 km. *Now:* curated positions win when Wikidata disagrees by more than about 5 km, and the disagreement is logged for a person (`data/sources/wikidata-report.json`).
@@ -31,6 +33,9 @@ Related: [decisions.md](decisions.md) (what was decided and where it is recorded
 
 ## Working with many agents
 
+- **Agree the file shape before two agents write and read it.** The list builder finished before the record writers, so it was tested only on made-up records. The real records then stored one field (`kind`) in a different shape and failed the build, and three tests broke on the real data. *Now:* the schema and one example record are committed first; writers validate against the real schema; the feature is retested on real data before anything is shown or published.
+- **Tests tied to today's data keep coming back.** After the list grew, a test picked "the first animal" (now a light entry) and one counted tiers from the total. *Now:* a test that needs a featured animal asks for one by tier; counts are compared with a base build.
+- **A test that waits for every image hangs on a long list.** Photos far down the list load lazily and never finish. *Now:* visual tests wait only for photos on screen.
 - **Too many agents at once hits the usage limit.** Eight in parallel, three on the most capable model, used up a 5-hour window and stopped all of them mid-edit. *Now:* at most two or three at a time on the critical path; the most capable model only for design, art, independent review and audits; cheaper models for work that follows a settled pattern.
 - **Stopped agents can be resumed.** Their work is on disk and their context is kept; resume with a message instead of starting again. Check that half-written files parse first.
 - **Makers must not review their own work.** Every character and the dataset were judged by a fresh agent that had not seen the maker's notes. It found real problems each time.
@@ -43,6 +48,7 @@ Related: [decisions.md](decisions.md) (what was decided and where it is recorded
 
 ## Design and usability
 
+- **Listeners for a just-opened layer must attach at once.** The menu and popover attached their Esc listener a frame after opening, so an Esc pressed in that gap was lost (a flaky test found it). *Now:* `useDismiss` uses a layout effect.
 - **A bar that bleeds to its container's edge must follow the container's padding at every width.** The panel's section bar used negative margins of 24 px, while the narrow layout (and 200% zoom) cut the panel's padding to 16 px, so the page scrolled sideways by 16 px. *Now:* the bar's margins change in the same breakpoint as the padding; the zoom test in `tests/a11y/states.spec.ts` guards it.
 - **A tie rule must not outrank the sort key.** The first version of "featured first on ties" treated the A to Z sort as all ties and put every featured animal before every light one. A unit test caught it. *Now:* for the name sort, the name is the key, and the tier only breaks real ties (`sortWithTiers` in `src/state/list.ts`).
 - **Hover previews must end when the pointer leaves.** A preview that stays behind looks like a bug. Keyboard focus still previews.
