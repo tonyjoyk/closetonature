@@ -179,8 +179,8 @@ if (want('idle')) {
       ['Ear fan: ears out', at(0.78, 'earFan')],
       ['Ear fan: ears back', at(1.5, 'earFan')],
       ['Dust bath: scoop', at(1.85, 'dustBath')],
-      ['Dust bath: the flick', at(3.0, 'dustBath')],
-      ['Dust bath: follow-through', at(3.45, 'dustBath')],
+      ['Dust bath: the flick', at(4.25, 'dustBath')],
+      ['Dust bath: follow-through', at(4.85, 'dustBath')],
     ];
     cells.forEach(([text, make], i) => {
       const x = 20 + (i % 3) * W, y = 50 + Math.floor(i / 3) * (H + 12);

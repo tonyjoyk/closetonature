@@ -1,0 +1,17 @@
+/* Design tokens. T02 placeholder values; T03 owns this file and replaces them (Contour V1, decision P1). */
+:root {
+  --paper: #fbfaf6;
+  --ink: #1b1d1a;
+  --ink-soft: #55594f;
+  --line: #d9d6cc;
+  --accent: #1f5fa8;
+  --focus: #1f5fa8;
+  --radius: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --header-h: 52px;
+  --font-body: system-ui, sans-serif;
+}

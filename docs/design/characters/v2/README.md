@@ -30,7 +30,7 @@ Local units: origin on the ground under the body, +x forward, +y down. Angles in
 | Key | What it holds |
 | --- | --- |
 | `parts` | Back to front. Each has an outline `d` (SVG path, absolute `M L Q C Z` only), a `surface`, and `bind`: a bone name (rigid), `{blend:[a,b], from, to}` (gradient between two bones), `{chain}` (follows a leg, trunk or tail), or explicit `{weights}`. Optional `shapes`: alternative outlines with the same commands, blended point by point (ear fan, eyelid). `minPx`: hide below this size. |
-| `surfaces` | Tones per surface: `base`, optional `hi` (lit top), `shade` and `rim` (palette names). A part with `over: '<surface>'` is a shade shape painted on that surface and clipped to it (ear cast shade). Neighbouring parts on one surface are shaded as one silhouette. |
+| `surfaces` | Tones per surface: `base`, optional `hi` (lit top), `shade` and `rim` (palette names); `rimAbove` keeps the rim above a height. A part with `over: '<surface>'` is a shade shape painted on that surface and clipped to it (ear cast shade). Neighbouring parts on one surface are shaded as one silhouette. |
 | `bones` | Rest pose: `id`, `parent`, `pivot`, joint `limit`. |
 | `legs` | Hip, knee, ankle and toe points; solved by the gait and two-bone IK. |
 | `chains` | Trunk and tail: joints of a Verlet rope that is pulled towards the posed shape. |

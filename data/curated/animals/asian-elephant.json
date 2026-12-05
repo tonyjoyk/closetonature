@@ -1,0 +1,20 @@
+{
+  "slug": "asian-elephant",
+  "group": "mammals",
+  "scientific_name": "Elephas maximus",
+  "common_name": { "value": "Asian elephant", "status": "draft", "basis": "Common English name, from general knowledge." },
+  "risk_category": { "value": "EN", "status": "draft", "basis": "Listed as Endangered on the IUCN Red List, from general knowledge; Wikidata replaces it on refresh." },
+  "trend": { "value": { "direction": "falling", "scope": "worldwide" }, "status": "draft", "basis": "The IUCN assessment describes the worldwide population as decreasing, from general knowledge." },
+  "spotting": { "value": { "score": 7, "method_version": "demo-1" }, "status": "draft", "basis": "Editor's estimate: herds are often seen from the boats at Periyar." },
+  "best_chance": { "value": { "park": "periyar", "months": [2, 3, 4, 5], "time_of_day": "early morning" }, "status": "draft", "basis": "Herds come to the lake shore in the dry months, from general knowledge." },
+  "how_to_spot": { "value": ["Take the morning boat ride on Periyar lake.", "Watch the lake shore, where herds come to drink in the dry months.", "Look for fresh dung and broken branches along forest tracks."], "status": "draft", "basis": "General knowledge of elephant viewing in Kerala." },
+  "ways_to_see": { "value": [
+    { "kind": "boat", "text": "Boat ride on Periyar lake", "park": "periyar", "risky": false },
+    { "kind": "jeep-safari", "text": "Forest department jeep safari in Wayanad", "park": "wayanad", "risky": false },
+    { "kind": "road-drive", "text": "Drive along the forest roads through Wayanad", "park": "wayanad", "risky": true, "risk_note": "Elephants can block the road. Stay in your car and keep well back." }
+  ], "status": "draft", "basis": "General knowledge of how visitors see elephants in these parks." },
+  "parks": { "value": ["periyar", "wayanad"], "status": "draft", "basis": "Both parks are well known for elephants, from general knowledge." },
+  "favourite_food": { "value": "Grass, leaves, bark and fruit.", "status": "draft", "basis": "General knowledge of the elephant's diet." },
+  "relatives": { "value": ["African bush elephant", "African forest elephant", "Dugong"], "status": "draft", "basis": "The two African elephants are its closest living relatives; the dugong is a more distant one, from general knowledge." },
+  "also_found_in": { "value": ["Karnataka", "Tamil Nadu", "Assam", "Sri Lanka", "Thailand"], "status": "draft", "basis": "Places with wild Asian elephants, from general knowledge." }
+}

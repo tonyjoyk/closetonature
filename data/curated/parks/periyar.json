@@ -1,0 +1,8 @@
+{
+  "slug": "periyar",
+  "name": { "value": "Periyar Tiger Reserve", "status": "draft", "basis": "Name as used in the design screens; to be matched with the Wikidata label." },
+  "short_name": { "value": "Periyar", "status": "draft", "basis": "Short name used on map pins in the design screens." },
+  "kind": { "value": "tiger-reserve", "status": "draft", "basis": "Periyar is a tiger reserve under Project Tiger, from general knowledge." },
+  "position": { "value": { "lon": 77.16, "lat": 9.47 }, "status": "draft", "basis": "Approximate centre from the design example data; Wikidata coordinates replace it on the first refresh." },
+  "radius_km": { "value": 15, "status": "draft", "basis": "Rough radius for a reserve of about 900 square kilometres, from general knowledge." }
+}

@@ -1,0 +1,32 @@
+/* Base styles. T02 skeleton; T03 owns this file. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font-body); color: var(--ink); background: var(--paper); line-height: 1.4; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.skip-link { position: absolute; left: var(--space-2); top: -100px; background: var(--paper); padding: var(--space-2); z-index: 10; }
+.skip-link:focus { top: var(--space-2); }
+
+.site-header { height: var(--header-h); display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-6); border-bottom: 1px solid var(--ink); }
+.site-header .wordmark { font-weight: 800; text-decoration: none; }
+.site-header .region { font-weight: 600; padding-left: var(--space-4); border-left: 1px solid var(--line); }
+.site-header nav { margin-left: auto; }
+
+.app { display: grid; grid-template-columns: 1fr 1fr; height: calc(100vh - var(--header-h)); }
+.app[data-open='true'] { grid-template-columns: 1fr 240px 600px; }
+.map-pane { border-right: 1px solid var(--ink); display: grid; place-items: center; color: var(--ink-soft); }
+.list-pane { overflow: auto; padding: var(--space-4) var(--space-6); }
+.list-pane h1 { font-size: 1.4rem; margin: 0 0 var(--space-2); }
+.demo-line { color: var(--ink-soft); margin: 0 0 var(--space-4); }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-3); }
+.tile { display: block; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; background: #fff; }
+.tile[aria-current='page'] { border-color: var(--ink); }
+.tile-photo { display: grid; place-items: center; aspect-ratio: 16 / 10; background: #eceae3; color: var(--ink-soft); font-size: 0.85rem; }
+.tile-photo img { width: 100%; height: 100%; object-fit: cover; }
+.tile-name { display: block; font-weight: 700; padding: var(--space-2) var(--space-3) 0; }
+.tile-meta { display: block; color: var(--ink-soft); font-size: 0.9rem; padding: 0 var(--space-3) var(--space-3); }
+.panel { border-left: 1px solid var(--ink); overflow: auto; padding: var(--space-4) var(--space-6); }
+.panel-close { float: right; }
+
+.page { max-width: 720px; margin: 0 auto; padding: var(--space-6); }

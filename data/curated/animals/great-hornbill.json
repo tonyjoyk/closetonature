@@ -1,0 +1,18 @@
+{
+  "slug": "great-hornbill",
+  "group": "birds",
+  "scientific_name": "Buceros bicornis",
+  "common_name": { "value": "Great hornbill", "status": "draft", "basis": "Common English name, from general knowledge." },
+  "risk_category": { "value": "VU", "status": "draft", "basis": "Listed as Vulnerable on the IUCN Red List, from general knowledge; Wikidata replaces it on refresh." },
+  "trend": { "value": { "direction": "falling", "scope": "worldwide" }, "status": "draft", "basis": "The IUCN assessment describes the worldwide population as decreasing, from general knowledge." },
+  "spotting": { "value": { "score": 4, "method_version": "demo-1" }, "status": "draft", "basis": "Editor's estimate: seen by many birders at Thattekad, but not on every visit." },
+  "best_chance": { "value": { "park": "thattekad", "months": [11, 12, 1, 2, 3, 4], "time_of_day": "6 to 9 am" }, "status": "draft", "basis": "The dry season is the main birding season at Thattekad, from general knowledge." },
+  "how_to_spot": { "value": ["Listen for the loud whoosh of its wings as it flies over.", "Watch fruiting fig trees in the early morning."], "status": "draft", "basis": "General knowledge of hornbill watching." },
+  "ways_to_see": { "value": [
+    { "kind": "guided-walk", "text": "Guided bird walk at Thattekad", "park": "thattekad", "risky": false }
+  ], "status": "draft", "basis": "Guided bird walks are the usual way to see hornbills at Thattekad, from general knowledge." },
+  "parks": { "value": ["thattekad", "periyar"], "status": "draft", "basis": "Both parks have hornbill sightings, from general knowledge." },
+  "favourite_food": { "value": "Fruit, especially figs.", "status": "draft", "basis": "General knowledge of the hornbill's diet." },
+  "relatives": { "value": ["Malabar pied hornbill", "Malabar grey hornbill", "Indian grey hornbill", "Rhinoceros hornbill"], "status": "draft", "basis": "Other hornbills, from general knowledge." },
+  "also_found_in": { "value": ["Karnataka", "Assam", "Arunachal Pradesh", "Thailand", "Malaysia"], "status": "draft", "basis": "Places within its range, from general knowledge." }
+}

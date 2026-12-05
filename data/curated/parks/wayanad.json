@@ -1,0 +1,8 @@
+{
+  "slug": "wayanad",
+  "name": { "value": "Wayanad Wildlife Sanctuary", "status": "draft", "basis": "Name as used in the design screens; to be matched with the Wikidata label." },
+  "short_name": { "value": "Wayanad", "status": "draft", "basis": "Short name used on map pins in the design screens." },
+  "kind": { "value": "wildlife-sanctuary", "status": "draft", "basis": "Wayanad is a wildlife sanctuary, from general knowledge." },
+  "position": { "value": { "lon": 76.25, "lat": 11.70 }, "status": "draft", "basis": "Approximate centre from the design example data; Wikidata coordinates replace it on the first refresh." },
+  "radius_km": { "value": 10, "status": "draft", "basis": "Rough radius for a sanctuary of about 340 square kilometres, from general knowledge." }
+}

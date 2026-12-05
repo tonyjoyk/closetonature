@@ -1,0 +1,8 @@
+{
+  "slug": "thattekad",
+  "name": { "value": "Thattekad Bird Sanctuary", "status": "draft", "basis": "Name as used in the design screens; to be matched with the Wikidata label." },
+  "short_name": { "value": "Thattekad", "status": "draft", "basis": "Short name used on map pins in the design screens." },
+  "kind": { "value": "bird-sanctuary", "status": "draft", "basis": "Thattekad is a bird sanctuary, from general knowledge." },
+  "position": { "value": { "lon": 76.70, "lat": 10.13 }, "status": "draft", "basis": "Approximate centre from the design example data; Wikidata coordinates replace it on the first refresh." },
+  "radius_km": { "value": 3, "status": "draft", "basis": "Rough radius for a sanctuary of about 25 square kilometres, from general knowledge." }
+}

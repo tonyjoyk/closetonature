@@ -118,8 +118,9 @@ export function decideLinks({ author, authorStatus, blindParks, gbifRecords, dis
 }
 
 /** Strips internal fields from a fact for publishing and counts its status. */
-function publishFact(f, counts, value = f.value) {
+function publishFact(f, counts, value) {
   if (!f) return null;
+  if (value === undefined) value = f.value;
   counts[f.status] += 1;
   const out = { value, status: f.status };
   if (f.source) out.source = f.source;

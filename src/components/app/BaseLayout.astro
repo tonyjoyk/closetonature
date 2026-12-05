@@ -1,0 +1,38 @@
+---
+// Page shell: head, skip link and header. Every page uses it.
+// noindex on every page until facts are checked (plan 2.3, review decision 4).
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import { site } from '../../copy/site';
+import { url } from '../../lib/url';
+
+interface Props {
+  title: string;
+  /** path relative to the base, for the canonical link */
+  canonicalPath?: string;
+  description?: string;
+}
+const { title, canonicalPath, description = site.description } = Astro.props;
+const canonical = canonicalPath !== undefined ? new URL(url(canonicalPath), Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{`${title} · ${site.titleSuffix}`}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <a class="skip-link" href="#animal-list">{site.skipToList}</a>
+    <header class="site-header">
+      <a class="wordmark" href={url('in/kerala/')}>{site.name}</a>
+      <span class="region">{site.region}</span>
+      <nav><a href={url('how-we-score/')}>{site.howWeScore}</a></nav>
+    </header>
+    <slot />
+  </body>
+</html>

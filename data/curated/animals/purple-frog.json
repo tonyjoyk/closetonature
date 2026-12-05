@@ -1,0 +1,14 @@
+{
+  "slug": "purple-frog",
+  "group": "amphibians",
+  "scientific_name": "Nasikabatrachus sahyadrensis",
+  "common_name": { "value": "Purple frog", "status": "draft", "basis": "Common English name, from general knowledge." },
+  "risk_category": { "value": "EN", "status": "draft", "basis": "Listed as Endangered on the IUCN Red List, from general knowledge; Wikidata replaces it on refresh." },
+  "trend": { "value": { "direction": "falling", "scope": "worldwide" }, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge." },
+  "spotting": { "value": { "score": 1, "method_version": "demo-1" }, "status": "draft", "basis": "Editor's estimate: it lives underground and comes up for only a few days a year." },
+  "how_to_spot": { "value": ["It lives underground and comes up for only a few days a year, to breed when the monsoon rains begin.", "On rainy nights, listen near streams for a call like a clucking hen."], "status": "draft", "basis": "General knowledge of the purple frog's habits." },
+  "parks": { "value": ["periyar"], "status": "draft", "basis": "Known from the Idukki hills around Periyar, from general knowledge; the park link needs checking." },
+  "favourite_food": { "value": "Termites and ants.", "status": "draft", "basis": "General knowledge of its diet." },
+  "relatives": { "value": ["Seychelles frogs"], "status": "draft", "basis": "Its closest living relatives live on the Seychelles islands, from general knowledge." },
+  "also_found_in": { "value": ["Tamil Nadu"], "status": "draft", "basis": "It is also known from the Western Ghats in Tamil Nadu, from general knowledge." }
+}
