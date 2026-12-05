@@ -1,0 +1,96 @@
+# A larger animal list, without overload
+
+How to grow the list from 40 animals to about 100, keep the first view calm, and make sure every animal shown has a photo.
+
+## For decision
+
+### Summary
+
+- **What:** Three tiers of animals. The 8 that roam the map, the 40 with full guides, and about 60 more "also worth spotting" with a lighter card. Every animal shown has one credited photo.
+- **For whom:** Visitors who want more than the headline animals: a parakeet or a kingfisher, not a crow.
+- **Why now:** The owner asked for a slightly larger list on 5 Dec 2026, before the final review of the demo.
+- **Scope:** Kerala, the same four groups. No new screens: the list, the park view, search and the animal page all stay as they are.
+- **Biggest risk:** Sixty more animals with thin, model-written text would lower trust. Light cards carry only facts fetched from sources, plus one short draft line.
+
+### Decisions needed
+
+The owner asked to proceed if the plan was clear, so work starts on the recommendations. Any row can still be changed.
+
+| Decision | Options | Recommendation | Owner's call |
+| --- | --- | --- | --- |
+| How many animals in all | A) About 70 · B) About 100 · C) About 150 | B: enough variety in every group, still small enough to audit | Proceed on B (5 Dec, delegated) |
+| What the visitor sees first | A) The 40 first, then "More to spot" below · B) All 100 mixed · C) A switch between "Most wanted" and "All" | A: the first view does not change, and more is one scroll away | Proceed on A (5 Dec, delegated) |
+| What a light card holds | A) Photo, name, group, risk, parks, one "look for" line · B) The full guide for all 100 | A now. A light card can be promoted to a full guide later, one at a time | Proceed on A (5 Dec, delegated) |
+| An animal with no usable photo | A) Not shown until it has one · B) Shown with a placeholder | A: you asked for a photo on everything | A (5 Dec) |
+
+### What changed since last version
+
+- First version.
+
+### Open questions
+
+- Should "More to spot" animals ever roam the map? Not in this plan. (OQ-1)
+
+--- Below this line: build details for the coding agent ---
+
+## 1. Tiers
+
+| Tier | Count | What it has | Where it shows |
+| --- | --- | --- | --- |
+| Signature | 8 | Full guide and a roaming character | Map, list, park view, search |
+| Featured | 40 (includes the 8) | Full guide: scores, how to spot, ways to see, trend, food, relatives | List (first), park view, search |
+| More to spot | About 60 | Light card: photo, name, group, risk category, parks with evidence labels, one "look for" line, Wikipedia link | List (below the featured ones), park view, search |
+
+## 2. Choosing the "More to spot" animals
+
+Chosen by rule, from data, then checked by a person. Not from a model's memory.
+
+Score each candidate species on three things:
+
+1. **Appeal:** how often people photograph it in Kerala (iNaturalist research-grade observation count and number of observers), as a stand-in for "people like to see this".
+2. **Findability:** exact-location records inside our 17 parks, by how many parks and how many observers.
+3. **Specialness:** Western Ghats endemic, or threatened (VU, EN, CR).
+
+Leave out:
+
+- Everyday town animals: house crow, common myna, rock pigeon, house sparrow and the like.
+- Look-alikes a visitor cannot tell apart without training: most warblers, most bats, small rodents, most skinks.
+- Anything with no openly licensed photo.
+- Domestic and feral animals.
+
+Keep variety: at most 4 per family, and a floor per group (birds about 30, mammals about 12, reptiles about 10, amphibians about 8).
+
+## 3. The list without overload
+
+- The first view is unchanged: the 40 featured animals, sorted as now.
+- Below them, one heading: "More to spot", with the count. Tiles load as the visitor scrolls. Photos load lazily.
+- The heading count says the true total ("About 100 animals in Kerala").
+- Group filters, sort and search work across both tiers. With a filter or a search on, the two tiers merge into one sorted list, featured first on ties.
+- Choosing a park shows every animal linked to that park, both tiers.
+- A light card opens the same animal page, with only the sections it has. No empty sections, no "coming soon".
+- Keyboard and screen reader: the second heading is a real heading; nothing depends on hover.
+
+## 4. Photos: one for every animal shown
+
+- An animal is published only if it has a photo that passes the licence check.
+- The photo fetch must not reject a photo because its author text is long. Show a short credit under the photo (author name, licence) and the full credit on the Sources page.
+- The Malabar whistling thrush gets its photo through this rule.
+
+## 5. Data and build
+
+- Light records use the same file shape with fewer required fields, and a `tier` field: `featured` or `more`.
+- Name, risk category, Wikipedia link and photo come from the fetch scripts. Park links come from the evidence ladder, with the same labels.
+- The one "look for" line is written by a model and marked draft.
+- No spotting score on light cards until there is data for it; the card says nothing rather than guess.
+- Budgets: the list index stays under 60 KB gzip; first-view script unchanged; the size check enforces both.
+
+## 6. Work and models
+
+| Step | What | Model |
+| --- | --- | --- |
+| M1 | Shortlist by script from iNaturalist and GBIF, with the exclusions; photo rule fix | Sonnet 5.5 |
+| M2 | Coordinator checks the shortlist against section 2 | Coordinator |
+| M3 | Light records for the chosen animals; fetch names, risk, photos | Sonnet 5.5, two agents |
+| M4 | Tier support in schema, build, list and animal page; tests | Opus 5.5 |
+| M5 | Sample audit of 15 light records against live sources | Fable 5.2 |
+| M6 | Covered by the persona walkthrough and the final review | Fable 5.2 |
