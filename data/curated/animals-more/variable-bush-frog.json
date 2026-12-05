@@ -4,15 +4,7 @@
   "scientific_name": "Raorchestes akroparallagi",
   "tier": "more",
   "wikidata_id": "Q3419063",
-  "kind": {
-    "value": "tree or bush frog",
-    "status": "draft",
-    "basis": "Family Rhacophoridae on the iNaturalist taxon record 70908, read on 2026-12-05; iNaturalist's own group there is \"Bush frogs\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "tree or bush frog",
   "common_name": {
     "value": "Variable bush frog",
     "status": "sourced",

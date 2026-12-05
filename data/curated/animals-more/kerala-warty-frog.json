@@ -4,15 +4,7 @@
   "scientific_name": "Minervarya keralensis",
   "tier": "more",
   "wikidata_id": "Q112922559",
-  "kind": {
-    "value": "other frog",
-    "status": "draft",
-    "basis": "Family Dicroglossidae on the iNaturalist taxon record 717509, read on 2026-12-05; iNaturalist's own group there is \"Pond and burrowing frogs\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "other frog",
   "common_name": {
     "value": "Kerala warty frog",
     "status": "sourced",

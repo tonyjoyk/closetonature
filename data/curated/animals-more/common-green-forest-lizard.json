@@ -4,15 +4,7 @@
   "scientific_name": "Calotes calotes",
   "tier": "more",
   "wikidata_id": "Q2705165",
-  "kind": {
-    "value": "lizard",
-    "status": "draft",
-    "basis": "Family Agamidae on the iNaturalist taxon record 31276, read on 2026-12-05. We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "lizard",
   "common_name": {
     "value": "Common green forest lizard",
     "status": "sourced",

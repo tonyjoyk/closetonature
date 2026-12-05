@@ -4,15 +4,7 @@
   "scientific_name": "Hylarana malabaricus",
   "tier": "more",
   "wikidata_id": "Q28050925",
-  "kind": {
-    "value": "stream frog",
-    "status": "draft",
-    "basis": "Family Ranidae on the iNaturalist taxon record 1677700, read on 2026-12-05; iNaturalist's own group there is \"Stream and wood frogs\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "stream frog",
   "common_name": {
     "value": "Fungoid frog",
     "status": "sourced",

@@ -4,15 +4,7 @@
   "scientific_name": "Ahaetulla malabarica",
   "tier": "more",
   "wikidata_id": "Q102109394",
-  "kind": {
-    "value": "vine or tree snake",
-    "status": "draft",
-    "basis": "Family Colubridae on the iNaturalist taxon record 1161475, read on 2026-12-05; iNaturalist's own group there is \"Vine and tree snakes\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "vine or tree snake",
   "common_name": {
     "value": "Malabar vine snake",
     "status": "sourced",

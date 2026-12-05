@@ -4,15 +4,7 @@
   "scientific_name": "Draco dussumieri",
   "tier": "more",
   "wikidata_id": "Q3014692",
-  "kind": {
-    "value": "lizard",
-    "status": "draft",
-    "basis": "Family Agamidae on the iNaturalist taxon record 31198, read on 2026-12-05. We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "lizard",
   "common_name": {
     "value": "Western Ghats flying lizard",
     "status": "sourced",

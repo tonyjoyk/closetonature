@@ -4,15 +4,7 @@
   "scientific_name": "Micrixalus herrei",
   "tier": "more",
   "wikidata_id": "Q16863140",
-  "kind": {
-    "value": "dancing frog",
-    "status": "draft",
-    "basis": "Family Micrixalidae on the iNaturalist taxon record 476763, read on 2026-12-05; iNaturalist's own group there is \"Dancing frogs\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "dancing frog",
   "common_name": {
     "value": "Kallar dancing frog",
     "status": "sourced",

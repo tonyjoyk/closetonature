@@ -4,15 +4,7 @@
   "scientific_name": "Uperodon taprobanicus",
   "tier": "more",
   "wikidata_id": "Q28024322",
-  "kind": {
-    "value": "other frog",
-    "status": "draft",
-    "basis": "Family Microhylidae on the iNaturalist taxon record 476582, read on 2026-12-05; iNaturalist's own group there is \"Narrow-mouthed frogs\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "other frog",
   "common_name": {
     "value": "Painted globular frog",
     "status": "sourced",

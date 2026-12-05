@@ -4,15 +4,7 @@
   "scientific_name": "Ptyas mucosa",
   "tier": "more",
   "wikidata_id": "Q2338867",
-  "kind": {
-    "value": "rat snake",
-    "status": "draft",
-    "basis": "Family Colubridae on the iNaturalist taxon record 28868, read on 2026-12-05; iNaturalist's own group there is \"Rat snakes\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "rat snake",
   "common_name": {
     "value": "Oriental rat snake",
     "status": "sourced",

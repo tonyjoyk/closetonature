@@ -4,15 +4,7 @@
   "scientific_name": "Monilesaurus ellioti",
   "tier": "more",
   "wikidata_id": "Q2934377",
-  "kind": {
-    "value": "lizard",
-    "status": "draft",
-    "basis": "Family Agamidae on the iNaturalist taxon record 797728, read on 2026-12-05. We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "lizard",
   "common_name": {
     "value": "Elliot's forest lizard",
     "status": "sourced",

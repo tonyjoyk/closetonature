@@ -4,15 +4,7 @@
   "scientific_name": "Nyctibatrachus vrijeuni",
   "tier": "more",
   "wikidata_id": "Q1948060",
-  "kind": {
-    "value": "night frog",
-    "status": "draft",
-    "basis": "Family Nyctibatrachidae on the iNaturalist taxon record 134760, read on 2026-12-05; iNaturalist's own group there is \"Night frogs\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "night frog",
   "common_name": {
     "value": "VUB night frog",
     "status": "sourced",

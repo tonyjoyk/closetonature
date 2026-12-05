@@ -4,15 +4,7 @@
   "scientific_name": "Melanochelys trijuga",
   "tier": "more",
   "wikidata_id": "Q2704304",
-  "kind": {
-    "value": "turtle",
-    "status": "draft",
-    "basis": "Family Geoemydidae on the iNaturalist taxon record 39959, read on 2026-12-05. We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "turtle",
   "common_name": {
     "value": "Indian black turtle",
     "status": "sourced",

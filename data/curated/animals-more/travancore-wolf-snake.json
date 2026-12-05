@@ -4,15 +4,7 @@
   "scientific_name": "Lycodon travancoricus",
   "tier": "more",
   "wikidata_id": "Q2713955",
-  "kind": {
-    "value": "other snake",
-    "status": "draft",
-    "basis": "Family Colubridae on the iNaturalist taxon record 29550, read on 2026-12-05; iNaturalist's own group there is \"Other snakes\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "other snake",
   "common_name": {
     "value": "Travancore wolf snake",
     "status": "sourced",

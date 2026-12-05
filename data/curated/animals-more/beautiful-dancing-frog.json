@@ -4,15 +4,7 @@
   "scientific_name": "Micrixalus adonis",
   "tier": "more",
   "wikidata_id": "Q16862979",
-  "kind": {
-    "value": "dancing frog",
-    "status": "draft",
-    "basis": "Family Micrixalidae on the iNaturalist taxon record 476760, read on 2026-12-05; iNaturalist's own group there is \"Dancing frogs\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "dancing frog",
   "common_name": {
     "value": "Beautiful dancing frog",
     "status": "sourced",

@@ -4,15 +4,7 @@
   "scientific_name": "Psammophilus dorsalis",
   "tier": "more",
   "wikidata_id": "Q3017882",
-  "kind": {
-    "value": "lizard",
-    "status": "draft",
-    "basis": "Family Agamidae on the iNaturalist taxon record 31408, read on 2026-12-05. We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "lizard",
   "common_name": {
     "value": "Peninsular rock agama",
     "status": "sourced",

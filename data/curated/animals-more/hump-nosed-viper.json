@@ -4,15 +4,7 @@
   "scientific_name": "Hypnale hypnale",
   "tier": "more",
   "wikidata_id": "Q2715959",
-  "kind": {
-    "value": "viper",
-    "status": "draft",
-    "basis": "Family Viperidae on the iNaturalist taxon record 68530, read on 2026-12-05; iNaturalist's own group there is \"Vipers\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "viper",
   "common_name": {
     "value": "Hump-nosed viper",
     "status": "sourced",

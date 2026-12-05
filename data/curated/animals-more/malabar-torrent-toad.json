@@ -4,15 +4,7 @@
   "scientific_name": "Blaira ornata",
   "tier": "more",
   "wikidata_id": "Q1394471",
-  "kind": {
-    "value": "toad",
-    "status": "draft",
-    "basis": "Family Bufonidae on the iNaturalist taxon record 1250320, read on 2026-12-05; iNaturalist's own group there is \"Toads\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "toad",
   "common_name": {
     "value": "Malabar torrent toad",
     "status": "sourced",

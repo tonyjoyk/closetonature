@@ -4,15 +4,7 @@
   "scientific_name": "Ahaetulla isabellina",
   "tier": "more",
   "wikidata_id": "Q102109396",
-  "kind": {
-    "value": "vine or tree snake",
-    "status": "draft",
-    "basis": "Family Colubridae on the iNaturalist taxon record 1161476, read on 2026-12-05; iNaturalist's own group there is \"Vine and tree snakes\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "vine or tree snake",
   "common_name": {
     "value": "Wall's vine snake",
     "status": "sourced",

@@ -4,15 +4,7 @@
   "scientific_name": "Fowlea piscator",
   "tier": "more",
   "wikidata_id": "Q107333332",
-  "kind": {
-    "value": "keelback",
-    "status": "draft",
-    "basis": "Family Colubridae on the iNaturalist taxon record 966799, read on 2026-12-05; iNaturalist's own group there is \"Keelbacks\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "keelback",
   "common_name": {
     "value": "Chequered keelback",
     "status": "sourced",

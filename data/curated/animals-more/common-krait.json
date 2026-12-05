@@ -4,15 +4,7 @@
   "scientific_name": "Bungarus caeruleus",
   "tier": "more",
   "wikidata_id": "Q2910062",
-  "kind": {
-    "value": "cobra or krait",
-    "status": "draft",
-    "basis": "Family Elapidae on the iNaturalist taxon record 96224, read on 2026-12-05; iNaturalist's own group there is \"Cobras and kraits\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "cobra or krait",
   "common_name": {
     "value": "Common krait",
     "status": "sourced",

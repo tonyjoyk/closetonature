@@ -4,15 +4,7 @@
   "scientific_name": "Calliophis nigrescens",
   "tier": "more",
   "wikidata_id": "Q2934225",
-  "kind": {
-    "value": "cobra or krait",
-    "status": "draft",
-    "basis": "Family Elapidae on the iNaturalist taxon record 30431, read on 2026-12-05; iNaturalist's own group there is \"Cobras and kraits\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "cobra or krait",
   "common_name": {
     "value": "Black coral snake",
     "status": "sourced",

@@ -4,15 +4,7 @@
   "scientific_name": "Melanophidium bilineatum",
   "tier": "more",
   "wikidata_id": "Q2105589",
-  "kind": {
-    "value": "earth snake",
-    "status": "draft",
-    "basis": "Family Uropeltidae on the iNaturalist taxon record 32403, read on 2026-12-05; iNaturalist's own group there is \"Shieldtails\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "earth snake",
   "common_name": {
     "value": "Two-lined black earth snake",
     "status": "sourced",

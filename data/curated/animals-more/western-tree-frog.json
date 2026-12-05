@@ -4,15 +4,7 @@
   "scientific_name": "Polypedates occidentalis",
   "tier": "more",
   "wikidata_id": "Q3395722",
-  "kind": {
-    "value": "tree or bush frog",
-    "status": "draft",
-    "basis": "Family Rhacophoridae on the iNaturalist taxon record 66517, read on 2026-12-05; iNaturalist's own group there is \"Tree frogs\". We matched family and genus to this plain group.",
-    "source": {
-      "name": "iNaturalist taxa API",
-      "retrieved": "2026-12-05"
-    }
-  },
+  "kind": "tree or bush frog",
   "common_name": {
     "value": "Western tree frog",
     "status": "sourced",
