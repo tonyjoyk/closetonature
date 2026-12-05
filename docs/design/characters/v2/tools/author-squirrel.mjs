@@ -14,12 +14,12 @@ const TAIL_W = [11, 17.5, 21.5, 22.5, 19.5, 13.5];
 
 // arm: the elbow points back; leg: the knee points forward under a big thigh
 const FORE = { hip: [14, -19], knee: [13, -11], ankle: [14.8, -3.6], toe: [20.2, 0], bend: -1, blend: [4, 1.5], flex: [0, 120] };
-const HIND = { hip: [-15, -16.5], knee: [-12.6, -10], ankle: [-15.4, -4], toe: [-6.8, 0], bend: 1, blend: [3, 1.5], flex: [0, 150] };
+const HIND = { hip: [-15, -16.5], knee: [-12.6, -10], ankle: [-15.4, -4], toe: [-6.8, 0], bend: 1, blend: [3.4, 2.6], flex: [0, 150] };
 const FORE_C = [[14.4, -26], [14, -19], [13.4, -15], [13, -11], [13.8, -7], [14.8, -4.4], [15.4, -2.4]];
 const FORE_W = [10.5, 9, 7, 6, 5.4, 5, 5];
 const HIND_C = [[-17.5, -29], [-15, -16.5], [-13.4, -13], [-12.6, -10], [-13.8, -7], [-15.2, -4.6], [-15.4, -2.4]];
-const HIND_W = [23, 17, 11.5, 8.6, 6.8, 5.8, 5.4];
-const HAND = { toe: 4.6, heel: 0.6, paw: true }, FOOT = { toe: 8.4, heel: 1, paw: true };
+const HIND_W = [20, 13, 9.4, 7.6, 6.4, 5.6, 5.2];
+const HAND = { toe: 4.6, heel: 0.6, paw: true }, FOOT = { toe: 7, heel: 1, paw: true };
 const FAR = { fx: 3.6, hx: 4, y: -1.4 };
 
 // ------------------------------------------------------------------ palette

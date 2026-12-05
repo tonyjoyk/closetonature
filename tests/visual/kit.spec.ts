@@ -237,7 +237,7 @@ test.describe('kit page', () => {
           ),
           dotVsHalo: floor2(weakest(shot, dotN.x, dotN.y, ALL_RAYS, [0, 1, 2], [6, 6.5])),
           selectedDotVsHalo: floor2(weakest(shot, dotS.x, dotS.y, ALL_RAYS, [0, 1, 2], [7, 7.5])),
-          fadedDotLineVsFill: floor2(weakest(shot, dotX.x, dotX.y, ALL_RAYS, [3.5, 4, 4.5], [0, 1])),
+          fadedDotLineVsFill: floor2(weakest(shot, dotX.x, dotX.y, ALL_RAYS, [4.5, 5, 5.5], [0, 1])),
           dotFocusVsInnerWhite: floor2(weakest(shot, dotF.x, dotF.y, ALL_RAYS, [10.5], [8, 8.5])),
           dotFocusVsOuterWhite: floor2(weakest(shot, dotF.x, dotF.y, ALL_RAYS, [10.5], [13])),
           // Map control in focus: ring is 2 to 5 px outside the 40 px control, white edge 5 to 7 px outside.

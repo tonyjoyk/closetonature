@@ -16,8 +16,8 @@ const C = [-3, -40];   // middle of the body; it turns about this point
 const FLY = 36;        // degrees the body tips forward to fly level
 const BODY = turn(ellipsePts(C[0], C[1], 29, 17.5), C, -38);
 const TAIL_P = [-18, -31];
-const TAIL = [[-13, -39], [-26, -34.5], [-42, -27.5], [-55, -21], [-60.5, -14], [-58, -6.5], [-50, -5.5], [-38, -11.5], [-24, -18.5], [-11, -24]];
-const TAIL_BAND = [[-44.8, -31.6, 'c'], [-54.2, -27, 'c'], [-42.7, -3.8, 'c'], [-33.3, -8.4, 'c']];
+const TAIL = turn([[-13, -39], [-26, -34.5], [-42, -27.5], [-55, -21], [-60.5, -14], [-58, -6.5], [-50, -5.5], [-38, -11.5], [-24, -18.5], [-11, -24]], [-18, -31], 7);
+const TAIL_BAND = turn([[-44.8, -31.6, 'c'], [-54.2, -27, 'c'], [-42.7, -3.8, 'c'], [-33.3, -8.4, 'c']], [-18, -31], 7);
 const BELLY = [[6, -24], [-4, -24], [-16, -20], [-26, -22], [-20, -12], [-4, -12], [8, -17]];
 
 // the head group is drawn where it was first sketched and then set down on a shorter neck
@@ -89,7 +89,7 @@ const data = {
     tail: { base: 'white', shade: 'whiteShade', shadeScale: 0.35 },
     band: { base: 'black' },
     leg: { base: 'leg' },
-    black: { base: 'black', shade: 'blackShade', rim: 'blackLight', rimAbove: -40 },
+    black: { base: 'black', shade: 'blackShade' },
     belly: { base: 'white' },
     bellyShade: { base: 'whiteShade' },
     neck: { base: 'neck', hi: 'neckHi', shade: 'neckShade', rim: 'neckLight', hiScale: 0.4, shadeScale: 0.9 },
@@ -100,7 +100,7 @@ const data = {
     casque: { base: 'casque', shade: 'billShade', rim: 'neckLight', shadeScale: 0.4 },
     casqueTop: { base: 'casqueTop' },
     mark: { base: 'black' },
-    wing: { base: 'black', hi: 'blackHi', shade: 'blackShade', hiScale: 0.3, shadeScale: 0.8 },
+    wing: { base: 'black', hi: 'blackHi', shade: 'blackShade', rim: 'blackLight', hiScale: 0.3, shadeScale: 0.8 },
     wingWhite: { base: 'white' },
     wingBar: { base: 'bar' },
     iris: { base: 'iris' },
@@ -157,7 +157,7 @@ const data = {
     flare: { bones: { body: { rot: 6 }, head: { rot: -4 }, tail: { rot: 14 } } },
     casqueUp: { bones: { head: { rot: -20, x: -1.6, y: -0.6 }, body: { rot: -2.5 }, tail: { rot: 3 } } },
     casqueHold: { bones: { head: { rot: -18, x: -1.4, y: -0.5 }, body: { rot: -2.2 }, tail: { rot: 2.5 } } },
-    tailDown: { bones: { tail: { rot: -9 }, body: { rot: 1 } } },
+    tailDown: { bones: { tail: { rot: -6 }, body: { rot: 1 } } },
     tailUp: { bones: { tail: { rot: 5 } } },
     preen: { bones: { head: { rot: 30, x: -2.5, y: 3.5 }, body: { rot: 2 } } },
   },

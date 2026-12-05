@@ -789,7 +789,9 @@ a.ui-chip:hover {
     0 0 0 6px var(--halo);
 }
 .ui-dot[data-state='faded']::before {
-  border: 1.5px solid var(--map-faded-line);
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--map-faded-line);
   background: var(--map-faded-fill);
   box-shadow: 0 0 0 2px var(--map-faded-fill);
 }

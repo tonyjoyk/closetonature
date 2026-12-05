@@ -30,6 +30,7 @@ import { NetworkError, createClient, ensureProxySupport } from './lib/http.mjs';
 export const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
 export const SPARQL_ENDPOINT = 'https://query.wikidata.org/sparql';
 export const ITEM_URL = 'https://www.wikidata.org/wiki/';
+export const WIKIPEDIA_API = 'https://en.wikipedia.org/w/api.php';
 
 export const PROTECTED_AREA = 'Q473972';
 export const HUMAN_SETTLEMENT = 'Q486972';
@@ -129,7 +130,25 @@ export function readTaxon(entity, iucnFormatter = null) {
   const iucnUrl = iucnId && iucnFormatter ? iucnFormatter.replace('$1', encodeURIComponent(iucnId)) : null;
 
   const images = uniq(bestStatements(entity, 'P18').map(value).filter((v) => typeof v === 'string'));
-  return { label, enwiki, risk, iucnId, iucnUrl, images };
+  const taxonNames = uniq(bestStatements(entity, 'P225').map(value).filter((v) => typeof v === 'string'));
+  return { label, enwiki, risk, iucnId, iucnUrl, images, taxonNames };
+}
+
+export const wikipediaUrl = (title) => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_')).replace(/%2C/g, ',').replace(/%3A/g, ':').replace(/%2F/g, '/')}`;
+
+/** Wikipedia query answer (redirects=1) -> Map(requested title -> final title). */
+export function parseRedirects(json, requested) {
+  const q = json?.query ?? {};
+  const norm = new Map((q.normalized ?? []).map((n) => [n.from, n.to]));
+  const redir = new Map((q.redirects ?? []).map((n) => [n.from, n.to]));
+  const present = new Set((q.pages ?? []).filter((p) => !p.missing && !p.invalid).map((p) => p.title));
+  const out = new Map();
+  for (const t of requested) {
+    let k = norm.get(t) ?? t;
+    for (let i = 0; i < 5 && redir.has(k); i++) k = redir.get(k);
+    if (present.has(k)) out.set(t, k);
+  }
+  return out;
 }
 
 const round = (x, dp = 4) => Math.round(x * 10 ** dp) / 10 ** dp;
@@ -167,10 +186,8 @@ export function readPlace(entity) {
  * unless the curated file names one of them with wikidata_id.
  */
 export function resolveTaxon(ids, curatedId) {
-  if (curatedId) {
-    if (ids.includes(curatedId)) return { status: 'resolved', id: curatedId, via: ids.length > 1 ? 'curated wikidata_id among several matches' : 'taxon name' };
-    return { status: 'unresolved', reason: `the curated wikidata_id ${curatedId} is not a taxon with this name${ids.length ? ` (matches: ${ids.join(', ')})` : ''}`, candidates: ids };
-  }
+  // A person's explicit choice wins. Whether its taxon name matches is recorded, not enforced.
+  if (curatedId) return { status: 'resolved', id: curatedId, via: ids.includes(curatedId) ? 'curated wikidata_id (taxon name matches)' : 'curated wikidata_id', taxonNameMatches: ids.includes(curatedId) };
   if (ids.length === 1) return { status: 'resolved', id: ids[0], via: 'taxon name' };
   if (ids.length === 0) return { status: 'unresolved', reason: 'no Wikidata item has this taxon name', candidates: [] };
   return { status: 'unresolved', reason: `several items have this taxon name (${ids.join(', ')}); set wikidata_id in the curated file`, candidates: ids };
@@ -213,15 +230,17 @@ const sourced = (val, basis, id, retrieved, extra = {}) => ({
  * Pure: curated data and fetched Wikidata answers in, snapshot and report out.
  * @param {{ curated: ReturnType<typeof loadCurated>, taxonMatches: Map<string,string[]>, parkMatches: Map<string,string[]>,
  *   townMatches: Map<string,string[]>, entities: Record<string, any>, iucnFormatter: string|null, polygons: any, retrieved: string,
- *   suggestions?: Record<string, {id: string, label: string, description: string}[]> }} input
+ *   suggestions?: Record<string, {id: string, label: string, description: string}[]>, enwikiFinal?: Map<string, string> }} input
+ *   enwikiFinal: sitelink title -> final title after Wikipedia redirects
  */
-export function buildWikidataSnapshot({ curated, taxonMatches, parkMatches, townMatches, entities, iucnFormatter, polygons, retrieved, suggestions = {} }) {
+export function buildWikidataSnapshot({ curated, taxonMatches, parkMatches, townMatches, entities, iucnFormatter, polygons, retrieved, suggestions = {}, enwikiFinal = new Map() }) {
   const snapshot = { ...SNAPSHOT_META, retrieved, animals: {}, parks: {}, towns: {} };
-  const report = { retrieved, iucn_formatter: iucnFormatter, animals: {}, parks: {}, towns: {} };
+  const report = { retrieved, iucn_formatter: iucnFormatter, position_conflict_km: POSITION_CONFLICT_KM, position_conflicts: [], animals: {}, parks: {}, towns: {} };
 
   for (const a of curated.animals) {
     const r = resolveTaxon(taxonMatches.get(a.scientific_name) ?? [], a.wikidata_id);
     const rep = { scientific_name: a.scientific_name, status: r.status, ...(r.status === 'resolved' ? { via: r.via } : { reason: r.reason, candidates: r.candidates }) };
+    if (r.taxonNameMatches === false) rep.note = `the curated wikidata_id has a different taxon name (${readTaxon(entities[r.id]).taxonNames.join(', ') || 'none'})`;
     report.animals[a.slug] = rep;
     if (r.status !== 'resolved') continue;
     const entity = entities[r.id];
@@ -230,6 +249,10 @@ export function buildWikidataSnapshot({ curated, taxonMatches, parkMatches, town
       continue;
     }
     const t = readTaxon(entity, iucnFormatter);
+    const finalTitle = t.enwiki ? enwikiFinal.get(t.enwiki.title) : null;
+    if (t.enwiki && finalTitle && finalTitle !== t.enwiki.title) {
+      t.enwiki = { title: finalTitle, url: wikipediaUrl(finalTitle), redirected_from: t.enwiki.title };
+    }
     const entry = { wikidata_id: r.id };
     const nameMatches = sameName(t.label, a.common_name);
     if (nameMatches) entry.common_name = sourced(a.common_name, `The English label of Wikidata item ${r.id} matches this name.`, r.id, retrieved);
@@ -276,12 +299,13 @@ export function buildWikidataSnapshot({ curated, taxonMatches, parkMatches, town
       if (sameName(pl.label, p.name)) entry.name = sourced(p.name, `The English label of Wikidata item ${r.id} matches this name.`, r.id, retrieved);
       let positionNote = pl.positionError;
       if (pl.position) {
-        const limit = conflictLimitKm(p.radius_km);
+        const limit = POSITION_CONFLICT_KM;
         const apart = p.position ? distanceKm(p.position, pl.position) : 0;
         if (!inKerala(polygons, pl.position.lon, pl.position.lat)) positionNote = `coordinates ${pl.position.lon}, ${pl.position.lat} are outside Kerala's outline`;
         else if (apart > limit) {
-          // Two sources disagree by more than the place's size: keep the curated value and ask a person.
+          // The two sources disagree: keep the curated value and ask a person. Never replace it silently.
           positionNote = `Wikidata puts it ${apart.toFixed(1)} km from the curated position (limit ${limit} km); kept the curated position for a person to check`;
+          report.position_conflicts.push({ kind, slug: p.slug, wikidata_id: r.id, curated: p.position, wikidata: pl.position, km: Math.round(apart * 10) / 10 });
         } else entry.position = sourced(pl.position, `Coordinate location (P625) of Wikidata item ${r.id}.`, r.id, retrieved);
       }
       if (withWebsite && pl.website) entry.official_url = sourced(pl.website, `Official website (P856) of Wikidata item ${r.id}.`, r.id, retrieved);
@@ -302,8 +326,12 @@ export function buildWikidataSnapshot({ curated, taxonMatches, parkMatches, town
   return { snapshot, report };
 }
 
-/** Wikidata and curated positions further apart than this are a conflict for a person, not a correction. */
-export const conflictLimitKm = (radiusKm) => Math.max(15, 2 * (typeof radiusKm === 'number' ? radiusKm : 0));
+/**
+ * Wikidata and curated positions further apart than this are a conflict for a person, not a correction
+ * (coordinator, 5 Dec 2026: Wikidata had Thattekad about 49 km off, and Kumarakom and Neyyar wrong too).
+ * The curated value is kept and the disagreement is logged in wikidata-report.json.
+ */
+export const POSITION_CONFLICT_KM = 5;
 
 export function distanceKm(a, b) {
   const rad = Math.PI / 180;
@@ -381,7 +409,16 @@ export async function run({ root, only, client, log = console.log }) {
   ];
   const entities = await getEntities(client, ids);
 
-  let { snapshot, report } = buildWikidataSnapshot({ curated, taxonMatches, parkMatches, townMatches, entities, iucnFormatter, polygons, retrieved });
+  // Follow Wikipedia redirects (an article can be renamed after the sitelink was set) and keep the final title.
+  const titles = Object.values(entities).map((e) => e.sitelinks?.enwiki?.title).filter(Boolean);
+  const enwikiFinal = new Map();
+  for (const part of chunks(uniq(titles), 50)) {
+    const params = new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', redirects: '1', titles: part.join('|') });
+    for (const [k, v] of parseRedirects(await client.json(`${WIKIPEDIA_API}?${params}`), part)) enwikiFinal.set(k, v);
+  }
+
+  const args = { curated, taxonMatches, parkMatches, townMatches, entities, iucnFormatter, polygons, retrieved, enwikiFinal };
+  let { snapshot, report } = buildWikidataSnapshot(args);
   // Suggestions help a person pick the right item for an unresolved park or town.
   const suggestions = {};
   for (const [kind, list] of [['parks', curated.parks], ['towns', curated.towns]]) {
@@ -390,7 +427,7 @@ export async function run({ root, only, client, log = console.log }) {
     }
   }
   if (Object.keys(suggestions).length) {
-    ({ snapshot, report } = buildWikidataSnapshot({ curated, taxonMatches, parkMatches, townMatches, entities, iucnFormatter, polygons, retrieved, suggestions }));
+    ({ snapshot, report } = buildWikidataSnapshot({ ...args, suggestions }));
   }
   return { snapshot, report };
 }
@@ -410,7 +447,7 @@ export function mergeWithPrevious(previous, next, only) {
 if (isMain(import.meta.url)) {
   ensureProxySupport();
   const { root, only } = parseArgs();
-  const client = createClient({ minIntervalMs: { 'www.wikidata.org': 1000, 'query.wikidata.org': 2000, default: 1000 }, log: console.log });
+  const client = createClient({ minIntervalMs: { 'www.wikidata.org': 1000, 'query.wikidata.org': 2000, 'en.wikipedia.org': 1000, default: 1000 }, log: console.log });
   const dir = sourcesDir(root);
   let result;
   try {
