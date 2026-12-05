@@ -31,13 +31,13 @@ const BILL_UP = hd([[25.5, -91.5], [37, -91.5], [49, -88], [58, -81], [64, -71.5
 const BILL_LOW = hd([[25, -81.5], [34, -80.8], [43, -78.8], [52, -74.5], [59.5, -68.8], [65, -63.4, 'c'], [56, -66.5], [46, -70.4], [37, -72.6], [29.5, -74], [24.5, -75]]);
 const BILL_TIP = hd([[57, -80], [64, -71.5], [66, -63, 'c'], [60, -69.5]]);
 const BILL_TIP_SOFT = hd([[50, -87], [58, -81], [64, -71.5], [66, -63, 'c'], [59, -70], [52, -75]]);
-const CASQUE = hd([[16.5, -90, 'c'], [17, -98, 'c'], [25, -100.4], [33, -99.5], [41, -100.8], [45.8, -99.8], [44.2, -97.2], [46.2, -94.6], [42, -91.4], [36, -89.6], [27, -88.6]]);
-const CASQUE_TOP = null;
+const CASQUE = hd([[16.5, -90, 'c'], [17, -98, 'c'], [25, -100.2], [33, -99.4], [41, -100.4], [45.5, -100, 'c'], [44.6, -97], [45.8, -94, 'c'], [40, -91], [27, -88.6]]);
+const CASQUE_TOP = hd(tube([[19.5, -97.6], [25.5, -99], [33, -98.1], [41, -99.3]], [1.2, 2.4, 2.2, 1.2]));
 const CASQUE_FRONT = null;
-const CASQUE_BACK = hd([[16.5, -90, 'c'], [17, -98.4, 'c'], [20.4, -99.6], [20.4, -89.4]]);
+const CASQUE_BACK = hd([[16.5, -90, 'c'], [17, -98, 'c'], [18.6, -98.6], [18.4, -89.6]]);
 const EYE = [23.4 + HD[0], -85.4 + HD[1]];
-const WASH_SOFT = [[8.5, -78], [13, -83], [18, -82], [18.5, -72], [17, -63], [12, -54], [4.5, -55], [4, -64], [6, -71]];
-const WASH = [[9.5, -77.5], [13, -81.5], [16.5, -80], [16, -72], [14, -65], [10.5, -60], [6.5, -62], [7, -70]];
+const WASH_SOFT = [[8.5, -80], [13, -86.5], [19, -86], [20, -76], [18, -65], [13, -55], [5, -56], [4, -65], [6, -72]];
+const WASH = [[9.5, -79.5], [13, -85], [17.5, -84], [17.5, -75], [15.5, -67], [11.5, -61], [6.5, -63], [7, -71]];
 const lid = (drop) => blob([[EYE[0] - 3.3, EYE[1] - 0.4], [EYE[0] - 2.1, EYE[1] - 2.8], [EYE[0], EYE[1] - 3.5], [EYE[0] + 2.1, EYE[1] - 2.8], [EYE[0] + 3.3, EYE[1] - 0.4], [EYE[0] + 2, EYE[1] - 2.4 + drop], [EYE[0], EYE[1] - 3 + drop * 1.1], [EYE[0] - 2, EYE[1] - 2.4 + drop]]);
 
 // The wing as two edges from the shoulder to the tip: leading (L) and trailing (T).
@@ -102,14 +102,14 @@ const data = {
     neck: { base: 'neck', hi: 'neckHi', shade: 'neckShade', rim: 'neckLight', hiScale: 0.4, shadeScale: 0.9 },
     face: { base: 'black' },
     billLow: { base: 'billLow', shade: 'billShade', shadeScale: 0.4 },
-    bill: { base: 'bill', hi: 'billHi', shade: 'billShade', hiScale: 0.2, shadeScale: 0.5 },
+    bill: { base: 'bill', shade: 'billShade', shadeScale: 0.5 },
     billTip: { base: 'billTip' },
     billTipSoft: { base: 'billTipSoft' },
-    washSoft: { base: 'washSoft' },
-    wash: { base: 'wash' },
+    washSoft: { base: 'washSoft', mark: true },
+    wash: { base: 'wash', mark: true },
     casque: { base: 'casque', shade: 'billShade', rim: 'neckLight', shadeScale: 0.4 },
-    casqueTop: { base: 'casqueTop' },
-    mark: { base: 'black' },
+    casqueTop: { base: 'casqueTop', mark: true },
+    mark: { base: 'black', mark: true },
     wing: { base: 'black', hi: 'blackHi', shade: 'blackShade', hiScale: 0.22, shadeScale: 0.8 },
     wingWhite: { base: 'white' },
     wingBar: { base: 'bar' },
@@ -148,6 +148,7 @@ const data = {
     { id: 'billUp', surface: 'bill', bind: 'head', d: blob(BILL_UP) },
     { id: 'billTipSoft', surface: 'billTipSoft', over: 'bill', bind: 'head', d: blob(BILL_TIP_SOFT) },
     { id: 'billTip', surface: 'billTip', over: 'bill', bind: 'head', d: blob(BILL_TIP) },
+    { id: 'casqueTop', surface: 'casqueTop', over: 'bill', bind: 'head', d: blob(CASQUE_TOP) },
     { id: 'casqueBack', surface: 'mark', over: 'bill', bind: 'head', d: blob(CASQUE_BACK) },
     wingPart('wing', 'wing', wingOutline),
     wingPart('wingEdge', 'wingWhite', (w) => wingBand(w, -0.1, 0.16), { over: 'wing', follows: 'wing' }),

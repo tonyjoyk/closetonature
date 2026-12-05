@@ -30,6 +30,21 @@
   .site-header .region {
     display: none;
   }
+  /* The header may take two rows: wordmark and link on the first, the search box on the second. */
+  .site-header {
+    height: auto;
+    min-height: var(--header-h);
+    flex-wrap: wrap;
+    padding-block: var(--space-2);
+  }
+  .site-header nav {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .site-header .header-search-slot {
+    order: 3;
+    flex: 1 1 100%;
+  }
 
   /* One column. The page scrolls as a whole. */
   body .app {

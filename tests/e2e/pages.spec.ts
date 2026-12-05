@@ -123,7 +123,7 @@ test.describe('phone layout', () => {
     await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('no')) } }));
     await page.goto('in/kerala/great-hornbill/');
     await hydrated(page);
-    await page.getByRole('button', { name: 'Copy link' }).click();
+    await page.locator('.phone-note').getByRole('button', { name: 'Copy link' }).click();
     await expect(page.getByRole('textbox', { name: 'Link to this page' })).toHaveValue(/great-hornbill\/$/);
     await expect(page.locator('.phone-note')).toContainText('Select the link and copy it:');
   });
@@ -135,7 +135,7 @@ test.describe('phone layout', () => {
     await expect(page.locator('[data-area="map"]')).toBeHidden();
     await expect(page.locator('[data-area="list"] a.tile').first()).toBeVisible();
     expect(await noSideScroll(page)).toBe(true);
-    await page.locator('a.tile[data-slug="purple-frog"]').tap();
+    await page.locator('a.tile[data-slug="purple-frog"]').click();
     await expect(page.locator('#panel-name')).toHaveText('Purple frog');
     await expect(page.locator('[data-area="list"]')).toBeHidden();
   });

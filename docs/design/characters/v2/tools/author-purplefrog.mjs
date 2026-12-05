@@ -9,23 +9,28 @@ import { blob, tube, ellipse, ellipsePts, shift, write } from './author-lib.mjs'
 
 // ---------------------------------------------------------------- outlines
 // Local units, origin on the ground under the belly, +x forward, +y down.
-const BODY = [[50.4, -15.6], [46, -19.6], [41, -23.4], [35.5, -29], [28, -35.5], [18, -44.5], [4, -50.4], [-13, -50.6], [-29, -44.5], [-39, -32], [-40.4, -17], [-32, -6], [-12, -2.8], [10, -3], [26, -4.4], [38, -7], [45, -10.4], [49.6, -13.2]];
-const SNOUT = [[50.6, -15.6], [47, -19.2], [43.2, -19.6], [41.6, -15.6], [43.6, -11.6], [47.4, -11.2], [50, -13.2]];
-const THROAT = [[44.4, -11.6], [38, -7.4], [30, -5.4], [24.6, -8.4], [30, -12.4], [38, -12.8]];
-const THROAT_OUT = [[46, -10.8], [42, -3.6], [31.4, -0.8], [22.4, -6], [29, -12.8], [38, -13]];
-const GLOSS = tube([[-24, -43.6], [-9, -46.8], [6, -46.2], [17, -41.6]], [0.8, 2.4, 2.4, 0.8]);
-const FOLD = tube([[30.5, -33.5], [27.4, -27], [27, -20.5], [28.6, -15.5]], [0.5, 1.2, 1.2, 0.5]);
-const EYE = [36.4, -24];
-const lid = (drop) => blob([[EYE[0] - 2.5, EYE[1] - 0.3], [EYE[0] - 1.6, EYE[1] - 2.1], [EYE[0], EYE[1] - 2.7], [EYE[0] + 1.6, EYE[1] - 2.1], [EYE[0] + 2.5, EYE[1] - 0.3], [EYE[0] + 1.5, EYE[1] - 1.8 + drop], [EYE[0], EYE[1] - 2.3 + drop * 1.1], [EYE[0] - 1.5, EYE[1] - 1.8 + drop]]);
+const BODY = [[52.6, -15.8], [49, -18.2], [44.5, -21], [39.5, -25], [34, -30.5], [27, -36.5], [17.5, -44.8], [4, -50.4], [-13, -50.6], [-29, -44.5], [-39, -32], [-40.4, -17], [-32, -6], [-12, -2.8], [10, -3], [26, -4.4], [37, -6.6], [44, -9.4], [49, -12], [52.4, -14]];
+const SNOUT = ellipsePts(51.2, -15.1, 2.1, 1.75, -24);
+const THROAT = [[45, -11], [38, -7.4], [30, -5.4], [24.6, -8.4], [30, -12.4], [38, -12.4]];
+const THROAT_OUT = [[46.4, -10.2], [42, -3.6], [31.4, -0.8], [22.4, -6], [29, -12.8], [38, -12.6]];
+const GLOSS = tube([[-27, -43], [-11, -47.2], [5, -46.6], [17, -41.6]], [1, 3.6, 3.6, 1]);
+const GLOSS_IN = tube([[-19, -45.6], [-8, -47.6], [3, -47.2], [10, -45.2]], [0.5, 1.5, 1.5, 0.5]);
+const GLOSS2 = tube([[29.5, -31], [34, -27.6], [38.5, -24]], [0.6, 2.2, 0.6]);
+const GLOSS3 = tube([[-37.5, -30], [-38.4, -23], [-37, -16]], [0.6, 2, 0.6]);
+const FOLD = tube([[29.5, -34], [26.6, -27], [26.4, -20.5], [28, -15.5]], [0.5, 1.2, 1.2, 0.5]);
+const EYE = [37.4, -23.4];
+const lid = (drop) => blob([[EYE[0] - 1.7, EYE[1] - 0.2], [EYE[0] - 1.1, EYE[1] - 1.4], [EYE[0], EYE[1] - 1.8], [EYE[0] + 1.1, EYE[1] - 1.4], [EYE[0] + 1.7, EYE[1] - 0.2], [EYE[0] + 1, EYE[1] - 1.2 + drop], [EYE[0], EYE[1] - 1.5 + drop * 1.1], [EYE[0] - 1, EYE[1] - 1.2 + drop]]);
 
 const ARM = { hip: [23, -15], knee: [19.6, -8.6], ankle: [25, -3], toe: [32, 0] };
 const armTube = [[22.5, -19], [21, -13], [19.8, -8.6], [22.2, -6], [23.6, -5.4]];
 const ARM_W = [10, 9, 7.4, 6.2, 5.6];
-const HAND = [[22.4, -6.2], [27, -5.6], [31.5, -4.8], [34.4, -3.6], [34.2, -2.6], [35.9, -1.6], [35.6, 0, 'c'], [28, 0], [22, 0, 'c'], [20.6, -3]];
+const HAND = [[22.4, -6.2], [26.6, -5.8], [30, -4.8], [32.4, -3.4], [33, -1.6], [32.6, 0, 'c'], [27, 0], [22, 0, 'c'], [20.6, -3]];
 const HIND = { hip: [-30, -16], knee: [-14, -10], ankle: [-33, -4], toe: [-18, 0] };
 const THIGH = ellipsePts(-22, -13.4, 13.4, 9, 21);
 const SHANK = ellipsePts(-23.5, -7.2, 12.4, 4.8, -17);
-const FOOT = [[-36, -6], [-30.5, -6.2], [-22, -4.8], [-16, -3.9], [-14, -3], [-14.4, -2], [-12.8, -1.2], [-13.2, 0, 'c'], [-24, 0], [-34.5, 0, 'c'], [-37.4, -2.6]];
+const FOOT = [[-36, -6], [-30.5, -6.2], [-23, -5], [-17.6, -3.8], [-15.4, -2.2], [-15.6, 0, 'c'], [-24, 0], [-34.5, 0, 'c'], [-37.4, -2.6]];
+const HAND_TIP = [[30.2, -4.4], [32.4, -3.2], [33, -1.6], [32.6, 0, 'c'], [29.6, 0, 'c'], [30.6, -2.2]];
+const FOOT_EDGE = tube([[-33, -0.9], [-25, -1.1], [-18, -1.2], [-15.8, -1.6]], [0.9, 1.5, 1.5, 0.9]);
 const THIGH_CAST = shift(ellipsePts(-22, -13.4, 14.6, 10, 21), 1.5, 2.6);
 const FAR = [6, -1.6];
 const leg = (id, J, dx, dy, extra) => ({
@@ -37,20 +42,22 @@ const arm = (id, dx, dy) => leg(id, ARM, dx, dy, { bend: -1, blend: [3, 0.4], li
 const hind = (id, dx, dy) => leg(id, HIND, dx, dy, { bend: 1, blend: [3, 0.4], limit: { flex: [0, 172] }, lift: 6.5, fold: -14 });
 const limbParts = (s, sfx, dx, dy, limb, pale) => [
   { id: `shank${sfx}`, surface: limb, bind: `leg${sfx}H.lower`, d: blob(shift(SHANK, dx, dy)) },
-  { id: `foot${sfx}`, surface: pale, bind: `leg${sfx}H.foot`, d: blob(shift(FOOT, dx, dy)) },
+  { id: `foot${sfx}`, surface: limb, bind: `leg${sfx}H.foot`, d: blob(shift(FOOT, dx, dy)) },
+  { id: `footEdge${sfx}`, surface: pale, bind: `leg${sfx}H.foot`, minPx: 40, d: blob(shift(FOOT_EDGE, dx, dy)) },
   { id: `forearm${sfx}`, surface: limb, bind: `leg${sfx}F.lower`, d: blob(shift(ellipsePts(22.3, -6.2, 5.6, 3.5, 46), dx, dy)) },
   { id: `arm${sfx}`, surface: limb, bind: `leg${sfx}F.upper`, d: blob(shift(ellipsePts(21.4, -12.6, 7.4, 4.9, 118), dx, dy)) },
-  { id: `hand${sfx}`, surface: pale, bind: `leg${sfx}F.foot`, d: blob(shift(HAND, dx, dy)) },
+  { id: `hand${sfx}`, surface: limb, bind: `leg${sfx}F.foot`, d: blob(shift(HAND, dx, dy)) },
+  { id: `handTip${sfx}`, surface: pale, bind: `leg${sfx}F.foot`, minPx: 40, d: blob(shift(HAND_TIP, dx, dy)) },
 ];
 
 // ------------------------------------------------------------------ palette
 const day = {
-  skin: '#74678a', skinHi: '#887b9d', skinShade: '#584c6c', skinLight: '#c3b8d2', skinMid: '#66597b', gloss: '#958aa9',
-  belly: '#8a7e98', limb: '#6d6083', limbHi: '#7f7295', limbShade: '#54486a', far: '#4f4462', farPale: '#84747f',
-  pale: '#c2adb9', paleShade: '#a08c98', snout: '#cdb6be', throat: '#9a8cab', throatShade: '#7b6e92',
-  ring: '#a898b8', eye: '#15101a', glint: '#ffffff', lid: '#665a7b', mouth: '#4c405e',
+  skin: '#5d5570', skinHi: '#6f6783', skinShade: '#443d55', skinLight: '#b3acc6', skinMid: '#4f4862', gloss: '#8179a0', glossIn: '#aaa4c4',
+  limb: '#575068', limbHi: '#686079', limbShade: '#403a50', far: '#3c3649', farPale: '#6c667a',
+  pale: '#aaa5b4', paleShade: '#8b8696', snout: '#d2cfd6', throat: '#7d7591', throatShade: '#655d79',
+  ring: '#9790a8', eye: '#120f17', glint: '#ffffff', lid: '#514a63', mouth: '#48415a',
 };
-const dusk = { ...tintPalette(day, '#cdbcd0', 0.74), skinLight: '#dba794', glint: '#ffe9d6', gloss: '#655872' };
+const dusk = { ...tintPalette(day, '#cdbcd0', 0.74), skinLight: '#dba794', glint: '#ffe9d6', gloss: '#5a5068', glossIn: '#7b6f88', snout: '#b3a8b0' };
 
 const data = {
   schema: 1,
@@ -65,8 +72,9 @@ const data = {
     farPale: { base: 'farPale' },
     skin: { base: 'skin', hi: 'skinHi', shade: 'skinShade', rim: 'skinLight', hiScale: 0.68, shadeScale: 1.25, rimAbove: -56 },
     belly: { base: 'belly' },
-    gloss: { base: 'gloss' },
-    fold: { base: 'skinMid' },
+    gloss: { base: 'gloss', mark: true },
+    glossIn: { base: 'glossIn', mark: true },
+    fold: { base: 'skinMid', mark: true },
     cast: { base: 'skinShade' },
     throat: { base: 'throat', shade: 'throatShade', shadeScale: 0.5 },
     snout: { base: 'snout' },
@@ -87,18 +95,21 @@ const data = {
   parts: [
     ...limbParts(null, 'F', FAR[0], FAR[1], 'far', 'farPale'),
     { id: 'body', surface: 'skin', bind: 'body', d: blob(BODY) },
-    { id: 'gloss', surface: 'gloss', over: 'skin', bind: 'body', minPx: 60, d: blob(GLOSS) },
+    { id: 'gloss', surface: 'gloss', over: 'skin', bind: 'body', d: blob(GLOSS) },
+    { id: 'glossIn', surface: 'glossIn', over: 'skin', bind: 'body', minPx: 60, d: blob(GLOSS_IN) },
+    { id: 'gloss2', surface: 'gloss', over: 'skin', bind: 'body', minPx: 60, d: blob(GLOSS2) },
+    { id: 'gloss3', surface: 'gloss', over: 'skin', bind: 'body', minPx: 60, d: blob(GLOSS3) },
     { id: 'fold', surface: 'fold', over: 'skin', bind: 'body', minPx: 60, d: blob(FOLD) },
     { id: 'thighCast', surface: 'cast', over: 'skin', bind: 'legNH.upper', d: blob(THIGH_CAST) },
     { id: 'throat', surface: 'throat', bind: 'body', d: blob(THROAT), shapes: { out: blob(THROAT_OUT) } },
     { id: 'snout', surface: 'snout', bind: 'body', d: blob(SNOUT) },
-    { id: 'mouth', surface: 'mouth', bind: 'body', minPx: 60, d: blob(tube([[49, -13.2], [44, -10.6], [37, -10.4], [31, -12.6], [28, -15.4]], [0.6, 1.1, 1.2, 1, 0.5])) },
+    { id: 'mouth', surface: 'mouth', bind: 'body', minPx: 60, d: blob(tube([[50.4, -13], [46.6, -11.2], [42.4, -10.6]], [0.4, 0.8, 0.4])) },
     ...limbParts(null, 'N', 0, 0, 'limb', 'pale'),
     { id: 'thighN', surface: 'limb', bind: 'legNH.upper', d: blob(THIGH) },
-    { id: 'eyeRing', surface: 'ring', bind: 'body', d: ellipse(EYE[0], EYE[1], 2.5, 2.5) },
-    { id: 'eye', surface: 'eye', bind: 'body', d: ellipse(EYE[0], EYE[1], 1.65, 1.7) },
-    { id: 'eyeGlint', surface: 'glint', bind: 'body', minPx: 70, d: ellipse(EYE[0] - 0.5, EYE[1] - 0.6, 0.5, 0.5) },
-    { id: 'eyelid', surface: 'lid', bind: 'body', d: lid(0), shapes: { closed: lid(4.1) } },
+    { id: 'eyeRing', surface: 'ring', bind: 'body', d: ellipse(EYE[0], EYE[1], 1.65, 1.65) },
+    { id: 'eye', surface: 'eye', bind: 'body', d: ellipse(EYE[0], EYE[1], 1.15, 1.2) },
+    { id: 'eyeGlint', surface: 'glint', bind: 'body', minPx: 70, d: ellipse(EYE[0] - 0.35, EYE[1] - 0.4, 0.36, 0.36) },
+    { id: 'eyelid', surface: 'lid', bind: 'body', d: lid(0), shapes: { closed: lid(2.8) } },
   ],
   poses: {
     stand: { morph: { 'throat:out': 0.5 } },

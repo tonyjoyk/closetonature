@@ -42,7 +42,7 @@ const TRAIN_SPOTS = [[1.2, -3.6, 4.3], [1.9, 3.2, 4.5], [2.6, -3.4, 4.4], [3.25,
 // the train. For the display the train swings up whole from the rump, then the
 // fan spreads to both sides of it (half, then open).
 const T0 = TRAIN_C[0], AX = Math.atan2(TRAIN_C[1][1] - T0[1], TRAIN_C[1][0] - T0[0]) * 180 / Math.PI;
-const R = 96, SIDE = 0.84, SPREAD = 86;
+const R = 105, SIDE = 0.8, SPREAD = 82;
 // a point of the fan: `a` degrees to the side of the train's axis, r from the root
 const fanPt = (a, r, k) => polar(T0, AX + a * k, r * (1 - (1 - SIDE) * Math.abs(a) / SPREAD * Math.min(1, k * 1.2)));
 const STAGE = { shut: [0.085, 0.56], half: [0.5, 0.86], open: [1, 1] }; // [share of the spread, share of the radius]
@@ -60,7 +60,7 @@ const fanSpots = [];
     fanSpots.push({ at: (stage) => fanPt(a, R * q * STAGE[stage][1], STAGE[stage][0]), r, deg: AX + a });
   }
 });
-const fanSpotShape = (s, k, stage) => { const c = s.at(stage), z = stage === 'shut' ? 0.16 : stage === 'half' ? 0.7 : 1; return ellipse(c[0], c[1], s.r * k * z, s.r * k * 0.86 * z, s.deg); };
+const fanSpotShape = (s, k, stage) => { const c = s.at(stage), z = stage === 'shut' ? 0.02 : stage === 'half' ? 0.7 : 1; return ellipse(c[0], c[1], s.r * k * z, s.r * k * 0.86 * z, s.deg); };
 
 const WING = [[11, -55], [3, -60], [-9, -59], [-19, -54], [-27, -46], [-19, -42.5], [-7, -42], [5, -45.5], [11.5, -50]];
 const WING_BARS = [[-17, -53.5, -11, -44], [-9.5, -57.5, -3.5, -44], [-1.5, -58.5, 4, -47]].map(([x0, y0, x1, y1]) => tube([[x0, y0], [(x0 + x1) / 2 + 1.2, (y0 + y1) / 2], [x1, y1]], [1.6, 2.6, 1.4]));
@@ -147,7 +147,7 @@ const data = {
     { id: 'fan', surface: 'train', bind: 'train.0', d: blob(fanShape(R, 'shut')), shapes: { half: blob(fanShape(R, 'half')), open: blob(fanShape(R, 'open')) } },
     { id: 'train', surface: 'train', bind: { chain: 'train' }, d: blob(TRAIN) },
     { id: 'fanCore', surface: 'fanCore', over: 'train', bind: 'train.0', follows: 'fan', d: blob(fanShape(R * 0.42, 'shut')), shapes: { half: blob(fanShape(R * 0.42, 'half')), open: blob(fanShape(R * 0.42, 'open')) } },
-    { id: 'trainLow', surface: 'trainLow', over: 'train', bind: { chain: 'train' }, d: blob(tube(TRAIN_LOW, TRAIN_W.map((w) => w * 0.5), { startCap: 0.3 })) },
+    { id: 'trainLow', surface: 'trainLow', over: 'train', bind: { chain: 'train' }, follows: 'fan', d: blob(tube(TRAIN_LOW, TRAIN_W.map((w) => w * 0.5), { startCap: 0.3 })), shapes: { half: blob(tube(TRAIN_LOW, TRAIN_W.map((w) => w * 0.2), { startCap: 0.3 })), open: blob(tube(TRAIN_LOW, TRAIN_W.map((w) => w * 0.03), { startCap: 0.3 })) } },
     ...spotParts('fan', fanSpots, () => 'train.0', (s, k) => ({ follows: 'fan', d: fanSpotShape(s, k, 'shut'), shapes: { half: fanSpotShape(s, k, 'half'), open: fanSpotShape(s, k, 'open') } })),
     ...spotParts('train', TRAIN_SPOTS, (s) => `train.${s.seg}`, (s, k) => ({ d: ellipse(s.c[0], s.c[1], s.r * k, s.r * k * 0.82, s.deg) })),
     { id: 'legN', surface: 'leg', bind: { chain: 'legN' }, d: blob(legTube(0, 0)) },
@@ -183,11 +183,11 @@ const data = {
     trainLift: { bones: { body: { rot: -1 } }, chains: { train: [5, 3, 2, 1, 0] } },
     trainDrop: { chains: { train: [-2, -1.5, -1, 0, 0] } },
     fanReady: { bones: { body: { rot: 1.5, y: 0.5 }, head: { rot: 3, x: 1 } }, chains: { train: [-4, -2, -1, 0, 0] } },
-    fanRise: { bones: { body: { rot: -3 }, head: { rot: 1, x: -1 } }, chains: { train: [58, 6, 4, 2, 0] } },
-    fanUp: { bones: { body: { rot: -5 }, head: { rot: 1.5, x: -2, y: -1 } }, chains: { train: [100, 5, 4, 3, 2] }, morph: { 'fan:half': 0.08 } },
-    fanHalf: { bones: { body: { rot: -5 }, head: { rot: 1.5, x: -2, y: -1 } }, chains: { train: [100, 5, 4, 3, 2] }, morph: { 'fan:half': 1 } },
-    fanOpen: { bones: { body: { rot: -5 }, head: { rot: 2, x: -2, y: -1 } }, chains: { train: [100, 5, 4, 3, 2] }, morph: { 'fan:open': 1 } },
-    fanHold: { bones: { body: { rot: -4.4 }, head: { rot: 0.5, x: -1.6, y: -1.4 } }, chains: { train: [99, 5, 4, 3, 2] }, morph: { 'fan:open': 0.985, 'fan:half': 0.015 } },
+    fanRise: { bones: { body: { rot: -3 }, head: { rot: 1, x: -1 } }, chains: { train: [60, 6, 4, 2, 0] } },
+    fanUp: { bones: { body: { rot: -5 }, head: { rot: 1.5, x: -2, y: -1 } }, chains: { train: [106, 5, 4, 3, 2] }, morph: { 'fan:half': 0.08 } },
+    fanHalf: { bones: { body: { rot: -5 }, head: { rot: 1.5, x: -2, y: -1 } }, chains: { train: [106, 5, 4, 3, 2] }, morph: { 'fan:half': 1 } },
+    fanOpen: { bones: { body: { rot: -5 }, head: { rot: 2, x: -2, y: -1 } }, chains: { train: [106, 5, 4, 3, 2] }, morph: { 'fan:open': 1 } },
+    fanHold: { bones: { body: { rot: -4.4 }, head: { rot: 0.5, x: -1.6, y: -1.4 } }, chains: { train: [105, 5, 4, 3, 2] }, morph: { 'fan:open': 0.985, 'fan:half': 0.015 } },
   },
   clips: {
     lookUp: { kind: 'idle', weight: 3, keys: [{ t: 0, pose: 'zero' }, { t: 1.1, pose: 'lookUp' }, { t: 2.6, pose: 'lookUpHold' }, { t: 3.8, pose: 'zero' }] },

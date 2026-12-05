@@ -64,8 +64,8 @@ test.describe('flag for review', () => {
     await page.getByLabel('Your email').fill('reader@example.org');
     await dialog(page).getByRole('button', { name: 'Send' }).click();
 
-    await expect(page.getByRole('status').filter({ hasText: THANKS })).toBeVisible();
-    await expect(page.getByRole('status')).toContainText("We'll check it and fix anything that's wrong.");
+    await expect(page.locator('.flag-notice-slot').filter({ hasText: THANKS })).toBeVisible();
+    await expect(page.locator('.flag-notice-slot')).toContainText("We'll check it and fix anything that's wrong.");
     await expect(dialog(page)).toBeHidden();
 
     expect(mock.posts).toHaveLength(1);
@@ -221,8 +221,8 @@ test.describe('flag for review', () => {
     expect(gh.url()).not.toContain('example.org');
 
     await expect(page.getByText(THANKS)).toHaveCount(0);
-    await expect(page.getByRole('status')).toContainText('GitHub is open in a new tab.');
-    await expect(page.getByRole('status')).toContainText('Your note is not sent until you submit it there.');
+    await expect(page.locator('.flag-notice-slot')).toContainText('GitHub is open in a new tab.');
+    await expect(page.locator('.flag-notice-slot')).toContainText('Your note is not sent until you submit it there.');
   });
 
   test('Esc closes the form and leaves the panel open', async ({ page }) => {
