@@ -101,3 +101,12 @@ After a map move settles, the world rebuilds its screen grid once: 40 to 70 ms i
 - `roam.js`: the module. Parts adapted from Walking for Nothing are named in its header.
 - `data/`: `masks.json` (lon/lat raster, 1/375°, run-length encoded), `parks.json` (from `final.py`), `kerala-outline-naturalearth.geojson`, `build_data.py`.
 - `sim/`: `run.mjs`, `render.mjs`, `layout.mjs` (pins as in `final.py`), `mercator.mjs`, `out/`.
+
+## Tuning defaults chosen by the coordinator (5 Dec 2026)
+
+The owner can change any of these.
+
+- State-zoom gap to UI: 12 px, which gives about 4 roamers at zoom 7.
+- A home ring may sit beside another park's pin. The keep-out boxes still apply.
+- Iconic species order per park: taken from the demo dataset (task T04), not set by hand here.
+- Boundary: the open outline chosen in task T01 replaces the interim Natural Earth file.
