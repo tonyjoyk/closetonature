@@ -27,6 +27,19 @@ export function walkTo(char, psi, cycles = 5) {
   return char;
 }
 
+// Any body plan at a share `phase` (0..1) of its cycle of moving, settled.
+// Walkers: the gait phase. Hoppers: 0 is the moment a hop starts; the cycle
+// is one hop and the rest before the next.
+export function moveTo(char, phase, cycles = 5) {
+  if (!char.hop) return walkTo(char, phase, cycles);
+  const g = char.rig.data.gait, T = g.stride / g.speed, n = 120, dt = T / n;
+  const step = () => char.update(dt, { speed: g.speed * char.scale });
+  for (let i = 0; i < n * cycles; i++) step();
+  for (let i = 0; i < n * 3 && char.hop.t !== 0; i++) step(); // to the start of a hop
+  for (let i = 0; i < Math.round(((phase % 1) + 1) % 1 * n); i++) step();
+  return char;
+}
+
 // Draw one character on a new canvas. o: { w, h, x, y, size, light, bg, grain }
 export function still(char, o) {
   const c = document.createElement('canvas');
@@ -46,5 +59,5 @@ export function paint(ctx, char, o) {
   ctx.drawImage(layer, 0, 0);
 }
 
-window.V2 = { E, load, run, walkTo, still, paint };
+window.V2 = { E, load, run, walkTo, moveTo, still, paint };
 window.V2_READY = true;

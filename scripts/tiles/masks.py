@@ -1,0 +1,145 @@
+"""Masks on the geographic master grids. Adapted from docs/design/branding/basemaps/build/masks.py.
+
+Changes from the mockup pipeline: every mask is on a geographic grid (not on a
+picture), sizes are given in km so the coarse and fine grids agree, the forest
+weight is computed once on the coarse grid and sampled for the fine one, and the
+Kerala mask gets a soft edge and reaches out to the coast the data shows."""
+import math, os
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy.ndimage import (label, gaussian_filter, maximum_filter, minimum_filter, binary_erosion,
+                           binary_dilation, binary_closing, map_coordinates, distance_transform_edt)
+from common import COARSE, FINE, kerala_geometry
+
+SEA_SEEDS = [(74.3, 10.5), (74.4, 8.2), (78.0, 7.95)]     # Arabian Sea, Laccadive Sea, Gulf of Mannar
+
+
+def load(g):
+    return np.load(g.path('dem')), np.load(g.path('lc'))
+
+
+def cached(g, what, fn):
+    p = g.path(what)
+    if os.path.exists(p): return np.load(p)
+    a = fn(); np.save(p, a); return a
+
+
+def sea_mask(g, lc):
+    """Open sea: no-data or water cells connected to a seed point in the sea.
+    Inlets narrower than about 1.2 km are cut first, so backwaters such as
+    Vembanad stay lakes instead of counting as sea."""
+    def run():
+        k = max(1, round(g.cells(0.6)))             # 2 cells on the coarse grid, 8 on the fine one
+        wet = (lc == 0) | (lc == 80)
+        lab, _ = label(binary_erosion(wet, iterations=k))
+        ids = set()
+        for lon, lat in SEA_SEEDS:
+            r, c = int(round(float(g.row(lat)))), int(round(float(g.col(lon))))
+            if 0 <= r < g.ny and 0 <= c < g.nx and lab[r, c]: ids.add(lab[r, c])
+        return binary_dilation(np.isin(lab, list(ids)), iterations=k + max(1, k // 2), mask=wet)
+    return cached(g, 'sea', run).astype(bool)
+
+
+def rasterize(g, rings_fn=None, ss=2):
+    """Antialiased Kerala polygon mask (float32 0..1) on grid g."""
+    im = Image.new('L', (g.nx * ss, g.ny * ss), 0); dr = ImageDraw.Draw(im)
+    for poly in kerala_geometry():
+        for i, ring in enumerate(poly):
+            a = np.asarray(ring)
+            xy = list(zip(((a[:, 0] - g.lon_min) / g.res * ss).tolist(), ((g.lat_max - a[:, 1]) / g.res * ss).tolist()))
+            dr.polygon(xy, fill=255 if i == 0 else 0)
+    return np.asarray(im.resize((g.nx, g.ny), Image.BOX), np.float32) / 255
+
+
+def forest_weight_coarse():
+    """0..1: how far tree cover counts as forest rather than tree-rich farmland.
+
+    WorldCover maps Kerala's coconut, rubber and home gardens as tree cover too.
+    Tree cover in the hills (above ~250 m, or in rugged terrain) is treated as
+    forest; tree cover on the low, gentle coastal plain as tree-rich farmland.
+    A cartographic split, not a forest inventory. Same numbers as the mockups."""
+    def run():
+        dem, _ = load(COARSE)
+        ds = gaussian_filter(dem, 2)
+        rel = maximum_filter(ds, 11) - minimum_filter(ds, 11)          # relief in ~3 km
+        w = np.maximum(np.clip((ds - 150) / 200, 0, 1), np.clip((rel - 80) / 120, 0, 1))
+        return gaussian_filter(w, 1.5).astype(np.float32)
+    return cached(COARSE, 'fw', run)
+
+
+def to_grid(src_g, a, dst_g, order=1):
+    """Resample a coarse-grid layer onto another grid, in strips."""
+    out = np.empty((dst_g.ny, dst_g.nx), np.float32)
+    cc = src_g.col(dst_g.lon())
+    rr_all = src_g.row(dst_g.lat())
+    for r0 in range(0, dst_g.ny, 1024):
+        r1 = min(dst_g.ny, r0 + 1024)
+        C, R = np.meshgrid(cc, rr_all[r0:r1])
+        out[r0:r1] = map_coordinates(a.astype(np.float32), [R, C], order=order, mode='nearest')
+    return out
+
+
+def forest_weight(g):
+    fw = forest_weight_coarse()
+    return fw if g is COARSE else cached(g, 'fw', lambda: to_grid(COARSE, fw, g))
+
+
+def hillshade(g, dem, exaggeration, az=315, alt=45):
+    d = np.maximum(dem, 0)
+    gy, gx = np.gradient(d * exaggeration, g.dy, g.dx)   # rows go south, cols go east
+    slope = np.arctan(np.hypot(gx, gy))
+    aspect = np.arctan2(-gx, gy)                            # direction the slope faces, 0 = north
+    a, h = math.radians(az), math.radians(alt)
+    hs = np.sin(h) * np.cos(slope) + np.cos(h) * np.sin(slope) * np.cos(a - aspect)
+    return np.clip(hs, 0, 1).astype(np.float32)
+
+
+def kerala_area_coarse():
+    """Binary Kerala area on the coarse grid, with the gaps closed.
+
+    The outline leaves out the Mahe enclave and runs inside some backwaters; a
+    5.6 km closing fills those so they are drawn like the rest of the state
+    (as in the mockups). Then the state reaches out to the sea the data shows,
+    so a coast that is a little inland in the outline does not leave a pale strip."""
+    def run():
+        g = COARSE
+        _, lc = load(g)
+        sea = sea_mask(g, lc)
+        k = rasterize(g) > 0.5
+        r = int(round(g.cells(5.6)))
+        yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
+        closed = binary_closing(np.pad(k, r), structure=(xx ** 2 + yy ** 2 <= r * r))[r:-r, r:-r]
+        return (closed & ~sea) | k
+    return cached(COARSE, 'kclosed', run).astype(bool)
+
+
+def kerala_mask(g, sea, feather_km=0.6, coast_km=1.5):
+    """Soft Kerala mask (0..1) on grid g.
+
+    coast_km: land outside the outline but within this distance of it, and closer
+    to the sea than to a neighbouring state's land, counts as Kerala. This makes
+    the coast come from the data. feather_km: sigma of the soft edge."""
+    def run():
+        k = rasterize(g) > 0.5
+        if g is COARSE:
+            k = kerala_area_coarse()
+        else:
+            kc = to_grid(COARSE, kerala_area_coarse().astype(np.float32), g) > 0.5
+            k = k | (kc & ~sea)
+        # coast reach: cells outside k within coast_km of k, where the sea is nearer than foreign land
+        dist_k = distance_transform_edt(~k)                    # cells to Kerala
+        foreign = ~k & ~sea
+        near = (dist_k > 0) & (dist_k <= g.cells(coast_km)) & ~sea
+        # foreign land that is not part of the near-coast strip itself
+        far_foreign = foreign & (dist_k > g.cells(coast_km))
+        dist_ff = distance_transform_edt(~far_foreign)
+        dist_sea = distance_transform_edt(~sea)
+        k = k | (near & (dist_sea < dist_ff))
+        # soft edge against neighbouring land only: a blur normalised over land cells,
+        # so the coast keeps full colour (the sea is drawn from its own mask)
+        land = (~sea).astype(np.float32)
+        s = g.cells(feather_km)
+        num = gaussian_filter((k & ~sea).astype(np.float32), s)
+        den = gaussian_filter(land, s)
+        return np.where(den > 1e-3, num / np.maximum(den, 1e-3), 0).clip(0, 1).astype(np.float32)
+    return cached(g, 'keff', run)

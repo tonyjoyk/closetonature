@@ -1,0 +1,865 @@
+/* Component styles (T03) for src/components/ui/. One class prefix: ui-. The tile keeps the plain
+   class "tile" that the smoke tests look for. Rules and measured contrast are in DESIGN.md. */
+
+/* ---------- Button ---------- */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--size-control);
+  padding: 0 var(--space-4);
+  border: var(--line-control) solid var(--control-line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ui-btn:hover {
+  background: var(--hover);
+}
+.ui-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.ui-btn--primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+.ui-btn--sm {
+  min-height: var(--size-chip);
+  padding: 0 var(--space-3);
+  font-size: var(--text-control);
+}
+.ui-btn--icon {
+  width: var(--size-control);
+  padding: 0;
+  font-size: 1.125rem;
+}
+.ui-btn--icon.ui-btn--sm {
+  width: var(--size-chip);
+  font-size: var(--text-control);
+}
+.ui-btn--square {
+  border-radius: var(--radius-control);
+}
+.ui-btn[aria-expanded='true'],
+.ui-btn[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+.ui-btn:disabled,
+.ui-btn[aria-disabled='true'] {
+  background: var(--paper);
+  border-style: dashed;
+  border-color: var(--ink-soft);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+/* A visible tooltip that repeats the control's name. It shows on focus as well as under the
+   pointer, so nothing is on hover only (LR-S5). */
+.ui-tip {
+  position: relative;
+}
+.ui-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 40;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--surface);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+}
+.ui-tip[data-tip-side='left']::after {
+  bottom: auto;
+  left: auto;
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ui-tip[data-tip-side='bottom']::after {
+  bottom: auto;
+  top: calc(100% + 8px);
+}
+.ui-tip:hover::after,
+.ui-tip:focus-visible::after,
+.ui-tip[data-tip-open='true']::after {
+  visibility: visible;
+}
+
+/* ---------- Chip ---------- */
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--size-chip);
+  padding: 0 var(--space-3);
+  border: var(--line-control) solid var(--control-line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-control);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+button.ui-chip,
+a.ui-chip {
+  cursor: pointer;
+}
+button.ui-chip:hover,
+a.ui-chip:hover {
+  background: var(--hover);
+}
+.ui-chip[aria-pressed='true'],
+.ui-chip--on,
+.ui-chip[aria-pressed='true']:hover,
+.ui-chip--on:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.ui-chip-count {
+  font-weight: 500;
+}
+.ui-chip-x {
+  font-size: 0.75em;
+}
+.ui-chip--static {
+  border-color: var(--line-strong);
+  font-weight: 500;
+}
+.ui-chip-photo {
+  width: 22px;
+  height: 22px;
+  margin-left: -7px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--photo-bg);
+}
+
+/* ---------- Tile ---------- */
+.tile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.tile:hover,
+.tile[data-active='true'] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.tile[aria-current='page'] {
+  border-color: var(--ink);
+}
+.tile-photo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  aspect-ratio: 16 / 10;
+  background: var(--photo-bg);
+  color: var(--photo-ink);
+  font-size: var(--text-small);
+  overflow: hidden;
+}
+.tile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tile-name {
+  display: block;
+  padding: var(--space-3) var(--space-3) 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-tile);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.25;
+}
+.tile-words {
+  display: block;
+  padding: 2px var(--space-3) 0;
+  font-size: var(--text-control);
+  font-weight: 600;
+}
+.tile-meta {
+  display: block;
+  padding: 2px var(--space-3) var(--space-3);
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+.tile-meta .ui-tag {
+  margin-left: 6px;
+}
+
+/* The 240 px sidebar form: a small round photo and the name. The open animal is filled. */
+.tile[data-compact='true'] {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: 6px var(--space-2);
+  border-color: transparent;
+  background: transparent;
+}
+.tile[data-compact='true']:hover,
+.tile[data-compact='true'][data-active='true'] {
+  border-color: var(--ink);
+  background: var(--surface);
+  box-shadow: none;
+}
+.tile[data-compact='true'] .tile-photo {
+  width: 40px;
+  height: 40px;
+  aspect-ratio: auto;
+  border-radius: 50%;
+  font-size: var(--text-label);
+}
+.tile[data-compact='true'] .tile-photo .ui-nophoto-text {
+  display: none;
+}
+.tile[data-compact='true'] .tile-photo .ui-nophoto svg {
+  width: 22px;
+}
+.tile[data-compact='true'] .tile-name {
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.tile[data-compact='true'][aria-current='page'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---------- Skeleton tile and missing photo ---------- */
+.ui-skel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+.ui-skel-photo {
+  aspect-ratio: 16 / 10;
+  background: var(--skeleton);
+}
+.ui-skel-lines {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+.ui-skel-line {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--skeleton);
+}
+.ui-skel-line:nth-child(1) {
+  width: 70%;
+  height: 16px;
+}
+.ui-skel-line:nth-child(2) {
+  width: 90%;
+}
+.ui-skel-line:nth-child(3) {
+  width: 45%;
+}
+.ui-skel[data-compact='true'] {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 6px var(--space-2);
+  border-color: transparent;
+  background: transparent;
+}
+.ui-skel[data-compact='true'] .ui-skel-photo {
+  width: 40px;
+  height: 40px;
+  aspect-ratio: auto;
+  border-radius: 50%;
+  flex: none;
+}
+.ui-skel[data-compact='true'] .ui-skel-lines {
+  flex: 1;
+  padding: 0;
+}
+.ui-skel[data-compact='true'] .ui-skel-line:nth-child(n + 2) {
+  display: none;
+}
+
+.ui-nophoto {
+  display: grid;
+  place-items: center;
+  place-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  background: var(--photo-bg);
+  color: var(--photo-ink);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+.ui-nophoto svg {
+  width: 52px;
+  height: auto;
+}
+
+/* ---------- Tag ---------- */
+.ui-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px dashed var(--ink-soft);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* ---------- Cards and notes ---------- */
+.ui-card {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-3);
+}
+.ui-callout {
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  padding: var(--space-3) var(--space-3);
+}
+.ui-risk-note {
+  border: var(--line-control) dashed var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-3);
+}
+
+/* ---------- Score card ---------- */
+.ui-score {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-3);
+}
+.ui-score-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--size-chip);
+}
+.ui-score-label {
+  margin: 0;
+  padding-top: 2px;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.ui-score-word {
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height: var(--leading-tight);
+}
+.ui-score-readout {
+  font-size: var(--text-control);
+  font-weight: 600;
+}
+.ui-score-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--space-2);
+  margin-top: 3px;
+  font-size: var(--text-control);
+}
+.ui-score-note {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+.ui-bar {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+.ui-bar-cell {
+  display: block;
+  width: 12px;
+  height: 14px;
+  border: var(--line-control) solid var(--accent);
+  border-radius: var(--radius-cell);
+  background: var(--surface);
+}
+.ui-bar-cell[data-on='true'] {
+  background: var(--accent);
+}
+
+/* ---------- Popover and menu ---------- */
+.ui-pop {
+  position: relative;
+  display: inline-block;
+}
+.ui-pop-panel,
+.ui-menu-list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  right: 0;
+  border: var(--line-control) solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: var(--leading);
+  text-align: left;
+  white-space: normal;
+}
+.ui-pop[data-align='start'] > .ui-pop-panel,
+.ui-pop[data-align='start'] > .ui-menu-list {
+  right: auto;
+  left: 0;
+}
+.ui-pop[data-side='top'] > .ui-pop-panel,
+.ui-pop[data-side='top'] > .ui-menu-list {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+.ui-pop-panel {
+  width: min(320px, 80vw);
+  padding: var(--space-4);
+}
+.ui-pop-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.ui-pop-panel > * + * {
+  margin-top: var(--space-2);
+}
+.ui-menu-list {
+  min-width: 200px;
+  margin: 0;
+  padding: var(--space-2) 0;
+  list-style: none;
+}
+.ui-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ui-menu-item:hover,
+.ui-menu-item:focus-visible {
+  background: var(--accent-soft);
+}
+.ui-menu-item:focus-visible {
+  outline-offset: -3px;
+}
+.ui-menu-check {
+  width: 14px;
+  flex: none;
+  font-weight: 700;
+}
+.ui-menu-item[aria-checked='true'] {
+  font-weight: 700;
+}
+
+/* ---------- Dialog ---------- */
+.ui-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: var(--space-6);
+  border: var(--line-control) solid var(--control-line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  overflow: auto;
+}
+.ui-dialog::backdrop {
+  background: var(--backdrop);
+}
+.ui-dialog[data-inline='true'] {
+  position: static;
+  margin: 0;
+}
+.ui-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+.ui-dialog-title {
+  font-size: var(--text-h2);
+  padding-top: 6px;
+}
+.ui-dialog-body > * + * {
+  margin-top: var(--space-4);
+}
+.ui-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ---------- Section bar ---------- */
+.ui-sectionbar {
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--paper);
+}
+.ui-sectionbar ul {
+  display: flex;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ui-sectionbar a {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  color: var(--ink-soft);
+  font-size: var(--text-control);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ui-sectionbar a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--line-strong);
+}
+.ui-sectionbar a[aria-current] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Map marks: pin ---------- */
+/* The pin is a 48 by 58 px button. Its tip is at the bottom centre, 4 px above the bottom edge.
+   Everything is opaque: a faded pin is an outline on a paper disc, never a see-through pin. */
+.ui-pin {
+  --face: 35px;
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+}
+.ui-pin svg {
+  position: absolute;
+  inset: 0;
+  width: 48px;
+  height: 58px;
+  max-width: none;
+  overflow: visible;
+}
+.ui-pin-halo {
+  fill: var(--halo);
+  stroke: var(--halo);
+  stroke-width: 8.5px;
+  stroke-linejoin: round;
+}
+.ui-pin-body {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+}
+.ui-pin-ring-under {
+  fill: none;
+  stroke: var(--halo);
+  stroke-width: 5px;
+}
+.ui-pin-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-dasharray: 4 3;
+}
+.ui-pin-focus-under {
+  fill: none;
+  stroke: var(--halo);
+  stroke-width: 7px;
+}
+.ui-pin-focus {
+  fill: none;
+  stroke: var(--focus);
+  stroke-width: 3px;
+}
+.ui-pin-focus,
+.ui-pin-focus-under {
+  display: none;
+}
+.ui-pin:focus-visible .ui-pin-focus,
+.ui-pin:focus-visible .ui-pin-focus-under,
+.ui-pin[data-focus='true'] .ui-pin-focus,
+.ui-pin[data-focus='true'] .ui-pin-focus-under {
+  display: block;
+}
+.ui-pin:focus-visible .ui-pin-ring,
+.ui-pin:focus-visible .ui-pin-ring-under,
+.ui-pin[data-focus='true'] .ui-pin-ring,
+.ui-pin[data-focus='true'] .ui-pin-ring-under {
+  display: none;
+}
+.ui-pin-face {
+  position: absolute;
+  left: calc(24px - var(--face) / 2);
+  top: calc(24px - var(--face) / 2);
+  width: var(--face);
+  height: var(--face);
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--photo-bg);
+  color: var(--photo-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 700;
+  line-height: 1;
+}
+.ui-pin-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ui-pin-badge {
+  position: absolute;
+  left: 31px;
+  top: -3px;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border: var(--line-control) solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--halo);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+/* Selected or focused: thicker ring and a solid badge (CH-9). */
+.ui-pin[data-state='selected'],
+.ui-pin:focus-visible,
+.ui-pin[data-focus='true'] {
+  --face: 31px;
+}
+.ui-pin[data-state='selected'] .ui-pin-badge,
+.ui-pin:focus-visible .ui-pin-badge,
+.ui-pin[data-focus='true'] .ui-pin-badge {
+  background: var(--ink);
+  color: var(--halo);
+  box-shadow: 0 0 0 1.5px var(--halo);
+}
+/* Faded: an outline on a paper disc, with the count inside. No photo, no badge, no opacity. */
+.ui-pin[data-state='faded'] .ui-pin-halo {
+  fill: var(--map-faded-fill);
+  stroke: var(--map-faded-fill);
+  stroke-width: 5.5px;
+}
+.ui-pin[data-state='faded'] .ui-pin-body {
+  fill: var(--map-faded-fill);
+  stroke: var(--map-faded-line);
+  stroke-width: 1.5px;
+}
+.ui-pin[data-state='faded'] .ui-pin-face {
+  background: var(--map-faded-fill);
+  color: var(--map-faded-line);
+}
+.ui-pin[data-state='faded']:not(:focus-visible):not([data-focus='true']) .ui-pin-face {
+  --face: 33px;
+}
+.ui-pin[data-state='faded'] .ui-pin-face img,
+.ui-pin[data-state='faded'] .ui-pin-badge {
+  display: none;
+}
+
+/* ---------- Map marks: dot ---------- */
+/* A 32 px target with a small mark in the middle. */
+.ui-dot {
+  position: relative;
+  display: block;
+  width: var(--size-chip);
+  height: var(--size-chip);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline: none;
+}
+.ui-dot::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2.5px var(--halo);
+}
+.ui-dot[data-state='selected']::before {
+  width: 12px;
+  height: 12px;
+  box-shadow:
+    0 0 0 2.5px var(--halo),
+    0 0 0 4.5px var(--ink),
+    0 0 0 6px var(--halo);
+}
+.ui-dot[data-state='faded']::before {
+  border: 1.5px solid var(--map-faded-line);
+  background: var(--map-faded-fill);
+  box-shadow: 0 0 0 2px var(--map-faded-fill);
+}
+.ui-dot::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: none;
+}
+.ui-dot[data-ring='true']::after {
+  display: block;
+  border: 2px dashed var(--accent);
+  background: none;
+  box-shadow:
+    0 0 0 1.5px var(--halo),
+    inset 0 0 0 1.5px var(--halo);
+}
+.ui-dot:focus-visible::after,
+.ui-dot[data-focus='true']::after {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--focus);
+  box-shadow:
+    0 0 0 2px var(--halo),
+    inset 0 0 0 2px var(--halo);
+}
+
+/* ---------- Map marks: labels ---------- */
+.ui-maplabel {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.ui-maplabel--park {
+  padding: 3px 9px;
+  border: var(--line-control) solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--halo);
+  font-weight: 600;
+}
+.ui-maplabel--park[data-selected='true'] {
+  background: var(--ink);
+  color: var(--halo);
+  box-shadow: 0 0 0 1.5px var(--halo);
+}
+.ui-maplabel--town,
+.ui-maplabel--region,
+.ui-maplabel--sea {
+  -webkit-text-stroke: 4px var(--halo);
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 2px var(--halo),
+    0 0 3px var(--halo);
+}
+.ui-maplabel--town {
+  font-weight: 600;
+}
+.ui-maplabel--region,
+.ui-maplabel--sea {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+/* High-contrast mode draws its own colours. Keep a real outline there. */
+@media (forced-colors: active) {
+  .ui-pin:focus-visible,
+  .ui-dot:focus-visible {
+    outline: 2px solid CanvasText;
+  }
+}

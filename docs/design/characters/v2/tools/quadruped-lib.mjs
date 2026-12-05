@@ -1,0 +1,113 @@
+// Shared authoring helpers for the four-legged roamers (gaur, tahr, macaque,
+// squirrel). Same idea as tools/author-elephant.mjs: short point lists become
+// smooth closed outlines (SVG path strings) and a species file is written.
+// The JSON in data/ is what the engine reads; these scripts only save typing.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createCharacter, tintPalette } from '../engine/index.js';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+export const r1 = (v) => +v.toFixed(1);
+
+// Closed Catmull-Rom spline through the points -> "M ... C ... Z".
+// A point written [x, y, 'c'] is a corner (no handles).
+export function blob(points, k = 1) {
+  const n = points.length;
+  const P = (i) => points[(i + n) % n];
+  let d = `M${r1(P(0)[0])} ${r1(P(0)[1])}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+    const a = p1[2] === 'c' ? 0 : k / 6, b = p2[2] === 'c' ? 0 : k / 6;
+    d += `C${r1(p1[0] + (p2[0] - p0[0]) * a)} ${r1(p1[1] + (p2[1] - p0[1]) * a)} ${r1(p2[0] - (p3[0] - p1[0]) * b)} ${r1(p2[1] - (p3[1] - p1[1]) * b)} ${r1(p2[0])} ${r1(p2[1])}`;
+  }
+  return d + 'Z';
+}
+
+// Outline points of a tapered tube along a centre line.
+export function tube(c, w, { startCap = 0.5, endCap = null } = {}) {
+  const n = c.length;
+  const nor = c.map((p, i) => {
+    const a = c[Math.max(0, i - 1)], b = c[Math.min(n - 1, i + 1)];
+    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    return [-dy / len, dx / len, dx / len, dy / len];
+  });
+  const L = c.map((p, i) => [p[0] + nor[i][0] * w[i] / 2, p[1] + nor[i][1] * w[i] / 2]);
+  const R = c.map((p, i) => [p[0] - nor[i][0] * w[i] / 2, p[1] - nor[i][1] * w[i] / 2]);
+  const e = n - 1, [nx, ny, dx, dy] = nor[e];
+  const end = endCap ? endCap(c[e], [dx, dy], [nx, ny], w[e]) : [[c[e][0] + dx * w[e] / 2, c[e][1] + dy * w[e] / 2]];
+  const s = [c[0][0] - nor[0][2] * w[0] * startCap, c[0][1] - nor[0][3] * w[0] * startCap];
+  return [...L, ...end, ...R.reverse(), s];
+}
+
+export const ellipse = (cx, cy, rx, ry) => blob([[cx - rx, cy], [cx - rx * 0.71, cy - ry * 0.71], [cx, cy - ry], [cx + rx * 0.71, cy - ry * 0.71], [cx + rx, cy], [cx + rx * 0.71, cy + ry * 0.71], [cx, cy + ry], [cx - rx * 0.71, cy + ry * 0.71]]);
+export const shift = (pts, dx, dy) => pts.map(([x, y, f]) => [x + dx, y + dy, f]);
+// scale points about a centre (the "slightly cuter" head rule)
+export const scaleAbout = (pts, [cx, cy], k) => pts.map(([x, y, f]) => [cx + (x - cx) * k, cy + (y - cy) * k, f]);
+
+// A leg drawn as a tube down its centre line, ending in a flat sole on the
+// ground. c: centre points from inside the body down to just above the
+// ground; w: widths; toe/heel: how far the sole reaches past the last width.
+export function legOutline(c, w, { toe = 1.5, heel = 0.3, ground = 0, startCap = 0.5 } = {}) {
+  return tube(c, w, {
+    startCap,
+    endCap: (p, d, n, wd) => [[p[0] - wd / 2 - heel, ground, 'c'], [p[0] + wd / 2 + toe, ground, 'c']],
+  });
+}
+// The lower part of a leg as its own outline (a pale stocking, a dark sock):
+// the same edge points as legOutline from centre point `from` down, so it
+// follows the leg exactly.
+export function stockOutline(c, w, from, opts = {}) {
+  const full = legOutline(c, w, opts);
+  const n = c.length;
+  const L = full.slice(from, n), cap = full.slice(n, n + 2), R = full.slice(n + 2, n + 2 + (n - from));
+  L[0] = [L[0][0], L[0][1], 'c']; R[R.length - 1] = [R[R.length - 1][0], R[R.length - 1][1], 'c'];
+  return [...L, ...cap, ...R];
+}
+// A hoof or paw pad under a leg: flat on the ground, bound to the foot bone.
+export function hoof(cx, w, h, { toe = 1.5, heel = 0.3, ground = 0, slope = 1 } = {}) {
+  return blob([[cx - w / 2 - heel, ground, 'c'], [cx + w / 2 + toe, ground, 'c'], [cx + w / 2 + toe - slope, ground - h * 0.6], [cx + w / 2 + 0.2, ground - h, 'c'], [cx - w / 2 - 0.1, ground - h, 'c']]);
+}
+// Engine leg entry from joints.
+export const legDef = (id, parent, J, dx = 0, dy = 0, extra = {}) => ({
+  id, parent,
+  joints: { hip: [J.hip[0] + dx, J.hip[1] + dy], knee: [J.knee[0] + dx, J.knee[1] + dy], ankle: [J.ankle[0] + dx, J.ankle[1] + dy], toe: [J.toe[0] + dx, J.toe[1] + dy] },
+  bend: J.bend ?? 1, blend: J.blend || [7, 3], limit: { flex: J.flex || [0, 95] }, ...extra,
+});
+
+// Eye, glint and a lid that closes (blink channel `${id}lid:closed`).
+export function eyeParts(x, y, r, bone, { glintPx = 90, id = 'eye' } = {}) {
+  const lid = (drop) => blob([[x - r - 0.4, y - 0.5], [x - r * 0.72, y - r * 0.95], [x, y - r * 1.25], [x + r * 0.72, y - r * 0.95], [x + r + 0.4, y - 0.5],
+    [x + r * 0.62, y - r * 0.6 + drop], [x, y - r * 0.8 + drop * 1.12], [x - r * 0.62, y - r * 0.6 + drop]]);
+  return [
+    { id, surface: 'eye', bind: bone, d: ellipse(x, y, r, r * 1.08) },
+    { id: `${id}Glint`, surface: 'glint', bind: bone, minPx: glintPx, d: ellipse(x - r * 0.33, y - r * 0.4, r * 0.34, r * 0.34) },
+    { id: `${id}lid`, surface: 'lid', bind: bone, d: lid(0), shapes: { closed: lid(r * 1.75) } },
+  ];
+}
+
+export const duskOf = (day, over = {}, tintHex = '#cdbcd0', k = 0.72) => ({ ...tintPalette(day, tintHex, k), ...over });
+
+// Measure the standing animal and write data/<id>.json, one part, bone, pose
+// or clip per line (easy to diff and to edit by hand).
+export function writeSpecies(data) {
+  data.height = 100;
+  const c = createCharacter(data, { size: 160, blink: false });
+  for (let i = 0; i < 60; i++) c.update(1 / 60, {});
+  let top = 0, x0 = Infinity, x1 = -Infinity;
+  for (const p of c.pts) for (let k = 0; k < p.length; k += 2) { top = Math.min(top, p[k + 1]); x0 = Math.min(x0, p[k]); x1 = Math.max(x1, p[k]); }
+  data.height = r1(-top);
+  const ordered = { schema: data.schema, id: data.id, name: data.name, about: data.about, height: data.height, ...data };
+  const out = path.resolve(here, `../data/${data.id}.json`);
+  const lines = (arr) => '[\n' + arr.map((v) => '    ' + JSON.stringify(v)).join(',\n') + '\n  ]';
+  const obj = (o) => '{\n' + Object.entries(o).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n') + '\n  }';
+  const body = Object.entries(ordered).map(([k, v]) => {
+    const s = Array.isArray(v) ? lines(v) : (v && typeof v === 'object' && ['palette', 'surfaces', 'poses', 'clips', 'gait', 'springs'].includes(k)) ? obj(v) : JSON.stringify(v);
+    return `  ${JSON.stringify(k)}: ${s}`;
+  }).join(',\n');
+  fs.writeFileSync(out, `{\n${body}\n}\n`);
+  JSON.parse(fs.readFileSync(out, 'utf8'));
+  console.log('wrote', path.relative(process.cwd(), out), fs.statSync(out).size, 'bytes; height', data.height, 'width', r1(x1 - x0));
+}
+
+export const ABOUT = 'Local units: origin on the ground under the body, +x forward, +y down. Angles in degrees, positive = clockwise on screen. Outlines are SVG path strings with absolute M L Q C Z.';

@@ -1,17 +1,133 @@
-/* Design tokens. T02 placeholder values; T03 owns this file and replaces them (Contour V1, decision P1). */
+/* Design tokens (T03). The rules for using them are in DESIGN.md at the repo root.
+   Two looks share every component:
+     Contour V1 (default, owner's call 5 Dec 2026): paper UI, one lagoon-blue accent, coloured relief map.
+     Mono (.theme-mono): the black-and-white final screens, for use with a grey map.
+   Put the theme class on <html> to switch the whole site, or on any element to switch what is inside it.
+   Every value is written out in both blocks so a nested theme never inherits half of the other one.
+   Contrast for every pair used on screen is measured by tests/visual/kit.spec.ts. */
+@import './fonts.css';
+
+:root,
+.theme-contour {
+  /* Colour: surfaces and text */
+  --paper: #f6f4ee; /* page, list, sheets */
+  --surface: #ffffff; /* cards, tiles, controls, popovers */
+  --ink: #1e2b2f; /* text, control outlines, pins */
+  --ink-soft: #5b6568; /* quiet text, never lighter than this */
+  --line: #dcd7cb; /* hairlines between things; decoration only */
+  --line-strong: #bfb8a8; /* card outlines and the header rule; decoration only */
+  --control-line: #1e2b2f; /* the outline of every control */
+
+  /* Colour: the one accent */
+  --accent: #2c6683; /* lagoon: primary button, chosen chip, score bar, rings */
+  --accent-strong: #235269; /* the accent under the pointer */
+  --on-accent: #ffffff;
+  --accent-soft: #e2edf2; /* the best-chance box and notes */
+  --hover: #edf3f6; /* a control under the pointer */
+  --focus: #2c6683; /* focus ring */
+
+  /* Colour: map marks. Never used with opacity over the map (LR-S14). */
+  --halo: #ffffff; /* around pins, dots and map text */
+  --map-faded-fill: #f6f4ee; /* the paper disc of a faded pin */
+  --map-faded-line: #36444a; /* the outline of a faded pin */
+
+  /* Colour: placeholders */
+  --photo-bg: #e4e2db;
+  --photo-ink: #4a5457;
+  --skeleton: #e6e3da;
+  --backdrop: rgb(30 43 47 / 0.45); /* behind a dialog only */
+  --shadow: 0 6px 20px rgb(30 43 47 / 0.18);
+
+  /* Type */
+  --font-heading: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-label: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --heading-weight: 600;
+  --heading-tracking: -0.2px;
+}
+
+.theme-mono {
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --ink: #111111;
+  --ink-soft: #5f5f5f;
+  --line: #d9d9d9;
+  --line-strong: #111111;
+  --control-line: #111111;
+
+  --accent: #111111;
+  --accent-strong: #000000;
+  --on-accent: #ffffff;
+  --accent-soft: #ececec;
+  --hover: #f0f0f0;
+  --focus: #111111;
+
+  --halo: #ffffff;
+  --map-faded-fill: #ffffff;
+  --map-faded-line: #3a3a3a;
+
+  --photo-bg: #e4e4e4;
+  --photo-ink: #4d4d4d;
+  --skeleton: #ebebeb;
+  --backdrop: rgb(17 17 17 / 0.45);
+  --shadow: 4px 4px 0 #111111;
+
+  --font-heading: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-label: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --heading-weight: 700;
+  --heading-tracking: -0.3px;
+}
+
 :root {
-  --paper: #fbfaf6;
-  --ink: #1b1d1a;
-  --ink-soft: #55594f;
-  --line: #d9d6cc;
-  --accent: #1f5fa8;
-  --focus: #1f5fa8;
-  --radius: 12px;
+  /* Type sizes in rem, so the visitor's own text size is respected. 1rem is 16 px by default. */
+  --text-label: 0.75rem; /* 12 px: badges, captions, card labels */
+  --text-small: 0.8125rem; /* 13 px: secondary lines */
+  --text-control: 0.875rem; /* 14 px: chips and section links */
+  --text-body: 0.9375rem; /* 15 px: body text, the floor for anything read as a sentence */
+  --text-tile: 1rem; /* 16 px: tile names */
+  --text-h2: 1.25rem; /* 20 px: section headings, score words */
+  --text-h1: 1.6875rem; /* 27 px: the animal's name, page headings */
+  --leading: 1.4;
+  --leading-tight: 1.2;
+
+  /* Space: a 4 px step */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
   --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radius */
+  --radius: 12px; /* cards, tiles, popovers */
+  --radius-photo: 14px;
+  --radius-control: 10px; /* square map controls, inputs */
+  --radius-pill: 999px; /* buttons and chips */
+  --radius-cell: 2px; /* score bar cells */
+
+  /* Sizes */
   --header-h: 52px;
-  --font-body: system-ui, sans-serif;
+  --size-control: 40px; /* buttons and map controls (CH-44) */
+  --size-chip: 32px; /* chips, and the smallest target on the map */
+  --line-control: 1.5px;
+
+  /* Focus ring: 3 px, 2 px away from the control. On the map it also gets a white edge on both sides. */
+  --focus-width: 3px;
+  --focus-offset: 2px;
+
+  /* Motion: the only three animations (docs/design/README.md section 3) */
+  --motion-panel: 250ms;
+  --motion-fly: 400ms;
+  --motion-highlight: 1s;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-panel: 0ms;
+    --motion-fly: 0ms;
+    --motion-highlight: 0ms;
+  }
 }

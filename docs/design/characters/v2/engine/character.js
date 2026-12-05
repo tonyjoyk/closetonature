@@ -15,7 +15,7 @@ import { solveTwoBone } from './ik.js';
 import { trace } from './path.js';
 import { getLight, fillSurface, bakeRun, shadowSprite } from './shading.js';
 
-export const STATES = ['walk', 'pause', 'idle', 'special', 'leave'];
+export const STATES = ['walk', 'pause', 'idle', 'special', 'leave', 'glide'];
 const EASE = 0.9;        // seconds for walk <-> stand, clip fade-out and the leave fade
 const TURN = 0.8;        // seconds to turn round
 const STOPPED = 0.06;    // below this share of the walking speed a lifted paw finishes its step by time
@@ -56,10 +56,16 @@ export class Character {
       def: c, sim: new VerletChain(c.len, c.opts), tx: new Float64Array(c.n + 1), ty: new Float64Array(c.n + 1),
     }));
     this.springs = rig.springs.map((s) => ({ def: s, s: new Spring(s.k, s.d) }));
-    this.src = { chestVy: 0, hipsVy: 0, accel: 0, headVr: 0 };
+    this.src = { chestVy: 0, hipsVy: 0, accel: 0, headVr: 0, bodyVy: 0, headVx: 0 };
     this.last = {};
     this.acc = 0;
     this.puffs = [];        // small dust particles from clip effects
+    // body plans beyond the walker (both optional, see README "Body plans"):
+    //   gait.hop   the animal sits still on the ground and covers it in hops
+    //   glide      a bird that can leave the ground (state 'glide')
+    this.hop = d.gait.hop ? { ax: 0, t: -1, D: 0, k: 1, target: null, hops: 0 } : null;
+    this.bodyX = 0;           // how far the body is drawn from the caller's point (hops), local units
+    this.air = 0; this.airT = 0; this.alt = 0; this.flap = 0; this.flapAmt = 0;
     this.feet = rig.legs.map((L) => this.initFoot(L));
     this.legState = rig.legs.map(() => ({ flex: 0, reached: true }));
     this.update(0, {});
@@ -123,7 +129,7 @@ export class Character {
       this.idleWait -= dt;
       if (this.idleWait <= 0) this.pending = this.pickIdle();
     }
-    if (this.pending && !this.clip && this.walkT === 0) {
+    if (this.pending && !this.clip && this.walkT === 0 && !(this.hop && this.hop.t >= 0) && this.air === 0 && want !== 'glide') {
       this.clip = this.pending; this.pending = null; this.clipT = 0; this.clipAmtT = 1;
     }
     if (moving) this.pending = null;
@@ -165,8 +171,15 @@ export class Character {
     }
     // body bob: each girdle rises over the middle of its legs' stance, twice per cycle
     const bob = (leg) => -Math.cos(2 * TAU * (this.psi + g.offsets[leg] - g.duty / 2)) * this.walk;
-    const hipsBob = g.bob.hips * bob(g.bob.hipsLeg), chestBob = g.bob.chest * bob(g.bob.chestLeg);
-    ch[CI['hips.y']] += hipsBob; ch[CI['chest.y']] += chestBob;
+    const hipsBob = g.bob ? g.bob.hips * bob(g.bob.hipsLeg) : 0, chestBob = g.bob ? g.bob.chest * bob(g.bob.chestLeg) : 0;
+    if (g.bob) {
+      if (CI['hips.y'] != null) ch[CI['hips.y']] += hipsBob;
+      if (CI['chest.y'] != null) ch[CI['chest.y']] += chestBob;
+    }
+    if (g.headBob) this.headBob(g.headBob, ch, CI);
+    const rootY0 = ch[CI['root.y']];
+    if (this.hop) this.stepHop(dt, moved, moving, want);
+    if (d.glide) this.stepGlide(dt, want, input.glide);
 
     // springs: ears and the like lag the body
     const headRot = ch[CI['head.rot']] ?? 0;
@@ -175,6 +188,12 @@ export class Character {
       this.src.hipsVy = (hipsBob - (this.last.hipsBob ?? hipsBob)) / dt;
       this.src.headVr = (headRot - (this.last.headRot ?? headRot)) / dt;
       this.src.accel = this.accel;
+      // hops and flight: how fast the body rises or falls (0 for a walker)
+      const hx = this.hbX ?? 0;
+      this.src.headVx = (hx - (this.last.hx ?? hx)) / dt; this.last.hx = hx;
+      const by = ch[CI['root.y']] - rootY0;
+      this.src.bodyVy = (by - (this.last.by ?? by)) / dt;
+      this.last.by = by;
     }
     this.last.chestBob = chestBob; this.last.hipsBob = hipsBob; this.last.headRot = headRot;
     for (const sp of this.springs) {
@@ -244,6 +263,7 @@ export class Character {
   // ------------------------------------------------------------------- feet
   initFoot(L) {
     const g = this.rig.data.gait;
+    if (this.hop) { const x = L.toe[0] + this.hop.ax; return { planted: true, x, ax: x, lift: 0, th: 0 }; }
     const half = g.duty * g.stride / 2;
     const u = frac(this.psi + L.offset);
     const inSwing = u >= g.duty;
@@ -292,6 +312,115 @@ export class Character {
     }
   }
 
+  // ------------------------------------------------------- other body plans
+  // Bird walk: the head holds still over the ground while the body moves on,
+  // then thrusts forward, `per` times per gait cycle (once per step).
+  // { bone, per, hold, amp, phase, dip }: amp is the travel in local units;
+  // a full hold needs amp = hold * stride / per.
+  headBob(hb, ch, CI) {
+    const u = frac(this.psi * (hb.per ?? 2) + (hb.phase ?? 0));
+    const hold = hb.hold ?? 0.6;
+    const x = u < hold ? 0.5 - u / hold : -0.5 + smooth((u - hold) / (1 - hold));
+    ch[CI[`${hb.bone}.x`]] += hb.amp * x * this.walk;
+    this.hbX = hb.amp * x * this.walk;
+    if (hb.dip) ch[CI[`${hb.bone}.y`]] += hb.dip * (u < hold ? 0 : Math.sin(Math.PI * (u - hold) / (1 - hold))) * this.walk;
+  }
+
+  // Hopper (gait.hop). The caller still moves the point (x, y) smoothly at
+  // `speed`; the animal sits on a spot that is fixed to the ground, and when
+  // the point has run far enough ahead it makes one hop to catch up. A hop is
+  // the clip gait.hop.clip (crouch, stretch, tuck, landing squash) played once
+  // by time, so it always finishes; between its takeoff and land times the
+  // body travels the hop length along an arc. Each foot stays on its spot
+  // until its own lift time and comes down one hop length further on.
+  // gait.hop: { clip, takeoff, land, height, trigger, legs: { id: [lift, land] } }
+  stepHop(dt, moved, moving, want) {
+    const h = this.hop, g = this.rig.data.gait, c = g.hop, clip = this.rig.clips[c.clip];
+    const ch = this.ch, CI = this.rig.chIndex;
+    h.ax -= moved; // the spot it sits on is fixed to the ground
+    if (this.air > 0 || want === 'glide') { h.ax *= Math.exp(-dt * 5); if (h.t < 0) { this.bodyX = h.ax; ch[CI['root.x']] += h.ax; return; } }
+    if (h.t < 0 && !this.clip) {
+      const lag = -h.ax, thr = g.stride * (c.trigger ?? 0.5);
+      // a late start is made up with a longer hop; a last short hop brings a stopped animal home
+      if (moving && lag >= thr - 1e-6) { h.t = 0; h.D = Math.min(lag + g.stride - thr, g.stride * (c.maxLength ?? 1.5)); }
+      else if (!moving && this.walkT === 0 && lag > g.stride * (c.minLength ?? 0.3)) { h.t = 0; h.D = lag; }
+      if (h.t === 0) {
+        h.k = clamp(h.D / g.stride, 0.35, 1.15); h.hops++;
+        h.target = { x: h.ax + h.D, k: h.k }; // where it will land, in local units from the caller's point at this moment
+      } else if (h.target) h.target.x -= moved;
+    } else if (h.target) h.target.x -= moved;
+    let bx = h.ax, by = 0;
+    if (h.t >= 0) {
+      h.t += dt;
+      if (h.t >= clip.dur) { h.t = -1; h.ax += h.D; bx = h.ax; for (const f of this.feet) { f.ax += h.D; f.x = f.ax; f.lift = 0; f.th = 0; f.planted = true; } } else {
+        const v = this.evalClip(clip, h.t);
+        for (let i = 0; i < v.length; i++) ch[i] += v[i] * h.k;
+        const p = clamp((h.t - c.takeoff) / (c.land - c.takeoff), 0, 1);
+        bx = h.ax + h.D * p;
+        by = -c.height * Math.sqrt(h.k) * 4 * p * (1 - p);
+      }
+    }
+    this.bodyX = bx;
+    ch[CI['root.x']] += bx; ch[CI['root.y']] += by;
+  }
+
+  hopFoot(L, f, moved) {
+    const h = this.hop, c = this.rig.data.gait.hop;
+    f.ax -= moved;
+    f.x = f.ax; f.lift = 0; f.th = 0; f.planted = true;
+    if (h.t < 0) return;
+    const [a, b] = (c.legs && c.legs[L.id]) || [c.takeoff, c.land];
+    const s = clamp((h.t - a) / (b - a), 0, 1);
+    if (s <= 0) return;
+    f.x = f.ax + h.D * lerp(s, smooth(s), 0.5);
+    if (s < 1) {
+      f.planted = false;
+      const up = Math.sin(Math.PI * s);
+      f.lift = L.lift * Math.sqrt(h.k) * up;
+      f.th = L.fold * h.k * up;
+    }
+  }
+
+  // Bird flight (data.glide, state 'glide'). The caller flies the point (x, y)
+  // from A to B and passes `glide`, the share of the way done (0..1); the bird
+  // climbs, flaps, soars and comes down on that arc, and is on the ground
+  // again at 1. Without `glide` it climbs while the state lasts and descends
+  // when it ends. glide: { height, pose, flare, wing: [upChannel, downChannel],
+  // flap: { rate, until, bob }, soar, rise, fall, ease, tuckAt }
+  stepGlide(dt, want, p) {
+    const gl = this.rig.data.glide, ch = this.ch, CI = this.rig.chIndex;
+    const flying = want === 'glide';
+    let flapWant, flare;
+    if (flying && p != null) {
+      p = clamp(p, 0, 1);
+      this.air = smooth(clamp(p / (gl.rise ?? 0.3), 0, 1)) * smooth(clamp((1 - p) / (gl.fall ?? 0.3), 0, 1));
+      this.airT = this.air;
+      const until = gl.flap.until ?? 0.42;
+      flapWant = p < until || p > (gl.flap.again ?? 0.86) ? 1 : 0;
+      flare = smooth(clamp((p - (gl.flareAt ?? 0.74)) / 0.16, 0, 1));
+    } else {
+      this.airT = clamp(this.airT + (flying ? dt : -dt) / (gl.ease ?? 1.4), 0, 1);
+      this.air = smooth(this.airT);
+      flapWant = this.airT < 1 ? 1 : 0;
+      flare = flying ? 0 : 1;
+    }
+    if (this.air <= 0 && !flying) { this.alt = 0; this.flapAmt = 0; return; }
+    this.alt = gl.height * this.air;
+    this.flapAmt = lerp(this.flapAmt, flapWant, 1 - Math.exp(-dt * 3.2));
+    this.flap += dt * TAU * gl.flap.rate * lerp(0.35, 1, this.flapAmt);
+    const open = smooth(clamp(this.air / 0.16, 0, 1));      // wings are out as soon as the feet leave
+    const fly = smooth(clamp(this.air / 0.5, 0, 1));        // the body levels out as it climbs
+    // the downstroke is quicker than the upstroke
+    const beat = Math.sin(this.flap - 0.35 * Math.sin(this.flap));
+    const w = lerp(gl.soar ?? 0.2, beat, this.flapAmt);
+    ch[CI[gl.wing[0]]] += open * (1 + w) / 2;
+    ch[CI[gl.wing[1]]] += open * (1 - w) / 2;
+    const pose = this.rig.poses[gl.pose], fl = gl.flare && this.rig.poses[gl.flare];
+    const kf = fl ? flare * open : 0;
+    for (let i = 0; i < pose.length; i++) ch[i] += pose[i] * fly * (1 - 0.6 * kf) + (fl ? fl[i] * kf : 0);
+    ch[CI['root.y']] += -this.alt + (gl.flap.bob ?? 0) * this.flapAmt * open * Math.cos(this.flap - 0.6);
+  }
+
   // ------------------------------------------------------------------ solve
   // Bones -> legs (IK) -> chains (Verlet) -> skin.
   solve(dt, moved) {
@@ -304,8 +433,14 @@ export class Character {
     // legs
     for (let i = 0; i < rig.legs.length; i++) {
       const L = rig.legs[i], f = this.feet[i], Mp = M[L.parent];
-      this.stepFoot(L, f, moved, dt);
-      const tox = f.x, toy = L.toe[1] - f.lift;
+      if (this.hop) this.hopFoot(L, f, moved); else this.stepFoot(L, f, moved, dt);
+      let tox = f.x, toy = L.toe[1] - f.lift;
+      if (this.alt > 0 && L.tuck) {
+        // in flight the feet leave the ground and fold up under the body
+        const k = smooth(clamp(this.alt / (rig.data.glide.tuckAt ?? 12), 0, 1));
+        tox = lerp(tox, mapX(Mp, L.tuck[0], L.tuck[1]), k); toy = lerp(Math.min(toy, L.toe[1] - this.alt * 0.2), mapY(Mp, L.tuck[0], L.tuck[1]), k);
+        f.th = lerp(f.th, (L.tuckRot ?? 0) * DEG, k); f.lift = this.alt; f.planted = false;
+      }
       const c = Math.cos(f.th), s = Math.sin(f.th);
       const rx = L.ankle[0] - L.toe[0], ry = L.ankle[1] - L.toe[1];
       const ax = tox + rx * c - ry * s, ay = toy + rx * s + ry * c;
@@ -400,8 +535,16 @@ export class Character {
     const sh = d.shadow, spr = this.bake ? shadowSprite(L) : null;
     if (sh && spr) {
       const a0 = ctx.globalAlpha;
-      ctx.globalAlpha = a0 * L.shadow.alpha;
-      ctx.drawImage(spr, sh.x - sh.rx, sh.y - sh.ry, sh.rx * 2, sh.ry * 2);
+      if (this.bodyX || this.alt || this.hop) {
+        // hoppers and fliers: the pool stays on the ground under the body and thins out with height
+        const up = Math.max(0, -(this.ch[rig.chIndex['root.y']] - rig.stand[rig.chIndex['root.y']])) / (sh.fadeAt ?? rig.height);
+        const k = 1 / (1 + up * 1.6), bx = sh.x + this.bodyX;
+        ctx.globalAlpha = a0 * L.shadow.alpha * k;
+        ctx.drawImage(spr, bx - sh.rx * (0.6 + 0.4 * k), sh.y - sh.ry * (0.6 + 0.4 * k), sh.rx * 2 * (0.6 + 0.4 * k), sh.ry * 2 * (0.6 + 0.4 * k));
+      } else {
+        ctx.globalAlpha = a0 * L.shadow.alpha;
+        ctx.drawImage(spr, sh.x - sh.rx, sh.y - sh.ry, sh.rx * 2, sh.ry * 2);
+      }
       for (let i = 0; i < rig.legs.length; i++) {
         const f = this.feet[i], Lg = rig.legs[i];
         const k = 1 - clamp(f.lift / (Lg.lift * 0.6), 0, 1);
