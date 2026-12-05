@@ -62,7 +62,7 @@ export async function loadMap() {
   return mapImg;
 }
 // A calm forest patch of the V1 map for backgrounds (Western Ghats, central Kerala).
-const PATCH = { x: 330, y: 300, w: 120, h: 70 };
+const PATCH = { x: 372, y: 330, w: 96, h: 56 };
 export function mapSwatch(g, x, y, w, h, light = 'day', fade = 0) {
   const sw = Math.min(PATCH.w, (PATCH.h * w) / h);
   g.save();
@@ -107,26 +107,31 @@ export function filmstrip(id, frames = 8, H = 220, light = 'day', opts = {}) {
     x0 = Math.min(x0, mm.full.x0); x1 = Math.max(x1, mm.full.x1); y0 = Math.min(y0, mm.full.y0);
     states.push(s);
   }
-  const cw = Math.ceil((x1 - x0) * sc) + 36, ch = H + 40;
+  // the whole cycle must fit (a flapping bird rises above its first frame)
+  let yTop = Infinity, yBot = -Infinity;
+  for (const s of states) { const mm = measure(spec, s, light); yTop = Math.min(yTop, mm.full.y0); yBot = Math.max(yBot, mm.full.y1); }
+  const sc2 = Math.min(sc, (H - 30) / (Math.max(yBot, 4) - yTop));
+  const kfit = sc2 / sc;
+  const cw = Math.ceil((x1 - x0) * sc2) + 36, ch = H + 40;
   const c = document.createElement('canvas');
   c.width = cw * frames + 2 * 24; c.height = ch + 24;
   const g = c.getContext('2d');
   g.fillStyle = PAPER; g.fillRect(0, 0, c.width, c.height);
   states.forEach((s, k) => {
     const ox = 24 + k * cw;
-    const gy = 12 + H - 18;
-    const cx = ox + 18 - x0 * sc;
+    const gy = kfit < 1 ? 12 + 10 - yTop * sc2 : 12 + H - 18;
+    const cx = ox + 18 - x0 * sc2;
     if (k) { g.fillStyle = LINE; g.fillRect(ox, 12, 1, H + 10); }
     // ground and world ticks
     g.fillStyle = '#C9C3B4'; g.fillRect(ox + 6, gy, cw - 12, 1.5);
     const dist = (k / frames) * cyc;
     for (let t = -400; t < 400; t += 16) {
-      const tx = cx + (t - (dist % 16)) * sc;
+      const tx = cx + (t - (dist % 16)) * sc2;
       if (tx > ox + 8 && tx < ox + cw - 8) g.fillRect(tx, gy + 1.5, 1.5, 6);
     }
     g.save();
     g.beginPath(); g.rect(ox + 1, 0, cw - 1, c.height); g.clip();
-    g.translate(cx, gy); g.scale(sc, sc);
+    g.translate(cx, gy); g.scale(sc2, sc2);
     spec.draw(g, s, light);
     g.restore();
     g.fillStyle = MUTED; g.font = '500 13px "Instrument Sans"';
@@ -144,15 +149,24 @@ Object.assign(window.CH, { loadMap, mapSwatch, fitSprite, place, filmstrip });
 // A mirrored map strip tiles seamlessly; its period is a whole number of
 // gait cycles, so the walk loop (camera following the animal) is seamless.
 function tileStrip(period, h, light) {
-  const c = document.createElement('canvas'); c.width = Math.round(period); c.height = h;
+  // a forest crop, a little longer than the period; its overhang is faded in
+  // over the start, so the strip wraps with no seam
+  const P = Math.round(period), F = Math.min(60, Math.round(P * 0.3));
+  const src = { x: 392, y: 352, w: 64, h: (64 * h) / (P + F) };
+  const raw = document.createElement('canvas'); raw.width = P + F; raw.height = h;
+  raw.getContext('2d').drawImage(mapImg, src.x, src.y, src.w, src.h, 0, 0, P + F, h);
+  const c = document.createElement('canvas'); c.width = P; c.height = h;
   const g = c.getContext('2d');
-  const half = c.width / 2;
-  const src = { x: 300, y: 330, w: 70, h: (70 * h) / half };
-  g.drawImage(mapImg, src.x, src.y, src.w, src.h, 0, 0, half, h);
-  g.save(); g.translate(c.width, 0); g.scale(-1, 1);
-  g.drawImage(mapImg, src.x, src.y, src.w, src.h, 0, 0, half, h);
-  g.restore();
-  g.fillStyle = 'rgba(246,244,238,0.45)'; g.fillRect(0, 0, c.width, h); // light, so the character reads
+  g.drawImage(raw, 0, 0);
+  const fade = document.createElement('canvas'); fade.width = F; fade.height = h;
+  const fg = fade.getContext('2d');
+  fg.drawImage(raw, P, 0, F, h, 0, 0, F, h);
+  fg.globalCompositeOperation = 'destination-in';
+  const gr = fg.createLinearGradient(0, 0, F, 0); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  fg.fillStyle = gr; fg.fillRect(0, 0, F, h);
+  g.drawImage(fade, 0, 0);
+  g.fillStyle = 'rgba(246,244,238,0.5)'; g.fillRect(0, 0, P, h); // light, so the character reads
+  void light;
   return c;
 }
 
@@ -162,8 +176,13 @@ export function gifFrames(id, kind, light = 'day', size = 96) {
   const def = pose ? spec.poses[pose] : { speed: 0 };
   const ref = makeState(spec, kind === 'walk' ? { ...def, psi: 0 } : { speed: 0 });
   const m = measure(spec, ref, light);
+  if (kind === 'idle') {
+    // make room for the idle's widest moment (the peacock's fan, the squirrel's flick)
+    const iname0 = id === 'peafowl' ? 'fan' : null;
+    if (iname0) { const mi = measure(spec, makeState(spec, { speed: 0, idle: iname0, idleP: 0.5 }), light); m.full.x0 = Math.min(m.full.x0, mi.full.x0); m.full.x1 = Math.max(m.full.x1, mi.full.x1); }
+  }
   const sc = size / (m.solid.y1 - m.solid.y0);
-  const W = Math.ceil((m.full.x1 - m.full.x0) * sc * (kind === 'walk' ? 1.55 : 1.35) + 40);
+  const W = Math.ceil((m.full.x1 - m.full.x0) * sc * (kind === 'walk' ? 1.45 : 1.15) + 40);
   const H = Math.ceil(size * (id === 'peafowl' && kind === 'idle' ? 1.75 : 1.32) + 26);
   const gy = H - 14;
   const cx = W / 2 - ((m.full.x0 + m.full.x1) / 2) * sc;

@@ -81,7 +81,7 @@ function draw(ctx, s, light) {
   softSpot(ctx, bodyB, -4, -40, 24, pal.rgb.dark, 0.75);
   clipFill(ctx, bodyB, pal.cream, () => blob(ctx, [[30, -24], [22, -14], [6, -12], [-14, -12], [-26, -14], [-22, -4], [10, -3], [30, -10]]));
   shadeGrad(ctx, light, bodyB, 0, -6, 0, -20, 0.38);
-  shadeGrad(ctx, light, bodyB, -34, 0, -18, 0, 0.25);
+  shadeGrad(ctx, light, bodyB, -34, 0, -14, 0, 0.4);
   rimLight(ctx, light, bodyB, 1.6, 1);
   ctx.restore();
 

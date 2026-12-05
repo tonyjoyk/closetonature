@@ -118,7 +118,7 @@ function drawHead(ctx, s, light, pal, by, go) {
   ctx.save();
   ctx.translate(64, -94 + by * 0.6 + Math.sin(s.psi * TAU * 2 + 1) * 0.8 * go);
   ctx.rotate(-toss * 0.55);
-  ctx.scale(1.24, 1.24);
+  ctx.scale(1.3, 1.3);
   // head space: origin at the poll / neck hinge; the face hangs down-forward
 
   // far horn, behind
@@ -154,7 +154,7 @@ function drawHead(ctx, s, light, pal, by, go) {
 
 // Horns rise up and out, then curve forward and in, pale with dark tips.
 function horn(ctx, pal, far, b) {
-  const pts = chain(b, -1.7, [7, 7, 6.5, 5.5], [0, 0.5, 0.6, 0.55]);
+  const pts = chain(b, -1.7, [7, 7, 6.5, 5.5], [0, 0.5, 0.6, 0.32]);
   const w = [6.5, 5.6, 4.4, 3, 1.3];
   const build = () => taperedPath(ctx, pts, w, true, true);
   fillPath(ctx, far ? pal.hornSh : pal.horn, build);

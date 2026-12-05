@@ -59,6 +59,7 @@ export class Character {
     this.src = { chestVy: 0, hipsVy: 0, accel: 0, headVr: 0 };
     this.last = {};
     this.acc = 0;
+    this.puffs = [];        // small dust particles from clip effects
     this.feet = rig.legs.map((L) => this.initFoot(L));
     this.legState = rig.legs.map(() => ({ flex: 0, reached: true }));
     this.update(0, {});
@@ -128,6 +129,7 @@ export class Character {
     if (moving) this.pending = null;
     let clipV = null, clipAmt = 0;
     if (this.clip) {
+      for (const fx of this.clip.fx) if (this.clipT < fx.t && this.clipT + dt >= fx.t && this.clipAmtT === 1) this.emit(fx);
       this.clipT += dt;
       if (moving) this.clipAmtT = Math.max(0, this.clipAmtT - dt / EASE);
       if (this.clipT >= this.clip.dur || this.clipAmtT === 0) {
@@ -184,6 +186,22 @@ export class Character {
     }
 
     this.solve(dt, moved);
+    if (this.puffs.length) {
+      for (const p of this.puffs) { p.age += dt; p.x += p.vx * dt - moved; p.y += p.vy * dt; p.vx *= Math.exp(-2.2 * dt); p.vy = p.vy * Math.exp(-2.2 * dt) + 14 * dt; }
+      this.puffs = this.puffs.filter((p) => p.age < p.life);
+    }
+  }
+
+  // A clip effect. { kind: 'puff', chain, tone, count }: a little dust thrown from the tip of a chain.
+  emit(fx) {
+    const c = this.chains.find((k) => k.def.id === fx.chain);
+    if (!c || fx.kind !== 'puff') return;
+    const s = c.sim, n = c.def.n;
+    const dx = s.x[n] - s.x[n - 1], dy = s.y[n] - s.y[n - 1], len = Math.hypot(dx, dy) || 1;
+    for (let i = 0; i < (fx.count || 6); i++) {
+      const a = Math.atan2(dy, dx) + (this.rand() - 0.5) * 1.1, v = 26 + this.rand() * 34;
+      this.puffs.push({ x: s.x[n] + dx / len * 3, y: s.y[n] + dy / len * 3, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 8, age: -this.rand() * 0.12, life: 0.9 + this.rand() * 0.6, r: 1.6 + this.rand() * 1.8, tone: fx.tone });
+    }
   }
 
   pickIdle() {
@@ -263,7 +281,7 @@ export class Character {
         const e = smoother(f.s);
         f.x = lerp(f.xLift, xLand, e);
         const amp = clamp(Math.abs(x0 + half - f.xLift) / (2 * half), 0.3, 1);
-        f.lift = L.lift * Math.sqrt(amp) * Math.sin(Math.PI * f.s) ** 0.85;
+        f.lift = L.lift * Math.sqrt(amp) * Math.sin(Math.PI * f.s);
         f.th = f.thLift * (1 - smooth(Math.min(1, f.s / 0.4))) + L.fold * amp * Math.sin(Math.PI * f.s) * (1 - 0.35 * f.s);
       }
     }
@@ -293,7 +311,7 @@ export class Character {
       // the shoulder blade and pelvis give a little towards the paw
       const hx = mapX(Mp, L.hip[0], L.hip[1]) + (g.reach ?? 0) * (f.x - L.toe[0]), hy = mapY(Mp, L.hip[0], L.hip[1]);
       const k = solveTwoBone(hx, hy, ax, ay, L.l1, L.l2, L.bend);
-      M[L.first] = pivotMatrix(L.hip[0], L.hip[1], hx, hy, Math.atan2(k.ky - hy, k.kx - hx) - L.a1);
+      M[L.first] = pivotMatrix(L.hip[0], L.hip[1], k.hx, k.hy, Math.atan2(k.ky - k.hy, k.kx - k.hx) - L.a1);
       M[L.first + 1] = pivotMatrix(L.knee[0], L.knee[1], k.kx, k.ky, Math.atan2(k.ay - k.ky, k.ax - k.kx) - L.a2);
       M[L.first + 2] = pivotMatrix(L.ankle[0], L.ankle[1], k.ax, k.ay, f.th);
       this.legState[i].flex = k.flex; this.legState[i].reached = k.reached;
@@ -412,6 +430,17 @@ export class Character {
       }
       fillSurface(ctx, (target) => { for (const i of run.parts) trace(target, rig.parts[i].ops, this.pts[i]); },
         { base: pal[t.base], shade: pal[t.shade], rim: pal[t.rim] }, lx, ly, rimW, L.shade * (t.shadeScale ?? 1));
+    }
+    if (this.puffs.length) {
+      const a0 = ctx.globalAlpha;
+      for (const p of this.puffs) {
+        if (p.age < 0) continue;
+        const k = p.age / p.life;
+        ctx.globalAlpha = a0 * 0.55 * (1 - k) * Math.min(1, p.age / 0.08);
+        ctx.fillStyle = pal[p.tone] || pal.dust || '#b59a7a';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 + 1.4 * k), 0, TAU); ctx.fill();
+      }
+      ctx.globalAlpha = a0;
     }
     ctx.restore();
   }

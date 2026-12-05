@@ -85,7 +85,7 @@ function draw(ctx, s, light) {
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (!s.noShadow) contactShadow(ctx, light, lerp(-2, -4, P.sit), -1, lerp(52, 36, P.sit), 7);
 
-  const legW = [15, 9, 7], armW = [12, 8, 6.5];
+  const legW = [13, 7.5, 5.5], armW = [10.5, 6.5, 5];
   limb(ctx, light, P.legs[2], pal, legW, true, true);
   limb(ctx, light, P.legs[3], pal, armW, true, false);
 

@@ -114,8 +114,9 @@ function drawHead(ctx, s, light, pal, by, hx, bino, note) {
 
   ctx.save();
   ctx.translate(hc.x, hc.y);
-  ctx.rotate(-tilt * 0.62 + (bino ? -0.12 : 0) + (note ? -0.05 : 0));
-  ctx.scale(1.36, 1.36);
+  // the curious tilt: the head rolls towards us, bill dipping, a little foreshortened
+  ctx.rotate(tilt * 0.42 + (bino ? -0.12 : 0) + (note ? -0.05 : 0));
+  ctx.scale(1.36 * (1 - tilt * 0.1), 1.36);
   // head: big and round (cute), black forehead, crown and throat, grey nape
   const head = () => blob(ctx, [[-10, -2], [-6, -10], [3, -12], [10, -8], [12, 0], [9, 7], [0, 9], [-8, 6]]);
   fillPath(ctx, pal.grey, head);

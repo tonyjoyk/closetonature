@@ -30,15 +30,17 @@ How the demo gets built, by which agents, and what is tested before you see it. 
 
 | Decision | Options | Recommendation | Owner's call |
 | --- | --- | --- | --- |
-| 1. Look of the demo | A) Contour V1: paper UI, one blue accent, coloured relief map · B) Black-and-white screens with a grey relief map | A. You leaned to V1, and the characters assume it. It lifts the black-and-white lock for the map and one accent. The build can switch by changing tokens and one tile set. | |
-| 2. Animals in the demo | A) 16, the example list · B) 40, listed in section 4 · C) 100 | B. Enough to browse and plan with. Small enough to audit twice. | |
-| 3. Roaming animals | A) On, in natural colour, with a Pause button, only for species whose art passed review · B) Built but off unless the link ends in `?animals=on` · C) Not in the demo | A, falling back to B on its own if the art or the tests are not ready by the freeze. | |
-| 4. Where flags are saved | A) A Google Sheet you own, through a small Apps Script you paste once (10 minutes) · B) A pre-filled GitHub issue (visitors need a GitHub account) · C) No sending yet; the form says so | A. It is what OD-4 describes. B is the automatic fallback until the Sheet exists. | |
-| 5. Guides (Thavala, Kaaka, Aana) and the logo | A) No guides in the demo; wordmark only · B) Use the old sketches | A. You judged the old sketches low quality. The new ones are not drawn yet. The Rive question can wait. | |
-| 6. Let the build sandbox reach Wikimedia and GBIF | A) Allow the hosts in review section 8 · B) Keep them blocked; fetch only in GitHub Actions | A. The fetch script is then tested for real before it runs in public. | |
-| 7. BMAD documents before the demo | A) None beyond this plan and a `DESIGN.md`; write the PRD, UX spec and architecture spine from the demo · B) Full BMAD set first | A. See section 8. | |
+| 1. Look of the demo | A) Contour V1: paper UI, one blue accent, coloured relief map · B) Black-and-white screens with a grey relief map | A. You leaned to V1, and the characters assume it. It lifts the black-and-white lock for the map and one accent. The build can switch by changing tokens and one tile set. | A (5 Dec) |
+| 2. Animals in the demo | A) 16, the example list · B) 40, listed in section 4 · C) 100 | B. Enough to browse and plan with. Small enough to audit twice. | B (5 Dec) |
+| 3. Roaming animals | A) On, in natural colour, with a Pause button, only for species whose art passed review · B) Built but off unless the link ends in `?animals=on` · C) Not in the demo | A, falling back to B on its own if the art or the tests are not ready by the freeze. | A (5 Dec) |
+| 4. Where flags are saved | A) A Google Sheet you own, through a small Apps Script you paste once (10 minutes) · B) A pre-filled GitHub issue (visitors need a GitHub account) · C) No sending yet; the form says so | A. It is what OD-4 describes. B is the automatic fallback until the Sheet exists. | A (5 Dec) |
+| 5. Guides (Thavala, Kaaka, Aana) and the logo | A) No guides in the demo; wordmark only · B) Use the old sketches | A. You judged the old sketches low quality. The new ones are not drawn yet. The Rive question can wait. | A (5 Dec) |
+| 6. Let the build sandbox reach Wikimedia and GBIF | A) Allow the hosts in review section 8 · B) Keep them blocked; fetch only in GitHub Actions | A. The fetch script is then tested for real before it runs in public. | A (5 Dec) |
+| 7. BMAD documents before the demo | A) None beyond this plan and a `DESIGN.md`; write the PRD, UX spec and architecture spine from the demo · B) Full BMAD set first | A. See section 8. | A (5 Dec) |
 
 ### What changed since last version
+
+- 5 Dec: you took every recommendation.
 
 - First version.
 

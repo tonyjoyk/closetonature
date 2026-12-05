@@ -166,7 +166,7 @@ function drawPeek(ctx, s, light, pal) {
     fillPath(ctx, pal.green, B);
     shadeGrad(ctx, light, B, x, -8, x, -17, 0.3);
     rimLight(ctx, light, B, 1.4, 1);
-    eye(ctx, x + (x < 0 ? 0.6 : -0.6), -16.5, 6.4, { blink: s.blink, iris: pal.iris, pupil: 0.6, pupilY: 0.48, dark: pal.eye });
+    eye(ctx, x + (x < 0 ? 0.6 : -0.6), -16.5, 5.8, { blink: s.blink, iris: pal.iris, pupil: 0.6, pupilY: 0.48, dark: pal.eye });
   }
   // nostrils
   fillPath(ctx, pal.mouth, () => { ctx.ellipse(-3, -3, 0.9, 0.6, 0, 0, TAU); ctx.ellipse(3, -3, 0.9, 0.6, 0, 0, TAU); });

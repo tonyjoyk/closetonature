@@ -13,6 +13,11 @@
 // This module only decides where each roamer is and what it is doing. Drawing
 // belongs to the character engine (docs/design/characters/v2). See README.md
 // for the pose interface.
+//
+// Coordinates: a roamer's place is longitude and latitude. The masks are a
+// lon/lat raster. Every pixel rule (ring, spacing, UI clearance, speed) is in
+// screen pixels at the current zoom, through the project() and unproject()
+// the caller passes in each step. The map is assumed north-up and not pitched.
 
 // ---------------------------------------------------------------- helpers
 // Deterministic PRNG (WfN util.js).
@@ -70,7 +75,8 @@ export const PARK_SPECIES = {
 export const DEFAULTS = {
   boxW: 48, boxH: 40,            // roamer box at map size; feet at the bottom centre
   ringState: 28, ringPark: 70,   // home ring radius, px (ROAM-2)
-  parkScale: 376.5,              // px per degree of latitude at park zoom (final_screens.py ZB on 640 x 668)
+  zoomState: 7, zoomPark: 9,     // 256 px tile zooms (world = 256 * 2^zoom px); the ring grows linearly between them.
+                                 // Measured from project(), so MapLibre's own zoom number (512 px world, one lower) does not matter.
   anchorMax: 80,                 // px at state zoom; grows with the ring (ROAM-3, see README)
   minWalkable: 0.15,             // share of the ring a roamer must be able to stand on
   capState: 6, capPark: 10,      // BUD-1
@@ -90,43 +96,26 @@ export const DEFAULTS = {
   dim: 0.4,                      // CTX-5
 };
 
-// Masks: decode data/masks.json (run-length encoded) into byte arrays.
+// Masks: decode data/masks.json (run-length encoded lon/lat raster) into byte arrays.
 export function decodeMasks(json) {
   const unrle = (runs) => {
     const a = new Uint8Array(json.w * json.h); let i = 0, v = 0;
     for (const n of runs) { if (v) a.fill(1, i, i + n); i += n; v ^= 1; }
     return a;
   };
-  const { w, h, scale, mapW, mapH, pad, bounds, K } = json;
-  const [lon0, lon1, lat0, lat1] = bounds;
-  const s = Math.min((mapW - 2 * pad) / ((lon1 - lon0) * K), (mapH - 2 * pad) / (lat1 - lat0));
-  return { w, h, scale, K, s, lon0, lat1, ox: (mapW - (lon1 - lon0) * K * s) / 2, oy: (mapH - (lat1 - lat0) * s) / 2,
-    land: unrle(json.land), forest: unrle(json.forest) };
+  return { w: json.w, h: json.h, west: json.west, north: json.north, res: json.res, land: unrle(json.land), forest: unrle(json.forest) };
 }
 // 1 = land, 2 = forest (bit flags) at a lon/lat.
 export function maskAt(m, lon, lat) {
-  const x = Math.floor((m.ox + (lon - m.lon0) * m.K * m.s) * m.scale), y = Math.floor((m.oy + (m.lat1 - lat) * m.s) * m.scale);
+  const x = Math.floor((lon - m.west) / m.res), y = Math.floor((m.north - lat) / m.res);
   if (x < 0 || y < 0 || x >= m.w || y >= m.h) return 0;
   const i = y * m.w + x;
   return m.land[i] | (m.forest[i] << 1);
 }
-// The map's projection: projector(W, H, bounds, pad) from docs/design/tools/final.py, unrounded.
-export function makeView({ W, H, bounds, pad = 14, zoom = null }) {
-  const K = Math.cos(10.5 * DEG);
-  const [lon0, lon1, lat0, lat1] = bounds;
-  const s = Math.min((W - 2 * pad) / ((lon1 - lon0) * K), (H - 2 * pad) / (lat1 - lat0));
-  const ox = (W - (lon1 - lon0) * K * s) / 2, oy = (H - (lat1 - lat0) * s) / 2;
-  return { W, H, bounds, pad, zoom, K, s, ox, oy,
-    project: (lon, lat) => [ox + (lon - lon0) * K * s, oy + (lat1 - lat) * s],
-    unproject: (x, y) => [lon0 + (x - ox) / (K * s), lat1 - (y - oy) / s] };
-}
-// Join parks.json (from final.py) with PARK_SPECIES into the parks input.
-export function buildParks(json, parkSpecies = PARK_SPECIES) {
-  return json.parks.map((p) => {
-    const groups = {};
-    for (const a of json.animals) if (a.parks.includes(p.key)) groups[a.group] = (groups[a.group] || 0) + 1;
-    return { key: p.key, name: p.name, lon: p.lon, lat: p.lat, animals: p.animals, groups, species: parkSpecies[p.key] || [] };
-  });
+// The species a park may show: its iconic order, cut down to one group ('All' keeps every group).
+// The app does this from published data; the simulation uses it with PARK_SPECIES.
+export function speciesFor(names, group = 'All', species = SPECIES) {
+  return names.filter((n) => species[n] && (group === 'All' || species[n].group === group));
 }
 // Gap between a roamer's box (feet at x, y) and a rect; 0 when they touch or overlap.
 export function boxGap(x, y, r, boxW = DEFAULTS.boxW, boxH = DEFAULTS.boxH) {
@@ -139,80 +128,78 @@ export function pointGap(x, y, r) {
 }
 
 // ---------------------------------------------------------------- world
-// parks:   [{ key, name, lon, lat, animals, groups: {Mammals: n, ...}, species: [most iconic first] }]
-// masks:   decodeMasks(...)
-// uiRects: [{ x, y, w, h, kind, park? }] in map pixels: pins, badges, labels, dots, controls, popovers.
-//          `park` marks a rect as that park's own pin, badge or label (ROAM-3).
-// view:    makeView(...)
-// rng:     a function returning 0..1 (or pass seed)
-export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 1, species = SPECIES, config = {} }) {
+// masks: decodeMasks(...)       rng: a function returning 0..1 (or pass seed)
+// Everything about the map arrives in step(dt, context); see step() below.
+export function createRoamWorld({ masks, rng, seed = 1, species = SPECIES, config = {} }) {
   const C = { ...DEFAULTS, ...config };
   const rand = rng || makeRng(seed);
-  const parkByKey = new Map(parks.map((p) => [p.key, p]));
-  const stateScale = masks.s;
+  let parks = [], parkByKey = new Map();
   const roamers = [];
   const stats = { targets: 0, forestTargets: 0, forestWanted: 0, hardStops: 0, spawnFails: 0, rotations: [], events: [] };
   const world = { roamers, stats, config: C, time: 0, frozen: false, band: 'state', ring: C.ringState, anchors: new Map(), order: [] };
 
-  let grid = null;            // per pixel: 1 land, 2 forest, 4 clear of UI
-  let rects = uiRects;
+  let grid = null;            // per screen pixel: 1 land, 2 forest, 4 clear of UI
+  let rects = [], rectsRef = null, rectsSum = NaN, parksRef = null, parksSum = '';
+  const view = { W: 0, H: 0, x0: 0, y0: 0, west: NaN, south: NaN, east: NaN, north: NaN, scale: 0, zoom: 0 };
   let dirty = true;
   let settle = 0;
   let budgetTimer = C.budgetEvery, budgetDue = true;
   let rotateTimer = rand() * (C.rotate[1] - C.rotate[0]) + C.rotate[0];
   let nextId = 1, rotateTried = false;
   const queue = new Map();    // park -> species to bring in after a rotation
-  const prev = { filter: null, panel: undefined, month: null, selected: undefined, still: null, band: null };
-  let ctx = null;
+  const prev = { panel: undefined, month: null, still: null, band: null };
+  let ctx = null, month = 1;
 
   // ---- geometry for the current view
-  function zoomT() { return clamp(Math.log(view.s / stateScale) / Math.log(C.parkScale / stateScale), 0, 1); }
   function rebuild() {
-    const { W, H } = view, t = zoomT();
-    world.band = view.zoom || (t >= 0.5 ? 'park' : 'state');
+    const W = view.W, H = view.H, m = masks;
+    const t = clamp((view.zoom - C.zoomState) / (C.zoomPark - C.zoomState), 0, 1);
+    world.band = t >= 0.5 ? 'park' : 'state';
     world.ring = C.ringState + (C.ringPark - C.ringState) * t;
     grid = new Uint8Array(W * H);
-    // mask px = a * screen px + b (both are the same projection at different scales)
-    const k = masks.s / view.s * masks.scale;
-    const [lonA, latA] = view.unproject(0, 0);
-    const bx = (masks.ox + (lonA - masks.lon0) * masks.K * masks.s) * masks.scale, by = (masks.oy + (masks.lat1 - latA) * masks.s) * masks.scale;
-    const mw = masks.w, mh = masks.h, land = masks.land, forest = masks.forest;
-    const edge = 2;
+    // mask cell at each pixel edge (north-up map: longitude depends on x only, latitude on y only)
+    const col = new Int32Array(W + 1), row = new Int32Array(H + 1);
+    for (let i = 0; i <= W; i++) col[i] = Math.floor((ctx.unproject(view.x0 + i, view.y0 + H / 2).lon - m.west) / m.res);
+    for (let j = 0; j <= H; j++) row[j] = Math.floor((m.north - ctx.unproject(view.x0 + W / 2, view.y0 + j).lat) / m.res);
+    const edge = 2, land = m.land, forest = m.forest, mw = m.w;
     for (let y = C.boxH + edge; y < H - edge; y++) {
+      const r0 = row[y], r1 = row[y + 1];
+      if (r0 < 0 || r1 >= m.h) continue;
       for (let x = C.boxW / 2 + edge; x < W - C.boxW / 2 - edge; x++) {
-        // land only if the whole screen pixel is land (3 x 3 samples)
-        let ok = 1, cx = 0, cy = 0;
-        for (let j = 0; j < 3 && ok; j++) for (let i = 0; i < 3; i++) {
-          const mx = Math.floor(bx + (x + i * 0.5) * k), my = Math.floor(by + (y + j * 0.5) * k);
-          if (mx < 0 || my < 0 || mx >= mw || my >= mh || !land[my * mw + mx]) { ok = 0; break; }
-          if (i === 1 && j === 1) { cx = mx; cy = my; }
-        }
-        if (ok) grid[y * W + x] = 1 | (forest[cy * mw + cx] << 1) | 4;
+        const c0 = col[x], c1 = col[x + 1];
+        if (c0 < 0 || c1 >= mw) continue;
+        // land only if every mask cell the screen pixel touches is land
+        let ok = 1;
+        for (let rr = r0; rr <= r1 && ok; rr++) for (let cc = c0; cc <= c1; cc++) if (!land[rr * mw + cc]) { ok = 0; break; }
+        if (ok) grid[y * W + x] = 1 | (forest[((r0 + r1) >> 1) * mw + ((c0 + c1) >> 1)] << 1) | 4;
       }
     }
     // clear the pixels whose box would come within uiGap of a rect (1 px spare for rounding)
     const gap = C.uiGap + 1;
     for (const r of rects) {
-      const x0 = Math.max(0, Math.floor(r.x - C.boxW / 2 - gap) - 1), x1 = Math.min(W - 1, Math.ceil(r.x + r.w + C.boxW / 2 + gap) + 1);
-      const y0 = Math.max(0, Math.floor(r.y - gap) - 1), y1 = Math.min(H - 1, Math.ceil(r.y + r.h + C.boxH + gap) + 1);
+      const rx = r.x - view.x0, ry = r.y - view.y0;
+      const x0 = Math.max(0, Math.floor(rx - C.boxW / 2 - gap) - 1), x1 = Math.min(W - 1, Math.ceil(rx + r.w + C.boxW / 2 + gap) + 1);
+      const y0 = Math.max(0, Math.floor(ry - gap) - 1), y1 = Math.min(H - 1, Math.ceil(ry + r.h + C.boxH + gap) + 1);
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-        if ((grid[y * W + x] & 4) && Math.min(gapTo(x, y, r), gapTo(x + 1, y + 1, r), gapTo(x + 1, y, r), gapTo(x, y + 1, r)) < gap) grid[y * W + x] &= ~4;
+        const X = x + view.x0, Y = y + view.y0;
+        if ((grid[y * W + x] & 4) && Math.min(gapTo(X, Y, r), gapTo(X + 1, Y + 1, r), gapTo(X + 1, Y, r), gapTo(X, Y + 1, r)) < gap) grid[y * W + x] &= ~4;
       }
     }
     world.anchors = new Map();
-    // parks with the most animals choose first; ring centres keep `spacing` apart, so neighbours never share one patch
-    for (const p of [...parks].sort((a, b) => b.animals - a.animals)) { if (!p.species.length) continue; const a = findAnchor(p); if (a) world.anchors.set(p.key, a); }
+    // parks choose in pin rank order; ring centres keep `spacing` apart, so neighbours never share one patch
+    for (const p of parks) { if (!p.all.length) continue; const a = findAnchor(p); if (a) world.anchors.set(p.key, a); }
     dirty = false;
   }
   const gapTo = C.clearance === 'box' ? (x, y, r) => boxGap(x, y, r, C.boxW, C.boxH) : (x, y, r) => pointGap(x, y - C.boxH / 2, r);
-  const walkable = (x, y) => { const xi = x | 0, yi = y | 0; return x >= 0 && y >= 0 && xi < view.W && yi < view.H && (grid[yi * view.W + xi] & 5) === 5; };
-  const isForest = (x, y) => (grid[(y | 0) * view.W + (x | 0)] & 2) !== 0;
+  const cell = (x, y) => { const xi = Math.floor(x - view.x0), yi = Math.floor(y - view.y0); return xi >= 0 && yi >= 0 && xi < view.W && yi < view.H ? grid[yi * view.W + xi] : 0; };
+  const walkable = (x, y) => (cell(x, y) & 5) === 5;
+  const isForest = (x, y) => (cell(x, y) & 2) !== 0;
 
   // ROAM-3: the nearest point to the park whose whole ring is uiGap clear of the
   // park's own pin, badge and label, and where enough of the ring can be stood on.
   function findAnchor(p) {
-    const [px, py] = view.project(p.lon, p.lat);
-    if (!(px > 0 && px < view.W && py > 0 && py < view.H)) return null;       // the park is out of view
+    const pp = ctx.project(p.lon, p.lat), px = pp.x, py = pp.y;
+    if (!(px > view.x0 && px < view.x0 + view.W && py > view.y0 && py < view.y0 + view.H)) return null;       // the park is out of view
     const R = world.ring, maxD = C.anchorMax * R / C.ringState;
     const own = rects.filter((r) => r.park === p.key);
     const step = R > 40 ? 4 : 2, n = Math.ceil(maxD / step);
@@ -224,7 +211,7 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
     cand.sort((a, b) => a[0] - b[0]);
     const ss = Math.max(2, R / 9);
     // a park with a forest-loving species first looks for a ring that is mostly forest (ROAM-5)
-    const passes = p.species.some((n) => species[n] && species[n].forest) ? [0.5, 0] : [0];
+    const passes = p.all.some((n) => species[n].forest) ? [0.5, 0] : [0];
     for (const needForest of passes) for (const [d, x, y] of cand) {
       if (!walkable(x, y)) continue;
       let clear = true;
@@ -262,7 +249,7 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
     const sp = r._sp, R = r._R, slope = Math.tan(28 * DEG), rr = r._rng;
     const far = C.spacing + 8;
     for (let k = 0; k < 72; k++) {
-      const wantForest = sp.forest && !rimOnly && (k < 60 || r._green);   // where the ring has forest, wait for a forest target
+      const wantForest = sp.forest && !rimOnly && (k < 60 || (r._green && r._misses < 3));   // where the ring has forest, wait (three tries) for a forest target
       const a = rr() * TAU, q = rimOnly ? R * (0.72 + 0.25 * rr()) : R * 0.96 * Math.sqrt(rr());
       const tx = r._ax + Math.cos(a) * q, ty = r._ay + Math.sin(a) * q;
       const dx = tx - r.x, dy = ty - r.y;
@@ -276,10 +263,11 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
         if (Math.hypot(o.x - tx, o.y - ty) < far || (o._hasT && Math.hypot(o._tx - tx, o._ty - ty) < far)) ok = false;
       }
       if (!ok || !clearPath(r.x, r.y, tx, ty)) continue;
-      r._tx = tx; r._ty = ty; r._hasT = true;
+      r._tx = tx; r._ty = ty; r._hasT = true; if (!rimOnly) r._misses = 0;
       if (!rimOnly) { stats.targets++; if (sp.forest) { stats.forestWanted++; if (isForest(tx, ty)) stats.forestTargets++; } }
       return true;
     }
+    if (!rimOnly) r._misses++;
     return false;
   }
 
@@ -287,12 +275,10 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
   function allowedAt(p) {
     if (!world.anchors.has(p.key)) return [];
     const out = [];
-    for (const name of p.species) {
+    for (const name of p.all) {
       const sp = species[name];
-      if (!sp) continue;
-      if (ctx.panel && name !== ctx.panel) continue;                              // CTX-1
-      if (!ctx.panel && ctx.filter !== 'All' && sp.group !== ctx.filter) continue; // BUD-5
-      if (sp.months && !sp.months.includes(ctx.month)) continue;
+      if (ctx.openAnimal && name !== ctx.openAnimal) continue;                    // CTX-1
+      if (sp.months && !sp.months.includes(month)) continue;
       out.push(name);
     }
     return out;
@@ -310,13 +296,13 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
   function spawn(p, name) {
     const a = world.anchors.get(p.key), sp = species[name], inPlace = still();
     const r = {
-      id: `${sp.id}-${p.key.toLowerCase().replace(/\W+/g, '-')}-${nextId++}`,
+      id: `${sp.id}-${String(p.key).toLowerCase().replace(/\W+/g, '-')}-${nextId++}`,
       species: name, speciesId: sp.id, park: p.key, parkName: p.name, name, label: `${name} at ${p.name}`,
-      x: 0, y: 0, heading: 0, speed: 0, phase: 0, distance: 0, stride: sp.stride,
+      lon: 0, lat: 0, x: 0, y: 0, heading: 0, speed: 0, phase: 0, distance: 0, stride: sp.stride,
       state: 'enter', stateTime: 0, idleKind: null, opacity: 0, facing: 1, faceBlend: 1,
       hitRect: { x: 0, y: 0, w: C.boxW, h: C.boxH }, tabOrder: 0, focused: false, displaced: false, born: world.time,
       _sp: sp, _ax: a.x, _ay: a.y, _R: a.r, _tx: 0, _ty: 0, _hasT: false, _timer: 0, _fading: false, _walk: 0,
-      _green: a.forest >= 0.2, _rng: makeRng(Math.floor(rand() * 0xffffffff)), _seed: rand() * 100, _dead: false,
+      _green: a.forest >= 0.05, _misses: 0, _rng: makeRng(Math.floor(rand() * 0xffffffff)), _seed: rand() * 100, _dead: false,
     };
     for (let k = 0; k < 120; k++) {
       // it walks in from the rim; if the rim has no free place, it may start anywhere in the ring
@@ -335,6 +321,7 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
       if (!inPlace) r.heading = Math.atan2(r._ty - r.y, r._tx - r.x);
       r.faceBlend = r.facing; r.phase = r._rng();
       r.hitRect.x = r.x - C.boxW / 2; r.hitRect.y = r.y - C.boxH;
+      const ll = ctx.unproject(r.x, r.y); r.lon = ll.lon; r.lat = ll.lat;
       roamers.push(r);
       stats.events.push({ t: +world.time.toFixed(3), type: 'enter', id: r.id, park: r.park, species: name });
       return r;
@@ -345,10 +332,8 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
   function runBudget() {
     budgetTimer = 0; budgetDue = false;
     const capAll = world.band === 'park' ? C.capPark : C.capState, capPark = world.band === 'park' ? C.perParkPark : C.perParkState;
-    // BUD-4: the open animal's parks (only they have a species when a panel is open), the selected park, then most animals in the filter
-    const cnt = (p) => (ctx.filter === 'All' ? p.animals : (p.groups[ctx.filter] || 0));
-    const list = parks.map((p) => ({ p, allowed: allowedAt(p), quota: 0 })).filter((e) => e.allowed.length)
-      .sort((a, b) => ((b.p.key === ctx.selected) - (a.p.key === ctx.selected)) || cnt(b.p) - cnt(a.p) || b.p.animals - a.p.animals);
+    // BUD-4: parksInView is already in pin rank order
+    const list = parks.map((p) => ({ p, allowed: allowedAt(p), quota: 0 })).filter((e) => e.allowed.length);
     let left = capAll;
     for (let level = 0; level < capPark && left > 0; level++) for (const e of list) if (left > 0 && e.allowed.length > level) { e.quota++; left--; }
     const byPark = new Map(list.map((e) => [e.p.key, e]));
@@ -388,7 +373,7 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
     if (rotateTimer <= 0 && !still()) {
       let pick = null, next = null;
       for (const r of roamers) {
-        if (r.state === 'leave' || r.state === 'enter' || r.focused || r.opacity < 1) continue;
+        if (r.state === 'leave' || r.state === 'enter' || r.focused) continue;
         const e = byPark.get(r.park);
         const free = e.allowed.filter((n) => !roamers.some((o) => o.park === r.park && o.species === n));
         if (!free.length || (pick && pick.born <= r.born)) continue;
@@ -403,7 +388,7 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
       }
     }
     // INT-4: keyboard order after the pins: park order, then most iconic first
-    const rank = (r) => world.order.indexOf(r.park) * 100 + parkByKey.get(r.park).species.indexOf(r.species);
+    const rank = (r) => (world.order.indexOf(r.park) + 1 || 999) * 100 + (parkByKey.has(r.park) ? parkByKey.get(r.park).all.indexOf(r.species) : 0);
     [...roamers].sort((a, b) => rank(a) - rank(b)).forEach((r, i) => { r.tabOrder = i; });
   }
 
@@ -411,7 +396,7 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
   function revalidate() {
     for (const r of roamers) {
       const a = world.anchors.get(r.park);
-      if (a) { r._ax = a.x; r._ay = a.y; r._R = a.r; r._green = a.forest >= 0.2; }
+      if (a) { r._ax = a.x; r._ay = a.y; r._R = a.r; r._green = a.forest >= 0.05; }
       const ok = a && valid(r, r.x, r.y, 0);
       let near = false;
       for (const o of roamers) { if (o === r) break; if (!o.displaced && Math.hypot(o.x - r.x, o.y - r.y) < C.spacing) near = true; }
@@ -431,7 +416,9 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
   }
   function update(r, dt, frozen, isStill) {
     // opacity: every fade takes C.fade seconds (also while the map moves)
-    const goal = r.state === 'leave' && r._fading ? 0 : (ctx.dimParks && ctx.dimParks.includes(r.park) ? C.dim : 1);
+    const pk = parkByKey.get(r.park), ft = ctx.focusedTile;      // CTX-5: fade with the park's pin
+    const dim = pk && (pk.faded === true || (pk.faded == null && ft && !ctx.openAnimal && species[ft] && !pk.all.includes(ft)));
+    const goal = r.state === 'leave' && r._fading ? 0 : (dim ? C.dim : 1);
     const dOp = dt / C.fade;
     r.opacity = r.opacity < goal ? Math.min(goal, r.opacity + dOp) : Math.max(goal, r.opacity - dOp);
     if (r.state === 'leave' && r._fading && r.opacity <= 0) { r._dead = true; return; }
@@ -440,7 +427,7 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
     r.focused = ctx.focusId === r.id;
     const hold = isStill || r.focused || r.displaced;      // ACC-1, ACC-3, INT-3
     let want = 0;
-    if (r.state === 'enter' && r.opacity >= 1) { r.state = 'wander'; r.stateTime = 0; }
+    if (r.state === 'enter' && r.opacity >= goal) { r.state = 'wander'; r.stateTime = 0; }
     if (r.state === 'pause' || r.state === 'idle') {
       if (!hold) r._timer -= dt;
       if (r._timer <= 0) {
@@ -483,8 +470,9 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
         }
       }
       const d = r.speed * dt, nx = r.x + c * d, ny = r.y + s * d;
-      if (r.displaced ? (grid[(ny | 0) * view.W + (nx | 0)] & 1) && spaced(r, nx, ny, C.spacing) : valid(r, nx, ny, C.spacing)) {
+      if (r.displaced ? (cell(nx, ny) & 1) && spaced(r, nx, ny, C.spacing) : valid(r, nx, ny, C.spacing)) {
         r.x = nx; r.y = ny; r.distance += d;
+        const ll = ctx.unproject(nx, ny); r.lon = ll.lon; r.lat = ll.lat;
         r.phase = (r.phase + d / r.stride) % 1;   // gait by distance, never by time
       } else { r.speed = 0; stats.hardStops++; if (r._hasT) arrive(r, true); }
     }
@@ -495,14 +483,58 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
   }
 
   // ---- public
-  // context: { filter: 'All'|'Mammals'|'Birds'|'Reptiles'|'Amphibians', panel: animal name or null,
-  //   selected: park key or null, month: 1..12, moving, hidden, paused, reducedMotion,
-  //   focusId: roamer id or null, dimParks: [park keys] or null }
-  function step(dt, context = {}) {
-    ctx = { filter: 'All', panel: null, selected: null, month: 1, moving: false, hidden: false, paused: false, reducedMotion: false, focusId: null, dimParks: null, ...context };
+  // context (built by the app once a second and on map events; the same object may be passed every frame):
+  //   zoom, bounds ([west, south, east, north] or {west, south, east, north}),
+  //   project(lon, lat) -> {x, y}, unproject(x, y) -> {lon, lat}       screen pixels of the map container
+  //   parksInView: [{ park (key), name, lon, lat, species: [names, most iconic first], faded? }] in pin rank order;
+  //                species already cut down to the published data and the active filter
+  //   openAnimal: animal name or null (CTX-1)     focusedTile: animal name or null (CTX-5)
+  //   uiRects: [{ x, y, w, h, kind?, park? }] boxes of every pin, dot, badge, label, control and card;
+  //            `park` marks a park's own pin, badge and label (used only when config.ownRing is on)
+  //   paused, reducedMotion
+  //   optional: moving (map is panning or zooming; a change of bounds also counts), hidden (tab hidden),
+  //             month (1..12, default today's), focusId (hovered or focused roamer id)
+  // Returns the live roamers (objects are reused between steps; read, do not write):
+  //   [{ id, species, park, lon, lat, x, y, heading, speed, phase, state, opacity, hitRect, ... }]
+  function readView() {
+    const b = ctx.bounds, west = b.west ?? b[0], south = b.south ?? b[1], east = b.east ?? b[2], north = b.north ?? b[3];
+    if (west === view.west && south === view.south && east === view.east && north === view.north) return false;
+    const nw = ctx.project(west, north), se = ctx.project(east, south);
+    const first = Number.isNaN(view.west);
+    Object.assign(view, { west, south, east, north, x0: Math.round(nw.x), y0: Math.round(nw.y), W: Math.round(se.x - nw.x), H: Math.round(se.y - nw.y) });
+    view.scale = (se.x - nw.x) / (east - west);                 // px per degree of longitude
+    view.zoom = Math.log2(view.scale * 360 / 256);
+    for (const r of roamers) {                                   // roamers stay fixed to the map
+      const q = ctx.project(r.lon, r.lat);
+      r.x = q.x; r.y = q.y; r._hasT = false;
+      r.hitRect.x = r.x - C.boxW / 2; r.hitRect.y = r.y - C.boxH;
+    }
+    dirty = true;
+    return !first;
+  }
+  function readLists() {
+    if (ctx.uiRects !== rectsRef) {
+      rectsRef = ctx.uiRects; rects = rectsRef || [];
+      let sum = rects.length;
+      for (const r of rects) sum = sum * 31 + r.x * 7 + r.y * 13 + r.w * 17 + r.h * 19;
+      if (sum !== rectsSum) { rectsSum = sum; dirty = true; }
+    }
+    if (ctx.parksInView !== parksRef) {
+      parksRef = ctx.parksInView;
+      parks = (parksRef || []).map((p) => ({ key: p.park ?? p.key, name: p.name ?? p.park ?? p.key, lon: p.lon, lat: p.lat, faded: p.faded, all: (p.species || []).filter((n) => species[n]) }));
+      parkByKey = new Map(parks.map((p) => [p.key, p]));
+      const sum = parks.map((p) => `${p.key}:${p.lon},${p.lat}:${p.all.join('|')}`).join(';');
+      if (sum !== parksSum) { parksSum = sum; dirty = true; budgetDue = true; }
+    }
+  }
+  function step(dt, context) {
+    ctx = context;
     if (ctx.hidden) return roamers;                         // CTX-3: the loop stops
+    month = ctx.month ?? new Date().getMonth() + 1;
     dt = Math.min(Math.max(dt, 0), C.maxDt);
-    if (ctx.moving) {                                       // CTX-2: freeze while the map moves
+    const viewMoved = readView();
+    readLists();
+    if (ctx.moving || viewMoved) {                          // CTX-2: freeze while the map moves
       if (!world.frozen) for (const r of roamers) r.speed = 0;
       world.frozen = true; settle = C.resume;
     } else if (world.frozen) {
@@ -515,8 +547,8 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
       world.time += dt; budgetTimer += dt;
       if (!isStill) rotateTimer -= dt;
       if (rotateTimer <= 0 && !rotateTried) { rotateTried = true; budgetDue = true; }   // on time; later tries wait for the 1 s tick
-      if (prev.filter !== ctx.filter || prev.panel !== ctx.panel || prev.month !== ctx.month || prev.selected !== ctx.selected || prev.still !== isStill || prev.band !== world.band) budgetDue = true;
-      prev.filter = ctx.filter; prev.panel = ctx.panel; prev.month = ctx.month; prev.selected = ctx.selected; prev.still = isStill; prev.band = world.band;
+      if (prev.panel !== ctx.openAnimal || prev.month !== month || prev.still !== isStill || prev.band !== world.band) budgetDue = true;
+      prev.panel = ctx.openAnimal; prev.month = month; prev.still = isStill; prev.band = world.band;
       if (budgetDue || budgetTimer >= C.budgetEvery - 1e-9) runBudget();
     }
     let dead = false;
@@ -530,27 +562,11 @@ export function createRoamWorld({ parks, masks, uiRects = [], view, rng, seed = 
     }
     return roamers;
   }
-  // Call when the map moves or the pins, labels or popovers change. Roamers stay fixed to the map.
-  function setView(newView, newRects) {
-    if (newView && newView !== view) {
-      for (const r of roamers) {
-        const [lon, lat] = view.unproject(r.x, r.y);
-        const [x, y] = newView.project(lon, lat);
-        r.x = x; r.y = y; r._hasT = false;
-        r.hitRect.x = x - C.boxW / 2; r.hitRect.y = y - C.boxH;
-      }
-      view = newView;
-    }
-    if (newRects) rects = newRects;
-    dirty = true;
-  }
   world.step = step;
-  world.setView = setView;
-  world.setUiRects = (r) => setView(null, r);
-  world.view = () => view;
+  world.view = view;
   world.tabOrder = () => [...roamers].sort((a, b) => a.tabOrder - b.tabOrder).map((r) => r.id);
-  world.walkable = (x, y) => { if (dirty) rebuild(); return walkable(x, y); };
-  world.forestAt = (x, y) => { if (dirty) rebuild(); return isForest(x, y); };
-  world.prepare = () => { if (dirty) rebuild(); return world; };
+  // for tests and debug drawing, after at least one step
+  world.walkable = (x, y) => walkable(x, y);
+  world.forestAt = (x, y) => isForest(x, y);
   return world;
 }

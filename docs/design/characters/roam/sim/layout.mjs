@@ -2,13 +2,16 @@
 // from kmap(), pin(), dot() and map_ui() in docs/design/tools/final.py and the
 // popover cards (KEY, LOC) in final_screens.py. In the real site the caller
 // measures these from the DOM; the simulation needs the same numbers.
-export function layout(view, parks, animals, { selected = null, animal = null, labels = [], flip = [], r = 18, popovers = false } = {}) {
+// Pin rank (audit section 3, BUD-4): the open animal's parks, the selected park,
+// then the parks with the most animals in the current filter.
+export function layout(view, parks, animals, { selected = null, animal = null, labels = [], flip = [], r = 18, popovers = false, filter = 'All' } = {}) {
   const { W, H } = view, rects = [], pins = [];
   const animalParks = animal ? animals.find((a) => a.name === animal).parks : [];
-  const ranked = [...parks].sort((a, b) => (animalParks.includes(b.key) - animalParks.includes(a.key)) || ((b.key === selected) - (a.key === selected)) || b.animals - a.animals);
+  const count = (p) => (filter === 'All' ? p.animals : animals.filter((a) => a.group === filter && a.parks.includes(p.key)).length);
+  const ranked = [...parks].sort((a, b) => (animalParks.includes(b.key) - animalParks.includes(a.key)) || ((b.key === selected) - (a.key === selected)) || count(b) - count(a) || b.animals - a.animals);
   const placed = [];
   for (const p of ranked) {
-    const [x, y] = view.project(p.lon, p.lat).map((v) => Math.round(v * 10) / 10);
+    const q = view.project(p.lon, p.lat), x = Math.round(q.x * 10) / 10, y = Math.round(q.y * 10) / 10;
     if (!(x > 0 && x < W && y > 0 && y < H)) continue;
     const cx = x, cy = y - r - 9;
     const ok = placed.every(([a, b]) => Math.hypot(cx - a, cy - b) >= 2 * r + 8);

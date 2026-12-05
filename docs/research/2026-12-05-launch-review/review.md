@@ -32,14 +32,16 @@ A review of everything in the repo against one goal: a demo on GitHub Pages that
 
 | Decision | Options | Recommendation | Owner's call |
 | --- | --- | --- | --- |
-| 1. Where the demo is hosted | A) Make this repo public, then GitHub Pages · B) Keep private, host on Cloudflare Pages (free, needs your Cloudflare account) · C) Keep private, share a private Claude artifact (smaller map, no flags) | A. It matches OD-1 and costs nothing. It needs fix LR-B1 first. | |
-| 2. The Kerala outline file is GADM data, which may not be redistributed | A) Replace it and remove it from Git history (a forced push) before going public · B) Start a fresh public repo without the history · C) Ask GADM for permission | A. One forced push, done by the coordinator with your approval. | |
-| 3. Licence for the project | A) MIT for code, CC BY 4.0 for our text and data · B) Apache 2.0 for code, CC BY 4.0 for the rest · C) Decide later (repo is then not open source) | A. Short, common, and fits the map and photo licences. | |
-| 4. Facts written by a model, before a person checks them | A) Show them, each marked "Draft, not checked yet", and keep the site out of search engines · B) Hide every unchecked fact · C) Wait for a human check before any demo | A. B leaves an empty site. C stops the demo. | |
-| 5. Phone visitors | A) S14 as drawn: a note and Copy link only · B) S14 note on top, with the animal's page readable below it (no map) · C) No phone handling | B. A demo link is opened on a phone first. It widens "desktop only" a little, so it needs your word. | |
-| 6. Approve the final screens with seven changes (LR-S4 to LR-S8, LR-S15, LR-S17) | A) Approve with these changes · B) Approve as drawn · C) Review screen by screen first | A. The changes are small and each fixes a real problem. | |
+| 1. Where the demo is hosted | A) Make this repo public, then GitHub Pages · B) Keep private, host on Cloudflare Pages (free, needs your Cloudflare account) · C) Keep private, share a private Claude artifact (smaller map, no flags) | A. It matches OD-1 and costs nothing. It needs fix LR-B1 first. | A (5 Dec) |
+| 2. The Kerala outline file is GADM data, which may not be redistributed | A) Replace it and remove it from Git history (a forced push) before going public · B) Start a fresh public repo without the history · C) Ask GADM for permission | A. One forced push, done by the coordinator with your approval. | A (5 Dec) |
+| 3. Licence for the project | A) MIT for code, CC BY 4.0 for our text and data · B) Apache 2.0 for code, CC BY 4.0 for the rest · C) Decide later (repo is then not open source) | A. Short, common, and fits the map and photo licences. | A (5 Dec) |
+| 4. Facts written by a model, before a person checks them | A) Show them, each marked "Draft, not checked yet", and keep the site out of search engines · B) Hide every unchecked fact · C) Wait for a human check before any demo | A. B leaves an empty site. C stops the demo. | A (5 Dec) |
+| 5. Phone visitors | A) S14 as drawn: a note and Copy link only · B) S14 note on top, with the animal's page readable below it (no map) · C) No phone handling | B. A demo link is opened on a phone first. It widens "desktop only" a little, so it needs your word. | B (5 Dec) |
+| 6. Approve the final screens with seven changes (LR-S4 to LR-S8, LR-S15, LR-S17) | A) Approve with these changes · B) Approve as drawn · C) Review screen by screen first | A. The changes are small and each fixes a real problem. | A (5 Dec) |
 
 ### What changed since last version
+
+- 5 Dec: you took every recommendation.
 
 - First version.
 

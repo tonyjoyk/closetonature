@@ -107,9 +107,9 @@ function drawElephant(ctx, s, light, spec, C) {
   rimLight(ctx, light, bodyB, calf ? 2.2 : 2.6);
 
   // tail, lying on the rump and hanging down, on a spring
-  const tailBase = calf ? { x: -58, y: -88 + by } : { x: -72, y: -104 + by };
+  const tailBase = calf ? { x: -60, y: -84 + by } : { x: -75, y: -98 + by };
   const tw0 = s.spr.get('tail');
-  const tailPts = chain(tailBase, 1.9, calf ? [12, 12, 10] : [15, 15, 14], [0.08 + tw0 * 0.3, -0.12 + tw0 * 0.45, -0.06 + tw0 * 0.6]);
+  const tailPts = chain(tailBase, 2.05, calf ? [12, 12, 11] : [15, 16, 15], [0.0 + tw0 * 0.3, -0.3 + tw0 * 0.45, -0.18 + tw0 * 0.6]);
   const tailB = () => taperedPath(ctx, tailPts, calf ? [5, 3.8, 2.8, 2.2] : [6.5, 4.6, 3.2, 2.4], true, true);
   fillPath(ctx, pal.belly, tailB);
   const tip = tailPts[tailPts.length - 1];

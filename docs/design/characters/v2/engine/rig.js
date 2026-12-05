@@ -95,7 +95,7 @@ export function compile(data) {
   rig.clips = {};
   for (const [name, c] of Object.entries(data.clips || {})) {
     const keys = c.keys.map((k) => ({ t: k.t, v: resolve(k.pose), ease: k.ease || 'smooth' })).sort((a, b) => a.t - b.t);
-    rig.clips[name] = { name, kind: c.kind || 'idle', weight: c.weight ?? 1, dur: keys[keys.length - 1].t, keys };
+    rig.clips[name] = { name, kind: c.kind || 'idle', weight: c.weight ?? 1, dur: keys[keys.length - 1].t, keys, fx: c.fx || [] };
   }
   rig.springs = Object.entries(data.springs || {}).map(([id, s]) => ({ id, ...s, ch: chIndex[s.channel] ?? fail(`spring ${id}: unknown channel ${s.channel}`) }));
   return rig;
@@ -151,7 +151,7 @@ function compilePart(p, rig, skinChains, addCh, chIndex) {
     if (f.ops !== ops) fail(`part ${p.id}: shape ${name} must have the same commands as the base outline`);
     const delta = new Float32Array(pts.length);
     for (let k = 0; k < pts.length; k++) delta[k] = f.pts[k] - pts[k];
-    const chName = `${p.id}:${name}`;
+    const chName = `${p.follows || p.id}:${name}`; // follows: reuse another part's morph channels
     if (!(chName in chIndex)) addCh(chName);
     return { name, delta, ch: chIndex[chName] };
   });

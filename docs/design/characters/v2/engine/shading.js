@@ -16,12 +16,12 @@ export const LIGHTS = {
   day: {
     name: 'day', dir: [-0.5, -0.87], rim: 2.1, shade: 8.5, rimMinPx: 1,
     shadow: { color: '#1f2e22', alpha: 0.34, foot: 0.26 },
-    grain: 0.06,
+    grain: 0.035,
   },
   dusk: {
-    name: 'dusk', dir: [-0.86, -0.5], rim: 2.6, shade: 10, rimMinPx: 1.1,
+    name: 'dusk', dir: [-0.8, -0.6], rim: 2.2, shade: 10, rimMinPx: 1,
     shadow: { color: '#2a1b33', alpha: 0.3, foot: 0.22 },
-    grain: 0.07,
+    grain: 0.04,
   },
 };
 export function getLight(l) { return typeof l === 'string' ? (LIGHTS[l] || LIGHTS.day) : (l || LIGHTS.day); }

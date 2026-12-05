@@ -67,7 +67,7 @@ export async function build() {
   const card = (spec) => {
     const pose = PRIMARY[spec.id];
     const s = CH.poseState(spec.id, pose);
-    const hero = CH.fitSprite(spec, s, 176, 'day', 250 / 176);
+    const hero = CH.fitSprite(spec, s, 166, 'day', 248 / 166);
     const el = document.createElement('div'); el.className = 'card';
     const ml = spec.ml ? `<div class="ml">${spec.ml}</div><div class="mean">Malayalam for ${spec.meaning}</div>` : '';
     const where = PLACE[spec.id] ? `<div class="where">${PLACE[spec.id]}</div>` : `<div class="where">${spec.blurb}</div>`;
