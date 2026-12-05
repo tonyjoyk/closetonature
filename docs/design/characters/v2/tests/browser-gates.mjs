@@ -39,15 +39,15 @@ export async function frameTime(page, id) {
   };
 }
 
-// Gate 6 (checker): 1-bit masks at 48 px, bottom-centre aligned. The difference
-// is the share of pixels covered by exactly one of the two silhouettes among
-// the pixels covered by either. Needs a second species; until v2 has one it
-// is run against the v1 gaur, drawn by the v1 engine.
-export async function maskDifference(page, id) {
-  const r = await page.evaluate(async (id) => {
+// Gate 6: 1-bit masks at map size (48 px), bottom-centre aligned. The
+// difference is the share of pixels covered by exactly one of the two
+// silhouettes among the pixels covered by either. Each species is compared
+// with every other v2 species in data/; the smallest difference counts. With
+// only one species in data/ it falls back to the v1 gaur, drawn by the v1 engine.
+export async function maskDifference(page, id, others) {
+  const r = await page.evaluate(async ({ id, others }) => {
     const { E, load, run } = window.V2;
-    const data = await load(id);
-    const W = 96, H = 64;
+    const W = 160, H = 96;
     const mask = (draw) => {
       const c = document.createElement('canvas'); c.width = W; c.height = H;
       const ctx = c.getContext('2d', { willReadFrequently: true });
@@ -62,35 +62,50 @@ export async function maskDifference(page, id) {
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (m[y * W + x]) { const X = x + sx, Y = y + sy; if (X >= 0 && X < W && Y >= 0 && Y < H) out[Y * W + X] = 1; }
       return out;
     };
-    const ch = run(E.createCharacter(data, { size: 48, blink: false, bake: false }), [{ t: 2 }]);
-    const sh = data.shadow; data.shadow = null; // the silhouette only
-    const a = mask((ctx) => ch.draw(ctx, W / 2, H - 4, ch.scaleFor(48), 'day'));
-    data.shadow = sh;
-    let other = null, name = null;
-    try {
-      const V1 = await import('/characters/engine/index.js');
-      const spec = V1.SPECIES.gaur;
-      const s = V1.makeState(spec, spec.poses.stand || {});
-      // find the v1 animal's height first (alpha > 127 leaves its soft shadow out)
-      const big = document.createElement('canvas'); big.width = 900; big.height = 700;
-      const b = big.getContext('2d', { willReadFrequently: true });
-      b.setTransform(2, 0, 0, 2, 450, 600); spec.draw(b, s, 'day');
-      const d = b.getImageData(0, 0, 900, 700).data;
-      let y0 = 700, y1 = 0;
-      for (let y = 0; y < 700; y++) for (let x = 0; x < 900; x++) if (d[(y * 900 + x) * 4 + 3] > 127) { if (y < y0) y0 = y; if (y > y1) y1 = y; }
-      const k = 48 / ((y1 - y0) / 2);
-      other = mask((ctx) => { ctx.setTransform(k, 0, 0, k, W / 2, H - 8); spec.draw(ctx, s, 'day'); });
-      name = 'v1 gaur';
-    } catch (e) { return { error: e.message }; }
-    let xor = 0, or = 0;
-    for (let i = 0; i < a.length; i++) { if (a[i] !== other[i]) xor++; if (a[i] || other[i]) or++; }
-    return { diff: xor / or, name };
-  }, id);
-  if (r.error) return { name: '48 px silhouette differs from other species', value: NaN, unit: '', limit: 0.15, pass: null, note: `pending: no second species to compare with (${r.error})` };
-  return { name: '48 px silhouette differs from other species', value: r.diff * 100, unit: '%', limit: 15, atLeast: true, pass: r.diff >= 0.15, note: `against ${r.name} only; the real gate needs the other v2 species` };
+    const v2mask = async (sid) => {
+      const data = await load(sid);
+      const ch = run(E.createCharacter(data, { size: data.sizes.map, blink: false, bake: false }), [{ t: 2 }]);
+      const sh = data.shadow; data.shadow = null; // the silhouette only
+      const m = mask((ctx) => ch.draw(ctx, W / 2, H - 4, ch.scaleFor(data.sizes.map), 'day'));
+      data.shadow = sh;
+      return m;
+    };
+    const diff = (a, b) => { let xor = 0, or = 0; for (let i = 0; i < a.length; i++) { if (a[i] !== b[i]) xor++; if (a[i] || b[i]) or++; } return xor / or; };
+    const a = await v2mask(id);
+    const list = [];
+    for (const o of others) list.push([o, diff(a, await v2mask(o))]);
+    if (!list.length) {
+      try {
+        const V1 = await import('/characters/engine/index.js');
+        const spec = V1.SPECIES.gaur;
+        const s = V1.makeState(spec, spec.poses.stand || {});
+        // find the v1 animal's height first (alpha > 127 leaves its soft shadow out)
+        const big = document.createElement('canvas'); big.width = 900; big.height = 700;
+        const b = big.getContext('2d', { willReadFrequently: true });
+        b.setTransform(2, 0, 0, 2, 450, 600); spec.draw(b, s, 'day');
+        const d = b.getImageData(0, 0, 900, 700).data;
+        let y0 = 700, y1 = 0;
+        for (let y = 0; y < 700; y++) for (let x = 0; x < 900; x++) if (d[(y * 900 + x) * 4 + 3] > 127) { if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        const k = 48 / ((y1 - y0) / 2);
+        list.push(['v1 gaur', diff(a, mask((ctx) => { ctx.setTransform(k, 0, 0, k, W / 2, H - 8); spec.draw(ctx, s, 'day'); }))]);
+      } catch (e) { return { error: e.message }; }
+    }
+    return { list };
+  }, { id, others });
+  const name = '48 px silhouette differs from other species';
+  if (r.error) return { name, value: NaN, unit: '', limit: 0.15, pass: null, note: `pending: no second species to compare with (${r.error})` };
+  const min = r.list.reduce((m, x) => (x[1] < m[1] ? x : m));
+  return { name, value: min[1] * 100, unit: '%', limit: 15, atLeast: true, pass: min[1] >= 0.15, note: r.list.map(([o, v]) => `${o} ${(v * 100).toFixed(0)}%`).join(', ') };
 }
 
-export async function browserGates(id) {
+// One browser for any number of species: ids -> { id: [results] }
+export async function browserGates(ids, all = ids) {
+  const one = typeof ids === 'string';
+  const list = one ? [ids] : ids;
   const { page, close } = await open();
-  try { return [await frameTime(page, id), await maskDifference(page, id)]; } finally { await close(); }
+  try {
+    const out = {};
+    for (const id of list) out[id] = [await frameTime(page, id), await maskDifference(page, id, (one && all === ids ? [] : all).filter((o) => o !== id))];
+    return one ? out[ids] : out;
+  } finally { await close(); }
 }

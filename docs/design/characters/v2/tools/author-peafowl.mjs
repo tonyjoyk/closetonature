@@ -24,7 +24,7 @@ const TRAIN_C = [[-8, -55], [-27, -48.5], [-45, -40.5], [-63, -31.5], [-81, -22]
 const TRAIN_W = [15, 22, 22.5, 19.5, 15, 9];
 const TRAIN = tube(TRAIN_C, TRAIN_W, { startCap: 0.45 });
 // raised for the fan: lifted and drawn in, so it becomes the fan's lowest rear feathers
-const up = (pts) => turn(pts, O, 30, 0.36);
+const up = (pts) => turn(pts, O, 24, 0.24);
 const along = (t) => { // point and normal on the train centre line, t in segments
   const i = Math.min(TRAIN_C.length - 2, Math.floor(t)), f = t - i, a = TRAIN_C[i], b = TRAIN_C[i + 1];
   const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -39,18 +39,20 @@ const TRAIN_SPOTS = [[1.25, -4.2, 3.6], [1.95, 4.4, 3.8], [2.6, -4, 3.7], [3.25,
 const R = 80, RX = 0.8;
 const fanPt = (deg, r) => [O[0] + Math.cos(deg * Math.PI / 180) * r * RX, O[1] + Math.sin(deg * Math.PI / 180) * r];
 const A0 = 186, A1 = 348;
+// folded away it is the same shape, small and half as wide, hidden behind the rump
+const C0 = 178, C1 = 290, SHUT = 0.11;
 const fanShape = (r, open, n = 13) => {
   const arc = Array.from({ length: n }, (_, i) => {
     const t = i / (n - 1);
-    return open ? fanPt(A1 + (A0 - A1) * t, r * (i % 2 ? 0.972 : 1)) : polar(O, 172 - 12 * (1 - t), r * 0.4);
+    return open ? fanPt(A1 + (A0 - A1) * t, r * (i % 2 ? 0.972 : 1)) : fanPt(C1 + (C0 - C1) * t, r * SHUT);
   });
-  return [[O[0] + 7, O[1] + 5], ...arc, [O[0] - 5, O[1] + 7]];
+  return open ? [[O[0] + 7, O[1] + 5], ...arc, [O[0] - 5, O[1] + 7]] : [[O[0] + 2, O[1] + 2], ...arc, [O[0] - 2, O[1] + 3]];
 };
 const fanSpots = [];
 [[0.79, 9, 4.6], [0.5, 8, 3.9]].forEach(([k, n, r], row) => {
   for (let i = 0; i < n; i++) {
     const t = (i + 0.5) / n, a = A1 + (A0 - A1) * (0.04 + 0.92 * t);
-    fanSpots.push({ open: fanPt(a, R * k), closed: polar(O, 163 + 8 * t, 15 + 6 * row), r, deg: a });
+    fanSpots.push({ open: fanPt(a, R * k), closed: fanPt(C1 + (C0 - C1) * (0.04 + 0.92 * t), R * k * SHUT), r, deg: a });
   }
 });
 
@@ -135,8 +137,8 @@ const data = {
   ],
   parts: [
     { id: 'fan', surface: 'fan', bind: 'body', d: blob(fanShape(R, false)), shapes: { open: blob(fanShape(R, true)) } },
-    { id: 'fanCore', surface: 'fanCore', bind: 'body', follows: 'fan', d: blob(fanShape(R * 0.3, false)), shapes: { open: blob(fanShape(R * 0.3, true)) } },
-    ...spotParts('fan', fanSpots, () => 'body', (s, k) => ({ follows: 'fan', d: ellipse(s.closed[0], s.closed[1], 0.6 * k, 0.6 * k), shapes: { open: ellipse(s.open[0], s.open[1], s.r * k * 0.86, s.r * k, s.deg - 90) } })),
+    { id: 'fanCore', surface: 'fanCore', bind: 'body', follows: 'fan', d: blob(fanShape(R * 0.4, false)), shapes: { open: blob(fanShape(R * 0.4, true)) } },
+    ...spotParts('fan', fanSpots, () => 'body', (s, k) => ({ follows: 'fan', d: ellipse(s.closed[0], s.closed[1], 0.5 * k, 0.5 * k, s.deg - 90), shapes: { open: ellipse(s.open[0], s.open[1], s.r * k * 0.86, s.r * k, s.deg - 90) } })),
     { id: 'legF', surface: 'far', bind: { chain: 'legF' }, d: blob(legTube(...FAR)) },
     { id: 'footF', surface: 'far', bind: 'legF.foot', d: blob(foot(...FAR)) },
     { id: 'legN', surface: 'leg', bind: { chain: 'legN' }, d: blob(legTube(0, 0)) },

@@ -1,0 +1,70 @@
+// Pin (T03): a park on the map (CH-8, CH-9, LR-S14). A real button, 48 by 58 px.
+// Place it with maplibregl.Marker({ element, anchor: 'bottom', offset: [0, 4] }): the tip is at the
+// bottom centre, 4 px above the bottom edge.
+//
+// States:
+//   normal    photo in an ink ring with a white halo; white badge with the park's count
+//   selected  thicker ring, solid badge
+//   faded     an outline on a paper disc with the count inside. No photo and no opacity (LR-S14).
+//   focused   the keyboard focus ring (lagoon, white on both sides) and a solid badge.
+//             `focused` shows the same look without real focus, for the arrow-key model in plan 2.8.
+//   ring      a dashed ring: this park has the animal under focus or the open animal
+import type { Ref } from 'preact';
+
+export interface PinProps {
+  /** the full accessible name, for example "Periyar Tiger Reserve, 22 animals" */
+  name: string;
+  /** the park's number of animals in the current filter */
+  count?: number;
+  /** photo of the easiest animal to see there; a small square crop */
+  photo?: string;
+  /** two letters shown when there is no photo */
+  initials?: string;
+  state?: 'normal' | 'selected' | 'faded';
+  ring?: boolean;
+  focused?: boolean;
+  /** -1 when the map group handles arrow keys (plan 2.8) */
+  tabIndex?: number;
+  onClick?: (e: MouseEvent) => void;
+  buttonRef?: Ref<HTMLButtonElement>;
+  [key: string]: unknown;
+}
+
+// Circle centre (24, 24), radius 18.75, pointer tip at (24, 54).
+const BODY = 'M17 41.39A18.75 18.75 0 1 1 31 41.39L24 54Z';
+
+export function Pin({ name, count, photo, initials, state = 'normal', ring = false, focused = false, tabIndex, onClick, buttonRef, ...rest }: PinProps) {
+  const faded = state === 'faded';
+  return (
+    <button
+      ref={buttonRef}
+      type="button"
+      class="ui-pin"
+      aria-label={name}
+      aria-pressed={state === 'selected' ? 'true' : 'false'}
+      data-state={state}
+      data-ring={ring ? 'true' : undefined}
+      data-focus={focused ? 'true' : undefined}
+      tabIndex={tabIndex}
+      onClick={onClick}
+      {...rest}
+    >
+      <svg viewBox="0 0 48 58" aria-hidden="true" focusable="false">
+        <circle class="ui-pin-focus-under" cx="24" cy="24" r="26.5" />
+        <circle class="ui-pin-focus" cx="24" cy="24" r="26.5" />
+        {ring && <circle class="ui-pin-ring-under" cx="24" cy="24" r="26" />}
+        <path class="ui-pin-halo" d={BODY} />
+        {ring && <circle class="ui-pin-ring" cx="24" cy="24" r="26" />}
+        <path class="ui-pin-body" d={BODY} />
+      </svg>
+      <span class="ui-pin-face" aria-hidden="true">
+        {faded ? (count ?? '') : photo ? <img src={photo} alt="" width={36} height={36} /> : (initials ?? '')}
+      </span>
+      {count !== undefined && !faded && (
+        <span class="ui-pin-badge" aria-hidden="true">
+          {count}
+        </span>
+      )}
+    </button>
+  );
+}

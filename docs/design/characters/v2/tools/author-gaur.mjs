@@ -60,7 +60,6 @@ const data = {
     horn: { base: 'horn', shade: 'hornShade', shadeScale: 0.35 },
     hornTip: { base: 'hornTip' },
     ear: { base: 'ear' },
-    earIn: { base: 'earIn' },
     tuft: { base: 'hair' },
     eye: { base: 'eye' },
     glint: { base: 'glint' },
@@ -111,7 +110,6 @@ const data = {
     { id: 'hornN', surface: 'horn', bind: 'head', d: blob(tube(HORN_C, HORN_W, { startCap: 0.3 })) },
     { id: 'hornTip', surface: 'hornTip', bind: 'head', minPx: 90, d: blob(tube([[36.6, -114.6], [38.6, -117.8], [41.6, -120.2]], [3.8, 2.9, 1.2], { startCap: 0.1 })) },
     { id: 'earN', surface: 'ear', bind: 'earN', d: blob(EAR) },
-    { id: 'earInner', surface: 'earIn', bind: 'earN', minPx: 110, d: blob([[44.5, -87.6], [41, -90], [36, -90.2], [33, -88.6], [36.5, -86.6], [41.5, -86]]) },
     ...eye,
   ],
   poses: {
@@ -130,8 +128,8 @@ const data = {
     sniff: { bones: { head: { rot: 12, y: 1.5 }, chest: { rot: 1 } } },
     tossDip: { bones: { head: { rot: 13, y: 1.4 }, chest: { rot: 1.6 }, root: { x: 0.6 } }, chains: { tail: [-4, -3, -2, -1] } },
     tossMid: { bones: { head: { rot: -5, y: 0 }, chest: { rot: -1 }, root: { x: -0.2 }, earN: { rot: 10 }, earF: { rot: 8 } }, chains: { tail: [8, 6, 4, 2] } },
-    tossUp: { bones: { head: { rot: -19, y: -1.6 }, chest: { rot: -3 }, hips: { rot: -0.6 }, root: { x: -1.2 }, earN: { rot: 18 }, earF: { rot: 14 } }, chains: { tail: [14, 10, 8, 4] } },
-    tossHold: { bones: { head: { rot: -17, y: -1.4 }, chest: { rot: -2.6 }, hips: { rot: -0.5 }, root: { x: -1 }, earN: { rot: 6 }, earF: { rot: 4 } }, chains: { tail: [6, 4, 3, 1] } },
+    tossUp: { bones: { head: { rot: -19, y: -1.6 }, chest: { rot: -3 }, hips: { rot: -0.6 }, root: { x: -1.2 }, earN: { rot: 18 }, earF: { rot: 14 } }, chains: { tail: [7, 5, 3, 2] } },
+    tossHold: { bones: { head: { rot: -17, y: -1.4 }, chest: { rot: -2.6 }, hips: { rot: -0.5 }, root: { x: -1 }, earN: { rot: 6 }, earF: { rot: 4 } }, chains: { tail: [2, 2, 1, 0] } },
     tossBack: { bones: { head: { rot: -6, y: -0.4 }, chest: { rot: -1 }, root: { x: -0.4 } }, chains: { tail: [-3, -2, -1, 0] } },
   },
   clips: {

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createCharacter, easeSpeed, polylines, selfIntersects } from '../engine/index.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+export const speciesIds = () => fs.readdirSync(path.resolve(here, '../data')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
 export const loadData = (id) => JSON.parse(fs.readFileSync(path.resolve(here, `../data/${id}.json`), 'utf8'));
 const make = (data, o = {}) => createCharacter(data, { size: data.sizes.ui, blink: false, seed: 5, ...o });
 
@@ -29,7 +30,9 @@ function journey(data, fps, each, o = {}) {
 }
 
 // Gate 1: a planted paw moves less than 1 px per frame (at the 160 px UI size).
+// Walkers (elephant, peafowl): every paw in stance. Hoppers (gait.hop): see hopLanding.
 export function pawSlide(data) {
+  if (data.gait.hop) return hopLanding(data);
   let worst = 0, unreached = 0, frames = 0;
   for (const fps of [30, 60]) {
     let prev = null;
@@ -43,6 +46,31 @@ export function pawSlide(data) {
     });
   }
   return { name: 'paw slide in stance', value: worst, unit: 'px/frame', limit: 1, pass: worst < 1 && unreached === 0, note: `${frames} frames at 30 and 60 fps, 160 px; legs out of reach on ${unreached} frames` };
+}
+
+// Gate 1 for hoppers (hornbill, purple frog): at takeoff the engine says where
+// the hop will land (character.hop.target); the body must come down there, and
+// every foot that is on the ground must stay where it is, also after landing.
+export function hopLanding(data) {
+  let slide = 0, miss = 0, hops = 0, frames = 0, unreached = 0;
+  for (const fps of [30, 60]) {
+    let prev = null, aim = null, was = -1, Xprev = 0;
+    journey(data, fps, (c, X) => {
+      const h = c.hop;
+      // the landing spot in world px: named when the hop starts, then fixed to the ground
+      if (was < 0 && h.t >= 0) { aim = X + h.target.x * c.scale; hops++; }
+      if (was >= 0 && h.t < 0 && aim != null) { miss = Math.max(miss, Math.abs(X + c.bodyX * c.scale - aim)); aim = null; }
+      was = h.t;
+      const now = c.contacts().map((k) => ({ ...k, wx: X + k.x * c.scale, wy: k.y * c.scale }));
+      if (prev) now.forEach((k, i) => {
+        if (k.planted && prev[i].planted) slide = Math.max(slide, Math.hypot(k.wx - prev[i].wx, k.wy - prev[i].wy));
+        if (!k.reached) unreached++;
+      });
+      prev = now; frames++; Xprev = X;
+    });
+  }
+  const worst = Math.max(slide, miss);
+  return { name: 'hop lands where predicted, no slide', value: worst, unit: 'px', limit: 1, pass: worst < 1 && unreached === 0 && hops > 6, note: `${hops} hops, ${frames} frames at 30 and 60 fps, 160 px: landing off by ${miss.toFixed(3)} px at most, feet on the ground move ${slide.toFixed(3)} px/frame at most; legs out of reach on ${unreached} frames` };
 }
 
 // Gate 2: the walk loops. Every outline point is back within 1 px after one
@@ -95,6 +123,15 @@ function keyframes(data, each) {
       c.update(1 / 60, {}); t += 1 / 60;
       // at each key, and all the way between keys (springs and chains overshoot)
       each(c, `${name} ${t.toFixed(2)}s`, times.some((k) => Math.abs(k - t) < 1 / 120));
+    }
+  }
+  // a bird that can fly: 13 moments of one glide from takeoff to landing
+  if (data.glide) {
+    const c = make(data), n = 192;
+    for (let i = 0; i < 60; i++) c.update(1 / 60, {});
+    for (let i = 0; i <= n; i++) {
+      c.update(1 / 60, { state: 'glide', glide: i / n, speed: data.glide.speed * c.scale });
+      each(c, `glide ${(i / n).toFixed(2)}`, i % 16 === 0);
     }
   }
 }

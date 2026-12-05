@@ -18,7 +18,7 @@ const CONFIG = {
     title: 'Indian peafowl', moving: 'walking', gait: 'walk with a forward head-bob: the head holds still over the ground, then thrusts',
     big: { size: 400, x: 470, moveX: 470 }, bigPoses: [{ stand: 2 }, { move: 0.66 }],
     ui: [['day, standing', 'day', { stand: 2 }, 'PAPER'], ['day, walking', 'day', { move: 0.3 }, 'PAPER'], ['day, looking up', 'day', { clip: 'lookUp', t: 1.6 }, 'LOW'], ['dusk, standing', 'dusk', { stand: 2 }, 'LOW'], ['dusk, walking', 'dusk', { move: 0.8 }, 'FOREST']],
-    uiX: 150, uiSize: 160, v1X: [1420, 1528], v1Size: [130, 48],
+    uiX: 150, uiSize: 160, v1: [[1420, 818, 100], [1492, 706, 48]],
     map: [{ move: 0.2 }, { move: 0.55, left: true }, { move: 0.85 }, { clip: 'lookUp', t: 1.5 }, { stand: 2 }],
     strip: { W: 300, H: 215, x: 190, size: 160, dot: 6 },
     idle: { W: 400, H: 330, x: 250, size: 200, head: 'Signature idle: the rare tail fan (one rise, one hold, one fold)', cells: [['Stand (breathes, blinks)', { stand: 2 }], ['Look up', { clip: 'lookUp', t: 1.7 }], ['Fan: train lifts', { clip: 'fan', t: 1.9 }], ['Fan: opening', { clip: 'fan', t: 2.6 }], ['Fan: held open', { clip: 'fan', t: 4.6 }], ['Fan: folding', { clip: 'fan', t: 7.6 }]] },
@@ -29,7 +29,7 @@ const CONFIG = {
     title: 'Great hornbill', moving: 'hopping', gait: 'two-footed ground hop: crouch, spring, land and settle; the dots are fixed to the ground',
     big: { size: 380, x: 400, moveX: 380 }, bigPoses: [{ stand: 2 }, { move: 0.3 }],
     ui: [['day, standing', 'day', { stand: 2 }, 'PAPER'], ['day, mid-hop', 'day', { move: 0.3 }, 'PAPER'], ['day, casque turn', 'day', { clip: 'casqueTurn', t: 1.5 }, 'LOW'], ['dusk, standing', 'dusk', { stand: 2 }, 'LOW'], ['dusk, gliding', 'dusk', { glide: 0.55 }, 'FOREST', 150]],
-    uiX: 128, uiSize: 160, v1X: [1410, 1525], v1Size: [150, 48],
+    uiX: 128, uiSize: 160, v1: [[1390, 806, 150], [1515, 806, 48]],
     map: [{ move: 0.2 }, { glide: 0.5, left: true, dy: -6 }, { move: 0.85 }, { clip: 'casqueTurn', t: 1.5 }, { stand: 2 }],
     strip: { W: 250, H: 240, x: 130, size: 160, dot: 0, y: 200 },
     idle: { W: 400, H: 330, x: 210, size: 200, head: 'Signature idle: the casque turn (one slow look up and over, one hold)', cells: [['Stand (breathes, blinks)', { stand: 2 }], ['Casque turn: rising', { clip: 'casqueTurn', t: 0.9 }], ['Casque turn: held', { clip: 'casqueTurn', t: 2.2 }], ['Tail dip', { clip: 'tailDip', t: 1.1 }], ['Preen reach', { clip: 'preen', t: 1.6 }], ['Glide (state "glide")', { glide: 0.55, dy: 60 }]] },
@@ -41,7 +41,7 @@ const CONFIG = {
     title: 'Purple frog', moving: 'hopping', gait: 'short heavy hop: squash, a low arc with the hind legs trailing, forefeet land first, belly settles',
     big: { size: 300, x: 380, moveX: 360 }, bigPoses: [{ stand: 2 }, { move: 0.34 }],
     ui: [['day, sitting', 'day', { stand: 2 }, 'PAPER'], ['day, mid-hop', 'day', { move: 0.33 }, 'PAPER'], ['day, puffed up', 'day', { clip: 'puff', t: 2.2 }, 'LOW'], ['dusk, sitting', 'dusk', { stand: 2 }, 'LOW'], ['dusk, landing', 'dusk', { move: 0.52 }, 'FOREST']],
-    uiX: 118, uiSize: 130, v1X: [1400, 1520], v1Size: [110, 40],
+    uiX: 118, uiSize: 130, v1: [[1385, 806, 110], [1510, 806, 40]],
     map: [{ move: 0.3 }, { move: 0.5, left: true }, { stand: 2.6 }, { clip: 'puff', t: 2.2 }, { stand: 2 }],
     strip: { W: 250, H: 200, x: 125, size: 120, dot: 0, y: 160 },
     idle: { W: 400, H: 300, x: 200, size: 170, head: 'Idle: it breathes through its throat. Signature idle: the slow puff-up (one swell, one hold)', cells: [['Sit: throat out', { stand: 2.05 }], ['Sit: throat in', { stand: 2.85 }], ['Blink', { clip: 'slowBlink', t: 0.7 }], ['Puff: swelling', { clip: 'puff', t: 1.1 }], ['Puff: held', { clip: 'puff', t: 2.6 }], ['Shuffle', { clip: 'shuffle', t: 0.9 }]] },
@@ -159,12 +159,11 @@ if (want('sheet')) {
       for (let y = 0; y < 900; y++) for (let x = 0; x < 1400; x += 2) if (d[(y * 1400 + x) * 4 + 3] > 127) { if (y < y0) y0 = y; if (y > y1) y1 = y; if (x < x0) x0 = x; if (x > x1) x1 = x; }
       const h = (y1 - y0) / 2, base = (y1 - 760) / 2, mid = ((x0 + x1) / 2 - 700) / 2;
       const at = (x, y, px) => { ctx.save(); ctx.beginPath(); ctx.rect(1291, 621, 268, 218); ctx.clip(); const k = px / h; ctx.setTransform(k, 0, 0, k, x - mid * k, y - base * k); spec.draw(ctx, s, 'day'); ctx.restore(); };
-      at(cfg.v1X[0] - 40, 806, cfg.v1Size[0]);
-      at(cfg.v1X[1], 806, cfg.v1Size[1]);
+      cfg.v1.forEach(([x, y, px]) => at(x, y, px));
     } catch (e) {
       label(ctx, 'v1 engine could not be loaded: ' + e.message, 1300, 730, { size: 11 });
     }
-    label(ctx, `${cfg.v1Size[0]} px and ${cfg.v1Size[1]} px`, 1300, 640, { size: 12, color: '#3d443e' });
+    label(ctx, `${cfg.v1[0][2]} px and ${cfg.v1[1][2]} px`, 1300, 640, { size: 12, color: '#3d443e' });
 
     const mapPx = data.sizes.map;
     label(ctx, `Map size, ${mapPx} px, on base map V1 Full relief (left: state zoom 1:1; right: enlarged 3x as at park zoom)`, 40, 884, { weight: 600 });
