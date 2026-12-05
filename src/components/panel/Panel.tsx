@@ -41,6 +41,15 @@ function embedJson(a: PublishedAnimal): string {
   return s;
 }
 
+/**
+ * Most photos are taller than the 2.4 to 1 frame. Cropping them cuts off heads, so a photo narrower than
+ * 1.4 to 1 is shown whole, on the photo background, and only wide photos fill the frame.
+ */
+function fitPhoto(img: HTMLImageElement | null) {
+  if (!img || !img.complete || !img.naturalWidth) return;
+  img.dataset.fit = img.naturalWidth / img.naturalHeight < 1.4 ? 'contain' : 'cover';
+}
+
 export default function Panel() {
   const slug = openAnimal.value;
   const index = slug ? getAnimal(slug) : undefined;
@@ -229,6 +238,8 @@ export default function Panel() {
               sizes="560px"
               alt={photo.alt ?? panelText.photoAlt(name)}
               decoding="async"
+              ref={fitPhoto}
+              onLoad={(e) => fitPhoto(e.currentTarget as HTMLImageElement)}
             />
           ) : (
             <NoPhoto label={panelText.noPhoto} />

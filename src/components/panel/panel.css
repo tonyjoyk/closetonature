@@ -371,3 +371,8 @@
   font-weight: 600;
   color: var(--ink);
 }
+
+/* Tall photos are shown whole (see fitPhoto in Panel.tsx). */
+.ap-photo-frame img[data-fit='contain'] {
+  object-fit: contain;
+}

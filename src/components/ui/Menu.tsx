@@ -2,7 +2,7 @@
 // Keys: Enter, Space or Down opens it. Up and Down move. Home and End jump. Esc closes and returns
 // focus to the button. Tab closes. The only state is open or closed.
 import type { ComponentChildren } from 'preact';
-import { useCallback, useEffect, useId, useRef, useState } from 'preact/hooks';
+import { useCallback, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { useDismiss } from './useDismiss';
 
 export interface MenuItem {
@@ -42,7 +42,9 @@ export function Menu({ label, trigger, triggerKind = 'icon', items, selectedId, 
 
   const itemEls = () => Array.from(list.current?.querySelectorAll<HTMLElement>('[role^="menuitem"]') ?? []);
 
-  useEffect(() => {
+  // A layout effect, so focus is on the first item before the next key arrives (a fast Enter then Down
+  // must not land on the button).
+  useLayoutEffect(() => {
     if (open && focusFirst.current) {
       focusFirst.current = false;
       const els = itemEls();
@@ -56,9 +58,10 @@ export function Menu({ label, trigger, triggerKind = 'icon', items, selectedId, 
   };
 
   const onButtonKey = (e: KeyboardEvent) => {
-    if (e.key === 'ArrowDown' && !open) {
+    if (e.key === 'ArrowDown') {
       e.preventDefault();
-      openAndFocus();
+      if (!open) openAndFocus();
+      else itemEls()[0]?.focus();
     }
   };
 
