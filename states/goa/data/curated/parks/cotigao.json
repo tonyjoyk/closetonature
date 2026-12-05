@@ -1,0 +1,50 @@
+{
+  "slug": "cotigao",
+  "wikidata_id": "Q5175367",
+  "name": {
+    "value": "Cotigao Wildlife Sanctuary",
+    "status": "sourced",
+    "basis": "Matches the English label of Wikidata item Q5175367, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q5175367.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "short_name": {
+    "value": "Cotigao",
+    "status": "draft",
+    "basis": "Short name for map pins, chosen for Goa; not from a source."
+  },
+  "kind": {
+    "value": "wildlife-sanctuary",
+    "status": "draft",
+    "basis": "Cotigao is a wildlife sanctuary, from the Wikidata label and the English Wikipedia article. Its Wikidata type, wildlife refuge, is odd, so the kind is not sourced."
+  },
+  "position": {
+    "value": {
+      "lon": 74.206,
+      "lat": 14.976
+    },
+    "status": "sourced",
+    "basis": "Coordinates (P625) of Wikidata item Q5175367, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q5175367.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "radius_km": {
+    "value": 5.3,
+    "status": "sourced",
+    "basis": "Radius of a circle with the same area as the protected area, 85.65 square kilometres, rounded up to 0.1 km. Area from the English Wikipedia article, read on 5 Dec 2026.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cotigao_Wildlife_Sanctuary",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

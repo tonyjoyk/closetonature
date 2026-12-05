@@ -1,0 +1,276 @@
+{
+ "bengal-tiger": {
+  "qid": "Q80952",
+  "label": "Bengal tiger",
+  "sci": [
+   "Panthera tigris tigris"
+  ],
+  "p141": [
+   "Q96377276"
+  ],
+  "enwiki": "Bengal tiger",
+  "retrieved": "2026-12-05"
+ },
+ "leopard": {
+  "qid": "Q34706",
+  "label": "leopard",
+  "sci": [
+   "Panthera pardus"
+  ],
+  "p141": [
+   "Q278113"
+  ],
+  "enwiki": "Leopard",
+  "retrieved": "2026-12-05"
+ },
+ "gaur": {
+  "qid": "Q174296",
+  "label": "Bos gaurus",
+  "sci": [
+   "Bos gaurus"
+  ],
+  "p141": [
+   "Q278113"
+  ],
+  "enwiki": "Gaur",
+  "retrieved": "2026-12-05"
+ },
+ "sloth-bear": {
+  "qid": "Q145016",
+  "label": "sloth bear",
+  "sci": [
+   "Melursus ursinus"
+  ],
+  "p141": [
+   "Q278113"
+  ],
+  "enwiki": "Sloth bear",
+  "retrieved": "2026-12-05"
+ },
+ "dhole": {
+  "qid": "Q132585",
+  "label": "dhole",
+  "sci": [
+   "Cuon alpinus"
+  ],
+  "p141": [
+   "Q96377276"
+  ],
+  "enwiki": "Dhole",
+  "retrieved": "2026-12-05"
+ },
+ "sambar": {
+  "qid": "Q229337",
+  "label": "sambar",
+  "sci": [
+   "Rusa unicolor"
+  ],
+  "p141": [
+   "Q278113"
+  ],
+  "enwiki": "Sambar deer",
+  "retrieved": "2026-12-05"
+ },
+ "spotted-deer": {
+  "qid": "Q232054",
+  "label": "Chital",
+  "sci": [
+   "Axis axis"
+  ],
+  "p141": [
+   "Q211005"
+  ],
+  "enwiki": "Chital",
+  "retrieved": "2026-12-05"
+ },
+ "malabar-giant-squirrel": {
+  "qid": "Q2668978",
+  "label": "Indian giant squirrel",
+  "sci": [
+   "Ratufa indica"
+  ],
+  "p141": [
+   "Q211005"
+  ],
+  "enwiki": "Indian giant squirrel",
+  "retrieved": "2026-12-05"
+ },
+ "bonnet-macaque": {
+  "qid": "Q520949",
+  "label": "bonnet macaque",
+  "sci": [
+   "Macaca radiata"
+  ],
+  "p141": [
+   "Q278113"
+  ],
+  "enwiki": "Bonnet macaque",
+  "retrieved": "2026-12-05"
+ },
+ "smooth-coated-otter": {
+  "qid": "Q754737",
+  "label": "smooth-coated otter",
+  "sci": [
+   "Lutrogale perspicillata"
+  ],
+  "p141": [
+   "Q278113"
+  ],
+  "enwiki": "Smooth-coated otter",
+  "retrieved": "2026-12-05"
+ },
+ "king-cobra": {
+  "qid": "Q48186",
+  "label": "king cobra",
+  "sci": [
+   "Ophiophagus hannah"
+  ],
+  "p141": [
+   "Q278113"
+  ],
+  "enwiki": "King cobra",
+  "retrieved": "2026-12-05"
+ },
+ "indian-rock-python": {
+  "qid": "Q245183",
+  "label": "Python molurus",
+  "sci": [
+   "Python molurus"
+  ],
+  "p141": [
+   "Q719675"
+  ],
+  "enwiki": "Indian python",
+  "retrieved": "2026-12-05"
+ },
+ "bengal-monitor": {
+  "qid": "Q756805",
+  "label": "Varanus bengalensis",
+  "sci": [
+   "Varanus bengalensis"
+  ],
+  "p141": [
+   "Q719675"
+  ],
+  "enwiki": "Bengal monitor",
+  "retrieved": "2026-12-05"
+ },
+ "mugger-crocodile": {
+  "qid": "Q81207",
+  "label": "Indus Crocodile",
+  "sci": [
+   "Crocodylus palustris"
+  ],
+  "p141": [
+   "Q278113"
+  ],
+  "enwiki": "Mugger crocodile",
+  "retrieved": "2026-12-05"
+ },
+ "malabar-pit-viper": {
+  "qid": "Q109232820",
+  "label": "Malabar pit viper",
+  "sci": [
+   "Craspedocephalus malabaricus"
+  ],
+  "p141": [],
+  "enwiki": "Craspedocephalus malabaricus",
+  "retrieved": "2026-12-05"
+ },
+ "muntjac": {
+  "qid": "Q533451",
+  "label": "Southern red muntjac",
+  "sci": [
+   "Muntiacus muntjak"
+  ],
+  "p141": [
+   "Q211005"
+  ],
+  "enwiki": "Southern red muntjac",
+  "retrieved": "2026-12-05"
+ },
+ "four-horned-antelope": {
+  "qid": "Q273580",
+  "label": "Tetracerus quadricornis",
+  "sci": [
+   "Tetracerus quadricornis"
+  ],
+  "p141": [
+   "Q278113"
+  ],
+  "enwiki": "Four-horned antelope",
+  "retrieved": "2026-12-05"
+ },
+ "indian-pangolin": {
+  "qid": "Q752467",
+  "label": "Indian pangolin",
+  "sci": [
+   "Manis crassicaudata"
+  ],
+  "p141": [
+   "Q96377276"
+  ],
+  "enwiki": "Indian pangolin",
+  "retrieved": "2026-12-05"
+ },
+ "grey-slender-loris": {
+  "qid": "Q262590",
+  "label": "Loris lydekkerianus",
+  "sci": [
+   "Loris lydekkerianus"
+  ],
+  "p141": [
+   "Q719675"
+  ],
+  "enwiki": "Gray slender loris",
+  "retrieved": "2026-12-05"
+ },
+ "black-footed-grey-langur": {
+  "qid": "Q980085",
+  "label": "Semnopithecus hypoleucos",
+  "sci": [
+   "Semnopithecus hypoleucos"
+  ],
+  "p141": [
+   "Q211005"
+  ],
+  "enwiki": "Black-footed gray langur",
+  "retrieved": "2026-12-05"
+ },
+ "humpback-dolphin": {
+  "qid": "Q3017051",
+  "label": "Indian Ocean humpback dolphin",
+  "sci": [
+   "Sousa plumbea"
+  ],
+  "p141": [
+   "Q96377276"
+  ],
+  "enwiki": "Indian Ocean humpback dolphin",
+  "retrieved": "2026-12-05"
+ },
+ "hump-nosed-pit-viper": {
+  "qid": "Q2715959",
+  "label": "Hypnale hypnale",
+  "sci": [
+   "Hypnale hypnale"
+  ],
+  "p141": [
+   "Q211005"
+  ],
+  "enwiki": "Hypnale hypnale",
+  "retrieved": "2026-12-05"
+ },
+ "olive-ridley-turtle": {
+  "qid": "Q282385",
+  "label": "Lepidochelys olivacea",
+  "sci": [
+   "Lepidochelys olivacea"
+  ],
+  "p141": [
+   "Q278113"
+  ],
+  "enwiki": "Olive ridley sea turtle",
+  "retrieved": "2026-12-05"
+ }
+}

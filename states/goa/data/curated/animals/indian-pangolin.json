@@ -1,0 +1,107 @@
+{
+  "slug": "indian-pangolin",
+  "group": "mammals",
+  "scientific_name": "Manis crassicaudata",
+  "wikidata_id": "Q752467",
+  "common_name": {
+    "value": "Indian pangolin",
+    "status": "sourced",
+    "basis": "Matches the English label of Wikidata item Q752467, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q752467.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Indian_pangolin",
+    "status": "sourced",
+    "basis": "English Wikipedia sitelink of Wikidata item Q752467, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q752467.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "EN",
+    "status": "sourced",
+    "basis": "IUCN Red List status (P141) on Wikidata item Q752467, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q752467.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "trend": {
+    "value": {
+      "direction": "falling",
+      "scope": "worldwide"
+    },
+    "status": "draft",
+    "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."
+  },
+  "spotting": {
+    "value": {
+      "score": 1,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: the Goa research inputs count 0 GBIF records since 2015, so the score is capped (proposed REQ-06 cap of 4). A shy animal that is active at night."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Night, so a daytime visit is unlikely to find one.",
+      "Season: All year.",
+      "Look for: Burrow openings and torn-open termite mounds.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
+  },
+  "parks": {
+    "value": [
+      "cotigao",
+      "mhadei",
+      "bhagwan-mahaveer-mollem"
+    ],
+    "status": "draft",
+    "basis": "Listed for these parks in the English Wikipedia articles of the parks (read 5 Dec 2026) and in the Goa research inputs. Not checked on a park page. The GBIF and evidence steps have not run yet."
+  },
+  "park_notes": {
+    "value": {
+      "cotigao": "Active at night, so very seldom seen on a day visit."
+    },
+    "status": "draft",
+    "basis": "A short note written for Goa from general knowledge and the Wikipedia reading named above; not checked."
+  },
+  "favourite_food": {
+    "value": "Termites and ants.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Chinese pangolin",
+      "Philippine pangolin",
+      "Sunda pangolin",
+      "Ground pangolin"
+    ],
+    "status": "draft",
+    "basis": "Other animals in the same group, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Kerala",
+      "Karnataka",
+      "Tamil Nadu",
+      "Sri Lanka",
+      "Pakistan"
+    ],
+    "status": "draft",
+    "basis": "Places within its wild range, from general knowledge."
+  }
+}

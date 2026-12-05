@@ -1,0 +1,124 @@
+{
+  "slug": "king-cobra",
+  "group": "reptiles",
+  "scientific_name": "Ophiophagus hannah",
+  "wikidata_id": "Q48186",
+  "common_name": {
+    "value": "King cobra",
+    "status": "sourced",
+    "basis": "Matches the English label of Wikidata item Q48186, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q48186.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/King_cobra",
+    "status": "sourced",
+    "basis": "English Wikipedia sitelink of Wikidata item Q48186.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q48186",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "VU",
+    "status": "sourced",
+    "basis": "IUCN Red List status (P141) on Wikidata item Q48186, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023. A 2024 study split the king cobra; Western Ghats animals are now named Ophiophagus kaalinga (Wikidata Q130581069, no Red List status yet). The category here is for the species as the Red List still assesses it.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q48186.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "trend": {
+    "value": {
+      "direction": "falling",
+      "scope": "worldwide"
+    },
+    "status": "draft",
+    "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."
+  },
+  "spotting": {
+    "value": {
+      "score": 1,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: the Goa research inputs count 1 GBIF record since 2015, so the score is capped (proposed REQ-06 cap of 4). A shy forest snake."
+  },
+  "best_chance": {
+    "value": {
+      "park": "bhagwan-mahaveer-mollem",
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "time_of_day": "warm mornings"
+    },
+    "status": "draft",
+    "basis": "General knowledge of when this animal is easier to see; the English Wikipedia article for Bondla gives October to March as the best months to visit. Not checked."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Warm mornings, when snakes move to bask.",
+      "Season: The months before the monsoon, March to May.",
+      "Look for: A very long olive or brown snake with pale bands, in forest near streams.",
+      "Listen for: Rustling in dry leaves on the forest floor.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "other",
+        "text": "Forest paths at Mollem; ask the entry staff which routes are open",
+        "park": "bhagwan-mahaveer-mollem",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "General knowledge of how visitors see this animal in these parks. The trail, watchtower and walk were read on the parks' English Wikipedia articles on 5 Dec 2026, not on the parks' own pages. No operator, price, safari, boat ride or timing is stated."
+  },
+  "parks": {
+    "value": [
+      "bhagwan-mahaveer-mollem",
+      "mhadei"
+    ],
+    "status": "draft",
+    "basis": "Listed for these parks in the English Wikipedia articles of the parks (read 5 Dec 2026) and in the Goa research inputs. Not checked on a park page. The GBIF and evidence steps have not run yet. The Mollem article calls the sanctuary famous for its snakes, particularly the king cobra."
+  },
+  "favourite_food": {
+    "value": "Other snakes.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Indian cobra",
+      "Common krait",
+      "Black mamba"
+    ],
+    "status": "draft",
+    "basis": "Other snakes in the cobra family, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Kerala",
+      "Karnataka",
+      "Odisha",
+      "Thailand",
+      "Malaysia"
+    ],
+    "status": "draft",
+    "basis": "Places within its wild range from the Kerala file, with Goa left out and Kerala added first; general knowledge, not checked."
+  }
+}

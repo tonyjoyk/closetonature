@@ -1,0 +1,112 @@
+{
+  "slug": "indian-muntjac",
+  "group": "mammals",
+  "scientific_name": "Muntiacus vaginalis",
+  "wikidata_id": "Q3867231",
+  "common_name": {
+    "value": "Indian muntjac",
+    "status": "draft",
+    "basis": "Common name from the Goa PRD and general knowledge (also called barking deer). The English label of Wikidata item Q3867231 is the scientific name, so it is not sourced. The research inputs list Muntiacus muntjak, but English Wikipedia (read 5 Dec 2026) says that name now covers only Southeast Asian populations and the Indian ones are Muntiacus vaginalis, so this file uses that item."
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Northern_red_muntjac",
+    "status": "sourced",
+    "basis": "English Wikipedia sitelink of Wikidata item Q3867231, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q3867231.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (P141) on Wikidata item Q3867231, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q3867231.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "spotting": {
+    "value": {
+      "score": 2,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: the Goa research inputs count 0 GBIF records since 2015 (under the older name), so the score is capped (proposed REQ-06 cap of 4). A shy deer of the forest floor."
+  },
+  "best_chance": {
+    "value": {
+      "park": "bhagwan-mahaveer-mollem",
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "time_of_day": "dawn or dusk"
+    },
+    "status": "draft",
+    "basis": "General knowledge of when this animal is easier to see; the English Wikipedia article for Bondla gives October to March as the best months to visit. Not checked."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Dawn and dusk.",
+      "Season: The dry months, December to April.",
+      "Look for: A small reddish brown deer with short antlers, alone or in pairs, at the forest edge.",
+      "Listen for: A sharp, dog-like bark when it is alarmed.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "other",
+        "text": "Forest paths at Mollem; ask the entry staff which routes are open",
+        "park": "bhagwan-mahaveer-mollem",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "General knowledge of how visitors see this animal in these parks. The trail, watchtower and walk were read on the parks' English Wikipedia articles on 5 Dec 2026, not on the parks' own pages. No operator, price, safari, boat ride or timing is stated."
+  },
+  "parks": {
+    "value": [
+      "bhagwan-mahaveer-mollem"
+    ],
+    "status": "draft",
+    "basis": "Listed for Mollem in the English Wikipedia article (read 5 Dec 2026) as barking deer, and in the Goa research inputs. Not checked on a park page."
+  },
+  "favourite_food": {
+    "value": "Grass, fruit, shoots and seeds.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Southern red muntjac",
+      "Reeves's muntjac",
+      "Sambar",
+      "Spotted deer"
+    ],
+    "status": "draft",
+    "basis": "Other animals in the same group, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Kerala",
+      "Karnataka",
+      "Tamil Nadu",
+      "Sri Lanka",
+      "Nepal"
+    ],
+    "status": "draft",
+    "basis": "Places within its wild range, from general knowledge."
+  }
+}

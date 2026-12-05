@@ -1,0 +1,105 @@
+{
+  "slug": "indian-ocean-humpback-dolphin",
+  "group": "mammals",
+  "scientific_name": "Sousa plumbea",
+  "wikidata_id": "Q3017051",
+  "common_name": {
+    "value": "Indian Ocean humpback dolphin",
+    "status": "sourced",
+    "basis": "Matches the English label of Wikidata item Q3017051, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q3017051.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Indian_Ocean_humpback_dolphin",
+    "status": "sourced",
+    "basis": "English Wikipedia sitelink of Wikidata item Q3017051, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q3017051.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "EN",
+    "status": "sourced",
+    "basis": "IUCN Red List status (P141) on Wikidata item Q3017051, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q3017051.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "trend": {
+    "value": {
+      "direction": "falling",
+      "scope": "worldwide"
+    },
+    "status": "draft",
+    "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."
+  },
+  "spotting": {
+    "value": {
+      "score": 2,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: the Goa research inputs count 29 GBIF records since 2015, but sightings are off the coast and not in the six core parks."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Calm mornings at sea.",
+      "Season: October to March, the calmer months at sea.",
+      "Look for: A grey back with a hump and a long beak, rolling at the surface.",
+      "Bring: Binoculars and a hat."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
+  },
+  "parks": {
+    "value": [
+      "salim-ali"
+    ],
+    "status": "draft",
+    "basis": "PLACEHOLDER, NEEDS THE OWNER'S DECISION. The animal lives off the coast, outside all six core parks (PRD option C covers coastal sites). The schema needs at least one park, so Salim Ali on the Mandovi estuary stands in. Not verified."
+  },
+  "park_notes": {
+    "value": {
+      "salim-ali": "Seen at sea or in the estuary mouth, not inside the sanctuary. Park link not confirmed."
+    },
+    "status": "draft",
+    "basis": "A short note written for Goa from general knowledge and the Wikipedia reading named above; not checked."
+  },
+  "favourite_food": {
+    "value": "Fish and squid.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Indo-Pacific humpback dolphin",
+      "Atlantic humpback dolphin",
+      "Australian humpback dolphin",
+      "Bottlenose dolphin"
+    ],
+    "status": "draft",
+    "basis": "Other animals in the same group, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Kerala",
+      "Karnataka",
+      "Gujarat",
+      "Oman",
+      "South Africa"
+    ],
+    "status": "draft",
+    "basis": "Places within its wild range, from general knowledge."
+  }
+}

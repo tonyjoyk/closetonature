@@ -1,0 +1,50 @@
+{
+  "slug": "bhagwan-mahaveer-mollem",
+  "wikidata_id": "Q2397554",
+  "name": {
+    "value": "Bhagwan Mahaveer Sanctuary and Mollem National Park",
+    "status": "sourced",
+    "basis": "Matches the English label of Wikidata item Q2397554, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q2397554.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "short_name": {
+    "value": "Mollem",
+    "status": "draft",
+    "basis": "Short name for map pins, chosen for Goa; not from a source."
+  },
+  "kind": {
+    "value": "wildlife-sanctuary",
+    "status": "draft",
+    "basis": "One place for the 240 square kilometre sanctuary and the Mollem National Park inside it (PRD, Parks). Wikidata item Q2397554 is typed national park; the larger area is the sanctuary, so the kind is the sanctuary."
+  },
+  "position": {
+    "value": {
+      "lon": 74.2586,
+      "lat": 15.3736
+    },
+    "status": "sourced",
+    "basis": "Coordinates (P625) of Wikidata item Q2397554, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q2397554.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "radius_km": {
+    "value": 8.8,
+    "status": "sourced",
+    "basis": "Radius of a circle with the same area as the protected area, 240 square kilometres for the sanctuary; Mollem National Park (107 square kilometres) lies inside it, rounded up to 0.1 km. Area from the English Wikipedia article, read on 5 Dec 2026.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bhagwan_Mahaveer_Sanctuary_and_Mollem_National_Park",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

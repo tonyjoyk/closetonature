@@ -1,0 +1,100 @@
+{
+  "slug": "grey-slender-loris",
+  "group": "mammals",
+  "scientific_name": "Loris lydekkerianus",
+  "wikidata_id": "Q262590",
+  "common_name": {
+    "value": "Grey slender loris",
+    "status": "draft",
+    "basis": "Common English name, with Indian spelling of the English Wikipedia article title \"Gray slender loris\". The English label of the Wikidata item is the scientific name, so it is not sourced."
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Gray_slender_loris",
+    "status": "sourced",
+    "basis": "English Wikipedia sitelink of Wikidata item Q262590, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q262590.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "NT",
+    "status": "sourced",
+    "basis": "IUCN Red List status (P141) on Wikidata item Q262590, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q262590.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "trend": {
+    "value": {
+      "direction": "falling",
+      "scope": "worldwide"
+    },
+    "status": "draft",
+    "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."
+  },
+  "spotting": {
+    "value": {
+      "score": 2,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: the Goa research inputs count 7 GBIF records since 2015; a small animal active at night."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Night, so a daytime visit is unlikely to find one.",
+      "Season: All year.",
+      "Look for: Round, wide eyes that shine in torchlight, in the branches.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
+  },
+  "parks": {
+    "value": [
+      "cotigao",
+      "mhadei",
+      "bhagwan-mahaveer-mollem"
+    ],
+    "status": "draft",
+    "basis": "Listed for these parks in the English Wikipedia articles of the parks (read 5 Dec 2026) and in the Goa research inputs. Not checked on a park page. The GBIF and evidence steps have not run yet."
+  },
+  "park_notes": {
+    "value": {
+      "cotigao": "Active at night, so very seldom seen on a day visit."
+    },
+    "status": "draft",
+    "basis": "A short note written for Goa from general knowledge and the Wikipedia reading named above; not checked."
+  },
+  "favourite_food": {
+    "value": "Insects, small lizards, eggs, fruit and leaves.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Red slender loris",
+      "Slow loris",
+      "Potto"
+    ],
+    "status": "draft",
+    "basis": "Other animals in the same group, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Kerala",
+      "Karnataka",
+      "Tamil Nadu",
+      "Andhra Pradesh",
+      "Sri Lanka"
+    ],
+    "status": "draft",
+    "basis": "Places within its wild range, from general knowledge."
+  }
+}

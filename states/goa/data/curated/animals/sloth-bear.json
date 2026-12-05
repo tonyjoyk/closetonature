@@ -1,0 +1,114 @@
+{
+  "slug": "sloth-bear",
+  "group": "mammals",
+  "scientific_name": "Melursus ursinus",
+  "wikidata_id": "Q145016",
+  "common_name": {
+    "value": "Sloth bear",
+    "status": "sourced",
+    "basis": "Matches the English label of Wikidata item Q145016, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q145016.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Sloth_bear",
+    "status": "sourced",
+    "basis": "English Wikipedia sitelink of Wikidata item Q145016.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q145016",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "VU",
+    "status": "sourced",
+    "basis": "IUCN Red List status (P141) on Wikidata item Q145016, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q145016.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "trend": {
+    "value": {
+      "direction": "falling",
+      "scope": "worldwide"
+    },
+    "status": "draft",
+    "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."
+  },
+  "spotting": {
+    "value": {
+      "score": 1,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: the Goa research inputs count 1 GBIF record since 2015, so the score is capped (proposed REQ-06 cap of 4)."
+  },
+  "best_chance": {
+    "value": {
+      "park": "mhadei",
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "time_of_day": "dusk or early morning"
+    },
+    "status": "draft",
+    "basis": "General knowledge of when this animal is easier to see; the English Wikipedia article for Bondla gives October to March as the best months to visit. Not checked."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Dusk and early morning.",
+      "Season: The dry months, when bears dig for termites.",
+      "Look for: Broken termite mounds and claw marks on trees.",
+      "Listen for: Loud sucking and huffing sounds as it feeds on termites.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
+  },
+  "parks": {
+    "value": [
+      "mhadei"
+    ],
+    "status": "draft",
+    "basis": "Listed for Mhadei in its English Wikipedia article (read 5 Dec 2026). Netravali, named in the research inputs, is left out because its article does not mention the bear. Not checked on a park page."
+  },
+  "favourite_food": {
+    "value": "Termites and ants, plus fruit and honey.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Sun bear",
+      "Asian black bear",
+      "Brown bear",
+      "American black bear"
+    ],
+    "status": "draft",
+    "basis": "Other bears, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Kerala",
+      "Karnataka",
+      "Madhya Pradesh",
+      "Gujarat",
+      "Sri Lanka"
+    ],
+    "status": "draft",
+    "basis": "Places within its wild range from the Kerala file, with Goa left out and Kerala added first; general knowledge, not checked."
+  }
+}

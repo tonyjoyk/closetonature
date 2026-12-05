@@ -1,0 +1,65 @@
+{
+  "_note": "Goa base map settings. Paths are relative to the repo root. Why each choice: ../README.md.",
+  "state": "goa",
+  "name": "Goa",
+  "outline_src": "states/goa/data/sources/geo/goa.json",
+  "out_tiles": "states/goa/public/tiles",
+  "out_geo": "states/goa/public/geo",
+  "outline_file": "goa-outline.geojson",
+  "cache": "~/.cache/closetonature-tiles/goa",
+  "minzoom": 8,
+  "maxzoom": 12,
+  "fine_from": 11,
+  "margin_lat": 0.15,
+  "margin_lon": 0.3,
+  "mid_lat": 15.35,
+  "grids": {
+    "coarse": {"cells_per_degree": 750, "wc_overview": 3, "dem_zoom": 10, "pad": 0.1, "exaggeration": 1.7, "hs_smooth": 0.7, "smooth": 0.8},
+    "fine": {"cells_per_degree": 3000, "wc_overview": 1, "dem_zoom": 12, "pad": 0.05, "exaggeration": 0.8, "hs_smooth": 1.2, "smooth": 1.0}
+  },
+  "sea_seeds": [[73.40, 15.30], [73.45, 14.80], [73.45, 15.90]],
+  "masks": {"sea_inlet_km": 0.6, "close_lakes_km": 5.6, "feather_km": 0.35, "coast_km": 1.5},
+  "forest": {"smooth_cells": 4, "relief_cells": 21, "height_from": 150, "height_span": 200, "relief_from": 80, "relief_span": 120, "post_smooth_cells": 3},
+  "supersample": {"8": 4},
+  "rivers": {"min_area_km2": 40, "min_height_m": 4, "per_zoom": {"8": [700, 0.9], "9": [400, 1.0], "10": [250, 1.15], "11": [150, 1.35], "12": [80, 1.6]}},
+  "webp_quality": {"8": 88, "9": 88, "10": 86, "11": 85, "12": 84},
+  "attribution": "ESA WorldCover 2021 (CC BY 4.0) · Elevation: Mapzen Terrain Tiles (SRTM, USGS, NOAA) · Boundary: geoBoundaries gbOpen India ADM1, DataMeet (CC BY 2.5 IN)",
+  "check": {
+    "budget_total_mb": 6,
+    "first_view_zoom": 10,
+    "first_view_budget_kb": 400,
+    "outline_budget_kb": 60,
+    "seam_zooms": [10, 12],
+    "positions_zoom": 10,
+    "overview_zoom": 9,
+    "shots": [
+      [10, 73.95, 15.40, "z10-central"],
+      [11, 73.88, 15.45, "z11-mandovi-zuari"],
+      [12, 73.86, 15.51, "z12-chorao"],
+      [12, 74.24, 15.37, "z12-mollem-hills"],
+      [11, 74.10, 14.98, "z11-cotigao-south"]
+    ]
+  },
+  "parks_dir": "states/goa/data/curated/parks",
+  "parks": {
+    "mhadei": {"name": "Mhadei WS", "lon": 74.171, "lat": 15.572, "expect": {"height_m_min": 100, "forest_min": 0.4}},
+    "bhagwan-mahaveer": {"name": "Bhagwan Mahaveer WS and Mollem NP", "lon": 74.259, "lat": 15.374, "expect": {"height_m_min": 100, "forest_min": 0.4}},
+    "netravali": {"name": "Netravali WS", "lon": 74.256, "lat": 15.108, "expect": {"height_m_min": 100, "forest_min": 0.4}},
+    "cotigao": {"name": "Cotigao WS", "lon": 74.206, "lat": 14.976, "expect": {"height_m_min": 100, "forest_min": 0.4}},
+    "bondla": {"name": "Bondla WS", "lon": 74.114, "lat": 15.427, "expect": {"height_m_min": 50, "forest_min": 0.4}},
+    "salim-ali": {"name": "Dr Salim Ali Bird Sanctuary", "lon": 73.858, "lat": 15.515, "expect": {"height_m_max": 15, "water_km_max": 1, "mangrove_min": 0.05}}
+  },
+  "maplibre": {
+    "pane": [640, 668],
+    "minZoom": 7,
+    "maxZoom": 12,
+    "fit": [[73.675, 14.901], [74.336, 15.801]],
+    "views": [
+      ["maplibre-first-view", null],
+      ["maplibre-tz11-mollem-park", {"center": [74.20, 15.40], "zoom": 10}],
+      ["maplibre-tz12-chorao-mandovi", {"center": [73.86, 15.49], "zoom": 11}],
+      ["maplibre-tz11-north-edge", {"center": [73.80, 15.75], "zoom": 10}],
+      ["maplibre-overzoom-netravali", {"center": [74.25, 15.11], "zoom": 12}]
+    ]
+  }
+}

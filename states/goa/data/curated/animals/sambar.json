@@ -1,0 +1,125 @@
+{
+  "slug": "sambar",
+  "group": "mammals",
+  "scientific_name": "Rusa unicolor",
+  "wikidata_id": "Q229337",
+  "common_name": {
+    "value": "Sambar",
+    "status": "sourced",
+    "basis": "Matches the English label of Wikidata item Q229337, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q229337.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Sambar_deer",
+    "status": "sourced",
+    "basis": "English Wikipedia sitelink of Wikidata item Q229337.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q229337",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "VU",
+    "status": "sourced",
+    "basis": "IUCN Red List status (P141) on Wikidata item Q229337, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q229337.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "trend": {
+    "value": {
+      "direction": "falling",
+      "scope": "worldwide"
+    },
+    "status": "draft",
+    "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."
+  },
+  "spotting": {
+    "value": {
+      "score": 4,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: the Goa research inputs count 7 GBIF records since 2015; sambar are shy in the forest."
+  },
+  "best_chance": {
+    "value": {
+      "park": "bhagwan-mahaveer-mollem",
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "time_of_day": "early morning or dusk"
+    },
+    "status": "draft",
+    "basis": "General knowledge of when this animal is easier to see; the English Wikipedia article for Bondla gives October to March as the best months to visit. Not checked."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Early morning and dusk.",
+      "Season: December to April, when deer stay close to water.",
+      "Look for: A large dark brown deer; stags have big branched antlers.",
+      "Listen for: A loud, honking bell call when it senses danger.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "other",
+        "text": "Forest paths at Mollem; ask the entry staff which routes are open",
+        "park": "bhagwan-mahaveer-mollem",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "General knowledge of how visitors see this animal in these parks. The trail, watchtower and walk were read on the parks' English Wikipedia articles on 5 Dec 2026, not on the parks' own pages. No operator, price, safari, boat ride or timing is stated."
+  },
+  "parks": {
+    "value": [
+      "bhagwan-mahaveer-mollem"
+    ],
+    "status": "draft",
+    "basis": "Listed for Mollem in the English Wikipedia article (read 5 Dec 2026) and in the Goa research inputs. At Bondla the article lists sambar only in the zoo. Not checked on a park page."
+  },
+  "favourite_food": {
+    "value": "Grass, leaves, fruit and bark.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Javan rusa",
+      "Philippine sambar",
+      "Visayan spotted deer"
+    ],
+    "status": "draft",
+    "basis": "Animals in the same genus or family, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Kerala",
+      "Karnataka",
+      "Madhya Pradesh",
+      "Sri Lanka",
+      "Thailand"
+    ],
+    "status": "draft",
+    "basis": "Places within its wild range from the Kerala file, with Goa left out and Kerala added first; general knowledge, not checked."
+  }
+}

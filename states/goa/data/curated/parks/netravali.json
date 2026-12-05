@@ -1,0 +1,50 @@
+{
+  "slug": "netravali",
+  "wikidata_id": "Q16887542",
+  "name": {
+    "value": "Netravali Wildlife Sanctuary",
+    "status": "sourced",
+    "basis": "Matches the English label of Wikidata item Q16887542, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q16887542.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "short_name": {
+    "value": "Netravali",
+    "status": "draft",
+    "basis": "Short name for map pins, chosen for Goa; not from a source."
+  },
+  "kind": {
+    "value": "wildlife-sanctuary",
+    "status": "draft",
+    "basis": "Netravali is a wildlife sanctuary, from the Wikidata label and the English Wikipedia article."
+  },
+  "position": {
+    "value": {
+      "lon": 74.2561,
+      "lat": 15.1085
+    },
+    "status": "sourced",
+    "basis": "Coordinates (P625) of Wikidata item Q16887542, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q16887542.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "radius_km": {
+    "value": 8.2,
+    "status": "sourced",
+    "basis": "Radius of a circle with the same area as the protected area, about 211 square kilometres, rounded up to 0.1 km. Area from the English Wikipedia article, read on 5 Dec 2026.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Netravali_Wildlife_Sanctuary",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

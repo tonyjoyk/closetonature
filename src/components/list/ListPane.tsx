@@ -107,12 +107,20 @@ export default function ListPane() {
       focusAnimal.value = slug;
     }, HOVER_REST_MS);
   };
-  const onTilePointerLeave = () => window.clearTimeout(hoverTimer.current);
-  // The preview stays while the pointer goes to the map (left of the list), and ends if it leaves another way.
+  // A hover preview ends as soon as the pointer leaves the tile. If a tile has focus,
+  // the map goes back to that tile's parks; otherwise it goes back to the default view.
+  const onTilePointerLeave = () => {
+    window.clearTimeout(hoverTimer.current);
+    if (!hoverSet.current) return;
+    hoverSet.current = false;
+    const active = document.activeElement as HTMLElement | null;
+    focusAnimal.value = active?.matches?.('a.tile') ? active.getAttribute('data-slug') : null;
+  };
+  // Safety net: leaving the list by any edge also ends a hover preview.
   const onPanePointerLeave = (e: PointerEvent) => {
     window.clearTimeout(hoverTimer.current);
-    const left = pane.current?.getBoundingClientRect().left ?? 0;
-    if (hoverSet.current && e.clientX > left) {
+    void e;
+    if (hoverSet.current) {
       hoverSet.current = false;
       focusAnimal.value = null;
     }

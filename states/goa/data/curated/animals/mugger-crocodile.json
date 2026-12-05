@@ -1,0 +1,90 @@
+{
+  "slug": "mugger-crocodile",
+  "group": "reptiles",
+  "scientific_name": "Crocodylus palustris",
+  "wikidata_id": "Q81207",
+  "common_name": {
+    "value": "Mugger crocodile",
+    "status": "draft",
+    "basis": "Common English name used in Kerala, from general knowledge. The English label of Wikidata item Q81207 is \"Indus Crocodile\", so it is not sourced."
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Mugger_crocodile",
+    "status": "sourced",
+    "basis": "English Wikipedia sitelink of Wikidata item Q81207.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q81207",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "VU",
+    "status": "sourced",
+    "basis": "IUCN Red List status (P141) on Wikidata item Q81207, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q81207.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "spotting": {
+    "value": {
+      "score": 2,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: the Goa research inputs count 125 GBIF records since 2015, but no park is verified."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Late morning, when crocodiles bask on banks and rocks.",
+      "Season: The dry months, when water levels are low.",
+      "Look for: A broad snout and a dark back lying still on a sandbank or a rock in the river.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
+  },
+  "parks": {
+    "value": [
+      "netravali"
+    ],
+    "status": "draft",
+    "basis": "PLACE NOT VERIFIED. No park article read on 5 Dec 2026 mentions wild muggers (the Bondla article lists one only in the zoo), and the Goa research inputs say \"unverified\". Netravali, which has perennial streams, is a guess to be tested by the evidence step."
+  },
+  "park_notes": {
+    "value": {
+      "netravali": "Park link not confirmed yet."
+    },
+    "status": "draft",
+    "basis": "A short note written for Goa from the same general knowledge and Wikipedia reading as the park list; not checked."
+  },
+  "favourite_food": {
+    "value": "Fish, plus birds and mammals that come to drink.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Saltwater crocodile",
+      "Siamese crocodile",
+      "Nile crocodile"
+    ],
+    "status": "draft",
+    "basis": "Animals in the same genus or family, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Kerala",
+      "Gujarat",
+      "Tamil Nadu",
+      "Madhya Pradesh",
+      "Sri Lanka"
+    ],
+    "status": "draft",
+    "basis": "Places within its wild range from the Kerala file, with Goa left out and Kerala added first; general knowledge, not checked."
+  }
+}

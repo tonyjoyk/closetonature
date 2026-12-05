@@ -1,0 +1,120 @@
+{
+  "slug": "bengal-tiger",
+  "group": "mammals",
+  "scientific_name": "Panthera tigris tigris",
+  "wikidata_id": "Q80952",
+  "common_name": {
+    "value": "Bengal tiger",
+    "status": "sourced",
+    "basis": "Matches the English label of Wikidata item Q80952, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q80952.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Bengal_tiger",
+    "status": "sourced",
+    "basis": "English Wikipedia sitelink of Wikidata item Q80952.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q80952",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "EN",
+    "status": "sourced",
+    "basis": "IUCN Red List status (P141) on Wikidata item Q80952, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023. Two Wikidata items share this scientific name (Q80952 and Q55621783); Q80952 is the one labelled Bengal tiger.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q80952.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "trend": {
+    "value": {
+      "direction": "rising",
+      "scope": "india"
+    },
+    "status": "draft",
+    "basis": "India's national tiger estimates have risen since 2006, from general knowledge."
+  },
+  "spotting": {
+    "value": {
+      "score": 1,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: the Goa research inputs count 1 GBIF record since 2015 in Goa's box, so the score is capped (proposed REQ-06 cap of 4). Tigers here are few and cross from Karnataka."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Dawn and dusk, when tigers are most active.",
+      "Season: The dry months, when animals gather near water.",
+      "Look for: Pugmarks in soft mud near streams.",
+      "Listen for: Alarm calls from sambar and langurs.",
+      "Bring: Binoculars. Tigers are very seldom seen in Goa."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "other",
+        "text": "Forest paths at Mollem; ask the entry staff which routes are open",
+        "park": "bhagwan-mahaveer-mollem",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "General knowledge of how visitors see this animal in these parks. The trail, watchtower and walk were read on the parks' English Wikipedia articles on 5 Dec 2026, not on the parks' own pages. No operator, price, safari, boat ride or timing is stated."
+  },
+  "parks": {
+    "value": [
+      "mhadei",
+      "bhagwan-mahaveer-mollem"
+    ],
+    "status": "draft",
+    "basis": "Listed for these parks in the English Wikipedia articles of the parks (read 5 Dec 2026) and in the Goa research inputs. Not checked on a park page. The GBIF and evidence steps have not run yet."
+  },
+  "park_notes": {
+    "value": {
+      "mhadei": "Very seldom seen here.",
+      "bhagwan-mahaveer-mollem": "Very seldom seen here. Tigers also cross from Karnataka."
+    },
+    "status": "draft",
+    "basis": "A short note written for Goa from the same general knowledge and Wikipedia reading as the park list; not checked."
+  },
+  "favourite_food": {
+    "value": "Large deer such as sambar and spotted deer, and wild pigs.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Lion",
+      "Leopard",
+      "Jaguar",
+      "Snow leopard"
+    ],
+    "status": "draft",
+    "basis": "The other big cats in its genus, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Kerala",
+      "Karnataka",
+      "Madhya Pradesh",
+      "West Bengal",
+      "Nepal"
+    ],
+    "status": "draft",
+    "basis": "Places within its wild range from the Kerala file, with Goa left out and Kerala added first; general knowledge, not checked."
+  }
+}

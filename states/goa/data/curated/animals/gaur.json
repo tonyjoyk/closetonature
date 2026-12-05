@@ -1,0 +1,129 @@
+{
+  "slug": "gaur",
+  "group": "mammals",
+  "scientific_name": "Bos gaurus",
+  "wikidata_id": "Q174296",
+  "common_name": {
+    "value": "Gaur",
+    "status": "draft",
+    "basis": "Common English name used in Kerala, from general knowledge. The English label of Wikidata item Q174296 is \"Bos gaurus\", so it is not sourced."
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Gaur",
+    "status": "sourced",
+    "basis": "English Wikipedia sitelink of Wikidata item Q174296.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q174296",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "VU",
+    "status": "sourced",
+    "basis": "IUCN Red List status (P141) on Wikidata item Q174296, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q174296.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "trend": {
+    "value": {
+      "direction": "falling",
+      "scope": "worldwide"
+    },
+    "status": "draft",
+    "basis": "The IUCN assessment describes the worldwide population as decreasing, from general knowledge."
+  },
+  "spotting": {
+    "value": {
+      "score": 4,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: the Goa research inputs count 20 GBIF records since 2015; herds keep to forest and are seen less often than in Kerala's open lake shores."
+  },
+  "best_chance": {
+    "value": {
+      "park": "netravali",
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "time_of_day": "early morning or late afternoon"
+    },
+    "status": "draft",
+    "basis": "General knowledge of when this animal is easier to see; the English Wikipedia article for Bondla gives October to March as the best months to visit. Not checked."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Early morning and late afternoon, when herds come out to feed.",
+      "Season: December to April, when herds visit streams and clearings.",
+      "Look for: Dark brown bulls with white lower legs, as if wearing socks.",
+      "Listen for: Loud snorts when a herd is startled, and branches crashing.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "trek",
+        "text": "Nature trails with a local guide at Bondla",
+        "park": "bondla",
+        "risky": false
+      },
+      {
+        "kind": "other",
+        "text": "Forest paths at Mollem; ask the entry staff which routes are open",
+        "park": "bhagwan-mahaveer-mollem",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "General knowledge of how visitors see this animal in these parks. The trail, watchtower and walk were read on the parks' English Wikipedia articles on 5 Dec 2026, not on the parks' own pages. No operator, price, safari, boat ride or timing is stated."
+  },
+  "parks": {
+    "value": [
+      "bondla",
+      "bhagwan-mahaveer-mollem",
+      "netravali",
+      "mhadei"
+    ],
+    "status": "draft",
+    "basis": "Listed for these parks in the English Wikipedia articles of the parks (read 5 Dec 2026) and in the Goa research inputs. Not checked on a park page. The GBIF and evidence steps have not run yet. Bondla comes from the research inputs only; its Wikipedia article places gaur in the zoo."
+  },
+  "favourite_food": {
+    "value": "Grass, bamboo leaves and young shoots.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Banteng",
+      "Gayal",
+      "Yak",
+      "Domestic cattle"
+    ],
+    "status": "draft",
+    "basis": "Wild and tame cattle in the same genus; the gayal is a tame form of the gaur, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Kerala",
+      "Karnataka",
+      "Tamil Nadu",
+      "Madhya Pradesh",
+      "Nepal"
+    ],
+    "status": "draft",
+    "basis": "Places within its wild range from the Kerala file, with Goa left out and Kerala added first; general knowledge, not checked."
+  }
+}

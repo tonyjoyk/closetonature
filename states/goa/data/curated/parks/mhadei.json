@@ -1,0 +1,50 @@
+{
+  "slug": "mhadei",
+  "wikidata_id": "Q6826847",
+  "name": {
+    "value": "Mhadei Wildlife Sanctuary",
+    "status": "sourced",
+    "basis": "Matches the English label of Wikidata item Q6826847, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6826847.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "short_name": {
+    "value": "Mhadei",
+    "status": "draft",
+    "basis": "Short name for map pins, chosen for Goa; not from a source."
+  },
+  "kind": {
+    "value": "wildlife-sanctuary",
+    "status": "draft",
+    "basis": "Mhadei is a wildlife sanctuary, from the Wikidata label and the English Wikipedia article. Proposed tiger reserve. Not notified yet."
+  },
+  "position": {
+    "value": {
+      "lon": 74.1708,
+      "lat": 15.5717
+    },
+    "status": "sourced",
+    "basis": "Coordinates (P625) of Wikidata item Q6826847, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6826847.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "radius_km": {
+    "value": 8.2,
+    "status": "sourced",
+    "basis": "Radius of a circle with the same area as the protected area, 208.48 square kilometres, rounded up to 0.1 km. Area from the English Wikipedia article, read on 5 Dec 2026.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mhadei_Wildlife_Sanctuary",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

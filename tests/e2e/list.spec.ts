@@ -203,6 +203,22 @@ test.describe('list', () => {
     await expect(a).not.toHaveAttribute('data-active', 'true');
   });
 
+  test('a hover preview ends when the pointer leaves the tile', async ({ page }) => {
+    await ready(page);
+    const a = tiles(page).nth(1);
+    await a.hover();
+    await expect(a).toHaveAttribute('data-active', 'true');
+    // Move to the list heading: still inside the list, but off every tile.
+    await page.locator('#list-heading').hover();
+    await expect(a).not.toHaveAttribute('data-active', 'true');
+    await expect(page.locator('a.tile[data-active="true"]')).toHaveCount(0);
+    // Moving from a tile straight onto the map also ends it.
+    await a.hover();
+    await expect(a).toHaveAttribute('data-active', 'true');
+    await page.mouse.move(200, 400);
+    await expect(page.locator('a.tile[data-active="true"]')).toHaveCount(0);
+  });
+
   test('works with the keyboard only', async ({ page }) => {
     await ready(page);
     // Tab from the top of the page reaches the search box before "How we score".

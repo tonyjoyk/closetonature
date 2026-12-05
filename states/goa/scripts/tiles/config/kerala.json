@@ -1,0 +1,75 @@
+{
+  "_note": "Every value here is the constant the Kerala scripts in scripts/tiles/ hard-code, so TILES_STATE=kerala rebuilds the Kerala tiles unchanged. Paths are relative to the repo root.",
+  "state": "kerala",
+  "name": "Kerala",
+  "outline_src": "docs/ideation/geo/kerala.json",
+  "out_tiles": "public/tiles",
+  "out_geo": "public/geo",
+  "outline_file": "kerala-outline.geojson",
+  "cache": "~/.cache/closetonature-tiles",
+  "minzoom": 6,
+  "maxzoom": 11,
+  "fine_from": 10,
+  "margin_lat": 0.5,
+  "margin_lon": 1.2,
+  "mid_lat": 10.5,
+  "grids": {
+    "coarse": {"cells_per_degree": 375, "wc_overview": 4, "dem_zoom": 9, "pad": 0.1, "exaggeration": 2.5, "hs_smooth": 0.6, "smooth": 0.7},
+    "fine": {"cells_per_degree": 1500, "wc_overview": 2, "dem_zoom": 11, "pad": 0.08, "exaggeration": 1.15, "hs_smooth": 0.85, "smooth": 0.9}
+  },
+  "sea_seeds": [[74.3, 10.5], [74.4, 8.2], [78.0, 7.95]],
+  "masks": {"sea_inlet_km": 0.6, "close_lakes_km": 5.6, "feather_km": 0.35, "coast_km": 1.5},
+  "forest": {"smooth_cells": 2, "relief_cells": 11, "height_from": 150, "height_span": 200, "relief_from": 80, "relief_span": 120, "post_smooth_cells": 1.5},
+  "supersample": {"6": 8, "7": 4},
+  "rivers": {"min_area_km2": 60, "min_height_m": 4, "per_zoom": {"6": [2000, 0.7], "7": [700, 0.9], "8": [400, 1.0], "9": [250, 1.15], "10": [150, 1.35], "11": [100, 1.6]}},
+  "webp_quality": {"6": 88, "7": 88, "8": 88, "9": 86, "10": 85, "11": 85},
+  "attribution": "ESA WorldCover 2021 (CC BY 4.0) · Elevation: Mapzen Terrain Tiles (SRTM, USGS, NOAA) · Boundary: geoBoundaries (CC BY 4.0)",
+  "check": {
+    "budget_total_mb": 12,
+    "first_view_zoom": 7,
+    "first_view_budget_kb": 400,
+    "outline_budget_kb": 60,
+    "seam_zooms": [9, 11],
+    "positions_zoom": 8,
+    "overview_zoom": 7,
+    "shots": [
+      [9, 76.28, 10.05, "z9-central"],
+      [10, 76.60, 10.00, "z10-kochi-to-hills"],
+      [11, 76.30, 9.95, "z11-kochi-coast"],
+      [11, 77.06, 10.12, "z11-munnar-hills"]
+    ]
+  },
+  "parks_dir": "data/curated/parks",
+  "park_fallback_py": "docs/design/tools/final.py",
+  "parks": {
+    "periyar": {"fallback_key": "Periyar", "expect": {"height_m_min": 500, "forest_min": 0.4}},
+    "parambikulam": {"fallback_key": "Parambikulam"},
+    "thattekad": {"fallback_key": "Thattekad"},
+    "silent-valley": {"fallback_key": "Silent Valley", "expect": {"height_m_min": 500, "forest_min": 0.4}},
+    "wayanad": {"fallback_key": "Wayanad", "expect": {"height_m_min": 500, "forest_min": 0.4}},
+    "vazhachal-athirappilly": {"fallback_key": "Athirappilly"},
+    "chinnar": {"fallback_key": "Chinnar", "expect": {"border_km_max": 8, "lon_min": 77.0}},
+    "aralam": {"fallback_key": "Aralam"},
+    "eravikulam": {"fallback_key": "Eravikulam", "expect": {"height_m_min": 1200, "forest_min": 0.2}},
+    "shendurney": {"fallback_key": "Shendurney"},
+    "kumarakom": {"fallback_key": "Kumarakom", "expect": {"lake_km_max": 2}},
+    "neyyar": {"fallback_key": "Neyyar"},
+    "peechi-vazhani": {"fallback_key": "Peechi"},
+    "kadalundi": {"fallback_key": "Kadalundi", "expect": {"height_m_max": 20, "sea_km_max": 3}},
+    "chulannur": {"fallback_key": "Chulannur"},
+    "mangalavanam": {"fallback_key": "Mangalavanam", "expect": {"height_m_max": 20, "sea_km_max": 6, "lake_km_max": 1}}
+  },
+  "maplibre": {
+    "pane": [640, 668],
+    "minZoom": 5,
+    "maxZoom": 11,
+    "fit": [[74.86, 8.29], [77.42, 12.8]],
+    "views": [
+      ["maplibre-first-view", null],
+      ["maplibre-tz9-periyar", {"center": [77.1, 9.55], "zoom": 8}],
+      ["maplibre-tz11-kumarakom", {"center": [76.40, 9.62], "zoom": 10}],
+      ["maplibre-tz11-north-edge", {"center": [74.9, 12.7], "zoom": 10}],
+      ["maplibre-overzoom-munnar", {"center": [77.06, 10.09], "zoom": 11}]
+    ]
+  }
+}

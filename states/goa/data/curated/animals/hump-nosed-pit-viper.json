@@ -1,0 +1,118 @@
+{
+  "slug": "hump-nosed-pit-viper",
+  "group": "reptiles",
+  "scientific_name": "Hypnale hypnale",
+  "wikidata_id": "Q2715959",
+  "common_name": {
+    "value": "Hump-nosed pit viper",
+    "status": "draft",
+    "basis": "Common English name used in the English Wikipedia articles of Cotigao and Mollem. The English label of the Wikidata item is the scientific name, so it is not sourced."
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Hypnale_hypnale",
+    "status": "sourced",
+    "basis": "English Wikipedia sitelink of Wikidata item Q2715959, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q2715959.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (P141) on Wikidata item Q2715959, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q2715959.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "spotting": {
+    "value": {
+      "score": 2,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: the Goa research inputs count 93 GBIF records since 2015; a small snake that rests among leaf litter and is hard to see."
+  },
+  "best_chance": {
+    "value": {
+      "park": "cotigao",
+      "months": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "time_of_day": "evening"
+    },
+    "status": "draft",
+    "basis": "General knowledge of when this animal is easier to see; the English Wikipedia article for Bondla gives October to March as the best months to visit. Not checked."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Evening and after rain.",
+      "Season: The monsoon and the months after it, June to November.",
+      "Look for: A small, stout, brown snake with a raised, upturned snout, among dead leaves.",
+      "Bring: A torch for the forest shade, and binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "viewpoint",
+        "text": "Treetop watchtower above a waterhole at Cotigao, best at dawn and dusk",
+        "park": "cotigao",
+        "risky": false
+      },
+      {
+        "kind": "other",
+        "text": "Forest paths at Mollem; ask the entry staff which routes are open",
+        "park": "bhagwan-mahaveer-mollem",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "General knowledge of how visitors see this animal in these parks. The trail, watchtower and walk were read on the parks' English Wikipedia articles on 5 Dec 2026, not on the parks' own pages. No operator, price, safari, boat ride or timing is stated."
+  },
+  "parks": {
+    "value": [
+      "cotigao",
+      "bhagwan-mahaveer-mollem",
+      "mhadei"
+    ],
+    "status": "draft",
+    "basis": "Listed for these parks in the English Wikipedia articles of the parks (read 5 Dec 2026) and in the Goa research inputs. Not checked on a park page. The GBIF and evidence steps have not run yet."
+  },
+  "favourite_food": {
+    "value": "Frogs, lizards and small rodents.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Malabar pit viper",
+      "Green pit viper",
+      "Russell's viper"
+    ],
+    "status": "draft",
+    "basis": "Other animals in the same group, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Kerala",
+      "Karnataka",
+      "Tamil Nadu",
+      "Sri Lanka"
+    ],
+    "status": "draft",
+    "basis": "Places within its wild range, from general knowledge."
+  }
+}

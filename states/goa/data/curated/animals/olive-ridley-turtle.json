@@ -1,0 +1,92 @@
+{
+  "slug": "olive-ridley-turtle",
+  "group": "reptiles",
+  "scientific_name": "Lepidochelys olivacea",
+  "wikidata_id": "Q282385",
+  "common_name": {
+    "value": "Olive ridley turtle",
+    "status": "draft",
+    "basis": "Common English name, matching the English Wikipedia article title \"Olive ridley sea turtle\" without \"sea\". The English label of the Wikidata item is the scientific name, so it is not sourced."
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Olive_ridley_sea_turtle",
+    "status": "sourced",
+    "basis": "English Wikipedia sitelink of Wikidata item Q282385, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q282385.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "VU",
+    "status": "sourced",
+    "basis": "IUCN Red List status (P141) on Wikidata item Q282385, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q282385.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "spotting": {
+    "value": {
+      "score": 1,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: the Goa research inputs count 4 GBIF records since 2015; nesting is seasonal and on beaches outside the six core parks."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Night or early morning on a nesting beach.",
+      "Season: The cooler months, from about November to March.",
+      "Look for: Flipper tracks in the sand running from the sea to a nest.",
+      "Bring: A red-light torch and a quiet manner."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
+  },
+  "parks": {
+    "value": [
+      "cotigao"
+    ],
+    "status": "draft",
+    "basis": "PLACEHOLDER, NEEDS THE OWNER'S DECISION. Olive ridleys nest on beaches, outside all six core parks (PRD option C covers coastal sites). The schema needs at least one park, so Cotigao, the southernmost sanctuary, stands in. Not verified."
+  },
+  "park_notes": {
+    "value": {
+      "cotigao": "Nests on beaches, not inside the sanctuary. Park link not confirmed."
+    },
+    "status": "draft",
+    "basis": "A short note written for Goa from general knowledge and the Wikipedia reading named above; not checked."
+  },
+  "favourite_food": {
+    "value": "Crabs, shrimp, jellyfish and algae.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Kemp's ridley turtle",
+      "Green turtle",
+      "Loggerhead turtle",
+      "Hawksbill turtle",
+      "Leatherback turtle"
+    ],
+    "status": "draft",
+    "basis": "Other animals in the same group, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Odisha",
+      "Kerala",
+      "Tamil Nadu",
+      "Sri Lanka",
+      "Costa Rica"
+    ],
+    "status": "draft",
+    "basis": "Places within its wild range, from general knowledge."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "bondla",
+  "wikidata_id": "Q4941423",
+  "name": {
+    "value": "Bondla Wildlife Sanctuary",
+    "status": "sourced",
+    "basis": "Matches the English label of Wikidata item Q4941423, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q4941423.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "short_name": {
+    "value": "Bondla",
+    "status": "draft",
+    "basis": "Short name for map pins, chosen for Goa; not from a source."
+  },
+  "kind": {
+    "value": "wildlife-sanctuary",
+    "status": "draft",
+    "basis": "Bondla is a wildlife sanctuary with the only zoo in Goa inside it, from the Wikidata label and the English Wikipedia article."
+  },
+  "position": {
+    "value": {
+      "lon": 74.1136,
+      "lat": 15.4268
+    },
+    "status": "sourced",
+    "basis": "Coordinates (P625) of Wikidata item Q4941423, fetched on 5 Dec 2026.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q4941423.json",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "radius_km": {
+    "value": 1.6,
+    "status": "sourced",
+    "basis": "Radius of a circle with the same area as the protected area, 7.98 square kilometres, rounded up to 0.1 km. Area from the English Wikipedia article, read on 5 Dec 2026.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bondla_Wildlife_Sanctuary",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}
