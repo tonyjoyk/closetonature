@@ -1,0 +1,80 @@
+{
+  "head" : {
+    "vars" : [ "i", "n" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "n" : {
+        "type" : "literal",
+        "value" : "Loris lydekkerianus"
+      },
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q262590"
+      }
+    }, {
+      "n" : {
+        "type" : "literal",
+        "value" : "Hypnale hypnale"
+      },
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2715959"
+      }
+    }, {
+      "n" : {
+        "type" : "literal",
+        "value" : "Tetracerus quadricornis"
+      },
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q273580"
+      }
+    }, {
+      "n" : {
+        "type" : "literal",
+        "value" : "Lepidochelys olivacea"
+      },
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q282385"
+      }
+    }, {
+      "n" : {
+        "type" : "literal",
+        "value" : "Sousa plumbea"
+      },
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3017051"
+      }
+    }, {
+      "n" : {
+        "type" : "literal",
+        "value" : "Muntiacus muntjak"
+      },
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q533451"
+      }
+    }, {
+      "n" : {
+        "type" : "literal",
+        "value" : "Manis crassicaudata"
+      },
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q752467"
+      }
+    }, {
+      "n" : {
+        "type" : "literal",
+        "value" : "Semnopithecus hypoleucos"
+      },
+      "i" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q980085"
+      }
+    } ]
+  }
+}
