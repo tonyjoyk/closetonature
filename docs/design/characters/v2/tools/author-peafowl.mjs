@@ -20,41 +20,46 @@ const EYE = hs([24.2, -94.2]);
 const O = [-10, -53]; // where the train leaves the back; the fan opens about it
 
 // the folded train: a long teardrop from the middle of the back to near the ground
-const TRAIN_C = [[-8, -55], [-27, -48.5], [-45, -40.5], [-63, -31.5], [-81, -22], [-98, -13.5]];
-const TRAIN_W = [15, 22, 22.5, 19.5, 15, 9];
+const TRAIN_C = [[-8, -55], [-27, -48.5], [-45, -40.5], [-63, -31], [-80, -20], [-95, -7.5]];
+const TRAIN_W = [15, 22, 22.5, 19, 13.5, 6];
+// the lower layer of feathers: a darker band along the underside
+const TRAIN_LOW = (() => { const n = TRAIN_C.length; return TRAIN_C.map((p, i) => { const a = TRAIN_C[Math.max(0, i - 1)], b = TRAIN_C[Math.min(n - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [p[0] + (b[1] - a[1]) / l * TRAIN_W[i] * 0.27, p[1] - (b[0] - a[0]) / l * TRAIN_W[i] * 0.27]; }); })();
 const TRAIN = tube(TRAIN_C, TRAIN_W, { startCap: 0.45 });
 // raised for the fan: lifted and drawn in, so it becomes the fan's lowest rear feathers
-const up = (pts) => turn(pts, O, 24, 0.24);
+const up = (pts) => pts; // (round 1 drew the train in for the fan; it now swings up whole)
 const along = (t) => { // point and normal on the train centre line, t in segments
   const i = Math.min(TRAIN_C.length - 2, Math.floor(t)), f = t - i, a = TRAIN_C[i], b = TRAIN_C[i + 1];
   const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
   return { p: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], n: [-(b[1] - a[1]) / len, (b[0] - a[0]) / len], seg: i, deg: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI };
 };
-const TRAIN_SPOTS = [[1.25, -4.2, 3.6], [1.95, 4.4, 3.8], [2.6, -4, 3.7], [3.25, 3.4, 3.5], [3.85, -2.6, 3.2], [4.4, 1.6, 2.8]].map(([t, off, r]) => {
+const TRAIN_SPOTS = [[1.2, -3.6, 4.3], [1.9, 3.2, 4.5], [2.6, -3.4, 4.4], [3.25, 2.4, 4], [3.85, -1.6, 3.5], [4.4, 0.6, 2.8]].map(([t, off, r]) => {
   const { p, n, seg, deg } = along(t);
   return { c: [p[0] + n[0] * off, p[1] + n[1] * off], r, seg, deg };
 });
 
-// the fan: a broad half-disc behind the bird, seen three-quarters on
-const R = 80, RX = 0.8;
-const fanPt = (deg, r) => [O[0] + Math.cos(deg * Math.PI / 180) * r * RX, O[1] + Math.sin(deg * Math.PI / 180) * r];
-const A0 = 186, A1 = 348;
-// folded away it is the same shape, small and half as wide, hidden behind the rump
-const C0 = 178, C1 = 290, SHUT = 0.11;
-const fanShape = (r, open, n = 13) => {
-  const arc = Array.from({ length: n }, (_, i) => {
-    const t = i / (n - 1);
-    return open ? fanPt(A1 + (A0 - A1) * t, r * (i % 2 ? 0.972 : 1)) : fanPt(C1 + (C0 - C1) * t, r * SHUT);
-  });
-  return open ? [[O[0] + 7, O[1] + 5], ...arc, [O[0] - 5, O[1] + 7]] : [[O[0] + 2, O[1] + 2], ...arc, [O[0] - 2, O[1] + 3]];
+// The fan belongs to the train: it is bound to the train's first segment and
+// drawn as one silhouette with it. Folded, it is a narrow wedge hidden inside
+// the train. For the display the train swings up whole from the rump, then the
+// fan spreads to both sides of it (half, then open).
+const T0 = TRAIN_C[0], AX = Math.atan2(TRAIN_C[1][1] - T0[1], TRAIN_C[1][0] - T0[0]) * 180 / Math.PI;
+const R = 96, SIDE = 0.84, SPREAD = 86;
+// a point of the fan: `a` degrees to the side of the train's axis, r from the root
+const fanPt = (a, r, k) => polar(T0, AX + a * k, r * (1 - (1 - SIDE) * Math.abs(a) / SPREAD * Math.min(1, k * 1.2)));
+const STAGE = { shut: [0.085, 0.56], half: [0.5, 0.86], open: [1, 1] }; // [share of the spread, share of the radius]
+const fanShape = (r, stage, n = 15) => {
+  const [k, len] = STAGE[stage];
+  const arc = Array.from({ length: n }, (_, i) => fanPt(-SPREAD + 2 * SPREAD * i / (n - 1), r * len * (i % 2 ? 1 - 0.025 * (stage === 'shut' ? 0 : k) : 1), k));
+  return [fanPt(-SPREAD, 3, k * 0.5), ...arc, fanPt(SPREAD, 3, k * 0.5)];
 };
 const fanSpots = [];
-[[0.79, 9, 4.6], [0.5, 8, 3.9]].forEach(([k, n, r], row) => {
+[[0.8, 10, 5], [0.52, 9, 4.2]].forEach(([q, n, r]) => {
   for (let i = 0; i < n; i++) {
-    const t = (i + 0.5) / n, a = A1 + (A0 - A1) * (0.04 + 0.92 * t);
-    fanSpots.push({ open: fanPt(a, R * k), closed: fanPt(C1 + (C0 - C1) * (0.04 + 0.92 * t), R * k * SHUT), r, deg: a });
+    const a = -SPREAD * 0.9 + 2 * SPREAD * 0.9 * (i + 0.5) / n;
+    if (Math.abs(a) < 9) continue; // the train itself is the middle of the fan
+    fanSpots.push({ at: (stage) => fanPt(a, R * q * STAGE[stage][1], STAGE[stage][0]), r, deg: AX + a });
   }
 });
+const fanSpotShape = (s, k, stage) => { const c = s.at(stage), z = stage === 'shut' ? 0.16 : stage === 'half' ? 0.7 : 1; return ellipse(c[0], c[1], s.r * k * z, s.r * k * 0.86 * z, s.deg); };
 
 const WING = [[11, -55], [3, -60], [-9, -59], [-19, -54], [-27, -46], [-19, -42.5], [-7, -42], [5, -45.5], [11.5, -50]];
 const WING_BARS = [[-17, -53.5, -11, -44], [-9.5, -57.5, -3.5, -44], [-1.5, -58.5, 4, -47]].map(([x0, y0, x1, y1]) => tube([[x0, y0], [(x0 + x1) / 2 + 1.2, (y0 + y1) / 2], [x1, y1]], [1.6, 2.6, 1.4]));
@@ -79,17 +84,17 @@ const leg = (id, dx, dy) => ({
   bend: -1, blend: [3, 1.6], limit: { flex: [0, 100] }, lift: 5.5, fold: 34, heel: 24,
 });
 const FAR = [3.5, -1.4];
-const lid = (drop) => blob([[EYE[0] - 3.1, EYE[1] - 0.5], [EYE[0] - 2, EYE[1] - 2.7], [EYE[0], EYE[1] - 3.4], [EYE[0] + 2, EYE[1] - 2.7], [EYE[0] + 3.1, EYE[1] - 0.5], [EYE[0] + 1.9, EYE[1] - 2.3 + drop], [EYE[0], EYE[1] - 2.9 + drop * 1.1], [EYE[0] - 1.9, EYE[1] - 2.3 + drop]]);
+const lid = (drop) => blob([[EYE[0] - 2.2, EYE[1] - 0.4], [EYE[0] - 1.4, EYE[1] - 1.9], [EYE[0], EYE[1] - 2.4], [EYE[0] + 1.4, EYE[1] - 1.9], [EYE[0] + 2.2, EYE[1] - 0.4], [EYE[0] + 1.3, EYE[1] - 1.6 + drop], [EYE[0], EYE[1] - 2 + drop * 1.1], [EYE[0] - 1.3, EYE[1] - 1.6 + drop]]);
 
 // ------------------------------------------------------------------ palette
 const day = {
   blue: '#2f62a8', blueHi: '#4a80c4', blueShade: '#234a86', blueLight: '#a9cdea', belly: '#27375a',
-  train: '#3f8068', trainHi: '#56977c', trainShade: '#2e6455', trainLight: '#b4dfc4', fanCore: '#34705c',
-  ring: '#c9a04c', spot: '#27407f', buff: '#cdb891', buffHi: '#dccaa6', buffShade: '#a8946f', bar: '#6f5d48', chestnut: '#a8623a',
+  train: '#3f8068', trainHi: '#84994e', trainLow: '#2f6857', trainShade: '#245247', trainLight: '#d6dc9a', fanCore: '#34705c',
+  ring: '#d3a84a', spot: '#27407f', buff: '#cdb891', buffHi: '#dccaa6', buffShade: '#a8946f', bar: '#6f5d48', chestnut: '#a8623a',
   leg: '#a39483', legFar: '#7f7265', beak: '#d9cfbb', white: '#f4f0e6', crest: '#2a558f', crestTip: '#3b7a9c',
   eye: '#16110f', glint: '#ffffff', lid: '#1f447c',
 };
-const dusk = { ...tintPalette(day, '#cdbcd0', 0.74), blueLight: '#e9b9a4', trainLight: '#6f9a88', white: '#d9cbc8', glint: '#ffe9d6', blue: '#27497e', blueHi: '#34598f', train: '#35625a', trainHi: '#417166', ring: '#b0864a', leg: '#7a6a66' };
+const dusk = { ...tintPalette(day, '#cdbcd0', 0.74), blueLight: '#e9b9a4', trainLight: '#6f9a88', white: '#d9cbc8', glint: '#ffe9d6', blue: '#27497e', blueHi: '#34598f', train: '#35625a', trainHi: '#5d6f48', ring: '#b0864a', leg: '#7a6a66' };
 
 const spotParts = (prefix, list, bindOf, shapesOf) => [
   ...list.map((s, i) => ({ id: `${prefix}Ring${i}`, surface: 'ring', bind: bindOf(s), ...shapesOf(s, 1) })),
@@ -107,11 +112,11 @@ const data = {
   surfaces: {
     far: { base: 'legFar' },
     leg: { base: 'leg' },
-    fan: { base: 'train', hi: 'trainHi', shade: 'trainShade', rim: 'trainLight', hiScale: 0.6 },
     fanCore: { base: 'fanCore' },
     blue: { base: 'blue', hi: 'blueHi', shade: 'blueShade', rim: 'blueLight', hiScale: 0.42, rimAbove: -58 },
     belly: { base: 'belly' },
-    train: { base: 'train', shade: 'trainShade', rim: 'trainLight', shadeScale: 0.9 },
+    train: { base: 'train', hi: 'trainHi', shade: 'trainShade', rim: 'trainLight', hiScale: 0.3, shadeScale: 0.5 },
+    trainLow: { base: 'trainLow' },
     ring: { base: 'ring' },
     spot: { base: 'spot' },
     primary: { base: 'chestnut' },
@@ -133,14 +138,17 @@ const data = {
   ],
   legs: [leg('legN', 0, 0), leg('legF', FAR[0], FAR[1])],
   chains: [
-    { id: 'train', parent: 'body', joints: TRAIN_C, stiff: [0.24, 0.07], drag: 0.9, gravity: 20, inertia: 0.3, limit: { bend: 30 } },
+    { id: 'train', parent: 'body', joints: TRAIN_C, stiff: [0.24, 0.07], drag: 0.9, gravity: 20, inertia: 0.3, limit: { bend: 30 }, limitNote: 'bend is between neighbouring segments; the whole train may swing up at its root' },
   ],
   parts: [
-    { id: 'fan', surface: 'fan', bind: 'body', d: blob(fanShape(R, false)), shapes: { open: blob(fanShape(R, true)) } },
-    { id: 'fanCore', surface: 'fanCore', bind: 'body', follows: 'fan', d: blob(fanShape(R * 0.4, false)), shapes: { open: blob(fanShape(R * 0.4, true)) } },
-    ...spotParts('fan', fanSpots, () => 'body', (s, k) => ({ follows: 'fan', d: ellipse(s.closed[0], s.closed[1], 0.5 * k, 0.5 * k, s.deg - 90), shapes: { open: ellipse(s.open[0], s.open[1], s.r * k * 0.86, s.r * k, s.deg - 90) } })),
     { id: 'legF', surface: 'far', bind: { chain: 'legF' }, d: blob(legTube(...FAR)) },
     { id: 'footF', surface: 'far', bind: 'legF.foot', d: blob(foot(...FAR)) },
+    { id: 'fan', surface: 'train', bind: 'train.0', d: blob(fanShape(R, 'shut')), shapes: { half: blob(fanShape(R, 'half')), open: blob(fanShape(R, 'open')) } },
+    { id: 'train', surface: 'train', bind: { chain: 'train' }, d: blob(TRAIN) },
+    { id: 'fanCore', surface: 'fanCore', over: 'train', bind: 'train.0', follows: 'fan', d: blob(fanShape(R * 0.42, 'shut')), shapes: { half: blob(fanShape(R * 0.42, 'half')), open: blob(fanShape(R * 0.42, 'open')) } },
+    { id: 'trainLow', surface: 'trainLow', over: 'train', bind: { chain: 'train' }, d: blob(tube(TRAIN_LOW, TRAIN_W.map((w) => w * 0.5), { startCap: 0.3 })) },
+    ...spotParts('fan', fanSpots, () => 'train.0', (s, k) => ({ follows: 'fan', d: fanSpotShape(s, k, 'shut'), shapes: { half: fanSpotShape(s, k, 'half'), open: fanSpotShape(s, k, 'open') } })),
+    ...spotParts('train', TRAIN_SPOTS, (s) => `train.${s.seg}`, (s, k) => ({ d: ellipse(s.c[0], s.c[1], s.r * k, s.r * k * 0.82, s.deg) })),
     { id: 'legN', surface: 'leg', bind: { chain: 'legN' }, d: blob(legTube(0, 0)) },
     { id: 'footN', surface: 'leg', bind: 'legN.foot', d: blob(foot(0, 0)) },
     { id: 'beak', surface: 'beak', bind: 'head', d: blob(BEAK) },
@@ -149,17 +157,15 @@ const data = {
     { id: 'head', surface: 'blue', bind: 'head', d: blob(HEAD) },
     { id: 'belly', surface: 'belly', over: 'blue', bind: 'body', d: blob(BELLY) },
     { id: 'primary', surface: 'primary', bind: 'body', d: blob(PRIMARY) },
-    { id: 'train', surface: 'train', bind: { chain: 'train' }, d: blob(TRAIN), shapes: { up: blob(up(TRAIN)) } },
-    ...spotParts('train', TRAIN_SPOTS, (s) => `train.${s.seg}`, (s, k) => ({ follows: 'train', d: ellipse(s.c[0], s.c[1], s.r * k, s.r * k * 0.82, s.deg), shapes: { up: blob(up(ellipsePts(s.c[0], s.c[1], s.r * k, s.r * k * 0.82, s.deg))) } })),
     { id: 'wing', surface: 'wing', bind: 'body', d: blob(WING) },
     ...WING_BARS.map((b, i) => ({ id: `wingBar${i}`, surface: 'bar', bind: 'body', minPx: 90, d: blob(b) })),
     ...CREST.map((c, i) => ({ id: `crestStalk${i}`, surface: 'crest', bind: 'crest', d: blob(c.stalk) })),
     ...CREST.map((c, i) => ({ id: `crestTip${i}`, surface: 'crestTip', bind: 'crest', d: blob(c.tip) })),
-    { id: 'eyePatchUp', surface: 'white', bind: 'head', d: blob(tube([[20, -96.6], [23.6, -98], [27.2, -96.6]].map(hs), [1.4, 2.6, 1.4])) },
-    { id: 'eyePatchLow', surface: 'white', bind: 'head', d: blob([[19, -92.5], [22, -91.4], [26, -91.6], [28, -93], [27, -89.4], [23, -88.2], [20, -89.6]].map(hs)) },
-    { id: 'eye', surface: 'eye', bind: 'head', d: ellipse(EYE[0], EYE[1], 2.7, 2.8) },
-    { id: 'eyeGlint', surface: 'glint', bind: 'head', minPx: 90, d: ellipse(EYE[0] - 0.8, EYE[1] - 1, 0.95, 0.95) },
-    { id: 'eyelid', surface: 'lid', bind: 'head', d: lid(0), shapes: { closed: lid(5.2) } },
+    { id: 'eyePatchUp', surface: 'white', bind: 'head', d: blob(tube([[20.6, -96.2], [23.8, -97.3], [27, -96.4]].map(hs), [0.7, 1.5, 0.7])) },
+    { id: 'eyePatchLow', surface: 'white', bind: 'head', d: blob(tube([[20, -92.4], [23.4, -90.9], [27.2, -91.8]].map(hs), [0.8, 2.1, 0.8])) },
+    { id: 'eye', surface: 'eye', bind: 'head', d: ellipse(EYE[0], EYE[1], 1.85, 1.95) },
+    { id: 'eyeGlint', surface: 'glint', bind: 'head', minPx: 90, d: ellipse(EYE[0] - 0.55, EYE[1] - 0.65, 0.6, 0.6) },
+    { id: 'eyelid', surface: 'lid', bind: 'head', d: lid(0), shapes: { closed: lid(3.7) } },
   ],
   poses: {
     stand: { bones: { root: { y: 2.5 } } },
@@ -175,17 +181,21 @@ const data = {
     peer: { bones: { head: { rot: 8, x: 3.5, y: 2 }, body: { rot: 1.2 } } },
     trainLift: { bones: { body: { rot: -1 } }, chains: { train: [5, 3, 2, 1, 0] } },
     trainDrop: { chains: { train: [-2, -1.5, -1, 0, 0] } },
-    fanReady: { bones: { body: { rot: -2.5, y: 0.6 }, head: { rot: 3, x: 1 } }, chains: { train: [3, 2, 1, 0, 0] }, morph: { 'train:up': 0.12 } },
-    fanOpen: { bones: { body: { rot: -5 }, head: { rot: 2, x: -2, y: -1 } }, morph: { 'train:up': 1, 'fan:open': 1 } },
-    fanHold: { bones: { body: { rot: -4.4 }, head: { rot: 0.5, x: -1.6, y: -1.4 } }, morph: { 'train:up': 1, 'fan:open': 0.985 } },
+    fanReady: { bones: { body: { rot: 1.5, y: 0.5 }, head: { rot: 3, x: 1 } }, chains: { train: [-4, -2, -1, 0, 0] } },
+    fanRise: { bones: { body: { rot: -3 }, head: { rot: 1, x: -1 } }, chains: { train: [58, 6, 4, 2, 0] } },
+    fanUp: { bones: { body: { rot: -5 }, head: { rot: 1.5, x: -2, y: -1 } }, chains: { train: [100, 5, 4, 3, 2] }, morph: { 'fan:half': 0.08 } },
+    fanHalf: { bones: { body: { rot: -5 }, head: { rot: 1.5, x: -2, y: -1 } }, chains: { train: [100, 5, 4, 3, 2] }, morph: { 'fan:half': 1 } },
+    fanOpen: { bones: { body: { rot: -5 }, head: { rot: 2, x: -2, y: -1 } }, chains: { train: [100, 5, 4, 3, 2] }, morph: { 'fan:open': 1 } },
+    fanHold: { bones: { body: { rot: -4.4 }, head: { rot: 0.5, x: -1.6, y: -1.4 } }, chains: { train: [99, 5, 4, 3, 2] }, morph: { 'fan:open': 0.985, 'fan:half': 0.015 } },
   },
   clips: {
     lookUp: { kind: 'idle', weight: 3, keys: [{ t: 0, pose: 'zero' }, { t: 1.1, pose: 'lookUp' }, { t: 2.6, pose: 'lookUpHold' }, { t: 3.8, pose: 'zero' }] },
     peer: { kind: 'idle', weight: 2, keys: [{ t: 0, pose: 'zero' }, { t: 1.2, pose: 'peer' }, { t: 2.2, pose: 'peer' }, { t: 3.4, pose: 'zero' }] },
     trainSettle: { kind: 'idle', weight: 2, keys: [{ t: 0, pose: 'zero' }, { t: 1.2, pose: 'trainLift' }, { t: 2.3, pose: 'trainDrop' }, { t: 3.4, pose: 'zero' }] },
-    fan: { kind: 'special', weight: 0, keys: [{ t: 0, pose: 'zero' }, { t: 0.9, pose: 'fanReady' }, { t: 3.3, pose: 'fanOpen' }, { t: 6.3, pose: 'fanHold' }, { t: 9, pose: 'zero' }] },
+    fan: { kind: 'special', weight: 0, keys: [{ t: 0, pose: 'zero' }, { t: 0.8, pose: 'fanReady' }, { t: 1.9, pose: 'fanRise', ease: 'in' }, { t: 2.9, pose: 'fanUp', ease: 'out' }, { t: 3.7, pose: 'fanHalf', ease: 'in' }, { t: 4.6, pose: 'fanOpen', ease: 'out' }, { t: 7.6, pose: 'fanHold' }, { t: 8.5, pose: 'fanHalf', ease: 'in' }, { t: 9.3, pose: 'fanUp', ease: 'out' }, { t: 10.3, pose: 'fanRise', ease: 'in' }, { t: 11.6, pose: 'zero', ease: 'out' }] },
   },
   special: 'fan',
+  specialRule: 'Rare. Never chosen as an idle (weight 0): the roaming layer plays it at most once every 3 to 7 minutes per bird, and never on two birds in view at once.',
   gait: {
     about: 'Two legs half a cycle apart. headBob: the head holds still over the ground while the body moves on, then thrusts forward, once per step (per: 2). amp = hold * stride / per is a full hold.',
     offsets: { legN: 0, legF: 0.5 },

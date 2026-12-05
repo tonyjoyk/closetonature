@@ -21,9 +21,9 @@ const CONFIG = {
     uiX: 150, uiSize: 160, v1: [[1420, 818, 100], [1492, 706, 48]],
     map: [{ move: 0.2 }, { move: 0.55, left: true }, { move: 0.85 }, { clip: 'lookUp', t: 1.5 }, { stand: 2 }],
     strip: { W: 300, H: 215, x: 190, size: 160, dot: 6 },
-    idle: { W: 400, H: 330, x: 250, size: 200, head: 'Signature idle: the rare tail fan (one rise, one hold, one fold)', cells: [['Stand (breathes, blinks)', { stand: 2 }], ['Look up', { clip: 'lookUp', t: 1.7 }], ['Fan: train lifts', { clip: 'fan', t: 1.9 }], ['Fan: opening', { clip: 'fan', t: 2.6 }], ['Fan: held open', { clip: 'fan', t: 4.6 }], ['Fan: folding', { clip: 'fan', t: 7.6 }]] },
+    idle: { W: 400, H: 360, x: 250, size: 170, head: 'Signature idle: the rare tail fan. The train swings up whole, spreads, holds, and folds the same way back', cells: [['Stand (breathes, blinks)', { stand: 2 }], ['Fan: the train swings up', { clip: 'fan', t: 2.2 }], ['Fan: train up, starting to spread', { clip: 'fan', t: 3.3 }], ['Fan: half spread', { clip: 'fan', t: 3.9 }], ['Fan: held open', { clip: 'fan', t: 6 }], ['Fan: folding', { clip: 'fan', t: 8.9 }]] },
     walkGif: { size: 190, x: 215, y: 232, w: 340, h: 270 },
-    idleGif: { secs: 18, size: 170, x: 255, y: 316, w: 420, h: 360, plays: [[1, 'lookUp'], [6.4, 'fan']] },
+    idleGif: { secs: 21.6, size: 150, x: 255, y: 330, w: 420, h: 380, plays: [[1, 'lookUp'], [6.4, 'fan']] },
   },
   hornbill: {
     title: 'Great hornbill', moving: 'hopping', gait: 'two-footed ground hop: crouch, spring, land and settle; the dots are fixed to the ground',
