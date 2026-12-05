@@ -75,7 +75,9 @@ All are optional keys in the species file. A file without them behaves as before
 | Walker | (none) | Gait with pinned paws, as the elephant. `gait.bob` is now optional. |
 | Bird walk | `gait.headBob` `{ bone, per, hold, amp, phase, dip }` | The head holds still over the ground while the body moves on, then thrusts forward, `per` times per cycle. `amp = hold * stride / per` is a full hold. Peafowl. |
 | Hopper | `gait.hop` `{ clip, takeoff, land, height, trigger, legs }` | The caller still moves the point smoothly at `speed`. The animal sits on a spot fixed to the ground; when the point is `trigger` of a stride ahead it makes one hop to catch up. The hop is the clip `hop.clip` (crouch, stretch, landing squash, settle) played once by time, so it always finishes; between `takeoff` and `land` the body travels along an arc. `legs` gives each foot its own lift and land time (frog: forefeet first). A late start is made up with a longer hop, and a stopped animal makes one last short hop home. `character.hop.target` is the predicted landing spot; `character.bodyX` is how far the body is drawn from the caller's point. Hornbill, purple frog. |
-| Glide | `glide` `{ height, speed, pose, flare, wing, flap, soar, rise, fall }` and state `'glide'` | `update(dt, { state: 'glide', glide: p, speed, heading })`, with `p` the share of the flight done (0 to 1). The caller flies the point from A to B; the bird climbs, flaps, soars, flares and is on the ground at 1. `wing` names the morph channels of a wing beat (raised, lowered, level). Legs with a `tuck` point fold up; the shadow stays on the ground and thins. Without `p` it climbs while the state lasts. Hornbill. |
+| Glide | `glide` `{ height, speed, pose, flare, wing, flap, soar, rise, fall }` and state `'glide'` | `update(dt, { state: 'glide', glide: p, speed, heading })`, with `p` the share of the flight done (0 to 1). The caller flies the point from A to B; the bird climbs, flaps, soars, flares and is on the ground at 1. `wing` names the morph channels of a wing beat (raised, lowered, level). Legs with a `tuck` point fold up; the shadow stays on the ground and thins. Without `p` it climbs while the state lasts. Round 2: `flap.range` (how far a beat swings), `flareWing` (wings held to brake before landing) and `keys` (poses at a share of the flight: take-off crouch, landing squash). Hornbill. |
+
+The peafowl's fan is bound to the first segment of its train chain and drawn as one silhouette with it: the special swings the whole train up at its root, then spreads the fan (`fan:half`, `fan:open`). It is `special` with weight 0, so only the roaming layer plays it (`specialRule` in the file: at most once every few minutes per bird, never two at once).
 
 Also new: spring sources `bodyVy` (hops, flight) and `headVx` (head-bob); idle clips wait for a hop or flight to end. The engine's light widths are in local units, so draw a species about 100 units tall (the frog is drawn at 50 and written at twice the size).
 
@@ -100,8 +102,8 @@ Gates by body plan: walkers get the paw-slide gate. Hoppers get "lands where pre
 | Loop seam | 0 px | 0 px | 0 px | < 1 |
 | Self-intersecting outlines | 0 | 0 | 0 | 0 |
 | Joints within limits | all | all | all | all |
-| Frame time per animal | 0.14 ms | 0.12 ms | 0.11 ms | < 0.4 |
-| Silhouette difference (smallest) | 67% | 55% | 55% | ≥ 15% |
+| Frame time per animal | 0.23 ms | 0.12 ms | 0.10 ms | < 0.4 |
+| Silhouette difference (smallest) | 65% | 58% | 48% | ≥ 15% |
 
 Map sizes: peafowl and hornbill 48 px tall; the purple frog 32 px tall (about 58 px long), so a frog is not as big as an elephant.
 
