@@ -176,7 +176,7 @@ test.describe('flag for review', () => {
       await page.getByLabel('Add a note').fill(`Note ${i}`);
       await dialog(page).getByRole('button', { name: 'Send' }).click();
       await expect(dialog(page)).toBeHidden();
-      await page.waitForTimeout(100); // let the dialog's own close event settle before opening it again
+      await page.waitForTimeout(400); // the dialog fires a late close event; opening it again sooner than a person could would meet it
     }
     expect(mock.posts).toHaveLength(5);
     await page.evaluate(() => document.dispatchEvent(new CustomEvent('ctn:open-flag')));
