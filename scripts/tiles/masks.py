@@ -113,7 +113,7 @@ def kerala_area_coarse():
     return cached(COARSE, 'kclosed', run).astype(bool)
 
 
-def kerala_mask(g, sea, feather_km=0.6, coast_km=1.5):
+def kerala_mask(g, sea, feather_km=0.35, coast_km=1.5):
     """Soft Kerala mask (0..1) on grid g.
 
     coast_km: land outside the outline but within this distance of it, and closer
@@ -142,4 +142,4 @@ def kerala_mask(g, sea, feather_km=0.6, coast_km=1.5):
         num = gaussian_filter((k & ~sea).astype(np.float32), s)
         den = gaussian_filter(land, s)
         return np.where(den > 1e-3, num / np.maximum(den, 1e-3), 0).clip(0, 1).astype(np.float32)
-    return cached(g, 'keff', run)
+    return cached(g, f'keff_{feather_km}_{coast_km}', run)

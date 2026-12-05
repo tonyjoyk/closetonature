@@ -14,11 +14,11 @@ const TAIL_W = [11, 17.5, 21.5, 22.5, 19.5, 13.5];
 
 // arm: the elbow points back; leg: the knee points forward under a big thigh
 const FORE = { hip: [14, -19], knee: [13, -11], ankle: [14.8, -3.6], toe: [20.2, 0], bend: -1, blend: [4, 1.5], flex: [0, 120] };
-const HIND = { hip: [-15, -16.5], knee: [-12.6, -10], ankle: [-15.4, -4], toe: [-6.8, 0], bend: 1, blend: [3.2, 1.5], flex: [0, 150] };
+const HIND = { hip: [-15, -16.5], knee: [-12.6, -10], ankle: [-15.4, -4], toe: [-6.8, 0], bend: 1, blend: [4.2, 1.5], flex: [0, 150] };
 const FORE_C = [[14.4, -26], [14, -19], [13.4, -15], [13, -11], [13.8, -7], [14.8, -4]];
 const FORE_W = [10.5, 9, 7, 6, 5.4, 5];
 const HIND_C = [[-17.5, -29], [-15, -16.5], [-13.4, -13], [-12.6, -10], [-13.8, -7], [-15.2, -4.2]];
-const HIND_W = [20, 12, 8.4, 7, 6, 5.4];
+const HIND_W = [20, 11, 7.4, 6.2, 5.6, 5.2];
 const HAND = { toe: 4.6, heel: 0.6 }, FOOT = { toe: 7, heel: 1 };
 const legTube = (c, w, cap = 0.5) => tube(c, w, { startCap: cap });
 const hand = (dx = 0, dy = 0) => blob(shift(pawFoot(FORE.ankle, 5.2, HAND), dx, dy));
@@ -67,9 +67,9 @@ const data = {
     { id: 'earF', parent: 'head', pivot: [26.8, -41.5], limit: { rot: [-30, 30] } },
   ],
   legs: [
-    legDef('legNH', 'hips', HIND, 0, 0, { lift: 1.5, fold: 6, heel: 5 }),
+    legDef('legNH', 'hips', HIND, 0, 0, { lift: 1.2, fold: 5, heel: 5 }),
     legDef('legNF', 'chest', FORE, 0, 0, { lift: 1.6, fold: 8, heel: 5 }),
-    legDef('legFH', 'hips', HIND, FAR.hx, FAR.y, { lift: 1.5, fold: 6, heel: 5 }),
+    legDef('legFH', 'hips', HIND, FAR.hx, FAR.y, { lift: 1.2, fold: 5, heel: 5 }),
     legDef('legFF', 'chest', FORE, FAR.fx, FAR.y, { lift: 1.6, fold: 8, heel: 5 }),
   ],
   chains: [
@@ -96,7 +96,7 @@ const data = {
     ...eyeParts(31.6, -33.4, 3, 'head'),
   ],
   poses: {
-    stand: { bones: { root: { y: 0.3 } } },
+    stand: { bones: { root: { y: -1.6 } } },
     zero: {},
     walk: [
       { at: 0.0, pose: { bones: { head: { rot: -2, y: -0.3 }, chest: { rot: -2 }, hips: { rot: -1.5 } }, chains: { tail: [3, 3, 2, 2, 1] } } },
@@ -122,7 +122,7 @@ const data = {
     about: 'offsets: when each paw touches down, as a share of the cycle (a low bound: the hind paws land almost together, then the fore paws). duty: share of the cycle a paw is on the ground. stride: ground covered per cycle. speed: usual scamper speed, units per second. bob: rise of each girdle over mid-stance. reach: how far the shoulder and hip follow the paw.',
     offsets: { legNH: 0, legFH: 0.08, legNF: 0.5, legFF: 0.58 },
     duty: 0.5, stride: 16, speed: 27,
-    bob: { hips: 0.9, hipsLeg: 'legNH', chest: 0.7, chestLeg: 'legNF' },
+    bob: { hips: 0.5, hipsLeg: 'legNH', chest: 0.6, chestLeg: 'legNF' },
     reach: 0.3,
   },
   springs: {

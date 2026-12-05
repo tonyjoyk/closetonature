@@ -11,6 +11,7 @@ Where everything lives. Planning docs follow the [decision-first standard](stand
 | [design/branding/](design/branding/README.md) | Six branding concepts (brand sheet and one restyled screen each) | For review |
 | [standards/](standards/) | How we write docs (decision-first standard) | Living |
 | [bmad-customizations.md](bmad-customizations.md) | How BMAD is customized in this repo and how to re-apply after upgrades | Living |
+| [../_bmad-output/future/](../_bmad-output/future/README.md) | Future versions: weekly nature digest and Goa. Planned, not started | Planned |
 
 BMAD planning output (brief, PRD, UX spec, architecture, epics, stories) goes to `_bmad-output/`, as configured in `_bmad/config.toml`.
 

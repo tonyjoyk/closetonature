@@ -25,7 +25,8 @@ SMOOTH = {'coarse': 0.7, 'fine': 0.9}          # land-cover edge softening, in c
 SS = {6: 8, 7: 4}                                 # supersampling per zoom (default 2)
 # rivers: (smallest upstream area in km2, width factor) per zoom
 RIVERS = {6: (2000, 0.7), 7: (700, 0.9), 8: (400, 1.0), 9: (250, 1.15), 10: (150, 1.35), 11: (100, 1.6)}
-WEBP = {z: dict(quality=q, method=6) for z, q in {6: 82, 7: 82, 8: 80, 9: 78, 10: 74, 11: 70}.items()}
+WEBP = {z: dict(quality=q, method=6) for z, q in {6: 88, 7: 88, 8: 88, 9: 86, 10: 85, 11: 85}.items()}
+RIVER_MIN_M = 4                                   # rivers fade out below about 4 to 14 m
 OVERLAP = 4                                       # output px rendered above and below each strip
 
 
@@ -44,6 +45,10 @@ def layers(g):
         ('water', lambda: sm((((lc == 80) | (lc == 0)) & ~sea) | (lc == 90))), ('mangrove', lambda: sm(lc == 95)),
         ('seawater', lambda: gaussian_filter(sea.astype(np.float32), 0.7)),
         ('hs', lambda: gaussian_filter(hillshade(g, dem, EXAGGERATION[g.name]), 0.6)),
+        # where a traced river may show: not on the flat, low coastal plain (the traced lines are
+        # guesses there) and not over lakes and reservoirs, which the land cover already draws
+        ('rivok', lambda: np.clip((gaussian_filter(dem, g.cells(0.3)) - RIVER_MIN_M) / 10, 0, 1)
+                          * (1 - np.clip(gaussian_filter(((lc == 80) | (lc == 0)).astype(np.float32), g.cells(0.15)) * 2, 0, 1))),
     ]:
         L[name] = cached(g, f'L_{name}_{s}_{EXAGGERATION[g.name]}', fn)
     L['fw'] = forest_weight(g)
@@ -62,7 +67,7 @@ def compose(S, river_alpha):
     flat = np.sin(np.radians(45))                          # hill shade normalised so flat ground keeps its colour
     land = rgb * (1 + STYLE['shade'] * (S['hs'] - flat))[..., None]
     k = np.clip(S['k'], 0, 1)
-    ra = (river_alpha * k)[..., None]                      # rivers inside Kerala only, fading with its edge
+    ra = (river_alpha * k * S['rivok'])[..., None]        # rivers inside Kerala only, fading with its edge
     land = land * (1 - ra) + hexc(STYLE['river']) * ra
     neigh = land * (1 - STYLE['neigh']) + hexc(PAPER) * STYLE['neigh']
     s = np.clip(S['seawater'], 0, 1)[..., None]
