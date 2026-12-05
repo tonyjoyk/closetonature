@@ -14,6 +14,8 @@ import {
   parsePageImages,
   photoFact,
   readAuthor,
+  shortAuthor,
+  shortCredit,
   screenAuthors,
   stripEmails,
   stripHtml,
@@ -41,9 +43,8 @@ describe('names and text', () => {
   });
 
   it('prefers the required attribution over the author field', () => {
-    expect(readAuthor({ Attribution: { value: 'Charles James Sharp' }, Artist: { value: 'Charles J. Sharp' } })).toEqual({ ok: true, author: 'Charles James Sharp' });
+    expect(readAuthor({ Attribution: { value: 'Charles James Sharp' }, Artist: { value: 'Charles J. Sharp' } })).toMatchObject({ ok: true, author: 'Charles James Sharp', short: 'Charles James Sharp' });
     expect(readAuthor({})).toMatchObject({ ok: false });
-    expect(readAuthor({ Artist: { value: 'x'.repeat(300) } })).toMatchObject({ ok: false });
   });
 
   it('takes email addresses out of credits, in every common form', () => {
@@ -51,6 +52,7 @@ describe('names and text', () => {
     expect(readAuthor({ Artist: { value: 'Male_Malabar_Trogon.jpg: Cks3976 (Subramanya CK &lt;subramanya AT walkinthewild.net&gt;) derivative work: Praveenp' } })).toEqual({
       ok: true,
       author: 'Male_Malabar_Trogon.jpg: Cks3976 (Subramanya CK) derivative work: Praveenp',
+      short: 'Cks3976 (Subramanya CK), edited by Praveenp',
     });
     expect(stripEmails('Jane Doe (jane.doe@example.org)')).toBe('Jane Doe');
     expect(stripEmails('Jane Doe <mailto:jane@example.org>, 2019')).toBe('Jane Doe, 2019');
@@ -61,6 +63,50 @@ describe('names and text', () => {
     expect(stripEmails('N. A. Nameer')).toBe('N. A. Nameer');
     expect(stripEmails('Karthickbala at ta.wikipedia')).toBe('Karthickbala at ta.wikipedia');
     expect(readAuthor({ Artist: { value: 'mail@example.org' } })).toMatchObject({ ok: false });
+  });
+});
+
+describe('long credits', () => {
+  // Shape of the Malabar whistling thrush credit: a licence notice in a table, with an email address.
+  const long =
+    '<table class="toccolours"><tbody><tr><td><a href="https://upload.wikimedia.org/x.jpg" class="internal">This Photo</a> was taken by ' +
+    '<i><b><span class="licensetpl_attr"><a href="//commons.wikimedia.org/wiki/User:Tagooty">Timothy A. Gonsalves</a></span></b></i>. ' +
+    'Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email ' +
+    '<a href="mailto:tagooty@yahoo.com">tagooty@yahoo.com</a> or write on <a href="x">my talk page</a>, for my information. ' +
+    'Please contact me before commercial use. ' + 'Please do not upload an edited image here without consulting me. '.repeat(6) + '</td></tr></tbody></table>';
+
+  it('keeps a long credit in full and adds a short one', () => {
+    const r = readAuthor({ Artist: { value: long } });
+    expect(r).toMatchObject({ ok: true, short: 'Timothy A. Gonsalves' });
+    expect((r as any).author.length).toBeGreaterThan(300);
+    expect((r as any).author).toContain('Feel free to use my photos');
+    expect((r as any).author).not.toMatch(/@|yahoo/);
+  });
+
+  it('puts the short credit and the full credit on the photo fact', () => {
+    const r = readAuthor({ Artist: { value: long } }) as any;
+    const info = { ok: true, file_page: 'https://commons.wikimedia.org/wiki/File:X.jpg', author: r.author, author_short: r.short, licence: 'CC BY-SA 4.0', licence_url: 'https://creativecommons.org/licenses/by-sa/4.0' };
+    const f = photoFact({ title: 'File:X.jpg', from: 'Image on Wikidata item Q1', info }, '2026-12-05');
+    expect(f.value.credit_short).toBe('Timothy A. Gonsalves, CC BY-SA 4.0');
+    expect(f.value.author).toBe(r.author);
+    expect(fact(Photo).safeParse(f).success).toBe(true);
+  });
+
+  it('cuts a long plain credit at a clause or a word, never mid-word, with no email', () => {
+    expect(shortAuthor('Jane Doe')).toBe('Jane Doe');
+    expect(shortAuthor('Jane Doe. Please contact me before any commercial use of this file, thank you very much indeed.')).toBe('Jane Doe');
+    const cut = shortAuthor('Anna Maria Fernandez de la Cruz Villanueva Montgomery-Smithson Hartley-Wright Junior the Third');
+    expect(cut.endsWith('…')).toBe(true);
+    expect(cut.length).toBeLessThanOrEqual(61);
+    expect('Anna Maria Fernandez de la Cruz Villanueva Montgomery-Smithson Hartley-Wright Junior the Third').toContain(cut.slice(0, -1));
+    expect(cut.slice(0, -1)).toMatch(/\w$/);
+    expect(shortAuthor('No machine-readable author provided. Jane Doe assumed (based on copyright claims).')).toBe('Jane Doe');
+    expect(shortCredit('Jane Doe', 'CC BY 4.0')).toBe('Jane Doe, CC BY 4.0');
+  });
+
+  it('a short photo fact still validates without a short credit field being required', () => {
+    const v = { file_page: 'https://commons.wikimedia.org/wiki/File:X.jpg', author: 'A', licence: 'CC0 1.0' };
+    expect(Photo.safeParse(v).success).toBe(true);
   });
 });
 

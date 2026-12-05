@@ -4,6 +4,9 @@ Where everything lives. Planning docs follow the [decision-first standard](stand
 
 | Folder | What is in it | Status |
 | --- | --- | --- |
+| [feature-map.md](feature-map.md) | Where each feature lives: source, data, scripts, tests and rules. Start here in a new chat | Living |
+| [decisions.md](decisions.md) | Dated decision log, newest first, and what is still open | Living |
+| [learnings.md](learnings.md) | What failed or surprised us, and what we do now | Living |
 | [ideation/](ideation/README.md) | First exploration: Miro board summary, 13 decisions, all wireframe options (v1) | Done, superseded by `design/` for screens |
 | [research/](research/) | Audits and research, one dated folder per piece of work | Living |
 | [research/2026-12-04-mvp-audit/](research/2026-12-04-mvp-audit/) | UX, product and architecture audit of the ideation, plus the combined report | Current |

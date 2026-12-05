@@ -1,0 +1,283 @@
+# Feature map
+
+Where each feature lives: what the visitor sees, the code, the data, the scripts that build the data, the tests, and the document that holds the rules. Point a new chat or a new person here first. Keep it current: when a feature is added or moved, change its row in the same change.
+
+Related: [decisions.md](decisions.md) (what was decided, and where it is recorded) and [learnings.md](learnings.md) (what went wrong and what we do now).
+
+## Start here
+
+1. **Product:** a static site (Astro, one Preact island, MapLibre) that shows the animals of Kerala on a map and in a list, with a guide for each. 40 animals, 17 parks, 10 towns today. Kerala only, desktop first, English only.
+2. **Rules you must not widen:** the scope locks in `CLAUDE.md`. Facts not checked by a person show "Draft, not checked yet".
+3. **Setup:** `npm ci`. Playwright is pinned to 1.63.0 and must not be reinstalled.
+4. **Build:** `npm run build` (builds the data, then the site into `dist/`). Local preview: `npm run preview` (port 4321).
+5. **Check:** `npm run check` (data, copy, external requests, types, unit tests, size budget).
+6. **Test in a browser:** `npm run test:e2e`, `test:a11y`, `test:visual`, `test:perf`. `test:smoke` is the small set the deploy runs.
+7. **Publish:** GitHub, Actions tab, "Deploy demo", Run workflow. It runs only by hand. Live at `https://tonyjoyk.github.io/closetonature/`. Fresh data: the "Refresh data" workflow, which opens a branch for review.
+8. **Read first:** `CLAUDE.md`, `docs/decisions.md`, `docs/learnings.md`, `DESIGN.md`, and section 2 of `docs/research/2026-12-05-launch-review/build-plan.md`.
+9. **Change rule:** a blank "Owner's call" means the decision is open. Ask, do not assume.
+10. **Do not touch:** `.claude/skills/` (overwritten on update), and `states/goa/` unless you are on the Goa work.
+
+How to read the tables: "Source" is under `src/` unless a path says otherwise. Copy means every word on screen, kept in `src/copy/`. The one store is `src/state/store.ts`, with a slice file per area in `src/state/`.
+
+## 1. The map
+
+Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name labels, a map key, a location card and map controls.
+
+| Feature | What the visitor sees | Source |
+| --- | --- | --- |
+| Tiles and outline | The coloured relief map and a thin land-border line | `components/map/engine.ts` (MapLibre, loaded by dynamic import), `public/tiles/`, `public/geo/kerala-outline.geojson` |
+| Pins | A round photo of the easiest animal to see at that park, with the count | `components/ui/Pin.tsx`, `components/map/MapPane.tsx`, `state/map.ts` (`parkCounts`, `easiestAt`) |
+| Dots | A small dot where a pin would not fit, or where a park has no animals | `components/ui/Dot.tsx`, `components/map/MapPane.tsx` |
+| Labels | Park, town, neighbour and sea names | `components/ui/MapLabel.tsx`, `components/map/MapPane.tsx` |
+| Declutter | Pins in rank order, dots when crowded | `lib/declutter.ts` (a pure function), `lib/geo.ts` |
+| Map key | A card that opens once on the first visit | `components/map/MapKey.tsx`, `state/map.ts` (`ctn.map.keySeen`) |
+| Location card | "See which parks are near you?" after the key. Allowed: "Nearest to you" sort. Outside Kerala: a line at the top of the list | `components/map/LocationCard.tsx`, `state/map.ts`, `lib/geo.ts` (`distanceKm`) |
+| Controls | Zoom in, zoom out, "All of Kerala", and "Pause animals" last | `components/map/MapPane.tsx`, `components/roam/index.tsx` |
+| Map failure | "The map did not load. The animal list still works." | `components/map/MapPane.tsx`, `components/map/map.css` |
+
+- **Copy:** `copy/map.ts`. **Styles:** `components/map/map.css`, `styles/ui.css`.
+- **Data it reads:** `data/published/kerala.index.json` (parks, animals, towns), served as `data/kerala.index.json` by `pages/data/kerala.index.json.ts`; tile bounds from `public/tiles/meta.json`.
+- **Built by:** `scripts/data/build-data.mjs` (the index); `scripts/tiles/` (tiles and outline).
+- **Tests:** `tests/unit/declutter.test.ts`, `tests/e2e/map.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/a11y/states.spec.ts`.
+- **Rules:** the pin and dot rule in `docs/research/2026-12-04-mvp-audit/README.md` section 3; marks and contrast in `DESIGN.md` sections 4 and 6; screens in `docs/design/README.md`; the first-visit order (key, then card) in the launch review, item LR-S4.
+
+## 2. The animal list
+
+| Feature | What the visitor sees | Source |
+| --- | --- | --- |
+| Tiles | A photo, name, group, and words for risk and spotting, with one "Draft" line | `components/ui/Tile.tsx`, `components/list/ListPane.tsx`, `lib/scores.ts` |
+| Filters | Chips for all, mammals, birds, reptiles, amphibians, with counts | `components/list/ListPane.tsx`, `components/ui/Chip.tsx` |
+| Sort | A menu: spotting, name, risk, nearest (only when location is known) | `components/list/ListPane.tsx`, `components/ui/Menu.tsx`, `state/list.ts` |
+| Search | A header box that finds animals and parks by part of a name, with a no-results state | `components/list/HeaderSearch.tsx`, `components/list/SearchBox.tsx`, `components/list/EmptyList.tsx`, `lib/search.ts` |
+| Scope chip | "N animals at Thattekad", with a clear button | `components/list/ListPane.tsx` (`list-scope`) |
+| Return-visit row | "You looked at" row, shown only on a return visit | `components/list/ListPane.tsx`, `state/list.ts` (`ctn.list.recent`) |
+| Hover and focus preview | Hovering or focusing a tile rings its parks on the map and fades the rest. It ends when the pointer leaves | `components/list/ListPane.tsx`, `state/store.ts` (`focusAnimal`) |
+| Loading and error | A skeleton list, then the list or a retry | `components/states/ListLoading.tsx`, `components/states/LoadError.tsx`, `components/ui/SkeletonTile.tsx` |
+
+- **Copy:** `copy/list.ts`. **Styles:** `components/list/list.css`.
+- **Data it reads:** `data/published/kerala.index.json`.
+- **Built by:** `scripts/data/build-data.mjs`.
+- **Tests:** `tests/unit/search.test.ts`, `tests/unit/store.test.ts`, `tests/unit/url.test.ts`, `tests/unit/scores.test.ts`, `tests/e2e/list.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/e2e/smoke.spec.ts`.
+- **Rules:** state and keyboard contract in the build plan section 2.8; screens S02, S03, S04, S11, S12, S13 in `docs/design/README.md`; the list follows the chosen park, not the map view (LR-S17 in the launch review).
+
+## 3. The animal panel
+
+| Feature | What the visitor sees | Source |
+| --- | --- | --- |
+| Photo and credit | One photo with author and licence. Tall photos are shown whole. "No photo yet" if missing | `components/panel/Panel.tsx`, `components/ui/NoPhoto.tsx` |
+| Score cards | Risk, chance of spotting and trend, each as a word, with an (i) popover | `components/panel/Sections.tsx` (`Scores`), `components/ui/ScoreCard.tsx`, `components/ui/Popover.tsx`, `lib/scores.ts` |
+| Draft note and tag | One note under the name, one "Draft" tag, and a draft footer | `components/panel/Panel.tsx` (`DraftNote`), `components/ui/Tag.tsx`, `components/panel/Sections.tsx` (`Footer`) |
+| Where in Kerala | Best chance line, then parks with evidence labels: the park's source for confirmed, "Probably here, not yet confirmed", "Park not confirmed yet" | `components/panel/Sections.tsx` (`BestChance`, `Places`, `LinkEvidence`) |
+| How to spot | Guided visits first, riskier ways last with a short risk note, and a park-page link | `components/panel/Sections.tsx` (`HowToSpot`) |
+| Trend | The trend as a word. No chart yet, so no "(see trend)" link | `components/panel/Sections.tsx` (`Trend`) |
+| Relatives | Up to five relatives and up to five other places | `components/panel/Sections.tsx` (`Relatives`) |
+| Section bar and menu | Overview, Where, How to spot, Trend, Relatives, and a menu with "Flag for review" and "View sources" | `components/ui/SectionBar.tsx`, `components/ui/Menu.tsx`, `components/panel/Panel.tsx` |
+| Panel pages | Each animal has its own page, so a shared link reads before any script runs | `pages/in/kerala/[animal]/`, `components/panel/serverData.ts`, `pages/data/animals/[slug].json.ts` |
+
+- **Copy:** `copy/panel.ts`. **Styles:** `components/panel/panel.css`. **Helpers:** `components/panel/format.ts`, `state/panel.ts`.
+- **Data it reads:** `data/published/animals/<slug>.json`, `data/published/version.json`, `public/photos/`.
+- **Built by:** `scripts/data/build-data.mjs`, with `scripts/data/evidence-ladder.mjs` for the park labels; photos by `scripts/fetch/photos.mjs`.
+- **Tests:** `tests/e2e/panel.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/unit/scores.test.ts`, `tests/a11y/states.spec.ts`.
+- **Rules:** the "How we score" page; `docs/research/2026-12-05-species-locations/README.md` (park labels); build plan section 2.4 (what each fact status shows); screens S05 to S08.
+
+## 4. Flag for review
+
+| Feature | What the visitor sees | Source |
+| --- | --- | --- |
+| Form | A dialog with a reason and a note, an optional email, and the privacy line | `components/flag/FlagDialog.tsx`, `components/flag/flagState.ts`, `components/ui/Dialog.tsx` |
+| Send | A post to the endpoint. Success says "Thanks. We got your note." only if the send worked. A limit of 5 flags an hour per browser | `components/flag/send.ts` (`ctn.flags.sent`) |
+| Endpoint script | The Google Apps Script the owner pastes. It adds one spreadsheet row per flag and drops spam | `tools/flag-endpoint/Code.gs`, `tools/flag-endpoint/README.md` |
+| Fallback | With no endpoint set, the button reads "Continue on GitHub" and opens a pre-filled issue | `components/flag/send.ts` |
+
+- **Copy:** `copy/flag.ts`. **Styles:** `components/flag/flag.css`.
+- **Data it reads:** none. It sends the animal, section, reason, note, page and data version.
+- **Built by:** nothing. The endpoint address is the repository variable `FLAG_ENDPOINT`, read by `.github/workflows/deploy.yml`.
+- **Tests:** `tests/e2e/flag.spec.ts` (mocked endpoint, honeypot, failure, GitHub fallback), `tests/e2e/journeys.spec.ts`, `tests/a11y/states.spec.ts`.
+- **Rules:** build plan section 2.7; owner call OD-4 in `docs/research/2026-12-04-mvp-audit/README.md`; screens S05b, S10, S18.
+
+## 5. Static pages and the phone page
+
+| Feature | What the visitor sees | Source |
+| --- | --- | --- |
+| How we score | How risk, spotting and trend are worked out, with the score words | `pages/how-we-score.astro`, `copy/pages.ts`, `lib/scores.ts` |
+| Sources | Sources, licences, how many facts are sourced, draft and checked, and every photo credit in full | `pages/sources.astro`, `copy/pages.ts`, `data/published/version.json` |
+| Not found (404) | "We don't have this animal yet." with search and "See all animals" | `pages/404.astro`, `components/states/NotFound.tsx` |
+| Page shell | Header with wordmark, search and links; skip link | `components/app/BaseLayout.astro`, `components/states/PageShell.astro`, `copy/site.ts` |
+| Phone page | On a narrow screen: a note that the site works best on a computer, above the readable animal page, with no map | `components/states/PhoneNote.tsx`, `styles/phone.css`, mounted in `components/app/App.tsx` |
+
+- **Data it reads:** `data/published/version.json`, `data/published/animals/`, `public/photos/`.
+- **Built by:** `scripts/data/build-data.mjs`.
+- **Tests:** `tests/e2e/pages.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/a11y/states.spec.ts`, `tests/a11y/home.spec.ts`.
+- **Rules:** review decision 5 (phone) in `docs/research/2026-12-05-launch-review/review.md`; screens S14 to S17 in `docs/design/README.md`; the copy review in `docs/research/2026-12-05-launch-review/reports/copy-review.md`.
+
+## 6. Roaming animals
+
+| Feature | What the visitor sees | Source |
+| --- | --- | --- |
+| Roam layer | Up to eight signature animals walking near the parks where they live, under the pins | `components/roam/RoamLayer.tsx`, `components/roam/roam.css` |
+| Runtime | One canvas, at most 30 frames a second, a budget that stops crowding | `components/roam/runtime.ts`, `components/roam/links.ts`, `components/roam/species.ts` |
+| Vendored engine and roam world | The character engine and the roam world, copied in, never edited by hand | `src/vendor/characters/` (written by `scripts/vendor-characters.mjs`, with `VENDOR.json` and `extents.json`) |
+| Pause | A "Pause animals" button, remembered. Reduced motion starts paused | `components/roam/index.tsx`, `state/store.ts` (`ctn.animals.paused`) |
+| Switches | `?animals=on` or `?animals=off` for one tab; `?month=7` shows the purple frog (June to September) in any month; `?month=now` resets | `state/roam.ts` (`ctn.animals.switch`, `ctn.animals.month`) |
+| Build switch | `PUBLIC_ROAMERS` is `on` (default), `query` or `off` | `state/roam.ts`, `components/roam/index.tsx`, `src/env.d.ts` |
+
+- **Copy:** `copy/roam.ts`. **Overview of the adapter:** `components/roam/README.md`.
+- **Data it reads:** the published index (parks and which animals live there), `src/vendor/characters/data/`, `src/vendor/characters/roam/masks.json`.
+- **Built by:** `scripts/vendor-characters.mjs`; the masks by `docs/design/characters/roam/data/build_data.py`.
+- **Tests:** `tests/e2e/roam.spec.ts`, `tests/perf/roam.spec.ts`; the roam world has its own simulation in `docs/design/characters/roam/sim/run.mjs`.
+- **Rules:** `docs/research/2026-12-05-character-study/README.md` (ROAM, BUD, CTX, ACC rules), `docs/research/2026-12-05-character-study/adr-character-engine.md`, build plan section 2.6 (the gate to turn roamers on).
+
+## 7. The character engine and art
+
+| Part | What it is | Where |
+| --- | --- | --- |
+| Engine v2 | A Canvas 2D engine that animates a character stored as JSON. The pose interface is `update(dt, {speed, heading, state})` and `draw(ctx, x, y, scale, light)` | `docs/design/characters/v2/engine/` |
+| Data format | One JSON file per species: parts, surfaces, bones, legs, chains, poses, clips, gait, palette. Documented with its body plans | `docs/design/characters/v2/README.md`, `docs/design/characters/v2/data/` |
+| Authoring tools | Scripts that wrote the first files from point lists. The JSON is the source from here on | `docs/design/characters/v2/tools/` |
+| Renders | Sheets, walk strips, idle poses and GIFs per species | `docs/design/characters/v2/renders/`, made by `docs/design/characters/v2/render/render.mjs` |
+| Review files | One file per species and round from a reviewer who did not make the art. Three rounds at most | `docs/design/characters/v2/review/` |
+| Gates | Scripted checks: paw slide, loop seam, self-intersection, joint limits, frame time, 48 px silhouette difference | `docs/design/characters/v2/tests/run.mjs`, `docs/design/characters/v2/tools/gates-roamers.mjs` |
+| Roam world | Where roamers walk, in longitude and latitude, with land masks | `docs/design/characters/roam/` (`roam.js`, `data/`, `sim/`) |
+| First pass (v1) | The earlier engine and the guide sketches. Kept as the "before"; not used by the app | `docs/design/characters/engine/`, `docs/design/characters/render/`, `docs/design/characters/renders/` |
+
+- **Eight species:** elephant, tahr, macaque, hornbill, squirrel, gaur, peafowl, purple frog.
+- **Tests:** `docs/design/characters/tests/gait.test.mjs` (v1), `docs/design/characters/v2/tests/` (v2).
+- **Rules:** `docs/research/2026-12-05-character-study/plan.md`, `README.md`, `fable-plan.md` and `adr-character-engine.md`. The guides (Thavala, Kaaka, Aana) are not in the demo.
+
+## 8. The data pipeline
+
+| Part | What it is | Where |
+| --- | --- | --- |
+| Curated files | One JSON file per animal and per park, plus towns. Every fact has a status (draft, sourced, checked) and a basis | `data/curated/animals/`, `data/curated/parks/`, `data/curated/towns.json` |
+| Schema | The one schema for build, tests and fetchers | `scripts/data/schema.mjs` |
+| Build | Merges curated, source snapshots, evidence and audit into the published files | `scripts/data/build-data.mjs` |
+| Validation | Fails the build on bad data: unknown park, more than 5 relatives, photo with no licence, a URL on a draft fact | `scripts/data/validate.mjs` (`npm run check:data`) |
+| Evidence ladder | Four tiers of proof for "this animal lives in this park". It labels each link confirmed, likely or unconfirmed | `scripts/data/evidence-ladder.mjs`, `data/evidence/park-evidence.json`, `data/evidence/sources.json` |
+| Fact status | Draft (a model wrote it), sourced (a script fetched it), checked (a named person compared it with a source). Nothing is checked yet | `scripts/data/schema.mjs`; display rules in build plan section 2.4 |
+| Blind audit | A second model's answers, and the disputes that hide a fact | `data/audit/blind.json`, `data/audit/disputes.json`, `data/audit/verification.json` |
+| Published files | The index, one file per animal, and the version with fact counts. Generated and git-ignored | `data/published/` |
+
+- **Tests:** `tests/unit/data-build.test.ts`, `tests/unit/evidence-ladder.test.ts`.
+- **Rules:** build plan section 2.4; `docs/research/2026-12-05-species-locations/README.md`; `docs/research/2026-12-05-launch-review/reports/data-audit.md`.
+
+## 9. Fetch scripts and the Refresh data workflow
+
+| Part | What it does | Where |
+| --- | --- | --- |
+| Wikidata | Names, Red List category, park coordinates and areas. Logs disagreements for a person | `scripts/fetch/wikidata.mjs`, `data/sources/wikidata.json`, `data/sources/wikidata-report.json` |
+| Photos | Fetches Commons photos, credits and licences; makes three WebP sizes; strips email addresses from credits | `scripts/fetch/photos.mjs`, `data/sources/commons.json`, `data/sources/commons-report.json`, `public/photos/` |
+| GBIF | Counts precise records near each park. Blurred records never confirm a link | `scripts/fetch/gbif.mjs`, `data/sources/gbif-evidence.json`, `data/sources/gbif-report.json` |
+| Links | Checks the web links in the data | `scripts/fetch/links.mjs`, `data/sources/links-report.json` |
+| Runner and summary | Runs the steps and writes a readable summary of what changed | `scripts/fetch/refresh.mjs`, `scripts/fetch/summary.mjs`, `scripts/fetch/lib/` |
+| Workflow | Runs the steps in GitHub, pushes `data/sources/` and `public/photos/` to a branch `data/refresh-<date>` for review. It never pushes to `main` | `.github/workflows/data-refresh.yml`, `data/refresh-request.json` |
+
+- **Tests (offline, on fixtures):** `tests/unit/fetch-wikidata.test.ts`, `tests/unit/fetch-photos.test.ts`, `tests/unit/fetch-gbif.test.ts`, `tests/unit/fetch-links.test.ts`, with `tests/unit/fixtures/`.
+- **Rules:** build plan task T06 and section 2.4; the learnings on blurred sightings, Wikimedia rate limits and credits.
+
+## 10. Base map tile building
+
+- **What:** the relief tiles (256 px WebP, tile zoom 6 to 11) and the outline file. MapLibre zoom is tile zoom minus 1.
+- **Where:** `scripts/tiles/` (`build.sh`, `fetch.py`, `rivers.py`, `outline.py`, `render.py`, `check.py`, `maplibre-shot.mjs`). Adapted from `docs/design/branding/basemaps/build/`, which stays unchanged. Output: `public/tiles/` and `public/geo/kerala-outline.geojson`.
+- **Rules and rebuild steps:** `scripts/tiles/README.md`. The look comes from `docs/design/branding/basemaps/README.md`.
+- **Tests:** `check.py` gates inside the build; the map tests in `tests/e2e/map.spec.ts` load the tiles.
+
+## 11. The design system
+
+| Part | Where |
+| --- | --- |
+| Tokens (colour, type, space, radius, focus, motion) | `src/styles/tokens.css`, `src/styles/base.css`, `src/styles/fonts.css` (self-hosted fonts) |
+| UI components | `src/components/ui/` (index in `src/components/ui/index.ts`), styles in `src/styles/ui.css` |
+| Kit page: every component in every state, not linked from the site | `src/pages/dev/kit.astro`, `src/components/ui/kit/KitDemos.tsx`, served at `dev/kit/` |
+| Rules, contrast tables, differences from the drawn screens | `DESIGN.md` |
+| Drawn screens S01 to S18 and the journey | `docs/design/README.md`, `docs/design/final/screens/` |
+| Branding concepts (history) | `docs/design/branding/` |
+
+- **Tests:** `tests/visual/kit.spec.ts`, `tests/visual/screens.spec.ts`.
+
+## 12. Tests and checks
+
+| Kind | What it covers | Command | Where |
+| --- | --- | --- | --- |
+| Unit | Declutter, scores, search, URL, store, data build, evidence ladder, fetchers | `npm run test:unit` | `tests/unit/` |
+| End to end | The nine user journeys (J1 to J9 in build plan section 5) and each area, on the built site under the base path | `npm run test:e2e` | `tests/e2e/` |
+| Smoke | The small set the deploy runs | `npm run test:smoke` | tests tagged `@smoke` |
+| Accessibility | axe on the main states, keyboard and zoom checks | `npm run test:a11y` | `tests/a11y/` |
+| Visual | Screenshots of the kit and the main screens. Linux-only baselines, so local only | `npm run test:visual` | `tests/visual/` |
+| Performance | Largest paint and roam frame time | `npm run test:perf` | `tests/perf/` |
+
+`npm run check` runs, in order: `check:data` (build and validate the data), `check:copy` (`scripts/check/copy-lint.mjs`: em dashes, exclamation marks, US spellings, banned words), `check:external` (`scripts/check/no-external.mjs`: no request outside the base path or host), `check:types`, `test:unit`, and the size budget (`scripts/check/size-budget.mjs`, skipped if there is no `dist/`). Run `npm run check:size` after a build. Config: `playwright.config.ts`, `vitest.config.ts`. The test plan is in build plan section 5.
+
+## 13. Deploy
+
+- **Workflow:** `.github/workflows/deploy.yml`, "Deploy demo". It checks, builds, runs the smoke tests and publishes `dist/` to GitHub Pages.
+- **Runs only when started by hand**, so work in progress on `main` never goes live (see `docs/learnings.md`).
+- **Switches (repository variables):** `FLAG_ENDPOINT` (the flag endpoint address) and `ROAMERS` (`on`, `query` or `off`; unset means `on`).
+- **Address:** `https://tonyjoyk.github.io/closetonature/`. The base path comes from `SITE_BASE` (default `/closetonature/`) in `astro.config.mjs`. Every URL in the code goes through `src/lib/url.ts`.
+- **Steps for the owner in GitHub:** build plan section 6.2.
+- **Search engines:** every page carries `noindex` until facts are checked.
+
+## 14. Licences and credits
+
+- **Files:** `LICENSE` (MIT, code), `LICENSE-content.md` (CC BY 4.0, our text, data and art), `NOTICE.md` (every third-party source).
+- **On screen:** the Sources page (`src/pages/sources.astro`) and a short credit in the map corner (the credit line is in `public/tiles/meta.json`).
+- **Rules:** launch review section 7 (licence duties); `docs/learnings.md` (licensing).
+
+## 15. The Goa workspace
+
+- **What:** Goa is built under `states/goa/` with the same file shapes as Kerala, so the live Kerala site is never at risk. Nothing here is wired into the app.
+- **Where:** `states/goa/README.md` (plan G1 to G8 and rules), `states/goa/data/curated/` (animals, parks, towns, and the notes `NOTES-G1.md`, `NOTES-G2.md`), `states/goa/data/sources/`, `states/goa/public/` (tiles and outline), `states/goa/scripts/`.
+- **Requirements:** `_bmad-output/future/goa/prd-epic.md`, `_bmad-output/future/goa/research/inputs.md`.
+- **Next step:** G6 makes the app multi-state and waits for the Kerala demo to be final.
+
+## 16. Planning docs and BMAD output
+
+| What | Where |
+| --- | --- |
+| Docs index and conventions | `docs/README.md` |
+| Decision-first standard | `docs/standards/decision-first-docs.md` |
+| How BMAD is customised here | `docs/bmad-customizations.md`, `_bmad/custom/`, `_bmad/config.toml` |
+| First exploration (superseded for screens) | `docs/ideation/README.md` |
+| Audit, owner decisions OD-1 to OD-5 | `docs/research/2026-12-04-mvp-audit/` |
+| Launch review, build plan and task reports | `docs/research/2026-12-05-launch-review/` |
+| Character study | `docs/research/2026-12-05-character-study/` |
+| Evidence for park links | `docs/research/2026-12-05-species-locations/README.md` |
+| Plan for about 100 animals (planned, not built) | `docs/research/2026-12-05-more-animals/README.md` |
+| Future versions: nature digest and Goa (planned, not started) | `_bmad-output/future/README.md` |
+| BMAD skills (never edit) | `.claude/skills/` |
+
+## Known gaps and open items
+
+From `docs/research/2026-12-05-launch-review/reports/integration.md`, `reports/test-report.md` and `docs/learnings.md`. Check those files for the latest state before you act.
+
+**Data**
+
+- Nothing is "checked" by a person. Every fact is draft or sourced. Who checks facts after the demo is open (OQ-L3 in the launch review).
+- Neyyar and Shendurney have no animals, because no author lists them. They show as plain dots. A person should review the `gbif_only` suggestions in `data/sources/gbif-report.json` and the `parks_missing` entries in `data/audit/disputes.json`.
+- The great hornbill's "Best chance" line is hidden because the blind audit disputes it.
+- The king cobra's risk category is hidden after the 2024 species split.
+- A 10 km park radius is too large for Mangalavanam, Kadalundi, Kumarakom and Chulannur. Wikidata coordinates are wrong for Thattekad, Kumarakom and Neyyar (curated values are kept).
+- "Jeep safari in Parambikulam" is in 13 files and is unconfirmed.
+- The Malabar whistling thrush has no photo and shows "No photo yet".
+- The Vazhachal 2026 survey lists the Malabar grey hornbill as Least Concern; our file says Vulnerable (OQ-2 in the species-locations doc).
+
+**App**
+
+- The animal page scrolls sideways at 200% zoom. The section bar (`.ap-bar` in `src/components/panel/panel.css`) is 656 px wide in a 640 px window. This is the one failing test, in `tests/a11y/states.spec.ts`.
+- Panel photos shown whole leave paper-coloured bands at the sides. A focal point per photo would be better.
+- No "(see trend)" chart until a count series is sourced.
+- Choosing a park, group or sort replaces the history entry, so Back leaves the page. Decide if Back should undo a park.
+- At the whole-state view only one or two roamers fit while staying on land and clear of pins. Zoomed in, four to six fit. This is an open design question.
+- There is no "Skip to map" link; only "Skip to the animal list".
+
+**Tests**
+
+- Visual baselines are Linux-only, so CI must not run them. No phone snapshot. Roamers are off, not paused, in the snapshots.
+- No pixel check for reduced motion. Location allowed, denied and outside Kerala are tested at card and list level, not with a real permission prompt.
+- Largest paint is measured on localhost only. Only Chromium is tested; the owner should try Safari and Firefox once.
+- Two map tests are time-fragile under machine load and are marked slow.
+
+**Process and docs**
+
+- The root `README.md` still says "Planning. No app code yet."; the app now exists.
+- Kerala is hard-coded in the schema and scripts (park list, bounding box, routes, tile bounds). The multi-state step (G6) makes the state a setting.
+- The plan for about 100 animals, the nature digest and Goa are planned and not built.

@@ -127,7 +127,8 @@ export function linkFact() {
 
 export const Photo = z.strictObject({
   file_page: HttpsUrl, // the Commons file page
-  author: Text,
+  author: Text, // the full credit, for the Sources page
+  credit_short: Text.optional(), // author name and licence, cut cleanly, for display under the photo
   licence: z.string().regex(PHOTO_LICENCE_PATTERN, 'Photo licence must be CC0, public domain, CC BY or CC BY-SA.'),
   licence_url: HttpsUrl.optional(), // not needed for public domain
   alt: Text.optional(),

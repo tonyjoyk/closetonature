@@ -8,6 +8,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Elephas_maximus_(Bandipur).jpg",
           "author": "Yathin S Krishnappa",
+          "credit_short": "Yathin S Krishnappa, CC BY-SA 3.0",
           "licence": "CC BY-SA 3.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
         },
@@ -21,11 +22,50 @@
         }
       }
     },
+    "bengal-monitor": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Bengal_monitor_(Varanus_bengalensis)_Photograph_by_Shantanu_Kuveskar.jpg",
+          "author": "Shantanu Kuveskar",
+          "credit_short": "Shantanu Kuveskar, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Lead image of the English Wikipedia article \"Bengal monitor\"; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Bengal_monitor_(Varanus_bengalensis)_Photograph_by_Shantanu_Kuveskar.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "bengal-tiger": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg",
+          "author": "Tisha Mukherjee",
+          "credit_short": "Tisha Mukherjee, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q80952; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
     "bicoloured-frog": {
       "photo": {
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Bicolored_Frog_(_Clinotarsus_curtipes_).jpg",
           "author": "Anand2202",
+          "credit_short": "Anand2202, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -44,6 +84,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Nycticorax_nycticorax_nycticorax,_Camargue_(33620984464).jpg",
           "author": "Jac. Janssen",
+          "credit_short": "Jac. Janssen, CC BY 2.0",
           "licence": "CC BY 2.0",
           "licence_url": "https://creativecommons.org/licenses/by/2.0"
         },
@@ -62,6 +103,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Arun_image19.jpg",
           "author": "No machine-readable author provided. M.arunprasad assumed (based on copyright claims).",
+          "credit_short": "M.arunprasad, CC BY 2.5",
           "licence": "CC BY 2.5",
           "licence_url": "https://creativecommons.org/licenses/by/2.5"
         },
@@ -80,6 +122,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Spilornis_cheela_(Bandipur,_2008).jpg",
           "author": "Yathin S Krishnappa",
+          "credit_short": "Yathin S Krishnappa, CC BY-SA 3.0",
           "licence": "CC BY-SA 3.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
         },
@@ -98,6 +141,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Dhole_(Asiatic_wild_dog)_cropped.jpg",
           "author": "Davidvraju",
+          "credit_short": "Davidvraju, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -116,6 +160,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Indian_Gaur_from_anaimalai_hills_JEG5290.jpg",
           "author": "PJeganathan",
+          "credit_short": "PJeganathan, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -134,6 +179,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Great_hornbill_Photograph_by_Shantanu_Kuveskar.jpg",
           "author": "Shantanu Kuveskar",
+          "credit_short": "Shantanu Kuveskar, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -152,6 +198,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Gallus_sonneratii_(Bandipur).jpg",
           "author": "Yathin S Krishnappa",
+          "credit_short": "Yathin S Krishnappa, CC BY-SA 3.0",
           "licence": "CC BY-SA 3.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
         },
@@ -170,6 +217,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Rainbirder_-_Giant_Squirrel_(Ratufa_macroura).jpg",
           "author": "Steve Garvie from Dunfermline, Fife, Scotland",
+          "credit_short": "Steve Garvie from Dunfermline, Fife, Scotland, CC BY-SA 2.0",
           "licence": "CC BY-SA 2.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
         },
@@ -188,6 +236,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:HoplobatrachusTigerinus.jpg",
           "author": "Sandilya Theuerkauf",
+          "credit_short": "Sandilya Theuerkauf, CC BY-SA 2.5",
           "licence": "CC BY-SA 2.5",
           "licence_url": "https://creativecommons.org/licenses/by-sa/2.5"
         },
@@ -206,6 +255,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Indian_Peacock_in_Tholpetty_Wildlife_Sanctuary_01.JPG",
           "author": "Praveenp",
+          "credit_short": "Praveenp, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -224,6 +274,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Pratik_jain_dahod_python.JPG",
           "author": "Pratik Jain",
+          "credit_short": "Pratik Jain, CC BY-SA 3.0",
           "licence": "CC BY-SA 3.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
         },
@@ -242,6 +293,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Indian_star_tortoise_-_Houston_Zoo_-_cropped.jpg",
           "author": "Jacob.jose",
+          "credit_short": "Jacob.jose, CC BY-SA 3.0",
           "licence": "CC BY-SA 3.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
         },
@@ -260,6 +312,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Ophiophagus_hannah_381373252.jpg",
           "author": "Max Tibby",
+          "credit_short": "Max Tibby, CC0 1.0",
           "licence": "CC0 1.0",
           "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
         },
@@ -278,6 +331,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Male_leopard_-_Mara.jpg",
           "author": "Sumeet Moghe",
+          "credit_short": "Sumeet Moghe, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -296,6 +350,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Lion_Tailed_Macaque_aggression.jpg",
           "author": "Amitayu",
+          "credit_short": "Amitayu, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -314,6 +369,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Indian_giant_squirrel_in_Kuldiha_Wildlife_Sanctuary_March_2025_by_Tisha_Mukherjee_01.jpg",
           "author": "Tisha Mukherjee",
+          "credit_short": "Tisha Mukherjee, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -332,6 +388,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Rhacophorus_malabaricus.jpg",
           "author": "L. Shyamal",
+          "credit_short": "L. Shyamal, CC BY-SA 3.0",
           "licence": "CC BY-SA 3.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
         },
@@ -350,6 +407,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Ocyceros_griseus_-India-6-4c.jpg",
           "author": "derivative work: Snowmanradio (talk) Ocyceros_griseus_-India-6.jpg: Lip Kee Yap",
+          "credit_short": "Lip Kee Yap, edited by Snowmanradio, CC BY-SA 2.0",
           "licence": "CC BY-SA 2.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
         },
@@ -368,6 +426,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Psittacula_columboides_(male)_-Kerala_-India-8-4c.jpg",
           "author": "derivative work: Snowmanradio (talk) Psittacula_columboides_(male)_-Kerala_-India-8.jpg: Lip Kee Yap",
+          "credit_short": "Lip Kee Yap, edited by Snowmanradio, CC BY-SA 2.0",
           "licence": "CC BY-SA 2.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
         },
@@ -386,6 +445,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Malabar_pied_hornbill_(Anthracoceros_coronatus)_male.jpg",
           "author": "Charles J. Sharp",
+          "credit_short": "Charles J. Sharp, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -404,6 +464,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Malabar_pit_viper_silent_valley.jpg",
           "author": "Chinmayisk",
+          "credit_short": "Chinmayisk, CC BY-SA 3.0",
           "licence": "CC BY-SA 3.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
         },
@@ -417,11 +478,50 @@
         }
       }
     },
+    "malabar-trogon": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Male_Malabar_Trogon_(crop).jpg",
+          "author": "Male_Malabar_Trogon.jpg: Cks3976 (Subramanya CK) derivative work: Praveenp (Uploaded with derivativeFX)",
+          "credit_short": "Cks3976 (Subramanya CK), edited by Praveenp, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q1274580; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Male_Malabar_Trogon_(crop).jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-whistling-thrush": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Back_Whistling_Thrush_Sheikalmudi_Feb26_A7CR_10052.jpg",
+          "author": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email or write on my talk page, for my information. Please contact me before commercial use. Please do not upload an edited image here without consulting me. I would like to make corrections only at my own source to ensure that the changes improve the image and are preserved. Otherwise you may upload an edited image with a new name. Please use one of the templates derivative or extract.",
+          "credit_short": "Timothy A. Gonsalves, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q1063234; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Back_Whistling_Thrush_Sheikalmudi_Feb26_A7CR_10052.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
     "mugger-crocodile": {
       "photo": {
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Marsh_crocodile_-_Basking_in_the_sun.jpg",
           "author": "Karunakar Rayker from India",
+          "credit_short": "Karunakar Rayker from India, CC BY-SA 2.0",
           "licence": "CC BY-SA 2.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
         },
@@ -440,6 +540,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:NILGIRI_LANGUR_Trachypithecus_johnii.jpg",
           "author": "Anand2202",
+          "credit_short": "Anand2202, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -458,6 +559,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Nilgiri_tahr_(Nilgiritragus_hylocrius)_female.jpg",
           "author": "Charles J. Sharp",
+          "credit_short": "Charles J. Sharp, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -476,6 +578,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Darter_I_IMG_8195.jpg",
           "author": "J.M.Garg",
+          "credit_short": "J.M.Garg, CC BY-SA 3.0",
           "licence": "CC BY-SA 3.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
         },
@@ -494,6 +597,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Nasikabatrachus_sahyadrensis.jpg",
           "author": "Karthickbala at ta.wikipedia",
+          "credit_short": "Karthickbala at ta.wikipedia, CC BY-SA 3.0",
           "licence": "CC BY-SA 3.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
         },
@@ -512,6 +616,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Ardea_purpurea_(Domaine_des_oiseaux).jpg",
           "author": "PierreG_09",
+          "credit_short": "PierreG_09, CC BY-SA 2.0",
           "licence": "CC BY-SA 2.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
         },
@@ -530,6 +635,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:A_Sambal_Deer_at_Peace.jpg",
           "author": "Rashityagi",
+          "credit_short": "Rashityagi, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -548,6 +654,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:SlothBear.jpg",
           "author": "Saumitra Newalkar",
+          "credit_short": "Saumitra Newalkar, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -566,6 +673,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:2006-kabini-otter.jpg",
           "author": "Yathin S Krishnappa",
+          "credit_short": "Yathin S Krishnappa, CC BY-SA 3.0",
           "licence": "CC BY-SA 3.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
         },
@@ -584,6 +692,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Spotted_Deer_Kanha.jpg",
           "author": "Davidvraju",
+          "credit_short": "Davidvraju, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -602,6 +711,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Srilankan_Frogmouth_RJM_8824.jpg",
           "author": "Renjuuu",
+          "credit_short": "Renjuuu, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -620,6 +730,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:Whimbrel_Numenius_phaeopus.jpg",
           "author": "Andreas Trepte",
+          "credit_short": "Andreas Trepte, CC BY-SA 2.5",
           "licence": "CC BY-SA 2.5",
           "licence_url": "https://creativecommons.org/licenses/by-sa/2.5"
         },
@@ -638,6 +749,7 @@
         "value": {
           "file_page": "https://commons.wikimedia.org/wiki/File:White-bellied_Treepie_2.jpg",
           "author": "Vivekpuliyeri",
+          "credit_short": "Vivekpuliyeri, CC BY-SA 4.0",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
         },
@@ -646,60 +758,6 @@
         "source": {
           "name": "Wikimedia Commons",
           "url": "https://commons.wikimedia.org/wiki/File:White-bellied_Treepie_2.jpg",
-          "licence": "CC BY-SA 4.0",
-          "retrieved": "2026-12-05"
-        }
-      }
-    },
-    "bengal-tiger": {
-      "photo": {
-        "value": {
-          "file_page": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg",
-          "author": "Tisha Mukherjee",
-          "licence": "CC BY-SA 4.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
-        },
-        "status": "sourced",
-        "basis": "Image on Wikidata item Q80952; author and licence read from the Commons file page.",
-        "source": {
-          "name": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg",
-          "licence": "CC BY-SA 4.0",
-          "retrieved": "2026-12-05"
-        }
-      }
-    },
-    "malabar-trogon": {
-      "photo": {
-        "value": {
-          "file_page": "https://commons.wikimedia.org/wiki/File:Male_Malabar_Trogon_(crop).jpg",
-          "author": "Male_Malabar_Trogon.jpg: Cks3976 (Subramanya CK) derivative work: Praveenp (Uploaded with derivativeFX)",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
-        },
-        "status": "sourced",
-        "basis": "Image on Wikidata item Q1274580; author and licence read from the Commons file page.",
-        "source": {
-          "name": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:Male_Malabar_Trogon_(crop).jpg",
-          "licence": "CC BY-SA 3.0",
-          "retrieved": "2026-12-05"
-        }
-      }
-    },
-    "bengal-monitor": {
-      "photo": {
-        "value": {
-          "file_page": "https://commons.wikimedia.org/wiki/File:Bengal_monitor_(Varanus_bengalensis)_Photograph_by_Shantanu_Kuveskar.jpg",
-          "author": "Shantanu Kuveskar",
-          "licence": "CC BY-SA 4.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
-        },
-        "status": "sourced",
-        "basis": "Lead image of the English Wikipedia article \"Bengal monitor\"; author and licence read from the Commons file page.",
-        "source": {
-          "name": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:Bengal_monitor_(Varanus_bengalensis)_Photograph_by_Shantanu_Kuveskar.jpg",
           "licence": "CC BY-SA 4.0",
           "retrieved": "2026-12-05"
         }

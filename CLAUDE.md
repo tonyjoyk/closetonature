@@ -65,3 +65,11 @@ Not sure what's next? Ask the BMad Agent (`bmad`). Change BMAD behaviour only th
 
 - Don't commit `node_modules/`, `*.user.toml` or other personal files.
 - Keep docs short and plain; follow the Decision-first standard for anything the owner must decide on.
+
+## Keeping the docs alive
+
+- A new chat starts from [docs/feature-map.md](docs/feature-map.md): what exists, where it lives, which tests cover it.
+- When a decision is made, add a row to [docs/decisions.md](docs/decisions.md) and record it in the relevant decision-first doc.
+- When something fails or surprises you, add an entry to [docs/learnings.md](docs/learnings.md): what happened, why, what we do now.
+- When a feature is added or moved, update `docs/feature-map.md` in the same change.
+- A blank "Owner's call" is listed under "Still open" in `docs/decisions.md`. Move it to the log when the owner answers.

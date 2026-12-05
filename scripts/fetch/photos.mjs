@@ -11,6 +11,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import { plainCredit } from '../data/build-data.mjs';
 import { PHOTO_LICENCE_PATTERN, PHOTO_SIZES, SourceSnapshot } from '../data/schema.mjs';
 import {
   exitUnreachable,
@@ -30,7 +31,8 @@ export const WIKIPEDIA_API = 'https://en.wikipedia.org/w/api.php';
 /** Wikimedia serves thumbnails only at standard widths; 1280 is the one just above our largest size. */
 export const THUMB_WIDTH = 1280;
 export const ALLOWED_MIME = ['image/jpeg', 'image/png', 'image/webp', 'image/tiff'];
-const MAX_AUTHOR_LENGTH = 200;
+/** A short credit (author name and licence) is cut to about this many characters, at a word boundary. */
+export const SHORT_CREDIT_AUTHOR_MAX = 60;
 
 const SNAPSHOT_META = { source: 'Wikimedia Commons', licence: 'Per file: CC0, public domain, CC BY or CC BY-SA' };
 
@@ -117,12 +119,42 @@ export function stripEmails(text) {
     .trim();
 }
 
-/** The credit line: the file's required attribution if it has one, else its author. Email addresses are taken out. */
+/**
+ * A short author name for display under the photo, cut cleanly: never in the middle of a word, never with
+ * an email address. Uses the name Commons marks as the attribution (class "licensetpl_attr") when the author
+ * field is a long licence notice, else the first sentence or clause of the plain text, else the first words.
+ * @param {string} full plain credit text (emails already removed) @param {string} [html] the raw Commons HTML
+ */
+export function shortAuthor(full, html = '') {
+  const marked = /<span[^>]*class="[^"]*\blicensetpl_attr\b[^"]*"[^>]*>([\s\S]*?)<\/span>/i.exec(String(html ?? ''));
+  let text = stripEmails(marked ? stripHtml(marked[1]) : full);
+  text = plainCredit(text);
+  const max = SHORT_CREDIT_AUTHOR_MAX;
+  if (text.length <= max) return text;
+  // First sentence or clause that fits: stop at ". ", "; ", " - " or " | ".
+  const clause = text.split(/(?<=[.!?])\s+|\s*[;|]\s*|\s+-\s+/)[0].replace(/[\s,;:.]+$/, '');
+  if (clause && clause.length <= max) return clause;
+  const cut = text.slice(0, max + 1);
+  const at = cut.lastIndexOf(' ');
+  const words = (at > 20 ? cut.slice(0, at) : text.slice(0, max)).replace(/[\s,;:.(\-]+$/, '');
+  return `${words}…`;
+}
+
+/** The display credit: short author name and licence, such as "Timothy A. Gonsalves, CC BY-SA 4.0". */
+export function shortCredit(author, licence) {
+  return `${author}, ${licence}`;
+}
+
+/**
+ * The credit line: the file's required attribution if it has one, else its author. Email addresses are taken
+ * out. The full text is always kept, however long (owner's decision, 5 Dec 2026): `short` is the cut version.
+ */
 export function readAuthor(m) {
+  const html = m?.Attribution?.value || m?.Artist?.value || '';
   const author = stripEmails(meta(m, 'Attribution') || meta(m, 'Artist'));
   if (!author) return { ok: false, reason: 'no author named on the file page' };
-  if (author.length > MAX_AUTHOR_LENGTH) return { ok: false, reason: `author text is ${author.length} characters long; check it by hand` };
-  return { ok: true, author };
+  const short = shortAuthor(author, html);
+  return { ok: true, author, short: short || author.slice(0, SHORT_CREDIT_AUTHOR_MAX) };
 }
 
 /** One page of a Commons imageinfo answer -> what we need, or why it cannot be used. */
@@ -143,6 +175,7 @@ export function readImageInfo(page) {
     ok: true,
     file_page: filePage,
     author: au.author,
+    author_short: au.short,
     licence: lic.licence,
     ...(lic.licence_url ? { licence_url: lic.licence_url } : {}),
     mime: ii.mime,
@@ -223,7 +256,7 @@ export function choosePhoto(candidates, infos) {
 export function photoFact(chosen, retrieved) {
   const { info } = chosen;
   return {
-    value: { file_page: info.file_page, author: info.author, licence: info.licence, ...(info.licence_url ? { licence_url: info.licence_url } : {}) },
+    value: { file_page: info.file_page, author: info.author, credit_short: shortCredit(info.author_short ?? info.author, info.licence), licence: info.licence, ...(info.licence_url ? { licence_url: info.licence_url } : {}) },
     status: 'sourced',
     basis: `${chosen.from}; author and licence read from the Commons file page.`,
     source: { name: 'Wikimedia Commons', url: info.file_page, licence: info.licence, retrieved },
@@ -402,6 +435,7 @@ function acceptedReport(chosen, sizes, rejected) {
     from: chosen.from,
     licence: info.licence,
     author: info.author,
+    credit_short: shortCredit(info.author_short ?? info.author, info.licence),
     sha1: info.sha1,
     original: { width: info.width, height: info.height },
     sizes,
