@@ -43,6 +43,7 @@ import {
   readKeySeen,
   requestLocation,
 } from '../../state/map';
+import { PauseAnimals, Roamers } from '../roam';
 import { Button, Dot, IconButton, MapLabel, Pin } from '../ui';
 import { LocationCard } from './LocationCard';
 import { MapKey } from './MapKey';
@@ -506,6 +507,9 @@ export default function MapPane() {
         </div>
       )}
 
+      {/* The roaming animals (T13): loads after the map's first idle and draws into the map's roam layer. */}
+      <Roamers />
+
       {status === 'loading' && <p class="map-status">{copy.loading}</p>}
       {status === 'failed' && (
         <p class="map-status map-status--failed" role="status">
@@ -515,6 +519,8 @@ export default function MapPane() {
 
       {status !== 'failed' && (
         <div class="map-controls" ref={controls}>
+          {/* "Pause animals" (T13): shown only while the roaming animals are switched on. */}
+          <PauseAnimals />
           <IconButton
             label={copy.controls.zoomIn}
             shape="square"

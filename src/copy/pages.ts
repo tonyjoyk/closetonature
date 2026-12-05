@@ -76,6 +76,17 @@ export const howWeScore = {
     ] as const,
     unknown: 'If there is not enough data, we say "No trend yet". We never guess, and we show no number until it comes from a counted series that a person has checked.',
   },
+  parks: {
+    heading: 'Where each animal lives',
+    lead: 'We show every park at park level only, never a closer place. Each park on an animal says how sure we are.',
+    labels: [
+      ['Listed in a source', 'An official report or a study names the animal in this park, or many people have recorded it there. We name the source and its year.'],
+      ['Probably here, not yet confirmed', 'One source points to this park, such as a report on the wider forest around it, but that is not enough on its own.'],
+      ['Park not confirmed yet', 'We have not found a source yet. We show the park so you can still find the animal.'],
+    ] as const,
+    note: 'Records with hidden or rough locations never count. If a source says the animal is not in a park, we leave that park out.',
+    sourcesLink: 'The sources we use for parks',
+  },
   footer: 'Every score and guide lists its sources. If something looks wrong, choose Flag for review from the ⋯ menu on the animal and we will check it.',
   sourcesLink: 'Sources and licences',
 };
@@ -100,8 +111,8 @@ export const sources = {
     risk: { what: 'Risk of extinction', source: 'IUCN Red List category, read through Wikidata. No IUCN files are kept.' },
     places: {
       what: 'Where animals live',
-      source: 'Our own lists of parks, marked Draft. GBIF sighting counts, counts only, where they back up a link.',
-      licence: 'Our own text, CC BY 4.0. GBIF records are CC0, CC BY or CC BY-NC.',
+      source: 'Our own lists of parks, each checked against the evidence sources listed below.',
+      licence: 'Our own text, CC BY 4.0. Each source keeps its own licence.',
     },
     guides: {
       what: 'Chance of spotting, trend, best time and how to spot',
@@ -116,6 +127,13 @@ export const sources = {
     },
     boundary: { what: 'Kerala boundary', source: 'geoBoundaries, from the DataMeet India community', licence: 'CC BY' },
   },
+  evidenceHeading: 'Evidence for parks',
+  evidenceIntro: (confirmed: number, likely: number, unconfirmed: number) =>
+    `These sources tell us which parks an animal lives in. So far, ${plural(confirmed, 'park link is', 'park links are')} confirmed, ${plural(likely, 'is', 'are')} probable and ${plural(unconfirmed, 'is', 'are')} not confirmed yet.`,
+  evidenceColumns: { source: 'Source', publisher: 'Who made it', licence: 'Licence', links: 'Parks it backs' },
+  evidenceLinks: (n: number) => plural(n, 'park link', 'park links'),
+  evidenceChecked: (date: string) => `Every source was opened on ${date}.`,
+  howWeConfirm: 'How we confirm a park',
   mapHeading: 'Map credits',
   mapCredits: [
     '© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. CC BY 4.0.',

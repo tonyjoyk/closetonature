@@ -42,10 +42,10 @@ export function splitRow(row: string): { label: string | null; text: string } {
   return { label, text };
 }
 
-const EVIDENCE_RANK = { 'seen-often': 0, 'seen-sometimes': 1, listed: 2 } as const;
+const STATUS_RANK = { confirmed: 0, likely: 1, unconfirmed: 2 } as const;
 
-/** Parks best first (CH-30): the best-chance park, then by GBIF evidence, then by name. */
-export function orderParks<T extends { park: string; evidence: keyof typeof EVIDENCE_RANK }>(
+/** Parks best first (CH-30): the best-chance park, then confirmed, likely and unconfirmed, then by name. */
+export function orderParks<T extends { park: string; status: keyof typeof STATUS_RANK }>(
   parks: readonly T[],
   best: string | null,
   nameOf: (slug: string) => string,
@@ -53,7 +53,7 @@ export function orderParks<T extends { park: string; evidence: keyof typeof EVID
   return [...parks].sort(
     (a, b) =>
       Number(b.park === best) - Number(a.park === best) ||
-      EVIDENCE_RANK[a.evidence] - EVIDENCE_RANK[b.evidence] ||
+      STATUS_RANK[a.status] - STATUS_RANK[b.status] ||
       nameOf(a.park).localeCompare(nameOf(b.park), 'en'),
   );
 }
@@ -79,7 +79,8 @@ function facts(a: PublishedAnimal): Fact[] {
     a.favourite_food,
     a.relatives,
     a.also_found_in,
-    ...a.parks,
+    // A park link counts as sourced once the evidence ladder confirms it; its source is named in the section.
+    ...a.parks.map((l): Fact => ({ status: l.status === 'confirmed' ? 'sourced' : 'draft' })),
   ];
   return list.filter((f): f is Fact => !!f);
 }

@@ -15,6 +15,7 @@ import {
   photoFact,
   readAuthor,
   screenAuthors,
+  stripEmails,
   stripHtml,
   writeSizes,
 } from '../../scripts/fetch/photos.mjs';
@@ -43,6 +44,23 @@ describe('names and text', () => {
     expect(readAuthor({ Attribution: { value: 'Charles James Sharp' }, Artist: { value: 'Charles J. Sharp' } })).toEqual({ ok: true, author: 'Charles James Sharp' });
     expect(readAuthor({})).toMatchObject({ ok: false });
     expect(readAuthor({ Artist: { value: 'x'.repeat(300) } })).toMatchObject({ ok: false });
+  });
+
+  it('takes email addresses out of credits, in every common form', () => {
+    // The Malabar trogon credit as Commons gives it (HTML-escaped angle brackets).
+    expect(readAuthor({ Artist: { value: 'Male_Malabar_Trogon.jpg: Cks3976 (Subramanya CK &lt;subramanya AT walkinthewild.net&gt;) derivative work: Praveenp' } })).toEqual({
+      ok: true,
+      author: 'Male_Malabar_Trogon.jpg: Cks3976 (Subramanya CK) derivative work: Praveenp',
+    });
+    expect(stripEmails('Jane Doe (jane.doe@example.org)')).toBe('Jane Doe');
+    expect(stripEmails('Jane Doe <mailto:jane@example.org>, 2019')).toBe('Jane Doe, 2019');
+    expect(stripEmails('A. Person, a.person [at] mail [dot] co [dot] in')).toBe('A. Person');
+    expect(stripEmails('B. Roy, broy(at)example(dot)com')).toBe('B. Roy');
+    // Ordinary words are left alone.
+    expect(stripEmails('Photo taken at Thattekad. Copyright J. Roy')).toBe('Photo taken at Thattekad. Copyright J. Roy');
+    expect(stripEmails('N. A. Nameer')).toBe('N. A. Nameer');
+    expect(stripEmails('Karthickbala at ta.wikipedia')).toBe('Karthickbala at ta.wikipedia');
+    expect(readAuthor({ Artist: { value: 'mail@example.org' } })).toMatchObject({ ok: false });
   });
 });
 

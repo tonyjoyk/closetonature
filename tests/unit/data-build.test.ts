@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildData, decideLinks, loadInputs, mergeFields, unconfirmedLinks } from '../../scripts/data/build-data.mjs';
+import { buildData, ladderLinks, loadInputs, mergeFields } from '../../scripts/data/build-data.mjs';
 import { CuratedAnimal, RISK_NUMBER, fact, linkFact } from '../../scripts/data/schema.mjs';
 import { z } from 'zod';
 
@@ -57,84 +57,91 @@ describe('merge rules (plan 2.4)', () => {
     expect(out.spotting.value).toBe(5);
     expect(warnings).toHaveLength(1);
   });
+});
 
-  it('publishes author links by audit agreement or GBIF records', () => {
-    const links = decideLinks({
-      author: ['periyar', 'thattekad', 'wayanad'],
-      authorStatus: 'draft',
-      blindParks: ['periyar'],
-      gbifRecords: { thattekad: 25, wayanad: 2 },
-      disputedParks: new Set<string>(),
-    });
-    expect(links.map((l) => [l.park, l.evidence])).toEqual([
-      ['periyar', 'listed'],
-      ['thattekad', 'seen-often'],
+describe('park links by the evidence ladder (owner, 5 Dec 2026)', () => {
+  const catalogue = loadInputs().evidenceSources.sources;
+  const gbifFile = (records: Record<string, Record<string, number>>) => ({
+    source: 'GBIF.org',
+    retrieved: '2026-12-05',
+    licence: 'Counts only.',
+    citation: 'GBIF.org (2026-12-05) GBIF Occurrence Search https://www.gbif.org/occurrence/search',
+    since: 2015,
+    records,
+  });
+  const ntca = {
+    animal: 'x',
+    park: 'periyar',
+    verdict: 'confirmed',
+    tier: 1,
+    source_title: 'Status of Tigers 2022',
+    url: 'https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf',
+    year: 2023,
+    quote: 'PERIYAR TIGER RESERVE ... tigers were identified',
+    checked_on: '2026-12-05',
+  };
+  const run = (author: string[], pairs: Record<string, unknown>, gbif: unknown = null, notes: Record<string, string> = {}) => {
+    const warnings: string[] = [];
+    const links = ladderLinks({ slug: 'x', author, notes, evidenceByPair: new Map(Object.entries(pairs)), gbif, catalogue, year: 2026, warnings });
+    return { links, warnings };
+  };
+
+  it('keeps every author park, each with a status: confirmed, likely or unconfirmed', () => {
+    const { links } = run(['wayanad', 'periyar', 'thattekad'], { 'x|periyar': ntca }, gbifFile({ x: { thattekad: 25, wayanad: 2 } }));
+    expect(links.map((l: { park: string; status: string }) => [l.park, l.status])).toEqual([
+      ['periyar', 'confirmed'],
+      ['thattekad', 'likely'],
+      ['wayanad', 'unconfirmed'],
     ]);
+    expect(links[0].evidence).toMatchObject({ tier: 1, year: 2023, name: 'the national tiger survey report' });
+    expect(links[1].evidence).toMatchObject({ kind: 'gbif', records: 25 });
+    expect(links[2].evidence).toBeNull();
   });
 
-  it('never publishes a park the author did not list, however many GBIF records it has', () => {
-    const links = decideLinks({
-      author: ['periyar'],
-      authorStatus: 'draft',
-      blindParks: ['periyar'],
-      gbifRecords: { periyar: 4, chinnar: 40, aralam: 3 },
-      disputedParks: new Set<string>(),
-    });
-    expect(links.map((l) => [l.park, l.evidence])).toEqual([['periyar', 'seen-sometimes']]);
+  it('never adds a park the author did not list, however strong the evidence', () => {
+    const { links } = run(['periyar'], { 'x|chinnar': { ...ntca, park: 'chinnar' } }, gbifFile({ x: { chinnar: 40, aralam: 3 } }));
+    expect(links.map((l: { park: string }) => l.park)).toEqual(['periyar']);
   });
 
-  it('accepts GBIF counts for some parks only, and the build ignores counts at parks the author did not list', () => {
+  it('leaves out a link the evidence contradicts, with a warning', () => {
+    const { links, warnings } = run(['periyar', 'wayanad'], { 'x|wayanad': { ...ntca, park: 'wayanad', verdict: 'contradicted' } });
+    expect(links.map((l: { park: string }) => l.park)).toEqual(['periyar']);
+    expect(warnings.join('\n')).toMatch(/x at wayanad: the evidence contradicts this link/);
+  });
+
+  it('carries a park note onto its link', () => {
+    const { links } = run(['periyar'], {}, null, { periyar: 'You may hear it call.' });
+    expect(links[0]).toMatchObject({ park: 'periyar', status: 'unconfirmed', note: 'You may hear it call.' });
+  });
+
+  it('accepts GBIF counts for some parks only, and ignores counts at parks the author did not list', () => {
     const inputs = loadInputs();
-    inputs.gbif = { source: 'GBIF.org', retrieved: '2026-12-05', licence: 'Counts only.', since: 2015, records: { 'asian-elephant': { kumarakom: 50 } } };
+    inputs.gbif = gbifFile({ 'asian-elephant': { kumarakom: 50 } });
     const r = buildData(inputs);
     expect(r.errors).toEqual([]);
     const el = r.animals.find((a: { slug: string }) => a.slug === 'asian-elephant');
     expect(el?.parks.map((l: { park: string }) => l.park)).not.toContain('kumarakom');
   });
 
-  it('drops disputed links, and publishes author links before the blind audit exists', () => {
-    const links = decideLinks({ author: ['periyar', 'wayanad'], authorStatus: 'draft', blindParks: null, gbifRecords: null, disputedParks: new Set(['wayanad']) });
-    expect(links.map((l) => l.park)).toEqual(['periyar']);
-  });
-});
-
-describe('interim unconfirmed park rule (owner, 5 Dec 2026)', () => {
-  it('publishes the author parks the blind audit marked unsure, and none it contradicts', () => {
-    const links = unconfirmedLinks({
-      author: ['silent-valley', 'parambikulam', 'periyar'],
-      authorStatus: 'draft',
-      blindEntry: { parks: [], parks_unsure: ['parambikulam', 'periyar', 'thattekad'] },
-      gbifRecords: { parambikulam: 2 },
-    });
-    expect(links.map((l) => [l.park, l.evidence, l.status, l.records])).toEqual([
-      ['parambikulam', 'listed', 'draft', 2],
-      ['periyar', 'listed', 'draft', null],
-    ]);
-  });
-
-  it('publishes the author parks when the audit has no entry for the animal', () => {
-    const links = unconfirmedLinks({ author: ['periyar'], authorStatus: 'draft', blindEntry: undefined, gbifRecords: null });
-    expect(links.map((l) => l.park)).toEqual(['periyar']);
-  });
-
-  it('leaves confirmed animals alone and marks the fallback in the published data', () => {
+  it('shows author links the blind audit disputes, labelled by the ladder', () => {
     const inputs = loadInputs();
-    inputs.blind = {
-      animals: {
-        x: { parks: [], parks_unsure: ['periyar'] },
-        y: { parks: ['wayanad'] },
-        z: { parks: ['wayanad'], parks_unsure: [] },
-      },
-    };
-    inputs.disputes = { disputes: [{ animal: 'x', field: 'parks', park: 'periyar', reason: 'Author list only; the audit is unsure.' }] };
+    inputs.disputes = { disputes: [{ animal: 'x', field: 'parks', park: 'periyar', reason: 'Author list only.' }] };
+    inputs.evidence = { checked_on: '2026-12-05', links: [] };
     inputs.gbif = null;
-    const mk = (slug: string, parks: string[]) => ({ file: `data/curated/animals/${slug}.json`, data: { slug, group: 'birds', scientific_name: `X ${slug}`, common_name: draft(slug.toUpperCase()), parks: draft(parks) } });
-    inputs.animals = [mk('x', ['periyar']), mk('y', ['wayanad', 'periyar']), mk('z', ['periyar'])];
+    inputs.animals = [{ file: 'data/curated/animals/x.json', data: { slug: 'x', group: 'birds', scientific_name: 'X x', common_name: draft('X'), parks: draft(['periyar']) } }];
     const r = buildData(inputs);
-    // z: the audit named its parks and left periyar out, so the fallback does not apply.
-    expect(r.errors.join('\n')).toMatch(/z\.json: no published park/);
-    expect(r.errors.join('\n')).not.toMatch(/x\.json|y\.json/);
-    expect(r.warnings.join('\n')).toMatch(/x: no park passed the link rule; publishing periyar as "unconfirmed"/);
+    expect(r.errors).toEqual([]);
+    expect(r.animals[0].parks).toEqual([{ park: 'periyar', status: 'unconfirmed', evidence: null, also: null, note: null }]);
+    expect(r.index.animals[0]).toMatchObject({ parks: ['periyar'], parks_confirmed: 0, draft: true });
+    expect(r.warnings.join('\n')).toMatch(/x at periyar: the blind audit disputes this link/);
+  });
+
+  it('fails on a park note for a park the animal is not linked to', () => {
+    const inputs = loadInputs();
+    inputs.animals = [
+      { file: 'data/curated/animals/x.json', data: { slug: 'x', group: 'birds', scientific_name: 'X x', common_name: draft('X'), parks: draft(['periyar']), park_notes: draft({ wayanad: 'Note.' }) } },
+    ];
+    expect(buildData(inputs).errors.join('\n')).toMatch(/park_notes names "wayanad"/);
   });
 });
 
@@ -142,12 +149,28 @@ describe('build on the repo data', () => {
   it('builds without errors, with pin counts equal to linked animals and no scientific names published', () => {
     const r = buildData(loadInputs());
     expect(r.errors).toEqual([]);
-    for (const a of r.index.animals) expect(['confirmed', 'unconfirmed']).toContain(a.parks_status);
+    for (const a of r.index.animals) expect(a.parks_confirmed).toBeLessThanOrEqual(a.parks.length);
     for (const p of r.index.parks) {
       expect(p.count).toBe(r.index.animals.filter((a: { parks: string[] }) => a.parks.includes(p.slug)).length);
     }
     const published = JSON.stringify([r.index, r.animals]).toLowerCase();
     for (const n of r.scientificNames) expect(published).not.toContain(n.toLowerCase());
+  });
+
+  it("publishes the owner's park decisions of 5 Dec 2026", () => {
+    const r = buildData(loadInputs());
+    expect(r.index.parks).toHaveLength(17);
+    const linkOf = (animal: string, park: string) => r.animals.find((a: { slug: string }) => a.slug === animal)?.parks.find((l: { park: string }) => l.park === park);
+    // Decision 3: the purple frog at Idukki only, worded as no more than "likely", with its note.
+    const frog = r.animals.find((a: { slug: string }) => a.slug === 'purple-frog')!;
+    expect(frog.parks.map((l: { park: string }) => l.park)).toEqual(['idukki']);
+    expect(frog.parks[0]).toMatchObject({ status: 'likely', evidence: { year: 2014, kind: 'paper' } });
+    expect(frog.parks[0].note).toMatch(/underground/);
+    // Decision 4: the extra parks, each confirmed by its source.
+    for (const [animal, park] of [['bengal-tiger', 'eravikulam'], ['bengal-tiger', 'vazhachal-athirappilly'], ['leopard', 'eravikulam'], ['leopard', 'vazhachal-athirappilly'], ['smooth-coated-otter', 'parambikulam']]) {
+      expect(linkOf(animal, park)?.status, `${animal} at ${park}`).toBe('confirmed');
+    }
+    expect(r.version.links.confirmed + r.version.links.likely + r.version.links.unconfirmed).toBe(r.animals.reduce((n: number, a: { parks: unknown[] }) => n + a.parks.length, 0));
   });
 
   it('fails on an animal with no published park', () => {

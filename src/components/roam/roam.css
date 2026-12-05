@@ -1,0 +1,78 @@
+/* Roaming animals (T13). Tokens only (DESIGN.md DS-1). The animals are drawn on one canvas in the
+   map's roam layer: above the tiles, below every pin, dot and label (BUD-8). */
+
+.roam-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* One real button per animal. It has no look of its own: the drawing under it is the animal.
+   Markers on the map have z-index 100 and up, so a button is never above a pin or a dot. */
+.roam-proxy {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+/* With its name tag open, the animal comes above the pins, so the tag is never cut by one. */
+.roam-proxy[data-open='true'],
+.roam-proxy:focus-visible {
+  z-index: 450;
+}
+
+/* The name tag (INT-1): the button's own text. Hidden from sight, never from screen readers, until
+   the animal is in focus or under the pointer. Same look as a park label. */
+.roam-tag {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--space-2));
+  transform: translateX(calc(-50% + var(--roam-tag-shift, 0px)));
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  max-width: 220px;
+  padding: var(--space-1) 9px;
+  border: var(--line-control) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--halo);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  line-height: 1.25;
+  text-align: center;
+  pointer-events: none;
+}
+.roam-tag[data-side='below'] {
+  bottom: auto;
+  top: calc(100% + var(--space-2));
+}
+.roam-tag-name {
+  font-weight: 700;
+}
+.roam-proxy:not([data-open='true']):not(:focus-visible) .roam-tag {
+  width: 1px;
+  height: 1px;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* "Pause animals" sits with the map controls and looks like "All of Kerala". */
+.roam-pause {
+  min-width: 0;
+}

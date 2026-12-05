@@ -225,12 +225,28 @@
   padding: 0;
 }
 .ap-places li {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+.ap-place-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--line);
+}
+/* How sure we are of the park, and the source (evidence ladder). Words carry the meaning, not colour. */
+.ap-place-evidence,
+.ap-place-note {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+.ap-place-status {
+  font-weight: 600;
+  color: var(--ink);
+}
+.ap-place-note {
+  color: var(--ink);
 }
 .ap-place-name {
   font-weight: 600;
@@ -364,13 +380,6 @@
   gap: var(--space-1) var(--space-2);
 }
 
-/* Interim "Park not confirmed yet" words beside the Draft tag in Where in Kerala. */
-.ap-unconfirmed {
-  font-family: var(--font-body, inherit);
-  font-size: var(--text-small);
-  font-weight: 600;
-  color: var(--ink);
-}
 
 /* Tall photos are shown whole (see fitPhoto in Panel.tsx). */
 .ap-photo-frame img[data-fit='contain'] {

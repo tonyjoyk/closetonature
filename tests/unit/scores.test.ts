@@ -97,13 +97,13 @@ describe('panel helpers', () => {
     expect(splitRow(': no label')).toEqual({ label: null, text: ': no label' });
   });
 
-  it('lists parks best first: best chance, then evidence, then name', () => {
+  it('lists parks best first: best chance, then confirmed, likely and unconfirmed, then name', () => {
     const names: Record<string, string> = { a: 'Aralam', p: 'Periyar', t: 'Thattekad', w: 'Wayanad' };
     const rows = [
-      { park: 'w', evidence: 'listed' as const },
-      { park: 'a', evidence: 'listed' as const },
-      { park: 'p', evidence: 'seen-sometimes' as const },
-      { park: 't', evidence: 'seen-often' as const },
+      { park: 'w', status: 'unconfirmed' as const },
+      { park: 'a', status: 'unconfirmed' as const },
+      { park: 'p', status: 'likely' as const },
+      { park: 't', status: 'confirmed' as const },
     ];
     expect(orderParks(rows, 'w', (s) => names[s]).map((r) => r.park)).toEqual(['w', 't', 'p', 'a']);
     expect(orderParks(rows, null, (s) => names[s]).map((r) => r.park)).toEqual(['t', 'p', 'a', 'w']);

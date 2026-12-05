@@ -223,15 +223,8 @@ export default function ListPane() {
                 slug={a.slug}
                 name={a.name}
                 words={copy.tileWords(a.spot, a.risk.category)}
-                meta={copy.livesIn(a.parks.length)}
-                tag={
-                  a.draft || a.parks_status === 'unconfirmed' ? (
-                    <>
-                      {a.draft && <Tag>{copy.draft}</Tag>}
-                      {a.parks_status === 'unconfirmed' && <span class="tile-unconfirmed">{copy.parkUnconfirmed}</span>}
-                    </>
-                  ) : undefined
-                }
+                meta={copy.livesIn(a.parks.length, a.parks_confirmed)}
+                tag={a.draft ? <Tag>{copy.draft}</Tag> : undefined}
                 photo={photoOf(a)}
                 noPhotoLabel={copy.noPhoto}
                 current={open === a.slug}

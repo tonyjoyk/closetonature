@@ -755,6 +755,67 @@ a.ui-chip:hover {
   display: none;
 }
 
+/* Empty: a park with no animals in the current filter is never a ranked pin with "0". The pin draws a
+   plain dot instead, at the same point: a 32 px target whose centre sits on the pin's tip (anchor bottom,
+   offset 4 px, so 12 px down puts the centre on the point). It keeps the dot's states. */
+.ui-pin[data-empty='true'] {
+  top: 12px;
+  width: var(--size-chip);
+  height: var(--size-chip);
+  margin: 0 auto;
+}
+.ui-pin[data-empty='true'] > svg,
+.ui-pin[data-empty='true'] .ui-pin-face,
+.ui-pin[data-empty='true'] .ui-pin-badge {
+  display: none;
+}
+.ui-pin[data-empty='true']::before,
+.ui-pin[data-empty='true']::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.ui-pin[data-empty='true']::before {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--map-faded-line);
+  background: var(--map-faded-fill);
+  box-shadow: 0 0 0 2px var(--map-faded-fill);
+}
+.ui-pin[data-empty='true'][data-state='selected']::before {
+  border: 0;
+  background: var(--ink);
+  box-shadow:
+    0 0 0 2.5px var(--halo),
+    0 0 0 4.5px var(--ink),
+    0 0 0 6px var(--halo);
+}
+.ui-pin[data-empty='true']::after {
+  display: none;
+  width: 22px;
+  height: 22px;
+}
+.ui-pin[data-empty='true'][data-ring='true']::after {
+  display: block;
+  border: 2px dashed var(--accent);
+  box-shadow:
+    0 0 0 1.5px var(--halo),
+    inset 0 0 0 1.5px var(--halo);
+}
+.ui-pin[data-empty='true']:focus-visible::after,
+.ui-pin[data-empty='true'][data-focus='true']::after {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--focus);
+  box-shadow:
+    0 0 0 2px var(--halo),
+    inset 0 0 0 2px var(--halo);
+}
+
 /* ---------- Map marks: dot ---------- */
 /* A 32 px target with a small mark in the middle. */
 .ui-dot {
@@ -878,9 +939,3 @@ a.ui-chip:hover {
   outline: none;
 }
 
-/* The interim "Park not confirmed yet" words after the Draft tag (tile meta line). */
-.tile-meta .tile-unconfirmed {
-  display: block;
-  margin-top: 2px;
-  color: var(--ink);
-}

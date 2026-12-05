@@ -160,6 +160,7 @@ Also in the stylesheet, without a component: `.ui-card`, `.ui-callout` (the best
 | Animal's park (`ring`) | A dashed lagoon ring with white under it (LR-S15: only on the open or focused animal's parks) | A dashed lagoon ring |
 | Faded | An outline on a paper disc with the count inside. No photo, no badge, no opacity (LR-S14). | A 12 px paper mark with a 2 px outline |
 | No photo | The missing-photo mark in place of the photo | |
+| Empty (no animals in the filter) | Never a pin with "0": the pin draws the faded dot on the same point, and keeps its name with "0 animals" | Faded dot |
 
 - **MAP-1** A pin's `name` must contain the count as shown: "Periyar Tiger Reserve, 22 animals". The badge is hidden from screen readers because the name says it.
 - **MAP-2** Place a pin with `anchor: 'bottom'` and `offset: [0, 4]`. Place a dot with `anchor: 'center'`.

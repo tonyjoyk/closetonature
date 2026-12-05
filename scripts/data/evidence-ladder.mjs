@@ -43,6 +43,9 @@ export function parseCommunityCount(quote) {
   return null;
 }
 
+/** The researcher's tier for a row: 1 to 4, or null. The file writes tiers as strings. */
+const tierOf = (row) => (row?.tier === null || row?.tier === undefined ? null : Number(row.tier));
+
 /** The catalogue entry whose URL prefix matches, or null. */
 export function catalogueFor(url, catalogue) {
   if (!url) return null;
@@ -67,11 +70,12 @@ export function rateSource(row, cat, year) {
   }
   if (row.year === null || row.year === undefined) return null;
   const age = year - row.year;
-  if (row.tier === 1) {
+  const claimed = tierOf(row);
+  if (claimed === 1) {
     if (age <= LADDER.tier1MaxAge) return { tier: 1 };
     return age <= LADDER.tier3MaxAge ? { tier: 3 } : null;
   }
-  if (row.tier === 3) return age <= LADDER.tier3MaxAge ? { tier: 3 } : null;
+  if (claimed === 3) return age <= LADDER.tier3MaxAge ? { tier: 3 } : null;
   return null; // tier 4, unrated, or a tier only community records can have
 }
 
@@ -139,7 +143,7 @@ export function parkLinkStatus({ entry, gbif, catalogue, year }) {
     if (!row?.url) continue;
     const cat = catalogueFor(row.url, catalogue);
     if (!cat) {
-      if (row.tier === 1 || row.tier === 2 || row.tier === 3) unrated.push(row.url);
+      if ([1, 2, 3].includes(tierOf(row))) unrated.push(row.url);
       continue;
     }
     const rated = rateSource(row, cat, year);

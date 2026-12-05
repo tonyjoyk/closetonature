@@ -9,6 +9,8 @@
 //   focused   the keyboard focus ring (lagoon, white on both sides) and a solid badge.
 //             `focused` shows the same look without real focus, for the arrow-key model in plan 2.8.
 //   ring      a dashed ring: this park has the animal under focus or the open animal
+//   empty     count is 0: no ranked pin with "0". It draws a plain dot (the Dot's look) on the same point,
+//             and keeps its name ("Neyyar Wildlife Sanctuary, 0 animals") and its states.
 import type { Ref } from 'preact';
 
 export interface PinProps {
@@ -33,6 +35,7 @@ const BODY = 'M17 41.39A18.75 18.75 0 1 1 31 41.39L24 54Z';
 
 export function Pin({ name, count, photo, state = 'normal', ring = false, focused = false, tabIndex, onClick, buttonRef, ...rest }: PinProps) {
   const faded = state === 'faded';
+  const empty = count === 0;
   return (
     <button
       ref={buttonRef}
@@ -43,6 +46,7 @@ export function Pin({ name, count, photo, state = 'normal', ring = false, focuse
       data-state={state}
       data-ring={ring ? 'true' : undefined}
       data-focus={focused ? 'true' : undefined}
+      data-empty={empty ? 'true' : undefined}
       tabIndex={tabIndex}
       onClick={onClick}
       {...rest}

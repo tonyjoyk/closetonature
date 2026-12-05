@@ -24,6 +24,7 @@ Research, 5 December 2026. Asks the owner to adopt an evidence rule for park lin
 ### What changed since last version
 
 - 5 Dec: the owner adopted the ladder, chose to show every link with an honest label, added Idukki Wildlife Sanctuary for the purple frog, and accepted the extra parks.
+- 5 Dec: the ladder is built. `parkLinkStatus()` in `scripts/data/evidence-ladder.mjs` applies it to every author link, from `data/evidence/park-evidence.json`, the precise GBIF counts and the source list in `data/evidence/sources.json`; `scripts/data/build-data.mjs` publishes each link as confirmed, likely or unconfirmed with its source. Tests: `tests/unit/evidence-ladder.test.ts`. Idukki Wildlife Sanctuary is park 17, and one entry for it (purple frog, likely) was added to the evidence file.
 - First version.
 
 ### Open questions

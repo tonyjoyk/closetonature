@@ -97,9 +97,29 @@ export function normaliseLicence(m) {
   return { ok: true, licence, ...(url ? { licence_url: url } : {}) };
 }
 
-/** The credit line: the file's required attribution if it has one, else its author. */
+// " AT " and " DOT " count only in capitals, so "Karthickbala at ta.wikipedia" stays as it is.
+const AT = String.raw`(?:@|\s*[\[({]\s*[aA][tT]\s*[\])}]\s*|\s+AT\s+)`;
+const DOT = String.raw`(?:\.|\s*[\[({]\s*[dD][oO][tT]\s*[\])}]\s*|\s+DOT\s+)`;
+/** An email address, also written "name AT host.org" or "name [at] host [dot] org", with any brackets around it. */
+const EMAIL = new RegExp(String.raw`[<(\[]?\s*(?:[mM][aA][iI][lL][tT][oO]:)?[\w.+-]+${AT}[\w-]+(?:${DOT}[\w-]+)+\s*[>)\]]?`, 'g');
+
+/**
+ * Credit text with email addresses taken out. Commons authors sometimes put their address in the credit
+ * ("Subramanya CK <subramanya AT walkinthewild.net>"); the site shows names only.
+ */
+export function stripEmails(text) {
+  return String(text ?? '')
+    .replace(EMAIL, ' ')
+    .replace(/\(\s*\)|\[\s*\]|<\s*>/g, ' ')
+    .replace(/\s+([,.;:)])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/[\s,;:]+$/, '')
+    .trim();
+}
+
+/** The credit line: the file's required attribution if it has one, else its author. Email addresses are taken out. */
 export function readAuthor(m) {
-  const author = meta(m, 'Attribution') || meta(m, 'Artist');
+  const author = stripEmails(meta(m, 'Attribution') || meta(m, 'Artist'));
   if (!author) return { ok: false, reason: 'no author named on the file page' };
   if (author.length > MAX_AUTHOR_LENGTH) return { ok: false, reason: `author text is ${author.length} characters long; check it by hand` };
   return { ok: true, author };

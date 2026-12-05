@@ -42,5 +42,14 @@ import { url } from '../lib/url';
     </section>
   </div>
 
+  <section class="ui-card doc-parks" id="parks" aria-labelledby="score-parks">
+    <h2 id="score-parks">{t.parks.heading}</h2>
+    <p>{t.parks.lead}</p>
+    <ul class="doc-rows">
+      {t.parks.labels.map(([name, line]) => <li><span>{name}</span><span class="doc-plain">{line}</span></li>)}
+    </ul>
+    <p class="doc-small">{t.parks.note} <a class="ui-link" href={url('sources/#evidence')}>{t.parks.sourcesLink}</a></p>
+  </section>
+
   <p class="doc-small">{t.footer} <a class="ui-link" href={url('sources/')}>{t.sourcesLink}</a></p>
 </PageShell>

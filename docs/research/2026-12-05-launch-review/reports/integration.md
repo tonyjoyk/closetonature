@@ -44,7 +44,8 @@ author: Integration agent (Opus 5.5), task T12
 
 Data (scripts/data, owned for this one change):
 
-- **Interim "unconfirmed park" rule.** `unconfirmedLinks()` in `scripts/data/build-data.mjs`. It runs only when the link rule leaves an animal with no park. It publishes the author's parks that the blind audit marked unsure (or had no entry for), with `parks_status: "unconfirmed"` and a build warning. A park the audit contradicts (it named its parks and left this one out) stays hidden. Only the purple frog uses it: Parambikulam. The tile and the panel say "Park not confirmed yet" next to the Draft tag, with one sentence of explanation in the panel. One function, so the evidence ladder can replace it.
+- **Update, 5 Dec 2026: the interim rule is gone.** `unconfirmedLinks()` and the GBIF-or-audit link rule were removed. The evidence ladder replaces both (`parkLinkStatus()` in `scripts/data/evidence-ladder.mjs`): every author park is published as confirmed, likely or unconfirmed, with its source; a contradicted link is left out. Parks with no animals show as a plain dot, not a pin with "0". The email address is gone from the Malabar trogon credit, and the `gbif.mjs` header comment is corrected.
+- **Interim "unconfirmed park" rule (removed, see above).** `unconfirmedLinks()` in `scripts/data/build-data.mjs`. It runs only when the link rule leaves an animal with no park. It publishes the author's parks that the blind audit marked unsure (or had no entry for), with `parks_status: "unconfirmed"` and a build warning. A park the audit contradicts (it named its parks and left this one out) stays hidden. Only the purple frog uses it: Parambikulam. The tile and the panel say "Park not confirmed yet" next to the Draft tag, with one sentence of explanation in the panel. One function, so the evidence ladder can replace it.
 - **GBIF evidence only for curated parks** (coordinator's direction). `GbifEvidence` is now a partial record. `decideLinks()` takes only the author's parks as candidates, so the 12 `gbif_only` cases in `data/sources/gbif-report.json` stay suggestions for a person. The snapshot already counts precise records only (`kept`); obscured and unknown-precision records never confirm a link. Sourced facts fell from 289 to 271.
 - Unit tests added in `tests/unit/data-build.test.ts` for both rules. The earlier test that expected a GBIF-only park to publish now expects the opposite, by the new rule.
 - `tests/unit/fetch-gbif.test.ts` (T06) asserted the old schema ("needs a count for every park"). I changed that one assertion to the new contract: a subset of parks passes, an unknown park fails. I did not change `scripts/fetch/gbif.mjs`: it still counts all 16 parks, which is what feeds `gbif_only`, and the build ignores the extra counts. Its header comment (lines 11 to 14) is now out of date; T06 should reword it.
@@ -82,11 +83,11 @@ App (src):
 
 Data, carried from the audit and found here:
 
-- Neyyar and Shendurney now have 0 animals, and Kadalundi, Chulannur and Peechi have 1 each, because GBIF-only links are no longer published and the audit hid disputed ones. Their pins show "0" or "1". A person should review `gbif_only` and the `parks_missing` disputes (141 of them).
+- Still true after the evidence ladder (5 Dec): no author lists Neyyar or Shendurney, so they have no animals and show as plain dots. Earlier: Neyyar and Shendurney now have 0 animals, and Kadalundi, Chulannur and Peechi have 1 each, because GBIF-only links are no longer published and the audit hid disputed ones. Their pins show "0" or "1". A person should review `gbif_only` and the `parks_missing` disputes (141 of them).
 - The Great hornbill's "Best chance" line is hidden: the audit disputes it. Anjali's step 4 shows no best-chance line for her animal.
 - From the audit, not fixed: 10 km radius too large for Mangalavanam, Kadalundi, Kumarakom and Chulannur; "Jeep safari in Parambikulam" in 13 files is unconfirmed; the king cobra's risk category is hidden after the 2024 split; Wikidata coordinates are wrong for Thattekad, Kumarakom and Neyyar (curated values kept).
 - Malabar whistling thrush has no photo; it shows "No photo yet".
-- One Commons author string on `/sources/` carries an obfuscated email ("subramanya AT walkinthewild.net", Malabar trogon). It is the licence credit as written on Commons. T06's author cleaner could drop text in angle brackets.
+- Fixed 5 Dec: the Malabar trogon credit no longer carries an email address. `stripEmails()` in `scripts/fetch/photos.mjs` removes addresses, including "name AT host" forms, from every credit.
 
 App:
 

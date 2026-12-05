@@ -147,6 +147,9 @@ function publishFact(f, counts, value) {
   return out;
 }
 
+/** "national tiger survey report" -> "National tiger survey report"; leaves "iNaturalist" and "GBIF" alone. */
+const sentenceCase = (s) => (/^[a-z][a-z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s);
+
 // ---------------------------------------------------------------- build
 
 /**
@@ -361,6 +364,23 @@ export function buildData(inputs) {
 
   animals.sort((x, y) => x.slug.localeCompare(y.slug));
 
+  // Evidence titles and quotes often carry scientific names, which the site never shows (scope lock).
+  const scrub = (text) => {
+    if (text === null) return null;
+    let t = text;
+    for (const n of scientificNames) t = t.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '');
+    return t.replace(/\(\s*\)/g, '').replace(/\s+([,.;:)])/g, '$1').replace(/\s{2,}/g, ' ').trim() || null;
+  };
+  for (const a of animals) {
+    for (const l of a.parks) {
+      for (const e of [l.evidence, l.also]) {
+        if (!e) continue;
+        e.title = scrub(e.title) ?? e.name;
+        e.quote = scrub(e.quote);
+      }
+    }
+  }
+
   // Index.
   const parkCount = new Map([...parks.keys()].map((p) => [p, 0]));
   for (const a of animals) for (const l of a.parks) parkCount.set(l.park, (parkCount.get(l.park) ?? 0) + 1);
@@ -425,7 +445,7 @@ export function buildData(inputs) {
         const cat = catalogue.find((c) => e.url.startsWith(c.url_prefix));
         const key = cat?.id ?? e.kind;
         const row = bySource.get(key) ?? {
-          name: cat ? cat.name.replace(/^(the|a) /, '') : e.name,
+          name: sentenceCase(cat ? cat.name.replace(/^(the|a) /, '') : e.name),
           publisher: cat?.publisher ?? (e.kind === 'gbif' ? gbif?.source ?? 'GBIF.org' : e.name),
           licence: e.licence,
           url: e.url,

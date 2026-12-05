@@ -52,9 +52,12 @@ export const list = {
   tilesLabel: 'Animals',
   noPhoto: 'No photo yet',
   draft: 'Draft',
-  /** next to the Draft tag when the park list is shown under the interim "unconfirmed" rule */
-  parkUnconfirmed: 'Park not confirmed yet',
-  livesIn: (parks: number) => `Lives in ${plural(parks, 'park', 'parks')}`,
+  /**
+   * The tile's short form of the evidence ladder: how many of the parks are confirmed by a named source.
+   * "Lives in 2 parks", "Lives in 4 parks, 2 confirmed", "Lives in 1 park, not confirmed yet".
+   */
+  livesIn: (parks: number, confirmed: number = parks) =>
+    `Lives in ${plural(parks, 'park', 'parks')}${confirmed >= parks ? '' : confirmed === 0 ? ', not confirmed yet' : `, ${confirmed} confirmed`}`,
   /** CH-20: tile words come from the one source the panel uses (src/lib/scores.ts, words in copy/panel.ts). */
   spotWord: (spot: number | null) => (spotBand(spot) ? spotWord(spot) : null),
   riskWord: (category: RiskCategory) => riskWord(category),

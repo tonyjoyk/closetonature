@@ -157,3 +157,26 @@ test.describe('desktop', () => {
     await expect(page.locator('[data-area="map"]')).toBeVisible();
   });
 });
+
+test.describe('park evidence on the static pages', () => {
+  test('How we score explains the three park labels', async ({ page }) => {
+    await page.goto('how-we-score/');
+    const parks = page.getByRole('region', { name: 'Where each animal lives' });
+    for (const label of ['Listed in a source', 'Probably here, not yet confirmed', 'Park not confirmed yet']) await expect(parks).toContainText(label);
+    await expect(parks.getByRole('link', { name: 'The sources we use for parks' })).toHaveAttribute('href', `${BASE}sources/#evidence`);
+  });
+
+  test('Sources lists the evidence sources with their licences and link counts', async ({ page }) => {
+    await page.goto('sources/');
+    const { confirmed, likely, unconfirmed } = VERSION.links;
+    await expect(page.locator('#evidence + p')).toContainText(`${confirmed} park links are confirmed`);
+    const rows = page.getByTestId('evidence-sources').locator('tbody tr');
+    await expect(rows).toHaveCount(VERSION.evidence_sources.length);
+    for (const s of VERSION.evidence_sources) {
+      const row = rows.filter({ hasText: s.name });
+      await expect(row).toContainText(s.licence);
+      await expect(row.getByRole('link', { name: s.name })).toHaveAttribute('href', s.url);
+    }
+    expect(likely + unconfirmed).toBeGreaterThan(0);
+  });
+});

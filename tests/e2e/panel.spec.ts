@@ -214,3 +214,43 @@ test.describe('animal panel', () => {
     expect(await serious()).toEqual([]);
   });
 });
+
+// The evidence ladder on screen (owner's decisions, 5 Dec 2026): each park says how sure we are.
+test.describe('where in Kerala: link labels', () => {
+  type Link = { park: string; status: string; evidence: { name: string; year: number; url: string; kind: string } | null; note: string | null };
+  const ALL = INDEX.animals.map((a) => ({ slug: a.slug, name: a.name, parks: PUB(a.slug).parks as Link[] }));
+  const pick = (status: string, kinds = ['report', 'paper']) =>
+    ALL.flatMap((a) => a.parks.map((l) => ({ a, l }))).find(({ l }) => l.status === status && (status === 'unconfirmed' || kinds.includes(l.evidence!.kind)))!;
+
+  test('a confirmed park names its source, with its year and a link', async ({ page }) => {
+    const { a, l } = pick('confirmed');
+    await page.goto(`in/kerala/${a.slug}/#places`);
+    const row = page.locator(`#places li[data-place="${l.park}"]`);
+    const name = l.evidence!.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // The link also says "(opens in a new tab)" to screen readers, after the name.
+    await expect(row.locator('.ap-place-evidence')).toHaveText(new RegExp(`^Listed in ${name}.*, ${l.evidence!.year}\\.$`));
+    await expect(row.getByRole('link', { name: new RegExp(`^${name}`) })).toHaveAttribute('href', l.evidence!.url);
+  });
+
+  test('a likely park says "Probably here, not yet confirmed", and an unconfirmed park says so', async ({ page }) => {
+    const likely = pick('likely', ['report', 'paper', 'survey', 'gbif', 'community']);
+    await page.goto(`in/kerala/${likely.a.slug}/#places`);
+    await expect(page.locator(`#places li[data-place="${likely.l.park}"] .ap-place-evidence`)).toContainText('Probably here, not yet confirmed. Based on');
+
+    const none = pick('unconfirmed');
+    await page.goto(`in/kerala/${none.a.slug}/#places`);
+    await expect(page.locator(`#places li[data-place="${none.l.park}"] .ap-place-evidence`)).toHaveText('Park not confirmed yet.');
+  });
+
+  test('the purple frog is at Idukki Wildlife Sanctuary, probably, with an honest note', async ({ page }) => {
+    await page.goto('in/kerala/purple-frog/#places');
+    const rows = page.locator('#places li[data-place]');
+    await expect(rows).toHaveCount(1);
+    await expect(rows.first()).toContainText('Idukki Wildlife Sanctuary');
+    await expect(rows.first()).toContainText('Probably here, not yet confirmed.');
+    await expect(rows.first().locator('.ap-place-note')).toContainText('unlikely to see one');
+    await page.goto('in/kerala/');
+    await hydrated(page);
+    await expect(page.locator('a.tile[data-slug="purple-frog"] .tile-meta')).toContainText('Lives in 1 park, not confirmed yet');
+  });
+});

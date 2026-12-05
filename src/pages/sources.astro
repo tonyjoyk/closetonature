@@ -5,6 +5,8 @@ import PageShell from '../components/states/PageShell.astro';
 import { sources as t } from '../copy/pages';
 import { titles } from '../copy/site';
 import { loadAnimals, loadVersion } from '../lib/published';
+import { url } from '../lib/url';
+import { formatDate } from '../copy/panel';
 
 const version = loadVersion();
 const { facts } = version;
@@ -26,6 +28,14 @@ const rows = [
   { ...t.rows.map, date: '' },
   { ...t.rows.boundary, date: '' },
 ];
+
+// The date the evidence sources were opened: the latest "checked on" of any published link.
+const evidenceChecked =
+  animals
+    .flatMap((a) => a.parks.flatMap((l) => [l.evidence?.checked_on, l.also?.checked_on]))
+    .filter((d): d is string => !!d)
+    .sort()
+    .at(-1) ?? null;
 
 const withPhoto = animals.filter((a) => a.photo);
 const withoutPhoto = animals.length - withPhoto.length;
@@ -61,6 +71,30 @@ const withoutPhoto = animals.length - withPhoto.length;
       ))}
     </tbody>
   </table>
+
+  <h2 class="doc-h2" id="evidence">{t.evidenceHeading}</h2>
+  <p>{t.evidenceIntro(version.links.confirmed, version.links.likely, version.links.unconfirmed)} <a class="ui-link" href={url('how-we-score/#parks')}>{t.howWeConfirm}</a></p>
+  <table class="doc-table" data-testid="evidence-sources">
+    <thead>
+      <tr>
+        <th scope="col">{t.evidenceColumns.source}</th>
+        <th scope="col">{t.evidenceColumns.publisher}</th>
+        <th scope="col">{t.evidenceColumns.licence}</th>
+        <th scope="col">{t.evidenceColumns.links}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {version.evidence_sources.map((e) => (
+        <tr>
+          <td><a class="ui-link" href={e.url}>{e.name}</a></td>
+          <td data-label={t.evidenceColumns.publisher}>{e.publisher}</td>
+          <td data-label={t.evidenceColumns.licence}>{e.licence}</td>
+          <td data-label={t.evidenceColumns.links}>{t.evidenceLinks(e.links)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {evidenceChecked && <p class="doc-small">{t.evidenceChecked(formatDate(evidenceChecked))}</p>}
 
   <h2 class="doc-h2">{t.mapHeading}</h2>
   <ul class="doc-credits" data-testid="map-credits">

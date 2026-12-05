@@ -53,6 +53,19 @@ test.describe('map', () => {
     await expect(map(page).locator(`[data-park="${TOP.slug}"]`)).toHaveAccessibleName(`${TOP.name}, ${n} ${n === 1 ? 'animal' : 'animals'}`);
   });
 
+  test('a park with no animals in the filter is a plain dot, never a pin with "0"', async ({ page }) => {
+    await ready(page, 'in/kerala/?group=amphibians');
+    const amphibians = INDEX.animals.filter((a) => a.group === 'amphibians');
+    const empty = INDEX.parks.filter((p) => !amphibians.some((a) => a.parks.includes(p.slug)));
+    expect(empty.length).toBeGreaterThan(0);
+    for (const p of empty) {
+      const mark = map(page).locator(`[data-park="${p.slug}"]`);
+      await expect(mark).toHaveAccessibleName(new RegExp(`^${p.name}, 0 animals`));
+      expect(await mark.evaluate((el) => el.classList.contains('ui-dot') || el.getAttribute('data-empty') === 'true')).toBe(true);
+      expect(await mark.evaluate((el) => (el as HTMLElement).innerText.trim())).toBe('');
+    }
+  });
+
   test('a pin selects its park, zooms in and filters the list; a second click clears it', async ({ page }) => {
     await ready(page);
     const pin = map(page).locator('.ui-pin').first();

@@ -128,19 +128,33 @@ export const monthWords = {
   list: (items: string[]) => (items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`),
 };
 
-/** Where in Kerala (CH-30, LR-S7). Frequency words only where GBIF records back them. */
+/**
+ * Where in Kerala (CH-30, LR-S7). Each park says how sure we are, by the evidence ladder (owner, 5 Dec 2026):
+ * confirmed links name their source with its year, likely links say "Probably here, not yet confirmed",
+ * and links with no evidence yet say "Park not confirmed yet".
+ */
 export const places = {
   heading: 'Where in Kerala',
   intro: (n: number) => `Lives in ${plural(n, 'park', 'parks')} in Kerala.`,
-  seenOften: 'Seen often',
-  seenSometimes: 'Seen sometimes',
-  /** interim rule: the park list did not pass the link check, but stays so the animal can be found */
-  unconfirmed: 'Park not confirmed yet',
-  unconfirmedNote: 'A second check could not confirm this park yet. We show it so you can still find this animal.',
   bestChance: 'Best chance',
   showOnMap: 'Show on map',
   showParkOnMap: (park: string) => ` (${park})`,
-  evidence: (since: number, date: string) => `"Seen often" and "Seen sometimes" count GBIF records near the park since ${since}, read on ${date}.`,
+  /** before the first source of a confirmed link: a report or paper is "listed in", records are "recorded on" */
+  listedIn: 'Listed in ',
+  recordedOn: 'Recorded on ',
+  /** between the two sources that confirm a link together */
+  andThen: ', and ',
+  andListedIn: 'listed in ',
+  andRecordedOn: 'recorded on ',
+  likely: 'Probably here, not yet confirmed.',
+  basedOn: 'Based on ',
+  unconfirmed: 'Park not confirmed yet.',
+  /** after the source's name: its year, or what the records are */
+  sourceYear: (year: number) => `, ${year}`,
+  communityRecords: (people: number, since: number | null) => `, by ${plural(people, 'person', 'people')}${since ? ` since ${since}` : ''}`,
+  gbifRecords: (records: number, since: number | null) => `, ${plural(records, 'record', 'records')} near the park${since ? ` since ${since}` : ''}`,
+  end: '.',
+  howWeConfirm: 'How we confirm a park',
 };
 
 /** How to spot it (CH-31). */

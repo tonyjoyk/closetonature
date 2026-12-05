@@ -11,16 +11,12 @@ import {
   places as placesCopy,
   scoreCards,
   trendSection,
-  formatDate,
 } from '../../copy/panel';
 import { outOfTen, riskNumber, riskWord, spotWord, trendScopeWord, trendWord } from '../../lib/scores';
 import type { IndexAnimal, IndexPark, PublishedAnimal } from '../../lib/types';
 import { animalUrl, url } from '../../lib/url';
 import { Popover, ScoreCard, Tag } from '../ui';
 import { anyDraft, lastCheck, monthsText, nameKey, orderParks, orderWays, sourcesOf, splitRow } from './format';
-
-// Plan 2.4: GBIF records since this year (GBIF_SINCE in scripts/data/schema.mjs, which the island must not import).
-const GBIF_SINCE = 2015;
 
 type Fact = { status: 'draft' | 'sourced' | 'checked' } | null | undefined;
 
@@ -154,35 +150,99 @@ function BestChance({ animal, park, onShowPark }: Pick<SectionsProps, 'animal' |
 
 // ---------------------------------------------------------------- where
 
+type ParkLink = PublishedAnimal['parks'][number];
+type LinkSource = NonNullable<ParkLink['evidence']>;
+
+/** One source: its name as a link, then its year, or what its records are. */
+function SourceText({ src }: { src: LinkSource }) {
+  const tail =
+    src.kind === 'community'
+      ? placesCopy.communityRecords(src.observers ?? 0, src.since)
+      : src.kind === 'gbif'
+        ? placesCopy.gbifRecords(src.records ?? 0, src.since)
+        : placesCopy.sourceYear(src.year);
+  return (
+    <>
+      <a class="ui-link" href={src.url} target="_blank" rel="noopener noreferrer">
+        {src.name}
+        <span class="sr-only"> {panelText.newTab}</span>
+      </a>
+      {tail}
+    </>
+  );
+}
+
+const isRecords = (src: LinkSource) => src.kind === 'community' || src.kind === 'gbif';
+
+/** How sure we are of one park, in words, with the source (evidence ladder). */
+function LinkEvidence({ link }: { link: ParkLink }) {
+  const e = link.evidence;
+  if (link.status === 'confirmed' && e) {
+    return (
+      <p class="ap-place-evidence" data-status="confirmed">
+        {isRecords(e) ? placesCopy.recordedOn : placesCopy.listedIn}
+        <SourceText src={e} />
+        {link.also && (
+          <>
+            {placesCopy.andThen}
+            {isRecords(link.also) ? placesCopy.andRecordedOn : placesCopy.andListedIn}
+            <SourceText src={link.also} />
+          </>
+        )}
+        {placesCopy.end}
+      </p>
+    );
+  }
+  if (link.status === 'likely' && e) {
+    return (
+      <p class="ap-place-evidence" data-status="likely">
+        <strong class="ap-place-status">{placesCopy.likely}</strong> {placesCopy.basedOn}
+        <SourceText src={e} />
+        {placesCopy.end}
+      </p>
+    );
+  }
+  return (
+    <p class="ap-place-evidence" data-status="unconfirmed">
+      <strong class="ap-place-status">{placesCopy.unconfirmed}</strong>
+    </p>
+  );
+}
+
 function Places({ animal, park, onShowPark }: Pick<SectionsProps, 'animal' | 'park' | 'onShowPark'>) {
   const best = animal.best_chance?.value.park ?? null;
   const nameOf = (slug: string) => park(slug)?.name ?? slug;
   const rows = orderParks(animal.parks, best, nameOf).filter((r) => park(r.park));
-  const gbif = animal.parks.find((r) => r.evidence !== 'listed' && r.source?.retrieved);
-  const unconfirmed = animal.parks_status === 'unconfirmed';
+  // Links the ladder has not confirmed are not checked facts yet: the heading carries the Draft tag.
+  const notConfirmed = animal.parks.some((r) => r.status !== 'confirmed');
   return (
     <section class="ap-section" id="places" aria-labelledby="places-h">
-      <Heading id="places-h" draft={animal.parks} extra={unconfirmed ? <span class="ap-unconfirmed">{placesCopy.unconfirmed}</span> : undefined}>
+      <Heading id="places-h" draft={[{ status: notConfirmed ? 'draft' : 'sourced' }]}>
         {placesCopy.heading}
       </Heading>
-      {unconfirmed && <p class="ap-source">{placesCopy.unconfirmedNote}</p>}
       <ul class="ap-places">
         {rows.map((r) => {
           const p = park(r.park)!;
-          const freq = r.evidence === 'seen-often' ? placesCopy.seenOften : r.evidence === 'seen-sometimes' ? placesCopy.seenSometimes : null;
           return (
-            <li key={r.park}>
-              <span class="ap-place-name">{p.name}</span>
-              <span class="ap-place-meta">
-                {r.park === best && <span class="ap-place-word">{placesCopy.bestChance}</span>}
-                {freq && <span class="ap-place-word">{freq}</span>}
-                <ShowOnMap park={p.slug} name={p.name} onShowPark={onShowPark} />
-              </span>
+            <li key={r.park} data-place={r.park} data-status={r.status}>
+              <div class="ap-place-row">
+                <span class="ap-place-name">{p.name}</span>
+                <span class="ap-place-meta">
+                  {r.park === best && <span class="ap-place-word">{placesCopy.bestChance}</span>}
+                  <ShowOnMap park={p.slug} name={p.name} onShowPark={onShowPark} />
+                </span>
+              </div>
+              <LinkEvidence link={r} />
+              {r.note && <p class="ap-place-note">{r.note}</p>}
             </li>
           );
         })}
       </ul>
-      {gbif?.source?.retrieved && <p class="ap-source">{placesCopy.evidence(GBIF_SINCE, formatDate(gbif.source.retrieved))}</p>}
+      <p class="ap-source">
+        <a class="ui-link" href={url('how-we-score/#parks')}>
+          {placesCopy.howWeConfirm}
+        </a>
+      </p>
     </section>
   );
 }

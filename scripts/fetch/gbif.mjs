@@ -1,5 +1,5 @@
 // Fetch step 3 of 4 (build plan T06): GBIF evidence that an animal is seen in a park.
-// For each animal and each of the 16 parks: GBIF occurrence records since 2015 within the park's radius,
+// For each animal and each park: GBIF occurrence records since 2015 within the park's radius,
 // leaving out records marked captive (degree of establishment captive or cultivated, or establishment
 // means managed). Only records whose coordinate uncertainty is known and smaller than the park radius,
 // and under 5 km, count as evidence: many records (iNaturalist's hidden coordinates for sensitive species)
@@ -8,10 +8,11 @@
 // Counts only are stored, in data/sources/gbif-evidence.json. Taxon matches and the parts of each count
 // go to data/sources/gbif-report.json.
 //
-// Why every park and not only the curated ones: the GbifEvidence schema keys each animal's counts by the
-// park enum, and in Zod 4 a record keyed by an enum needs every key. Writing 0 for a park we did not count
-// would be false, so every park is counted. The build then also publishes a park the author did not list
-// when GBIF has 3 or more records there (plan 2.4, rule b); the report lists those as "gbif_only".
+// Why every park and not only the curated ones: counts at parks the author did not list are suggestions
+// for a person, listed in the report as "gbif_only". The build never publishes them as links. For the
+// author's parks, the build's evidence ladder (scripts/data/evidence-ladder.mjs) counts GBIF_MIN_RECORDS or
+// more precise records as one supporting (tier 3) source, counted once together with iNaturalist.
+// The GbifEvidence schema accepts counts for any subset of parks.
 //
 // The species is matched by its scientific name, exactly; a fuzzy or higher-rank match is unresolved.
 // An HTTP error on one count keeps the previous count for that animal and park. Losing the network
