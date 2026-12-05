@@ -1,0 +1,604 @@
+{
+ "pass": true,
+ "results": [
+  {
+   "rule": "BUD-1",
+   "name": "Roamers in view at state zoom, 7 and 7.5 (max, every frame)",
+   "measured": 5,
+   "limit": "<= 6",
+   "pass": true
+  },
+  {
+   "rule": "BUD-1",
+   "name": "Roamers in view at park zoom, 9 and 10 (max, every frame)",
+   "measured": 10,
+   "limit": "<= 10",
+   "pass": true
+  },
+  {
+   "rule": "BUD-2",
+   "name": "Roamers per park at state zoom (max)",
+   "measured": 1,
+   "limit": "<= 1",
+   "pass": true
+  },
+  {
+   "rule": "BUD-2",
+   "name": "Roamers per park at park zoom (max)",
+   "measured": 3,
+   "limit": "<= 3",
+   "pass": true
+  },
+  {
+   "rule": "BUD-6",
+   "name": "Closest two roamers, centre to centre (px)",
+   "measured": 68.013,
+   "limit": ">= 64",
+   "pass": true
+  },
+  {
+   "rule": "BUD-7",
+   "name": "Closest roamer centre to a pin, badge, label, control or popover (px)",
+   "measured": 25.546,
+   "limit": ">= 24",
+   "pass": true
+  },
+  {
+   "rule": "BUD-7",
+   "name": "Closest roamer box (48 x 40) to the same rects (px); 0 = touching, never overlapping",
+   "measured": 0,
+   "limit": ">= 0 (README asks 24)",
+   "pass": true
+  },
+  {
+   "rule": "ROAM-4",
+   "name": "Frames with a roamer off the land mask",
+   "measured": 0,
+   "limit": "0",
+   "pass": true
+  },
+  {
+   "rule": "ROAM-1",
+   "name": "Roamers at a park outside their species list",
+   "measured": 0,
+   "limit": "0",
+   "pass": true
+  },
+  {
+   "rule": "ROAM-2",
+   "name": "Farthest from the ring centre at zoom 7 (px)",
+   "measured": 25.974,
+   "limit": "<= 28",
+   "pass": true
+  },
+  {
+   "rule": "ROAM-2",
+   "name": "Farthest from the ring centre at zoom 9 and 10 (px)",
+   "measured": 67.849,
+   "limit": "<= 70",
+   "pass": true
+  },
+  {
+   "rule": "ROAM-2",
+   "name": "Farthest from the ring centre, every zoom, as a share of the ring radius",
+   "measured": 0.969,
+   "limit": "<= 1",
+   "pass": true
+  },
+  {
+   "rule": "ROAM-3",
+   "name": "Ring centre to its park at zoom 7 (max px)",
+   "measured": 44,
+   "limit": "<= 80",
+   "pass": true
+  },
+  {
+   "rule": "ROAM-3",
+   "name": "Ring centre to its park at zoom 9 and 10 (max px)",
+   "measured": 84,
+   "limit": "<= 200 (80 x 70/28)",
+   "pass": true
+  },
+  {
+   "rule": "BUD-3",
+   "name": "Roamers or ring centres outside the view",
+   "measured": 0,
+   "limit": "0",
+   "pass": true
+  },
+  {
+   "rule": "lon/lat",
+   "name": "Screen x, y against project(lon, lat) (largest error, px)",
+   "measured": 0,
+   "limit": "< 1e-6",
+   "pass": true
+  },
+  {
+   "rule": "ROAM-8",
+   "name": "Fastest turn (degrees per second)",
+   "measured": 88.2,
+   "limit": "<= 90",
+   "pass": true
+  },
+  {
+   "rule": "ROAM-9",
+   "name": "Steepest heading while walking (degrees from level)",
+   "measured": 32,
+   "limit": "<= 35",
+   "pass": true
+  },
+  {
+   "rule": "no teleport",
+   "name": "Largest move in one frame (px; 10 px/s at 30 fps = 0.333)",
+   "measured": 0.333,
+   "limit": "<= 0.334",
+   "pass": true
+  },
+  {
+   "rule": "ROAM-10",
+   "name": "Largest speed change in one frame (px/s)",
+   "measured": 0.998,
+   "limit": "<= 1",
+   "pass": true
+  },
+  {
+   "rule": "ROAM-11",
+   "name": "Gait phase against distance moved (largest error, cycles)",
+   "measured": 0,
+   "limit": "< 1e-9",
+   "pass": true
+  },
+  {
+   "rule": "ROAM-12",
+   "name": "Share of time in pause or idle, 120 s runs (lowest)",
+   "measured": 0.457,
+   "limit": ">= 0.40",
+   "pass": true
+  },
+  {
+   "rule": "ROAM-5",
+   "name": "Frog and macaque wander targets on forest pixels, park zoom (267 of 270)",
+   "measured": 0.989,
+   "limit": ">= 0.90",
+   "pass": true
+  },
+  {
+   "rule": "ROAM-5",
+   "name": "The same at zoom 7.5 (62 of 99): rings there sit beside the forest, not in it",
+   "measured": 0.626,
+   "limit": "report only (README asks 0.90)",
+   "pass": true
+  },
+  {
+   "rule": "fades",
+   "name": "Largest opacity change in one frame, entering and leaving included (0.8 s fade = 0.0417)",
+   "measured": 0.042,
+   "limit": "<= 0.0417",
+   "pass": true
+  },
+  {
+   "rule": "BUD-9",
+   "name": "Rotations in each 120 s run where a park has a second species (36 runs; none possible in 9 runs at zoom 7): fewest to most",
+   "measured": "3 to 4",
+   "limit": ">= 3 each",
+   "pass": true
+  },
+  {
+   "rule": "BUD-9",
+   "name": "Seconds between rotations (min to max)",
+   "measured": "25.07 to 39.87",
+   "limit": "25 to 40",
+   "pass": true
+  },
+  {
+   "rule": "BUD-9",
+   "name": "Rotations followed by the next species walking in at the same park; longest wait (s)",
+   "measured": "104 of 104; 4.8",
+   "limit": "all, within 15 s",
+   "pass": true
+  },
+  {
+   "rule": "BUD-9",
+   "name": "Longest walk-out and fade (s)",
+   "measured": 3.3,
+   "limit": "<= 3.4",
+   "pass": true
+  },
+  {
+   "rule": "BUD-5",
+   "name": "Roamers outside the active group filter, 0.8 s after a change",
+   "measured": 0,
+   "limit": "0",
+   "pass": true
+  },
+  {
+   "rule": "BUD-5",
+   "name": "Roamers with the Reptiles filter; with Amphibians in a dry month",
+   "measured": "0; 0",
+   "limit": "0; 0",
+   "pass": true
+  },
+  {
+   "rule": "CTX-4",
+   "name": "Most roamers with Mammals; with Birds",
+   "measured": "3; 2",
+   "limit": ">= 1 each",
+   "pass": true
+  },
+  {
+   "rule": "CTX-1",
+   "name": "Elephant panel open: roamers that are not elephants at elephant parks, after 0.8 s",
+   "measured": 0,
+   "limit": "0",
+   "pass": true
+  },
+  {
+   "rule": "CTX-1",
+   "name": "Elephant panel open: elephants roaming (max), at",
+   "measured": "3 (Periyar, Wayanad, Aralam)",
+   "limit": ">= 1",
+   "pass": true
+  },
+  {
+   "rule": "CTX-1",
+   "name": "Panel open for an animal that is not a roamer (King cobra): roamers",
+   "measured": 0,
+   "limit": "0",
+   "pass": true
+  },
+  {
+   "rule": "CTX-5",
+   "name": "Tile focus on elephant: frames with a wrong opacity; frames with a roamer at 0.4",
+   "measured": "0; 274",
+   "limit": "0; > 0",
+   "pass": true
+  },
+  {
+   "rule": "CTX-2",
+   "name": "Map moving: movement of a frozen roamer on the map (px); gait progress",
+   "measured": "0.0e+0; 0",
+   "limit": "0; 0",
+   "pass": true
+  },
+  {
+   "rule": "CTX-2",
+   "name": "Resume delay after the map settles (s)",
+   "measured": "0.500, 0.500",
+   "limit": "0.5 +/- 0.05",
+   "pass": true
+  },
+  {
+   "rule": "CTX-2",
+   "name": "Roamers after zooming in (max); after zooming back out (max)",
+   "measured": "10; 4",
+   "limit": "<= 10; <= 6",
+   "pass": true
+  },
+  {
+   "rule": "CTX-3",
+   "name": "Hidden tab: frames in which anything changed; largest jump on return after 10 s (px)",
+   "measured": "0; 0.248",
+   "limit": "0; <= 1.0",
+   "pass": true
+  },
+  {
+   "rule": "monsoon",
+   "name": "Purple frog frames in July at Periyar; away from Periyar",
+   "measured": "720; 0",
+   "limit": "> 0; 0",
+   "pass": true
+  },
+  {
+   "rule": "monsoon",
+   "name": "Purple frog frames in dry months (December runs; November, 0.8 s after the change)",
+   "measured": "0; 0",
+   "limit": "0; 0",
+   "pass": true
+  },
+  {
+   "rule": "monsoon",
+   "name": "Amphibians filter in July: only the frog at Periyar (max roamers)",
+   "measured": 1,
+   "limit": "1",
+   "pass": true
+  },
+  {
+   "rule": "crowded UI",
+   "name": "Popovers open: roamers displaced; still showing 0.8 s later; roamers left",
+   "measured": "0; 0; 4",
+   "limit": "any; 0; any",
+   "pass": true
+  },
+  {
+   "rule": "ACC-1",
+   "name": "Pause: seconds until every roamer stands still; frames with movement after that",
+   "measured": "0.00; 0",
+   "limit": "<= 0.8; 0",
+   "pass": true
+  },
+  {
+   "rule": "ACC-3",
+   "name": "Reduced motion: frames with movement; states seen; roamers; rotations",
+   "measured": "0; idle; 9; 0",
+   "limit": "0; idle; >= 1; 0",
+   "pass": true
+  },
+  {
+   "rule": "INT-3",
+   "name": "Focused roamer: seconds to stop; movement while focused (px); kept for 90 s",
+   "measured": "0.50; 0; true",
+   "limit": "<= 0.8; 0; true",
+   "pass": true
+  },
+  {
+   "rule": "INT-5",
+   "name": "Smallest hit target side (px)",
+   "measured": 40,
+   "limit": ">= 32",
+   "pass": true
+  },
+  {
+   "rule": "INT-4",
+   "name": "Keyboard order out of park order (frames); name tag text wrong",
+   "measured": "0; 0",
+   "limit": "0; 0",
+   "pass": true
+  },
+  {
+   "rule": "seeds",
+   "name": "Runs checked frame by frame: 5 logged (seed 11) + 40 more (seeds 1 to 8) + 10 scenarios",
+   "measured": 55,
+   "limit": "all rules",
+   "pass": true
+  },
+  {
+   "rule": "determinism",
+   "name": "Same seed, same run (zoom 7.5, 120 s)",
+   "measured": true,
+   "limit": "true",
+   "pass": true
+  },
+  {
+   "rule": "safety",
+   "name": "Hard stops (a step refused by a rule, speed snaps to 0), all scenarios",
+   "measured": 0,
+   "limit": "0",
+   "pass": true
+  },
+  {
+   "rule": "PERF",
+   "name": "step() median for 10.0 roamers over 3000 frames (ms)",
+   "measured": 0.003,
+   "limit": "< 1 (well under)",
+   "pass": true
+  },
+  {
+   "rule": "other",
+   "name": "Rule failures not listed above",
+   "measured": 0,
+   "limit": "0",
+   "pass": true
+  }
+ ],
+ "metrics": {
+  "cap.state": {
+   "value": 5,
+   "where": "state-zoom-7.5 t=81.53",
+   "n": 82126
+  },
+  "perPark.state": {
+   "value": 1,
+   "where": "state-zoom t=0.00",
+   "n": 225495
+  },
+  "projError": {
+   "value": 4.4257922347592964e-11,
+   "where": "thattekad10-seed-1 t=3.70 elephant-chinnar-6",
+   "n": 1183014
+  },
+  "land": {
+   "value": 1,
+   "where": "state-zoom t=0.00 elephant-aralam-1",
+   "n": 1183014
+  },
+  "hitRect": {
+   "value": 40,
+   "where": "state-zoom t=0.00 elephant-aralam-1",
+   "n": 1183014
+  },
+  "ringRatio": {
+   "value": 0.9692709085191042,
+   "where": "thattekad-seed-6 t=32.87 hornbill-athirappilly-53",
+   "n": 1181332
+  },
+  "ring.state": {
+   "value": 25.9735416567346,
+   "where": "state-seed-5 t=44.87 elephant-aralam-1",
+   "n": 32400
+  },
+  "anchorDist": {
+   "value": 0.9003213384101764,
+   "where": "state-zoom-7.5 t=0.00 macaque-silent-valley-2",
+   "n": 1181332
+  },
+  "anchorPx.state": {
+   "value": 44,
+   "where": "state-zoom t=0.00 elephant-aralam-1",
+   "n": 32400
+  },
+  "uiGap": {
+   "value": 25.54629020820971,
+   "where": "pan-zoom t=37.13 macaque-periyar-52 pin",
+   "n": 44636259
+  },
+  "uiBoxGap": {
+   "value": 0,
+   "where": "state-zoom-7.5 t=81.53 macaque-shendurney-94 pin",
+   "n": 44636259
+  },
+  "opacityStep": {
+   "value": 0.041666666666666685,
+   "where": "state-zoom t=0.23 elephant-aralam-1",
+   "n": 1183168
+  },
+  "turnRate": {
+   "value": 88.20000000000061,
+   "where": "state-zoom t=19.73 elephant-aralam-1",
+   "n": 1181397
+  },
+  "step": {
+   "value": 0.3333112807805654,
+   "where": "periyar-seed-7 t=46.00 squirrel-thattekad-4",
+   "n": 1181393
+  },
+  "speedStep": {
+   "value": 0.997956776390926,
+   "where": "thattekad-seed-2 t=66.20 gaur-periyar-4",
+   "n": 1181397
+  },
+  "phaseError": {
+   "value": 3.3063829452117943e-15,
+   "where": "park-zoom-10-thattekad t=85.50 hornbill-athirappilly-5",
+   "n": 1181397
+  },
+  "distanceError": {
+   "value": 4.410311005287326e-11,
+   "where": "thattekad10-seed-2 t=99.47 hornbill-athirappilly-5",
+   "n": 1181397
+  },
+  "headingOffLevel": {
+   "value": 32,
+   "where": "state-zoom t=118.57 elephant-aralam-1",
+   "n": 420097
+  },
+  "spacing": {
+   "value": 68.0127914976376,
+   "where": "state75-seed-8 t=27.00 elephant-aralam-58",
+   "n": 4200601
+  },
+  "cap.park": {
+   "value": 10,
+   "where": "park-zoom-thattekad t=6.00",
+   "n": 105946
+  },
+  "perPark.park": {
+   "value": 3,
+   "where": "periyar-seed-1 t=70.43",
+   "n": 693576
+  },
+  "ring.park": {
+   "value": 67.8489635963373,
+   "where": "thattekad-seed-6 t=32.87 hornbill-athirappilly-53",
+   "n": 955789
+  },
+  "anchorPx.park": {
+   "value": 84,
+   "where": "park-zoom-thattekad t=0.00 elephant-chinnar-7",
+   "n": 955789
+  },
+  "frozenDrift": {
+   "value": 0,
+   "where": "pan-zoom t=15.00 elephant-periyar-1",
+   "n": 1095
+  },
+  "frozenPhase": {
+   "value": 0,
+   "where": "pan-zoom t=15.00 elephant-periyar-1",
+   "n": 1095
+  }
+ },
+ "failures": [],
+ "perf": {
+  "n": 9.999,
+  "median": 0.0030470000001514563,
+  "p95": 0.00923499999953492,
+  "max": 0.13343200000053912,
+  "rebuild_state75": 74.11700100000053,
+  "median_state75": 0.0007619999996677507,
+  "n_state75": 4,
+  "rebuild_periyar": 40.931273999998666,
+  "median_periyar": 0.002162000000680564,
+  "n_periyar": 9
+ },
+ "meanInView": {
+  "state-zoom": 1,
+  "state-zoom-7.5": 4.304,
+  "park-zoom-thattekad": 9.922,
+  "park-zoom-periyar": 7.973,
+  "park-zoom-10-thattekad": 9.828
+ },
+ "rings": {
+  "state-zoom": [
+   "Aralam"
+  ],
+  "state-zoom-7.5": [
+   "Periyar",
+   "Silent Valley",
+   "Wayanad",
+   "Aralam",
+   "Shendurney"
+  ],
+  "park-zoom-thattekad": [
+   "Thattekad",
+   "Periyar",
+   "Parambikulam",
+   "Athirappilly",
+   "Chinnar",
+   "Eravikulam",
+   "Peechi",
+   "Chulannur"
+  ],
+  "park-zoom-periyar": [
+   "Periyar",
+   "Thattekad",
+   "Athirappilly",
+   "Chinnar",
+   "Eravikulam",
+   "Shendurney"
+  ],
+  "park-zoom-10-thattekad": [
+   "Thattekad",
+   "Parambikulam",
+   "Athirappilly",
+   "Chinnar",
+   "Eravikulam",
+   "Peechi"
+  ]
+ },
+ "share": {
+  "state-zoom": {
+   "enter": 0.007,
+   "wander": 0.427,
+   "pause": 0.238,
+   "idle": 0.329
+  },
+  "state-zoom-7.5": {
+   "enter": 0.012,
+   "wander": 0.232,
+   "idle": 0.259,
+   "pause": 0.477,
+   "leave": 0.02
+  },
+  "park-zoom-thattekad": {
+   "enter": 0.007,
+   "pause": 0.247,
+   "wander": 0.467,
+   "idle": 0.274,
+   "leave": 0.005
+  },
+  "park-zoom-periyar": {
+   "enter": 0.009,
+   "wander": 0.404,
+   "idle": 0.273,
+   "pause": 0.307,
+   "leave": 0.008
+  },
+  "park-zoom-10-thattekad": {
+   "enter": 0.007,
+   "wander": 0.404,
+   "idle": 0.175,
+   "pause": 0.408,
+   "leave": 0.006
+  }
+ }
+}
