@@ -72,7 +72,7 @@ describe('long credits', () => {
     '<table class="toccolours"><tbody><tr><td><a href="https://upload.wikimedia.org/x.jpg" class="internal">This Photo</a> was taken by ' +
     '<i><b><span class="licensetpl_attr"><a href="//commons.wikimedia.org/wiki/User:Tagooty">Timothy A. Gonsalves</a></span></b></i>. ' +
     'Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email ' +
-    '<a href="mailto:tagooty@yahoo.com">tagooty@yahoo.com</a> or write on <a href="x">my talk page</a>, for my information. ' +
+    '<a href="mailto:photographer@example.org">photographer@example.org</a> or write on <a href="x">my talk page</a>, for my information. ' +
     'Please contact me before commercial use. ' + 'Please do not upload an edited image here without consulting me. '.repeat(6) + '</td></tr></tbody></table>';
 
   it('keeps a long credit in full and adds a short one', () => {
@@ -80,7 +80,7 @@ describe('long credits', () => {
     expect(r).toMatchObject({ ok: true, short: 'Timothy A. Gonsalves' });
     expect((r as any).author.length).toBeGreaterThan(300);
     expect((r as any).author).toContain('Feel free to use my photos');
-    expect((r as any).author).not.toMatch(/@|yahoo/);
+    expect((r as any).author).not.toMatch(/@|example\.org/);
   });
 
   it('puts the short credit and the full credit on the photo fact', () => {
