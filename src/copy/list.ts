@@ -16,16 +16,44 @@ const nouns: Record<Group, [string, string]> = {
   reptiles: ['reptile', 'reptiles'],
   amphibians: ['amphibian', 'amphibians'],
 };
-const count = (n: number, g: Group) => plural(n, nouns[g][0], nouns[g][1]);
+/** Kinds within a group, for the second row of chips (reptiles and amphibians). */
+type Kind = 'snakes' | 'lizards' | 'turtles' | 'frogs' | 'toads';
+const kindNouns: Record<Kind, [string, string]> = {
+  snakes: ['snake', 'snakes'],
+  lizards: ['lizard', 'lizards'],
+  turtles: ['turtle or tortoise', 'turtles and tortoises'],
+  frogs: ['frog', 'frogs'],
+  toads: ['toad', 'toads'],
+};
+const count = (n: number, g: Group, kind: Kind | 'all' = 'all') =>
+  kind === 'all' ? plural(n, nouns[g][0], nouns[g][1]) : plural(n, kindNouns[kind][0], kindNouns[kind][1]);
 const quoted = (q: string) => `"${q.trim()}"`;
 
 export const list = {
   /** the list heading, by scope (CH-17); the list follows the park, the group and the search (LR-S17) */
-  heading: (n: number, g: Group, park: string | null, query: string) => {
+  heading: (n: number, g: Group, park: string | null, query: string, kind: Kind | 'all' = 'all') => {
     const where = park ? `at ${park}` : query.trim() ? '' : 'in Kerala';
     const match = query.trim() ? `match ${quoted(query)}` : '';
-    return [count(n, g), where, match].filter(Boolean).join(' ');
+    return [count(n, g, kind), where, match].filter(Boolean).join(' ');
   },
+
+  /**
+   * The second part of the list (more-animals plan, section 3): animals with a short entry. A real
+   * heading, with its count in words.
+   */
+  moreHeading: 'More to spot',
+  moreCount: (n: number) => plural(n, 'animal', 'animals'),
+  moreIntro: 'Shorter entries: a photo, where each one lives and what to look for.',
+  /** a light tile whose sightings are blurred and no source names a park yet */
+  noParkYet: 'No park source yet',
+
+  /** the small second row of chips, shown only for reptiles and amphibians */
+  kindsLabel: 'Show a kind',
+  allKinds: (g: 'reptiles' | 'amphibians') => `All ${nouns[g][1]}`,
+  kinds: { snakes: 'Snakes', lizards: 'Lizards', turtles: 'Turtles and tortoises', frogs: 'Frogs', toads: 'Toads' } satisfies Record<Kind, string>,
+  clearKind: (kindName: string) => `${kindName}. Show all kinds`,
+  /** "viper" on a light tile reads "Viper" */
+  kindWord: (kind: string) => kind.charAt(0).toUpperCase() + kind.slice(1),
   /**
    * Names of the scope chips. Each starts with the chip's visible text (WCAG 2.5.3), then says what
    * pressing it does.
@@ -77,6 +105,9 @@ export const list = {
   riskWord: (category: RiskCategory, held = false) => (held ? 'Risk being checked' : riskWord(category)),
   tileWords: (spot: number | null, category: RiskCategory, held = false) =>
     [list.spotWord(spot), list.riskWord(category, held)].filter(Boolean).join(' · '),
+  /** A light tile: the kind word for snakes and frogs (it helps scanning), then the risk word. No spotting score. */
+  lightWords: (kind: string | null, category: RiskCategory, held = false) =>
+    [kind ? list.kindWord(kind) : null, list.riskWord(category, held)].filter(Boolean).join(' · '),
 
   /** CH-5: one line at the top of the list when the visitor's place is outside Kerala */
   outsideKerala: "You're outside Kerala. We're starting with Kerala, so here is what lives there.",

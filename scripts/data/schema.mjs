@@ -61,6 +61,34 @@ export const LADDER = Object.freeze({
 export const LINK_STATUSES = /** @type {const} */ (['confirmed', 'likely', 'unconfirmed']);
 
 export const MAX_RELATIVES = 5;
+
+// Animal tiers (docs/research/2026-12-05-more-animals/README.md, section 1). "featured" animals have a full
+// guide and are the first view of the list; "more" animals have a light card ("More to spot").
+export const TIERS = /** @type {const} */ (['featured', 'more']);
+
+// Kinds within a group, for the small second row of filter chips (reptiles and amphibians only).
+// The curated `kind` is a plain word ("viper", "tree or bush frog"); kindGroup() maps it to one of these.
+export const KINDS = /** @type {const} */ (['snakes', 'lizards', 'turtles', 'crocodiles', 'frogs', 'toads', 'caecilians']);
+const KIND_WORDS = /** @type {[RegExp, (typeof KINDS)[number]][]} */ ([
+  [/\b(toad|toads)\b/, 'toads'],
+  [/\b(frog|frogs)\b/, 'frogs'],
+  [/\bcaecilian/, 'caecilians'],
+  [/\b(crocodile|mugger|gharial)\b/, 'crocodiles'],
+  [/\b(turtle|tortoise|terrapin|softshell)\b/, 'turtles'],
+  [/\b(lizard|gecko|skink|monitor|agama|chameleon|draco|calotes|lacertid)\b/, 'lizards'],
+  [/\b(snake|viper|cobra|krait|python|boa|keelback|shieldtail|racer|wolf snake|vine snake|sea snake|blind snake|kukri|bronzeback|trinket)\b/, 'snakes'],
+]);
+/**
+ * The kind group of a plain kind word, or null when it is not known.
+ * @param {string | undefined | null} kind
+ * @returns {(typeof KINDS)[number] | null}
+ */
+export function kindGroup(kind) {
+  if (!kind) return null;
+  const k = kind.toLowerCase();
+  for (const [re, g] of KIND_WORDS) if (re.test(k)) return g;
+  return null;
+}
 export const MAX_ALSO_FOUND_IN = 5;
 
 // ---------------------------------------------------------------- building blocks
@@ -162,6 +190,8 @@ const riskyLast = (/** @type {{risky: boolean}[]} */ rows) => {
 export const CuratedAnimal = z.strictObject({
   slug: Slug,
   group: Group,
+  tier: z.literal('featured').optional(), // featured is the default for files in data/curated/animals/
+  kind: Text.max(40).optional(), // a plain word such as "viper"; used for the kind chips, never a fact
   scientific_name: Text, // internal: used to look the animal up; never published (scope lock)
   wikidata_id: z.string().regex(/^Q\d+$/).optional(),
   common_name: fact(Text),
@@ -184,6 +214,33 @@ export const CuratedAnimal = z.strictObject({
   relatives: fact(z.array(Text).min(1).max(MAX_RELATIVES)).optional(),
   also_found_in: fact(z.array(Text).min(1).max(MAX_ALSO_FOUND_IN)).optional(),
 });
+
+/**
+ * A light record ("More to spot", data/curated/animals-more/). Fewer required fields: a name, a risk
+ * category, park links (may be empty when sightings are blurred and no source names a park yet) and one
+ * "look for" line. No scores, no how-to-spot, no trend. Published only with a photo.
+ */
+export const CuratedLightAnimal = z.strictObject({
+  slug: Slug,
+  group: Group,
+  tier: z.literal('more'),
+  kind: Text.max(40).optional(),
+  scientific_name: Text,
+  wikidata_id: z.string().regex(/^Q\d+$/).optional(),
+  common_name: fact(Text),
+  wikipedia: linkFact().optional(),
+  photo: fact(Photo)
+    .refine((f) => f.status !== 'draft', { message: 'A photo must come from Wikimedia Commons, never a draft.', path: ['status'] })
+    .optional(),
+  risk_category: fact(z.enum(RISK_CATEGORIES)).optional(),
+  parks: fact(z.array(ParkSlug)),
+  park_notes: fact(z.partialRecord(ParkSlug, Text.max(300))).optional(),
+  look_for: fact(Text.max(300)),
+});
+
+/** The schema for a curated animal file, by its tier. */
+export const curatedAnimalSchema = (/** @type {unknown} */ data) =>
+  data && typeof data === 'object' && /** @type {any} */ (data).tier === 'more' ? CuratedLightAnimal : CuratedAnimal;
 
 export const CuratedPark = z.strictObject({
   slug: ParkSlug,
@@ -350,9 +407,14 @@ export const ParkLink = z
 /** Facts the build hides because the blind audit disputes them. The site says "Being checked". */
 export const HeldFields = z.array(z.enum(['best_chance', 'risk', 'spotting', 'trend'])).min(1);
 
+export const Tier = z.enum(TIERS);
+export const Kind = z.enum(KINDS);
+
 export const PublishedAnimal = z.strictObject({
   slug: Slug,
   group: Group,
+  tier: Tier,
+  kind: Text.nullable(), // the plain word, for a light tile
   dataVersion: Text,
   name: pubFact(Text),
   wikipedia: pubFact(HttpsUrl).nullable(),
@@ -374,7 +436,8 @@ export const PublishedAnimal = z.strictObject({
       }),
     ),
   ).nullable(),
-  parks: z.array(ParkLink).min(1),
+  parks: z.array(ParkLink), // a featured animal has at least one; a light one may have none
+  look_for: pubFact(Text).nullable(), // light records only
   favourite_food: pubFact(Text).nullable(),
   relatives: pubFact(z.array(Text).max(MAX_RELATIVES)).nullable(),
   also_found_in: pubFact(z.array(Text).max(MAX_ALSO_FOUND_IN)).nullable(),
@@ -386,12 +449,16 @@ export const IndexAnimal = z.strictObject({
   slug: Slug,
   name: Text,
   group: Group,
+  tier: Tier,
+  kind: Text.nullable(), // the plain word, shown on light tiles of snakes and frogs
+  sub: Kind.nullable(), // the kind group, for the second row of filter chips
   spot: z.number().int().min(1).max(10).nullable(),
   risk: z.strictObject({ category: z.enum(RISK_CATEGORIES).nullable(), number: z.number().int().nullable() }),
   trend: z.enum(TREND_DIRECTIONS).nullable(),
   photo: z.strictObject({ s128: Text, s480: Text, alt: Text }).nullable(),
   // A plain list of park slugs, for code that asks "which parks is this animal linked to".
-  parks: z.array(ParkSlug).min(1),
+  // Empty for a light animal with no park source yet; such an animal adds to no pin count.
+  parks: z.array(ParkSlug),
   // How many of those parks are confirmed by the evidence ladder (the tile's short form).
   parks_confirmed: z.number().int().min(0),
   held: HeldFields.optional(),
@@ -424,6 +491,9 @@ export const Version = z.strictObject({
   dataVersion: Text,
   region: z.literal(REGION.id),
   animals: z.number().int(),
+  // Animals by tier, and the ones left out because they have no photo (more-animals plan, section 4).
+  tiers: z.strictObject({ featured: z.number().int(), more: z.number().int() }),
+  unpublished: z.array(z.strictObject({ slug: Slug, reason: Text })),
   parks: z.number().int(),
   facts: z.strictObject({ draft: z.number().int(), sourced: z.number().int(), checked: z.number().int() }),
   sources: z.array(z.strictObject({ name: Text, retrieved: IsoDate, licence: Text })),

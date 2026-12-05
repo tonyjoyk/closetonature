@@ -3,8 +3,11 @@
 //
 // The last five opened animals are kept in this browser's localStorage, most recent first. The row
 // shows only on a return visit: when the browser already remembered an animal as the page loaded.
-import { effect, signal } from '@preact/signals';
-import { getAnimal, openAnimal } from './store';
+import { computed, effect, signal } from '@preact/signals';
+import { distanceKm } from '../lib/geo';
+import type { IndexAnimal } from '../lib/types';
+import type { Sort } from '../lib/url';
+import { getAnimal, getPark, group, openAnimal, query, selectedPark, sort, userLocation, visibleAnimals } from './store';
 
 export const RECENT_KEY = 'ctn.list.recent';
 export const RECENT_MAX = 5;
@@ -63,3 +66,87 @@ export function startRecent(): () => void {
     save(next);
   });
 }
+
+// ---------------------------------------------------------------- two tiers ("More to spot")
+//
+// The more-animals plan (docs/research/2026-12-05-more-animals/README.md, section 3). In the default view
+// (all groups, the default sort, no search, no park) the featured animals come first, as before, and the
+// light "More to spot" animals follow under their own heading. With a group, another sort, a search or a
+// park, both tiers merge into one sorted list, featured first on ties. The store's sort stays as it was;
+// this slice only adds the tie rule and the kind chips.
+
+/** The small second row of filter chips, shown only when reptiles or amphibians are chosen. */
+export const KIND_CHIPS = {
+  reptiles: ['snakes', 'lizards', 'turtles'],
+  amphibians: ['frogs', 'toads'],
+} as const;
+export type KindChip = (typeof KIND_CHIPS)[keyof typeof KIND_CHIPS][number];
+type KindGroup = keyof typeof KIND_CHIPS;
+const hasKinds = (g: string): g is KindGroup => g in KIND_CHIPS;
+
+/** The chosen kind; 'all' when none. Not in the URL. */
+export const kind = signal<KindChip | 'all'>('all');
+export function setKind(k: KindChip | 'all'): void {
+  kind.value = k;
+}
+
+/** The kind in force: only a kind of the chosen group counts. */
+export const activeKind = computed<KindChip | 'all'>(() => {
+  const g = group.value;
+  const k = kind.value;
+  return k !== 'all' && hasKinds(g) && (KIND_CHIPS[g] as readonly string[]).includes(k) ? k : 'all';
+});
+
+/** True when the list shows the featured animals and the "More to spot" section apart. */
+export const tiersApart = computed(
+  () => group.value === 'all' && sort.value === 'spot' && !query.value.trim() && !selectedPark.value,
+);
+
+const TIER_RANK: Record<IndexAnimal['tier'], number> = { featured: 0, more: 1 };
+const byName = (x: IndexAnimal, y: IndexAnimal) => x.name.localeCompare(y.name, 'en');
+const desc = (x: number | null, y: number | null) => (y ?? -1) - (x ?? -1);
+
+/**
+ * Sorts as the store does, with one more rule: on a tie, a featured animal comes before a light one.
+ * Pure, for tests. `distance` is used for the nearest sort only.
+ */
+export function sortWithTiers(list: readonly IndexAnimal[], s: Sort, distance?: (a: IndexAnimal) => number): IndexAnimal[] {
+  const key = (x: IndexAnimal, y: IndexAnimal): number => {
+    if (s === 'name') return 0;
+    if (s === 'risk') return desc(x.risk.number, y.risk.number);
+    if (s === 'nearest' && distance) {
+      const d = distance(x) - distance(y);
+      return Number.isNaN(d) ? 0 : d;
+    }
+    return desc(x.spot, y.spot);
+  };
+  return [...list].sort((x, y) => key(x, y) || TIER_RANK[x.tier] - TIER_RANK[y.tier] || byName(x, y));
+}
+
+function nearestKm(a: IndexAnimal, loc: { lon: number; lat: number }): number {
+  let best = Infinity;
+  for (const slug of a.parks) {
+    const p = getPark(slug);
+    if (p) best = Math.min(best, distanceKm(loc, p));
+  }
+  return best;
+}
+
+/** The visible animals with the kind filter and the tie rule applied. */
+export const listAnimals = computed<IndexAnimal[]>(() => {
+  const k = activeKind.value;
+  const loc = userLocation.value;
+  const filtered = visibleAnimals.value.filter((a) => k === 'all' || a.sub === k);
+  const distance = typeof loc === 'object' && loc !== null ? (a: IndexAnimal) => nearestKm(a, loc) : undefined;
+  return sortWithTiers(filtered, sort.value, distance);
+});
+
+/** Counts per kind chip, within the park, the search and the chosen group. */
+export const kindCounts = computed<Partial<Record<KindChip, number>>>(() => {
+  const g = group.value;
+  if (!hasKinds(g)) return {};
+  const c: Partial<Record<KindChip, number>> = {};
+  for (const k of KIND_CHIPS[g]) c[k] = 0;
+  for (const a of visibleAnimals.value) if (a.sub && a.sub in c) c[a.sub as KindChip]! += 1;
+  return c;
+});

@@ -91,6 +91,58 @@
   }
 }
 
+/* ---------- Kind chips: a quieter second row under the group chips (reptiles, amphibians) ---------- */
+.list-kinds {
+  margin-top: calc(-1 * var(--space-2));
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--line-strong);
+}
+.list-kinds .ui-chip {
+  font-weight: 500;
+}
+
+/* ---------- More to spot (more-animals plan, section 3) ---------- */
+.list-more {
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line-strong);
+}
+.list-pane .list-more-heading {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-h2);
+}
+.list-more-count {
+  margin-left: var(--space-2);
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: var(--text-control);
+  font-weight: 500;
+}
+.list-more-intro {
+  margin: 0 0 var(--space-4);
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+/* The light tiles are in the page for search and for readers without script, but the browser lays them
+   out and paints them only as they come near the view. Their photos load lazily too. */
+.tiles--more > li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 250px;
+}
+.list-pane[data-compact='true'] .list-more {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+}
+.list-pane[data-compact='true'] .list-more-heading {
+  font-family: var(--font-body);
+  font-size: var(--text-control);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.list-pane[data-compact='true'] .tiles--more > li {
+  contain-intrinsic-size: auto 56px;
+}
+
 /* ---------- Nothing to show (CH-38) ---------- */
 .list-empty {
   display: grid;

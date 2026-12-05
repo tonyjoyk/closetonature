@@ -8,7 +8,6 @@ import { fileURLToPath } from 'node:url';
 import { parkLinkStatus } from './evidence-ladder.mjs';
 import {
   BlindAudit,
-  CuratedAnimal,
   CuratedPark,
   CuratedTowns,
   Disputes,
@@ -24,6 +23,8 @@ import {
   SOURCEABLE_PARK_FIELDS,
   SourceSnapshot,
   Version,
+  curatedAnimalSchema,
+  kindGroup,
 } from './schema.mjs';
 
 export const DEFAULT_ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
@@ -46,7 +47,11 @@ export function loadInputs(root = DEFAULT_ROOT) {
   const opt = (file) => (existsSync(file) ? readJson(file) : null);
   return {
     root,
-    animals: listJson(join(cur, 'animals')).map((f) => ({ file: `data/curated/animals/${f}`, data: readJson(join(cur, 'animals', f)) })),
+    // Featured animals (full guides), then the light "More to spot" records.
+    animals: [
+      ...listJson(join(cur, 'animals')).map((f) => ({ file: `data/curated/animals/${f}`, data: readJson(join(cur, 'animals', f)) })),
+      ...listJson(join(cur, 'animals-more')).map((f) => ({ file: `data/curated/animals-more/${f}`, data: readJson(join(cur, 'animals-more', f)) })),
+    ],
     parks: listJson(join(cur, 'parks')).map((f) => ({ file: `data/curated/parks/${f}`, data: readJson(join(cur, 'parks', f)) })),
     towns: opt(join(cur, 'towns.json')),
     snapshots: SNAPSHOT_FILES.filter((f) => existsSync(join(src, f))).map((f) => ({ file: `data/sources/${f}`, data: readJson(join(src, f)) })),
@@ -270,8 +275,16 @@ export function buildData(inputs) {
   const animals = [];
   const seen = new Set();
   const scientificNames = [];
+  const unpublished = [];
   for (const { file, data } of inputs.animals) {
-    const first = CuratedAnimal.safeParse(data);
+    // The folder decides the tier: a file in animals-more/ must say tier "more", and only there.
+    const inMore = file.includes('/animals-more/');
+    if (inMore !== (data?.tier === 'more')) {
+      errors.push(`${file}: ${inMore ? 'a file in data/curated/animals-more/ needs tier "more".' : 'tier "more" belongs in data/curated/animals-more/.'}`);
+      continue;
+    }
+    const Schema = curatedAnimalSchema(data);
+    const first = Schema.safeParse(data);
     if (!first.success) {
       errors.push(...fmtIssues(file, first.error));
       continue;
@@ -287,12 +300,13 @@ export function buildData(inputs) {
       const extra = s.animals?.[slug];
       if (extra) merged = mergeFields(merged, extra, SOURCEABLE_ANIMAL_FIELDS, warnings, file);
     }
-    const r = CuratedAnimal.safeParse(merged);
+    const r = Schema.safeParse(merged);
     if (!r.success) {
       errors.push(...fmtIssues(`${file} (after merging sources)`, r.error));
       continue;
     }
-    const a = r.data;
+    const a = /** @type {any} */ (r.data);
+    const tier = a.tier ?? 'featured';
 
     // Disputed facts are not published (plan 2.4).
     const mine = disputes.filter((d) => d.animal === slug);
@@ -322,16 +336,27 @@ export function buildData(inputs) {
       if (a.parks.value.includes(p)) warnings.push(`${slug} at ${p}: the blind audit disputes this link; the evidence ladder decides how it is shown.`);
     }
     const links = ladderLinks({ slug, author: a.parks.value.filter((p) => parks.has(p)), notes, evidenceByPair, gbif, catalogue, year, warnings });
-    if (links.length === 0) errors.push(`${file}: no published park. Each animal needs at least one.`);
+    // A featured animal needs a park. A light one may have none: the site then says so in words.
+    if (links.length === 0 && tier === 'featured') errors.push(`${file}: no published park. Each animal needs at least one.`);
+    if (links.length === 0 && tier === 'more' && a.parks.value.length > 0) warnings.push(`${slug}: every park link was left out, so it is published with no park.`);
     if (a.best_chance && !links.some((l) => l.park === a.best_chance.value.park)) {
       warnings.push(`${slug}: best_chance park "${a.best_chance.value.park}" is not a published park.`);
     }
 
-    // Photo files must exist.
+    // Photo files must exist. An animal with no photo is not published (more-animals plan, section 4).
     if (a.photo) {
-      for (const size of PHOTO_SIZES) {
-        if (!inputs.photoExists(slug, size)) errors.push(`${file}: photo file public/photos/${slug}-${size}.webp is missing.`);
+      const missing = PHOTO_SIZES.filter((size) => !inputs.photoExists(slug, size));
+      if (missing.length && tier === 'featured') {
+        for (const size of missing) errors.push(`${file}: photo file public/photos/${slug}-${size}.webp is missing.`);
+      } else if (missing.length) {
+        warnings.push(`${slug}: not published, the photo files are missing (${missing.map((x) => `${slug}-${x}.webp`).join(', ')}).`);
+        unpublished.push({ slug, reason: 'photo files missing' });
+        continue;
       }
+    } else {
+      warnings.push(`${slug}: not published, it has no photo.`);
+      unpublished.push({ slug, reason: 'no photo' });
+      continue;
     }
 
     const photo = a.photo
@@ -367,9 +392,15 @@ export function buildData(inputs) {
     });
     if (a.park_notes) counts[a.park_notes.status] += 1;
 
+    if ((a.group === 'reptiles' || a.group === 'amphibians') && a.kind && !kindGroup(a.kind)) {
+      warnings.push(`${slug}: kind "${a.kind}" does not match a kind chip; it shows under its group only.`);
+    }
+
     const detail = {
       slug,
       group: a.group,
+      tier,
+      kind: a.kind ?? null,
       dataVersion: '', // filled below
       name: publishFact(a.common_name, counts),
       wikipedia: publishFact(a.wikipedia, counts),
@@ -381,6 +412,7 @@ export function buildData(inputs) {
       how_to_spot: publishFact(a.how_to_spot, counts),
       ways_to_see: ways,
       parks: parkLinks,
+      look_for: publishFact(a.look_for, counts),
       favourite_food: publishFact(a.favourite_food, counts),
       relatives: publishFact(a.relatives, counts),
       also_found_in: publishFact(a.also_found_in, counts),
@@ -428,6 +460,9 @@ export function buildData(inputs) {
       slug: a.slug,
       name: a.name.value,
       group: a.group,
+      tier: a.tier,
+      kind: a.kind,
+      sub: a.group === 'reptiles' || a.group === 'amphibians' ? kindGroup(a.kind) : null,
       spot: a.spotting?.value.score ?? null,
       risk: { category: a.risk?.value.category ?? null, number: a.risk?.value.number ?? null },
       trend: a.trend?.value.direction ?? null,
@@ -492,6 +527,8 @@ export function buildData(inputs) {
     dataVersion,
     region: REGION.id,
     animals: animals.length,
+    tiers: { featured: animals.filter((a) => a.tier === 'featured').length, more: animals.filter((a) => a.tier === 'more').length },
+    unpublished: unpublished.sort((x, y) => x.slug.localeCompare(y.slug)),
     parks: parks.size,
     facts: counts,
     sources: sourceList,
@@ -540,7 +577,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   writePublished(root, result);
   const f = result.version.facts;
   console.log(
-    `Data build ok: ${result.animals.length} animals, ${result.index.parks.length} parks, ${result.index.towns.length} towns. ` +
+    `Data build ok: ${result.animals.length} animals (${result.version.tiers.featured} featured, ${result.version.tiers.more} more to spot, ` +
+      `${result.version.unpublished.length} not published), ${result.index.parks.length} parks, ${result.index.towns.length} towns. ` +
       `Facts: ${f.draft} draft, ${f.sourced} sourced, ${f.checked} checked. ` +
       `Park links: ${result.version.links.confirmed} confirmed, ${result.version.links.likely} likely, ${result.version.links.unconfirmed} unconfirmed. ` +
       `Version ${result.version.dataVersion}.`,

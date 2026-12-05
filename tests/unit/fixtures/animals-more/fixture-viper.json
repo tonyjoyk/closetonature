@@ -1,0 +1,49 @@
+{
+  "slug": "fixture-viper",
+  "group": "reptiles",
+  "scientific_name": "Fixtura vipera",
+  "tier": "more",
+  "kind": "viper",
+  "common_name": {
+    "value": "Fixture viper",
+    "status": "draft",
+    "basis": "From general knowledge."
+  },
+  "risk_category": {
+    "value": "VU",
+    "status": "sourced",
+    "basis": "P141 on Wikidata.",
+    "source": {
+      "name": "Wikidata",
+      "retrieved": "2026-12-05",
+      "licence": "CC0 1.0"
+    }
+  },
+  "parks": {
+    "value": [],
+    "status": "draft",
+    "basis": "Sightings are blurred; no source names a park yet."
+  },
+  "look_for": {
+    "value": "Look for a coiled green snake on a low branch.",
+    "status": "draft",
+    "basis": "Written by a model from general knowledge."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:fixture-viper.jpg",
+      "author": "A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person A. Person ",
+      "credit_short": "A. Person, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on the Wikidata item.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:fixture-viper.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

@@ -26,9 +26,8 @@ import {
   setSort,
   sort,
   userLocation,
-  visibleAnimals,
 } from '../../state/store';
-import { recentAnimals, returnVisit, startRecent } from '../../state/list';
+import { KIND_CHIPS, activeKind, kindCounts, listAnimals, recentAnimals, returnVisit, setKind, startRecent, tiersApart } from '../../state/list';
 import { Chip, Menu, Tag, Tile } from '../ui';
 import EmptyList from './EmptyList';
 import ListLoading from '../states/ListLoading';
@@ -52,7 +51,9 @@ const thenFocusHeading = (fn: () => void) => () => {
 const photoOf = (a: IndexAnimal) => (a.photo ? { src: url(a.photo.s480), width: 480, height: 300 } : undefined);
 
 export default function ListPane() {
-  const animals = visibleAnimals.value;
+  const animals = listAnimals.value;
+  const apart = tiersApart.value;
+  const k = activeKind.value;
   const open = openAnimal.value;
   const compact = open !== null;
   const g = group.value;
@@ -66,7 +67,11 @@ export default function ListPane() {
   const allDraft = (data.value?.animals ?? []).every((x) => x.draft);
   const located = typeof userLocation.value === 'object' && userLocation.value !== null;
 
-  const heading = copy.heading(animals.length, g, park?.name ?? null, q);
+  const heading = copy.heading(animals.length, g, park?.name ?? null, q, k);
+  // In the default view, the featured animals first, then "More to spot" under its own heading.
+  const featured = apart ? animals.filter((a) => a.tier === 'featured') : animals;
+  const more = apart ? animals.filter((a) => a.tier === 'more') : [];
+  const kinds = g === 'reptiles' || g === 'amphibians' ? KIND_CHIPS[g].filter((x) => (kindCounts.value[x] ?? 0) > 0) : [];
 
   // ---- the "You looked at" row (browser only)
   useEffect(() => startRecent(), []);
@@ -132,6 +137,33 @@ export default function ListPane() {
 
   const empty = animals.length === 0;
 
+  const tile = (a: IndexAnimal) => {
+    const lightTile = a.tier === 'more';
+    const showKind = lightTile && (a.group === 'reptiles' || a.group === 'amphibians');
+    return (
+      <li key={a.slug} data-tier={a.tier}>
+        <Tile
+          href={animalUrl(a.slug)}
+          slug={a.slug}
+          name={a.name}
+          words={lightTile ? copy.lightWords(showKind ? a.kind : null, a.risk.category, !!a.held?.includes('risk')) : copy.tileWords(a.spot, a.risk.category, !!a.held?.includes('risk'))}
+          meta={a.parks.length === 0 ? copy.noParkYet : copy.livesIn(a.parks.length, a.parks_confirmed)}
+          tag={a.draft && !allDraft ? <Tag>{copy.draft}</Tag> : undefined}
+          photo={photoOf(a)}
+          noPhotoLabel={copy.noPhoto}
+          current={open === a.slug}
+          active={focused === a.slug}
+          compact={compact}
+          onClick={(e) => openOnClick(e, a.slug)}
+          onFocus={() => onTileFocus(a.slug)}
+          onBlur={(e) => onTileBlur(a.slug, e)}
+          onPointerEnter={() => onTilePointerEnter(a.slug)}
+          onPointerLeave={onTilePointerLeave}
+        />
+      </li>
+    );
+  };
+
   return (
     <section
       class="list-pane"
@@ -184,13 +216,40 @@ export default function ListPane() {
             {copy.groups[g]}
           </Chip>
         )}
+        {compact && k !== 'all' && (
+          <Chip kind="remove" removeLabel={copy.clearKind(copy.kinds[k])} onClick={thenFocusHeading(() => setKind('all'))} data-scope="kind">
+            {copy.kinds[k]}
+          </Chip>
+        )}
       </div>
 
       {!compact && (
         <div class="list-controls list-groups" role="group" aria-label={copy.groupsLabel}>
           {GROUPS.map((x: Group) => (
-            <Chip key={x} pressed={g === x} count={x === 'all' ? undefined : c[x]} onClick={() => setGroup(x)} data-group={x}>
+            <Chip
+              key={x}
+              pressed={g === x}
+              count={x === 'all' ? undefined : c[x]}
+              onClick={() => {
+                setKind('all');
+                setGroup(x);
+              }}
+              data-group={x}
+            >
               {copy.groups[x]}
+            </Chip>
+          ))}
+        </div>
+      )}
+
+      {!compact && kinds.length > 1 && (g === 'reptiles' || g === 'amphibians') && (
+        <div class="list-controls list-kinds" role="group" aria-label={copy.kindsLabel}>
+          <Chip pressed={k === 'all'} onClick={() => setKind('all')} data-kind="all">
+            {copy.allKinds(g)}
+          </Chip>
+          {kinds.map((x) => (
+            <Chip key={x} pressed={k === x} count={kindCounts.value[x]} onClick={() => setKind(x)} data-kind={x}>
+              {copy.kinds[x]}
             </Chip>
           ))}
         </div>
@@ -224,30 +283,22 @@ export default function ListPane() {
       ) : empty ? (
         <EmptyList />
       ) : (
-        <ul class="tiles" data-compact={compact ? 'true' : undefined}>
-          {animals.map((a) => (
-            <li key={a.slug}>
-              <Tile
-                href={animalUrl(a.slug)}
-                slug={a.slug}
-                name={a.name}
-                words={copy.tileWords(a.spot, a.risk.category, !!a.held?.includes('risk'))}
-                meta={copy.livesIn(a.parks.length, a.parks_confirmed)}
-                tag={a.draft && !allDraft ? <Tag>{copy.draft}</Tag> : undefined}
-                photo={photoOf(a)}
-                noPhotoLabel={copy.noPhoto}
-                current={open === a.slug}
-                active={focused === a.slug}
-                compact={compact}
-                onClick={(e) => openOnClick(e, a.slug)}
-                onFocus={() => onTileFocus(a.slug)}
-                onBlur={(e) => onTileBlur(a.slug, e)}
-                onPointerEnter={() => onTilePointerEnter(a.slug)}
-                onPointerLeave={onTilePointerLeave}
-              />
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul class="tiles" data-compact={compact ? 'true' : undefined}>
+            {featured.map(tile)}
+          </ul>
+          {more.length > 0 && (
+            <div class="list-more" data-compact={compact ? 'true' : undefined}>
+              <h2 id="more-heading" class="list-more-heading">
+                {copy.moreHeading} <span class="list-more-count">{copy.moreCount(more.length)}</span>
+              </h2>
+              {!compact && <p class="list-more-intro">{copy.moreIntro}</p>}
+              <ul class="tiles tiles--more" aria-labelledby="more-heading" data-compact={compact ? 'true' : undefined}>
+                {more.map(tile)}
+              </ul>
+            </div>
+          )}
+        </>
       )}
 
       <p class="sr-only" role="status" aria-live="polite">

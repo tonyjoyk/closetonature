@@ -1,10 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { buildData, ladderLinks, loadInputs, mergeFields, plainCredit } from '../../scripts/data/build-data.mjs';
-import { CuratedAnimal, RISK_NUMBER, fact, linkFact } from '../../scripts/data/schema.mjs';
+import { CuratedAnimal, CuratedLightAnimal, RISK_NUMBER, fact, kindGroup, linkFact } from '../../scripts/data/schema.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { z } from 'zod';
 
 const draft = (value: unknown) => ({ value, status: 'draft', basis: 'From general knowledge.' });
 const sourced = (value: unknown) => ({ value, status: 'sourced', basis: 'Fetched.', source: { name: 'Wikidata', retrieved: '2026-12-05', licence: 'CC0' } });
+// Every published animal has a photo (more-animals plan, section 4). Test animals get one, with its files.
+const photo = () => ({
+  value: { file_page: 'https://commons.wikimedia.org/wiki/File:X.jpg', author: 'A. Person', credit_short: 'A. Person, CC BY 4.0', licence: 'CC BY 4.0', licence_url: 'https://creativecommons.org/licenses/by/4.0' },
+  status: 'sourced',
+  basis: 'Fetched.',
+  source: { name: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:X.jpg', licence: 'CC BY 4.0', retrieved: '2026-12-05' },
+});
 
 describe('risk number (LR-S6)', () => {
   it('has one number per category and none for data deficient or not evaluated', () => {
@@ -128,7 +137,8 @@ describe('park links by the evidence ladder (owner, 5 Dec 2026)', () => {
     inputs.disputes = { disputes: [{ animal: 'x', field: 'parks', park: 'periyar', reason: 'Author list only.' }] };
     inputs.evidence = { checked_on: '2026-12-05', links: [] };
     inputs.gbif = null;
-    inputs.animals = [{ file: 'data/curated/animals/x.json', data: { slug: 'x', group: 'birds', scientific_name: 'X x', common_name: draft('X'), parks: draft(['periyar']) } }];
+    inputs.animals = [{ file: 'data/curated/animals/x.json', data: { slug: 'x', group: 'birds', scientific_name: 'X x', common_name: draft('X'), parks: draft(['periyar']), photo: photo() } }];
+    inputs.photoExists = () => true;
     const r = buildData(inputs);
     expect(r.errors).toEqual([]);
     expect(r.animals[0].parks).toEqual([{ park: 'periyar', status: 'unconfirmed', evidence: null, also: null, note: null }]);
@@ -216,5 +226,109 @@ describe('hardening, 5 Dec 2026 (copy review and data audit)', () => {
         if (w.park === 'parambikulam') expect(['jeep-safari', 'boat'], `${a.slug}: ${w.text}`).not.toContain(w.kind);
       }
     }
+  });
+});
+
+describe('tiers: featured and "More to spot" (more-animals plan, sections 1, 4 and 5)', () => {
+  const fixtureDir = 'tests/unit/fixtures/animals-more';
+  const fixture = (slug: string) => JSON.parse(readFileSync(join(fixtureDir, `${slug}.json`), 'utf8'));
+  const light = (slugs: string[]) => slugs.map((s) => ({ file: `data/curated/animals-more/${s}.json`, data: fixture(s) }));
+  /** The repo data plus light records; photo files exist for every animal except those named. */
+  const build = (records: { file: string; data: any }[], noFiles: string[] = []) => {
+    const inputs = loadInputs();
+    inputs.animals = [...inputs.animals, ...records];
+    const real = inputs.photoExists;
+    inputs.photoExists = (slug: string, size: number) => (slug.startsWith('fixture-') ? !noFiles.includes(slug) : real(slug, size));
+    return buildData(inputs);
+  };
+
+  it('makes featured the default tier for the files in data/curated/animals/', () => {
+    const inputs = loadInputs();
+    const r = buildData(inputs);
+    expect(r.errors).toEqual([]);
+    const featured = new Set(inputs.animals.filter((f: { file: string }) => f.file.startsWith('data/curated/animals/')).map((f: { data: { slug: string } }) => f.data.slug));
+    for (const a of r.index.animals) expect(a.tier, a.slug).toBe(featured.has(a.slug) ? 'featured' : 'more');
+    expect(r.version.tiers.featured).toBe(r.index.animals.filter((a: { tier: string }) => a.tier === 'featured').length);
+  });
+
+  it('publishes a light record with only what it has, and its parks through the evidence ladder', () => {
+    const r = build(light(['fixture-kingfisher', 'fixture-viper']));
+    expect(r.errors).toEqual([]);
+    const k = r.animals.find((a: { slug: string }) => a.slug === 'fixture-kingfisher')!;
+    expect(k).toMatchObject({ tier: 'more', kind: null, spotting: null, trend: null, how_to_spot: null, ways_to_see: null, best_chance: null, relatives: null, draft: true });
+    expect(k.look_for).toMatchObject({ value: expect.stringMatching(/^Look for/), status: 'draft' });
+    expect(k.parks.map((l: { park: string; status: string }) => l.park)).toEqual(['periyar', 'thattekad']);
+    for (const l of k.parks) expect(['confirmed', 'likely', 'unconfirmed']).toContain(l.status);
+    const ik = r.index.animals.find((a: { slug: string }) => a.slug === 'fixture-kingfisher')!;
+    expect(ik).toMatchObject({ tier: 'more', spot: null, trend: null, parks: ['periyar', 'thattekad'], risk: { category: 'LC', number: 1 } });
+    expect(r.version.tiers).toEqual({ featured: r.version.animals - 2, more: 2 });
+  });
+
+  it('publishes a light record with no park, and counts it on no pin', () => {
+    const base = buildData(loadInputs());
+    const r = build(light(['fixture-viper']));
+    expect(r.errors).toEqual([]);
+    const v = r.index.animals.find((a: { slug: string }) => a.slug === 'fixture-viper')!;
+    expect(v).toMatchObject({ parks: [], parks_confirmed: 0, kind: 'viper', sub: 'snakes' });
+    expect(r.animals.find((a: { slug: string }) => a.slug === 'fixture-viper')!.parks).toEqual([]);
+    expect(r.index.parks.map((p: { count: number }) => p.count)).toEqual(base.index.parks.map((p: { count: number }) => p.count));
+  });
+
+  it('adds a light record to the pin count of each park it is linked to, and no other', () => {
+    const base = buildData(loadInputs());
+    const r = build(light(['fixture-kingfisher']));
+    const count = (x: typeof r, slug: string) => x.index.parks.find((p: { slug: string }) => p.slug === slug)!.count;
+    for (const p of base.index.parks) {
+      const plus = ['periyar', 'thattekad'].includes(p.slug) ? 1 : 0;
+      expect(count(r, p.slug), p.slug).toBe(p.count + plus);
+    }
+  });
+
+  it('does not publish an animal with no photo or missing photo files, and says why', () => {
+    const r = build(light(['fixture-tree-frog', 'fixture-viper']), ['fixture-viper']);
+    expect(r.errors).toEqual([]);
+    expect(r.index.animals.map((a: { slug: string }) => a.slug)).not.toContain('fixture-tree-frog');
+    expect(r.index.animals.map((a: { slug: string }) => a.slug)).not.toContain('fixture-viper');
+    expect(r.version.unpublished).toEqual([
+      { slug: 'fixture-tree-frog', reason: 'no photo' },
+      { slug: 'fixture-viper', reason: 'photo files missing' },
+    ]);
+  });
+
+  it('needs a name, park list and "look for" line on a light record, and refuses scores and guides', () => {
+    const k = fixture('fixture-kingfisher');
+    const { look_for: _drop, ...noLook } = k;
+    expect(CuratedLightAnimal.safeParse(noLook).success).toBe(false);
+    expect(CuratedLightAnimal.safeParse({ ...k, spotting: draft({ score: 5, method_version: 'demo-1' }) }).success).toBe(false);
+    expect(CuratedLightAnimal.safeParse({ ...k, how_to_spot: draft(['x']) }).success).toBe(false);
+    expect(CuratedLightAnimal.safeParse(k).success).toBe(true);
+    // A featured record still needs at least one park in its list; a light one may have none.
+    expect(CuratedLightAnimal.safeParse({ ...k, parks: draft([]) }).success).toBe(true);
+  });
+
+  it('keeps each tier in its own folder', () => {
+    const wrongFolder = build([{ file: 'data/curated/animals/fixture-viper.json', data: fixture('fixture-viper') }]);
+    expect(wrongFolder.errors.join('\n')).toMatch(/tier "more" belongs in data\/curated\/animals-more/);
+    const { tier: _t, ...noTier } = fixture('fixture-viper');
+    const noTierHere = build([{ file: 'data/curated/animals-more/fixture-viper.json', data: noTier }]);
+    expect(noTierHere.errors.join('\n')).toMatch(/needs tier "more"/);
+  });
+
+  it('still fails a featured animal with no published park', () => {
+    const inputs = loadInputs();
+    const elephant = inputs.animals.find((a: { data: { slug: string } }) => a.data.slug === 'asian-elephant')!;
+    elephant.data = { ...elephant.data, parks: draft([]) };
+    expect(buildData(inputs).errors.length).toBeGreaterThan(0);
+  });
+
+  it('maps kind words to the kind chips', () => {
+    expect(kindGroup('viper')).toBe('snakes');
+    expect(kindGroup('rat snake')).toBe('snakes');
+    expect(kindGroup('tree or bush frog')).toBe('frogs');
+    expect(kindGroup('toad')).toBe('toads');
+    expect(kindGroup('monitor lizard')).toBe('lizards');
+    expect(kindGroup('tortoise')).toBe('turtles');
+    expect(kindGroup('kingfisher')).toBeNull();
+    expect(kindGroup(undefined)).toBeNull();
   });
 });

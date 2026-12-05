@@ -1,0 +1,24 @@
+{
+  "slug": "fixture-tree-frog",
+  "group": "amphibians",
+  "scientific_name": "Fixtura rana",
+  "tier": "more",
+  "kind": "tree or bush frog",
+  "common_name": {
+    "value": "Fixture tree frog",
+    "status": "draft",
+    "basis": "From general knowledge."
+  },
+  "parks": {
+    "value": [
+      "silent-valley"
+    ],
+    "status": "draft",
+    "basis": "From exact-location records."
+  },
+  "look_for": {
+    "value": "Listen for a soft tapping call after rain.",
+    "status": "draft",
+    "basis": "Written by a model from general knowledge."
+  }
+}
