@@ -18,13 +18,14 @@ The owner asked to proceed if the plan was clear, so work starts on the recommen
 
 | Decision | Options | Recommendation | Owner's call |
 | --- | --- | --- | --- |
-| How many animals in all | A) About 70 · B) About 100 · C) About 150 | B: enough variety in every group, still small enough to audit | Proceed on B (5 Dec, delegated) |
+| How many animals in all | A) About 70 · B) About 100 · C) About 150 | B: enough variety in every group, still small enough to audit | Proceed on B, now about 110 with the extra snakes and frogs (5 Dec) |
 | What the visitor sees first | A) The 40 first, then "More to spot" below · B) All 100 mixed · C) A switch between "Most wanted" and "All" | A: the first view does not change, and more is one scroll away | Proceed on A (5 Dec, delegated) |
 | What a light card holds | A) Photo, name, group, risk, parks, one "look for" line · B) The full guide for all 100 | A now. A light card can be promoted to a full guide later, one at a time | Proceed on A (5 Dec, delegated) |
 | An animal with no usable photo | A) Not shown until it has one · B) Shown with a placeholder | A: you asked for a photo on everything | A (5 Dec) |
 
 ### What changed since last version
 
+- 5 Dec: more snakes and frogs for people who go herping; higher floors for reptiles and amphibians.
 - First version.
 
 ### Open questions
@@ -58,7 +59,15 @@ Leave out:
 - Anything with no openly licensed photo.
 - Domestic and feral animals.
 
-Keep variety: at most 4 per family, and a floor per group (birds about 30, mammals about 12, reptiles about 10, amphibians about 8).
+Keep variety: at most 4 per family, and a floor per group (birds about 28, mammals about 12, reptiles about 18, amphibians about 14).
+
+**Herping (owner, 5 Dec 2026):** people who go looking for reptiles and amphibians want variety in snakes and frogs. So:
+
+- Snakes: at least 12, and the family cap does not apply to snake families. Aim for a spread: vipers, cobras and kraits, rat snakes, vine and tree snakes, keelbacks, shieldtails.
+- Frogs and toads: at least 12, and the family cap does not apply to frog families. Aim for a spread: tree and bush frogs, night frogs, dancing frogs, stream frogs, toads.
+- A snake or frog may be chosen without exact records in our parks, because sightings of threatened ones are blurred. Its park links then start as "No source for this park yet" until the evidence ladder finds a published source.
+- The look-alike exclusion is lighter here: keep a species if an ordinary visitor could tell it from its neighbours by colour, pattern or call.
+- No safety advice is added (scope lock). The risk line stays about the species, not about danger to people.
 
 ## 3. The list without overload
 

@@ -15,6 +15,11 @@ How to read it:
 
 | Date | Decision | Who | Why | Recorded in |
 | --- | --- | --- | --- | --- |
+| 5 Dec 2026 | The larger animal list gives extra room to snakes and frogs: at least 12 of each, with no per-family cap for them. | Owner | People who go herping want variety in snakes and frogs. | [more-animals README](research/2026-12-05-more-animals/README.md), section 2, Herping |
+| 5 Dec 2026 | The animal list grows from 40 to about 110 in three tiers (roaming, featured, more to spot); the first view stays the 40 featured animals. | Owner (asked for a larger list; delegated the plan) | More to discover without overloading the first view. | [more-animals README](research/2026-12-05-more-animals/README.md), Decisions needed |
+| 5 Dec 2026 | Every animal shown has one credited photo; an animal with no usable photo is not shown. | Owner | A photo is available with credit for nearly every species. | [more-animals README](research/2026-12-05-more-animals/README.md), section 4 |
+| 5 Dec 2026 | A hover preview on the map ends when the pointer leaves the tile; keyboard focus and an open animal still highlight. | Owner | A highlight that stays behind looks like a bug. | [learnings.md](learnings.md), Design and usability |
+| 5 Dec 2026 | Goa is built beside Kerala in `states/goa/`, data and tiles first; the app becomes multi-state after the Kerala demo passes its final review. | Owner (asked for Goa); coordinator (order) | Keeps the live demo safe while cheaper agents reuse the Kerala pattern. | [states/goa/README.md](../states/goa/README.md) |
 | 5 Dec 2026 | The demo is hosted by making this repository public and using GitHub Pages. | Owner | Matches the non-commercial call (OD-1) and costs nothing. | [review.md](research/2026-12-05-launch-review/review.md), Decisions needed, 1 |
 | 5 Dec 2026 | The Kerala outline from GADM is replaced and removed from Git history with a forced push before the repo goes public. | Owner | GADM does not allow redistribution, and a public repo and its history redistribute it. | [review.md](research/2026-12-05-launch-review/review.md), Decisions needed, 2 |
 | 5 Dec 2026 | The licence is MIT for code and CC BY 4.0 for our text, data and art. | Owner | Short, common, and fits the map and photo licences. | [review.md](research/2026-12-05-launch-review/review.md), Decisions needed, 3 |
