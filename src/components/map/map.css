@@ -1,0 +1,266 @@
+/* Map area (T08). Tokens only (DESIGN.md DS-1). Nothing on the map uses opacity, filters or blend
+   modes (DS-4). Pin, dot and label looks are in src/styles/ui.css. */
+
+.map-pane {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+.map-canvas {
+  position: absolute;
+  inset: 0;
+}
+.map-canvas.maplibregl-map {
+  font: inherit;
+}
+.map-canvas .maplibregl-canvas:focus {
+  outline: none;
+}
+
+/* The place for the roaming animals' canvas (plan 2.6): above the map, below every marker. */
+.map-roam-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- Marks ---------- */
+.map-mark {
+  line-height: 1;
+}
+.map-mark--pin,
+.map-mark--dot {
+  width: max-content;
+}
+.map-mark--place {
+  pointer-events: none;
+}
+.map-label {
+  position: absolute;
+  pointer-events: none;
+}
+.map-mark--pin .map-label[data-side='right'] {
+  left: 54px;
+  top: 12px;
+}
+.map-mark--pin .map-label[data-side='left'] {
+  right: 50px;
+  top: 12px;
+}
+.map-mark--dot .map-label[data-side='right'] {
+  left: 27px;
+  top: 4px;
+}
+.map-mark--dot .map-label[data-side='left'] {
+  right: 27px;
+  top: 4px;
+}
+
+/* The visitor, after "Use my location": an ink dot with a white ring and the word "You". */
+.map-you {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  /* centre the dot, not the dot and word together, on the point */
+  transform: translateX(calc(50% - 7px));
+}
+.map-you-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow:
+    0 0 0 3px var(--halo),
+    0 0 0 4.5px var(--ink);
+}
+
+/* ---------- Cards on the map ---------- */
+.map-card {
+  position: absolute;
+  z-index: 20;
+  width: 300px;
+  max-width: calc(100% - 2 * var(--space-4));
+  padding: var(--space-4);
+  border: var(--line-control) solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: var(--text-body);
+}
+.map-card[hidden] {
+  display: none;
+}
+.map-card-title {
+  font-size: var(--text-tile);
+  margin: 0 0 var(--space-2);
+}
+.map-card p {
+  margin: 0;
+}
+.map-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.map-card-actions--start {
+  justify-content: flex-start;
+}
+
+/* Over the sea at the top left, where no park can be (LR-S4). */
+.map-location {
+  top: var(--space-4);
+  left: var(--space-4);
+}
+
+.map-empty {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.map-empty .map-card-actions,
+.map-empty .ui-btn {
+  margin-top: var(--space-3);
+}
+
+/* ---------- Map key ---------- */
+.map-key {
+  left: 0;
+  bottom: calc(100% + var(--space-2));
+  font-size: var(--text-control);
+}
+.map-key-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.map-key-rows li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+.map-key-icon {
+  display: grid;
+  place-items: center;
+  min-height: 24px;
+}
+.map-key-pin {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 2.5px;
+}
+.map-key-pin-face {
+  fill: var(--photo-bg);
+}
+.map-key-badge {
+  min-width: 26px;
+  height: 20px;
+  padding: 0 5px;
+  border: var(--line-control) solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--halo);
+  font-size: var(--text-label);
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+.map-key-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.map-key-ring {
+  width: 22px;
+  height: 22px;
+  border: 2px dashed var(--accent);
+  border-radius: 50%;
+}
+.map-key-status {
+  margin-right: auto;
+  color: var(--ink-soft);
+}
+
+/* ---------- Bottom left: key button and credit ---------- */
+.map-corner {
+  position: absolute;
+  z-index: 20;
+  left: var(--space-4);
+  bottom: var(--space-2);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+.map-credit {
+  margin: 0;
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: var(--text-label);
+}
+.map-credit a {
+  color: var(--ink);
+}
+
+/* ---------- Controls, bottom right (LR-S5: three labelled controls) ---------- */
+.map-controls {
+  position: absolute;
+  z-index: 20;
+  right: var(--space-4);
+  bottom: var(--space-6);
+  display: grid;
+  justify-items: end;
+  gap: var(--space-2);
+}
+.map-controls .ui-btn--icon {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* ---------- Loading and failure ---------- */
+.map-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--space-6);
+  color: var(--ink-soft);
+  text-align: center;
+}
+.map-status--failed {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* If WebGL fails, the message takes a row above the list and the list takes the full width (plan 2.5). */
+.app:has(> [data-area='map'][data-state='failed']) {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+}
+.app[data-open='true']:has(> [data-area='map'][data-state='failed']) {
+  grid-template-columns: 240px 1fr;
+}
+.app:has(> [data-area='map'][data-state='failed']) > [data-area='map'] {
+  grid-column: 1 / -1;
+  border-right: 0;
+  border-bottom: 1px solid var(--line-strong);
+  overflow: visible;
+}
+.app:has(> [data-area='map'][data-state='failed']) .map-status {
+  position: static;
+  padding: var(--space-3) var(--space-6);
+}
+.app:has(> [data-area='map'][data-state='failed']) .map-corner {
+  display: none;
+}
