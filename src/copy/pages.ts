@@ -1,4 +1,5 @@
 // On-screen text for the static pages, the states and the phone note (rule C-5). Owned by T11.
+import { scoreWords } from './panel';
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -48,7 +49,8 @@ export const howWeScore = {
       'How easy its parks are to visit',
       'Whether it is around all year',
     ],
-    bands: 'Easy to spot 8 to 10 · Good chance 5 to 7 · Hard to spot 3 to 4 · Very hard to spot 1 to 2',
+    // Same bands as spotBand() in src/lib/scores.ts, with the same words.
+    bands: `${scoreWords.spot.easy} 8 to 10 · ${scoreWords.spot.good} 5 to 7 · ${scoreWords.spot.hard} 3 to 4 · ${scoreWords.spot['very-hard']} 1 to 2`,
   },
   risk: {
     heading: 'Risk of extinction',

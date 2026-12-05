@@ -58,19 +58,38 @@ describe('merge rules (plan 2.4)', () => {
     expect(warnings).toHaveLength(1);
   });
 
-  it('publishes links by audit agreement or GBIF records', () => {
+  it('publishes author links by audit agreement or GBIF records', () => {
     const links = decideLinks({
       author: ['periyar', 'thattekad', 'wayanad'],
       authorStatus: 'draft',
       blindParks: ['periyar'],
-      gbifRecords: { thattekad: 25, wayanad: 2, chinnar: 4 },
+      gbifRecords: { thattekad: 25, wayanad: 2 },
       disputedParks: new Set<string>(),
     });
     expect(links.map((l) => [l.park, l.evidence])).toEqual([
-      ['chinnar', 'seen-sometimes'],
       ['periyar', 'listed'],
       ['thattekad', 'seen-often'],
     ]);
+  });
+
+  it('never publishes a park the author did not list, however many GBIF records it has', () => {
+    const links = decideLinks({
+      author: ['periyar'],
+      authorStatus: 'draft',
+      blindParks: ['periyar'],
+      gbifRecords: { periyar: 4, chinnar: 40, aralam: 3 },
+      disputedParks: new Set<string>(),
+    });
+    expect(links.map((l) => [l.park, l.evidence])).toEqual([['periyar', 'seen-sometimes']]);
+  });
+
+  it('accepts GBIF counts for some parks only, and the build ignores counts at parks the author did not list', () => {
+    const inputs = loadInputs();
+    inputs.gbif = { source: 'GBIF.org', retrieved: '2026-12-05', licence: 'Counts only.', since: 2015, records: { 'asian-elephant': { kumarakom: 50 } } };
+    const r = buildData(inputs);
+    expect(r.errors).toEqual([]);
+    const el = r.animals.find((a: { slug: string }) => a.slug === 'asian-elephant');
+    expect(el?.parks.map((l: { park: string }) => l.park)).not.toContain('kumarakom');
   });
 
   it('drops disputed links, and publishes author links before the blind audit exists', () => {

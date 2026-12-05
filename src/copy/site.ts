@@ -7,6 +7,7 @@ export const site = {
   region: 'Kerala',
   description: 'Find the animals that live in Kerala, and learn how to spot them.',
   skipToMain: 'Skip to the main content',
+  skipToList: 'Skip to the animal list',
   howWeScore: 'How we score',
   sources: 'Sources and licences',
   demoLine: 'This is a demo. Facts marked Draft are not checked yet.',

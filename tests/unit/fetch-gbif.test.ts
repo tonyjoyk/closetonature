@@ -101,10 +101,12 @@ describe('counting', () => {
     expect(m.get('thattekad')?.from).toBe('curated');
   });
 
-  it('writes a snapshot the schema accepts, which needs a count for every park', () => {
+  it('writes a snapshot the schema accepts, with counts for any subset of the known parks', () => {
     const all = Object.fromEntries(PARK_SLUGS.map((p: string) => [p, p === 'periyar' ? 3 : 0]));
     const snap = { source: 'GBIF.org', retrieved: '2026-12-05', licence: 'Counts only.', citation: 'GBIF.org (2026-12-05) GBIF Occurrence Search', since: 2015, records: { 'asian-elephant': all } };
     expect(GbifEvidence.safeParse(snap).success).toBe(true);
-    expect(GbifEvidence.safeParse({ ...snap, records: { 'asian-elephant': { periyar: 3 } } }).success).toBe(false);
+    // T12: the schema is a partial record, so a snapshot may count the curated parks only.
+    expect(GbifEvidence.safeParse({ ...snap, records: { 'asian-elephant': { periyar: 3 } } }).success).toBe(true);
+    expect(GbifEvidence.safeParse({ ...snap, records: { 'asian-elephant': { 'not-a-park': 3 } } }).success).toBe(false);
   });
 });

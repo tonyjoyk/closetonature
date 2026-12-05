@@ -202,7 +202,11 @@ export const SourceSnapshot = z.strictObject({
   towns: z.record(Slug, z.record(z.string(), z.union([SourceFact, z.string()]))).optional(),
 });
 
-/** data/sources/gbif-evidence.json: record counts within each park's radius since GBIF_SINCE. */
+/**
+ * data/sources/gbif-evidence.json: counts of precise records within each park's radius since GBIF_SINCE.
+ * Any subset of parks per animal. The build reads only the parks in the author's curated list; counts at
+ * other parks are suggestions for a person (gbif_only in gbif-report.json), never published links.
+ */
 export const GbifEvidence = z.strictObject({
   source: Text,
   retrieved: IsoDate,
@@ -210,7 +214,7 @@ export const GbifEvidence = z.strictObject({
   citation: Text.optional(),
   doi: Text.optional(),
   since: z.number().int(),
-  records: z.record(Slug, z.record(ParkSlug, z.number().int().min(0))),
+  records: z.record(Slug, z.partialRecord(ParkSlug, z.number().int().min(0))),
 });
 
 /** data/audit/blind.json (T15). Only `parks` is used by the build; the rest feeds disputes.json. */

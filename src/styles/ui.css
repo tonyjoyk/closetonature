@@ -877,3 +877,10 @@ a.ui-chip:hover {
 .ui-dot:focus-visible {
   outline: none;
 }
+
+/* The interim "Park not confirmed yet" words after the Draft tag (tile meta line). */
+.tile-meta .tile-unconfirmed {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink);
+}

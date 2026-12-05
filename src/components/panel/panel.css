@@ -363,3 +363,11 @@
   align-items: baseline;
   gap: var(--space-1) var(--space-2);
 }
+
+/* Interim "Park not confirmed yet" words beside the Draft tag in Where in Kerala. */
+.ap-unconfirmed {
+  font-family: var(--font-body, inherit);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--ink);
+}

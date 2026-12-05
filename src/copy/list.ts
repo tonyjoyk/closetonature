@@ -52,6 +52,8 @@ export const list = {
   tilesLabel: 'Animals',
   noPhoto: 'No photo yet',
   draft: 'Draft',
+  /** next to the Draft tag when the park list is shown under the interim "unconfirmed" rule */
+  parkUnconfirmed: 'Park not confirmed yet',
   livesIn: (parks: number) => `Lives in ${plural(parks, 'park', 'parks')}`,
   /** CH-20: tile words come from the one source the panel uses (src/lib/scores.ts, words in copy/panel.ts). */
   spotWord: (spot: number | null) => (spotBand(spot) ? spotWord(spot) : null),
@@ -59,6 +61,8 @@ export const list = {
   tileWords: (spot: number | null, category: RiskCategory) =>
     [list.spotWord(spot), list.riskWord(category)].filter(Boolean).join(' · '),
 
+  /** CH-5: one line at the top of the list when the visitor's place is outside Kerala */
+  outsideKerala: "You're outside Kerala. We're starting with Kerala, so here is what lives there.",
   /** CH-19: the return-visit row */
   recentHeading: 'You looked at',
 

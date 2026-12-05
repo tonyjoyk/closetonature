@@ -51,11 +51,12 @@ export function NewTab() {
 
 const DraftTag = ({ show }: { show: boolean }) => (show ? <Tag>{panelText.draft}</Tag> : null);
 
-function Heading({ id, children, draft, level = 3 }: { id: string; children: ComponentChildren; draft?: Fact[]; level?: 3 | 4 }) {
+function Heading({ id, children, draft, level = 3, extra }: { id: string; children: ComponentChildren; draft?: Fact[]; level?: 3 | 4; extra?: ComponentChildren }) {
   const H = level === 3 ? 'h3' : 'h4';
   return (
     <H id={id} class={level === 3 ? 'ap-h3' : 'ap-h4'} tabIndex={-1}>
       {children} <DraftTag show={!!draft && anyDraft(...draft)} />
+      {extra}
     </H>
   );
 }
@@ -158,11 +159,13 @@ function Places({ animal, park, onShowPark }: Pick<SectionsProps, 'animal' | 'pa
   const nameOf = (slug: string) => park(slug)?.name ?? slug;
   const rows = orderParks(animal.parks, best, nameOf).filter((r) => park(r.park));
   const gbif = animal.parks.find((r) => r.evidence !== 'listed' && r.source?.retrieved);
+  const unconfirmed = animal.parks_status === 'unconfirmed';
   return (
     <section class="ap-section" id="places" aria-labelledby="places-h">
-      <Heading id="places-h" draft={animal.parks}>
+      <Heading id="places-h" draft={animal.parks} extra={unconfirmed ? <span class="ap-unconfirmed">{placesCopy.unconfirmed}</span> : undefined}>
         {placesCopy.heading}
       </Heading>
+      {unconfirmed && <p class="ap-source">{placesCopy.unconfirmedNote}</p>}
       <ul class="ap-places">
         {rows.map((r) => {
           const p = park(r.park)!;

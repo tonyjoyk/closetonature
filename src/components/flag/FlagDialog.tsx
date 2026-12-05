@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { REASONS, flag } from '../../copy/flag';
 import { data, getAnimal, openAnimal, setUi, ui } from '../../state/store';
 import { Button, Dialog } from '../ui';
-import PhoneNote from '../states/PhoneNote';
 import './flag.css';
 import { OPEN_EVENT, closeFlag, flagNotice, flagSection, openFlag } from './flagState';
 import {
@@ -145,7 +144,6 @@ export default function FlagDialog() {
 
   return (
     <>
-      <PhoneNote />
       <Dialog
         open={open}
         onClose={() => {

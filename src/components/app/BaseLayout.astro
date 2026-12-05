@@ -11,8 +11,10 @@ interface Props {
   /** path relative to the base, for the canonical link */
   canonicalPath?: string;
   description?: string;
+  /** the Kerala app pages: the skip link goes to the animal list (plan 2.8) */
+  app?: boolean;
 }
-const { title, canonicalPath, description = site.description } = Astro.props;
+const { title, canonicalPath, description = site.description, app = false } = Astro.props;
 const canonical = canonicalPath !== undefined ? new URL(url(canonicalPath), Astro.site).href : undefined;
 ---
 <!doctype html>
@@ -27,7 +29,12 @@ const canonical = canonicalPath !== undefined ? new URL(url(canonicalPath), Astr
     <link rel="icon" href="data:," />
   </head>
   <body>
-    <a class="skip-link" href="#main">{site.skipToMain}</a>
+    {/* On the app pages the map follows the header, so one skip link, to the list, saves the most keys. */}
+    {app ? (
+      <a class="skip-link" href="#animal-list">{site.skipToList}</a>
+    ) : (
+      <a class="skip-link" href="#main">{site.skipToMain}</a>
+    )}
     <header class="site-header">
       <a class="wordmark" href={url('in/kerala/')}>{site.name}</a>
       <span class="region">{site.region}</span>

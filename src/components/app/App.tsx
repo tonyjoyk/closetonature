@@ -5,7 +5,9 @@ import FlagDialog from '../flag/FlagDialog';
 import ListPane from '../list/ListPane';
 import MapPane from '../map/MapPane';
 import Panel from '../panel/Panel';
+import PhoneNote from '../states/PhoneNote';
 import type { KeralaIndex } from '../../lib/types';
+import { closeKey, keyOpen } from '../../state/map';
 import { closePanel, initStore, openAnimal, startUrlSync } from '../../state/store';
 
 interface Props {
@@ -30,9 +32,14 @@ export default function App({ index, path }: Props) {
   useEffect(() => {
     // Esc closes the top layer only (plan 2.8). Layers above the panel stop the event themselves.
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !e.defaultPrevented && openAnimal.value) {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      if (openAnimal.value) {
         e.preventDefault();
         closePanel();
+      } else if (keyOpen.peek()) {
+        // The map key is the top layer on the home page; it keeps its own Esc when focus is inside it.
+        e.preventDefault();
+        closeKey();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -41,6 +48,8 @@ export default function App({ index, path }: Props) {
 
   return (
     <div class="app" data-open={openAnimal.value ? 'true' : 'false'}>
+      {/* Below 720 px wide only (S14); phone.css puts it first and hides the map. */}
+      <PhoneNote />
       <MapPane />
       <ListPane />
       <Panel />

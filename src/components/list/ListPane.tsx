@@ -13,6 +13,7 @@ import { GROUPS, animalUrl, url, type Group, type Sort } from '../../lib/url';
 import {
   clearPark,
   counts,
+  data,
   focusAnimal,
   getAnimal,
   getPark,
@@ -31,6 +32,7 @@ import {
 import { recentAnimals, returnVisit, startRecent } from '../../state/list';
 import { Chip, Menu, Tag, Tile } from '../ui';
 import EmptyList from './EmptyList';
+import ListLoading from '../states/ListLoading';
 import HeaderSearch from './HeaderSearch';
 
 /** How long the pointer must rest on a tile before the map previews it (CH-21). */
@@ -133,6 +135,8 @@ export default function ListPane() {
     >
       <HeaderSearch />
 
+      {userLocation.value === 'outside' && !compact && <p class="list-outside">{copy.outsideKerala}</p>}
+
       <div class="list-head">
         <h1 id="list-heading" tabIndex={-1}>
           {heading}
@@ -206,7 +210,9 @@ export default function ListPane() {
         </div>
       )}
 
-      {empty ? (
+      {!data.value ? (
+        <ListLoading />
+      ) : empty ? (
         <EmptyList />
       ) : (
         <ul class="tiles" data-compact={compact ? 'true' : undefined}>
@@ -218,7 +224,14 @@ export default function ListPane() {
                 name={a.name}
                 words={copy.tileWords(a.spot, a.risk.category)}
                 meta={copy.livesIn(a.parks.length)}
-                tag={a.draft ? <Tag>{copy.draft}</Tag> : undefined}
+                tag={
+                  a.draft || a.parks_status === 'unconfirmed' ? (
+                    <>
+                      {a.draft && <Tag>{copy.draft}</Tag>}
+                      {a.parks_status === 'unconfirmed' && <span class="tile-unconfirmed">{copy.parkUnconfirmed}</span>}
+                    </>
+                  ) : undefined
+                }
                 photo={photoOf(a)}
                 noPhotoLabel={copy.noPhoto}
                 current={open === a.slug}

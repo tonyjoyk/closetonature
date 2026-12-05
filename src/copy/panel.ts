@@ -134,6 +134,9 @@ export const places = {
   intro: (n: number) => `Lives in ${plural(n, 'park', 'parks')} in Kerala.`,
   seenOften: 'Seen often',
   seenSometimes: 'Seen sometimes',
+  /** interim rule: the park list did not pass the link check, but stays so the animal can be found */
+  unconfirmed: 'Park not confirmed yet',
+  unconfirmedNote: 'A second check could not confirm this park yet. We show it so you can still find this animal.',
   bestChance: 'Best chance',
   showOnMap: 'Show on map',
   showParkOnMap: (park: string) => ` (${park})`,

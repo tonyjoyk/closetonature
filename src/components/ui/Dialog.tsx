@@ -50,7 +50,9 @@ export function Dialog({ open, onClose, title, closeLabel, children, actions, mo
         onClose();
       }}
       onClose={() => {
-        if (open) onClose();
+        // The "close" event comes a moment after el.close(). If the dialog was opened again in that
+        // moment, it is open now, and this late event must not close it.
+        if (open && !ref.current?.open) onClose();
       }}
     >
       <div class="ui-dialog-head">

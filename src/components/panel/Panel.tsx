@@ -12,6 +12,7 @@ import { Button, Menu, NoPhoto, SectionBar } from '../ui';
 import { NewTab, OutArrow, Sections } from './Sections';
 import { serverDetail } from './serverData';
 import './panel.css';
+import LoadError from '../states/LoadError';
 
 type SectionId = 'overview' | 'places' | 'how-to-spot' | 'trend' | 'relatives';
 const SECTION_IDS: SectionId[] = ['overview', 'places', 'how-to-spot', 'trend', 'relatives'];
@@ -302,10 +303,13 @@ export default function Panel() {
           onFlag={openFlag}
         />
       ) : (
-        <div class="ap-state" role="status">
-          <p>{failed ? panelText.loadFailed : panelText.loading}</p>
-          {failed && <Button onClick={() => void loadDetail(slug)}>{panelText.tryAgain}</Button>}
-        </div>
+        failed ? (
+          <LoadError area="panel" onRetry={() => void loadDetail(slug)} />
+        ) : (
+          <div class="ap-state" role="status">
+            <p>{panelText.loading}</p>
+          </div>
+        )
       )}
 
       {animal && <script type="application/json" id={EMBED_ID} data-slug={animal.slug} dangerouslySetInnerHTML={{ __html: embedJson(animal) }} />}

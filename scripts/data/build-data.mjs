@@ -96,14 +96,17 @@ export function mergeFields(curated, fromSources, allowed, warnings, label) {
 }
 
 /**
- * Link rule (plan 2.4). A link is published if (a) both the author and the blind audit list it,
- * or (b) GBIF found GBIF_MIN_RECORDS or more records within the park's radius.
+ * Link rule (plan 2.4). For a park in the author's list, a link is published if (a) the blind audit
+ * lists it too, or (b) GBIF found GBIF_MIN_RECORDS or more precise records within the park's radius
+ * (the snapshot counts precise records only; obscured records never confirm a link).
  * Before the blind audit exists (blind === null) the author's links are published as "listed",
  * with a warning, so the walking skeleton and the datasets can be built and viewed.
  * @returns {{ park: string, evidence: 'seen-often'|'seen-sometimes'|'listed', status: string, records: number|null, viaGbif: boolean }[]}
  */
 export function decideLinks({ author, authorStatus, blindParks, gbifRecords, disputedParks }) {
-  const candidates = [...new Set([...author, ...Object.keys(gbifRecords ?? {})])].sort();
+  // Only the author's parks are candidates. GBIF records at a park the author never listed do not make a
+  // link (coordinator, 5 Dec 2026): they are suggestions for a person in gbif-report.json.
+  const candidates = [...new Set(author)].sort();
   const out = [];
   for (const park of candidates) {
     if (disputedParks.has(park)) continue;

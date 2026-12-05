@@ -148,7 +148,8 @@ describe('list words (CH-20)', () => {
     expect(list.tileWords(9, 'LC')).toBe('Easy to spot · Low risk');
     expect(list.tileWords(4, 'EN')).toBe('Hard to spot · Endangered');
     expect(list.tileWords(null, null)).toBe('Not assessed yet');
-    expect(list.riskWord('DD')).toBe('Not enough data');
+    // T12: one source for score words (lib/scores.ts). CH-37 and the How we score page say "Not assessed yet" for data deficient.
+    expect(list.riskWord('DD')).toBe('Not assessed yet');
   });
 
   it('writes the heading by scope', () => {
