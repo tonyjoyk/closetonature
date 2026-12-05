@@ -21,6 +21,9 @@ Related: [decisions.md](decisions.md) (what was decided and where it is recorded
 - **Model-written facts read like checked facts unless labelled.** *Now:* every fact has a status (draft, sourced, checked) and a basis; a URL is recorded only if it was opened in that session; an empty field beats a guess.
 - **Specific tours and prices go stale and cannot be checked from here.** "Jeep safari in Parambikulam" was in 13 files with no source. *Now:* no operator, price, timing or tour is stated unless the park's own page was opened.
 - **Photo credits copied from Commons can carry personal details and very long text.** One credit held an email address; one photo was rejected because its author text was long. *Now:* email addresses are stripped from credits; a long credit is shortened on the photo and shown in full on the Sources page.
+- **A count's radius must match the words.** "How we score" said records were counted "inside the park"; they were counted within 10 to 17 km of one point, up to 12 times a park's area. *Now:* the panel says "within X km of the park", X read from the park data, and a unit test checks that every GBIF link was counted at the radius the index publishes (`gbif-report.json` still holds old 10 km counts for the four small sanctuaries, unused).
+- **A test that copies the code's label cannot catch a wrong label.** The Sources test expected "File page on Wikimedia Commons" for every photo and passed while 17 links went to iNaturalist. *Now:* the expected label is worked out from the link's host in the data.
+
 
 ## Licensing
 
@@ -61,6 +64,9 @@ Related: [decisions.md](decisions.md) (what was decided and where it is recorded
 - **Roaming animals need room.** At the whole-state view Kerala is a strip about 100 px wide and full of pins, so only one or two animals fit while staying on land and clear of pins. Zoomed in, four to six fit. This is an open design question.
 - **Characters must be judged at the size they are used.** Reviews at 48 px caught problems that looked fine at 400 px.
 - **A pin with "0" is noise.** Parks with no animals are plain dots.
+- **Pins and roaming animals share the same few pixels of land.** Giving Periyar its photo pin at 1280 x 720 (final review F5) covered the one patch where an animal could stand at the first view, so three roam tests failed. The review's three roam numbers (dot gap 4 px, size 0.65, anchor 110 px) still gave one animal; 0.55 and 140 px gave two. *Now:* the pin rule and the roam numbers are as before, and the trade is with the owner. Check the roam tests whenever the pin rule changes.
+- **The size check missed the biggest file.** It followed static imports only, so MapLibre (288 KB) and its worker (147 KB), loaded by dynamic import on every desktop first view, were never counted. The real first-view script is about 484 KB gzip against the plan's 330 KB. Paint stays fast (about 140 ms locally) because the list is HTML. *Now:* `check:size` prints the map library on its own line and the real total against 330 KB. The owner decides whether to accept the gap or trim the map.
+
 
 ## Building for more states
 

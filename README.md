@@ -6,13 +6,17 @@ Find the animals that live around you, and learn how to spot them.
 - Round photo markers show where each animal is really found: national parks, sanctuaries.
 - Click an animal for its details: names, risk of extinction, chance of spotting, population trend, food, relatives, other places, and how to spot it.
 
-**MVP:** Kerala only · mammals, birds, reptiles, amphibians · desktop · black-and-white UI with colour animal photos. Data correctness and usability come first.
+**MVP:** Kerala only · mammals, birds, reptiles, amphibians · desktop first · paper UI with one blue accent, a coloured relief map and animal photos in natural colour. Data correctness and usability come first.
 
 **For:** parents with kids, and people planning wildlife trips.
 
 ## Status
 
-Planning. No app code yet.
+A working demo: 114 animals in 17 parks and sanctuaries. Every fact is a draft or read from a named source; none is checked by a person yet, so the site stays out of search engines.
+
+- **Live demo:** https://tonyjoyk.github.io/closetonature/
+- **Run it:** Node 22, then `npm ci`, `npm run build`, `npm run preview` (http://127.0.0.1:4321/closetonature/). Checks: `npm run check`; browser tests: `npm run test:e2e`.
+- **Start reading here:** [docs/feature-map.md](docs/feature-map.md): what exists, where it lives, which tests cover it.
 
 ## How we work
 

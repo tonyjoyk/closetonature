@@ -66,14 +66,14 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
-| Photo and credit | One photo with the short credit (`credit_short`, else author and licence); the full credit is on the Sources page. Tall photos are shown whole, over a soft blurred copy of the same photo (no grey box) | `components/panel/Panel.tsx` (`fitPhoto`), `components/panel/panel.css`, `components/ui/NoPhoto.tsx` |
+| Photo and credit | One photo with the short credit (`credit_short`, else author and licence); the author and licence in full are on the Sources page (a photographer's notice such as "This Photo was taken by X. ..." is cut to the name by `plainCredit` in `scripts/data/build-data.mjs`, final review F8). Tall photos are shown whole, over a soft blurred copy of the same photo (no grey box) | `components/panel/Panel.tsx` (`fitPhoto`), `components/panel/panel.css`, `components/ui/NoPhoto.tsx` |
 | Light entry ("More to spot") | The same panel with only what it has: a short-entry line, the risk card alone, Where in Kerala (or "Lives in Kerala. No source names a park for it yet."), What to look for with a Wikipedia link, the footer. Section bar: Overview, Where, Look for | `components/panel/Sections.tsx` (`LightSections`, `LookFor`, `RiskCard`), `components/panel/Panel.tsx` (`LIGHT_IDS`), `copy/panel.ts` (`lightEntry`) |
 | Score cards | Risk, chance of spotting and trend, each as a word, with an (i) popover | `components/panel/Sections.tsx` (`Scores`), `components/ui/ScoreCard.tsx`, `components/ui/Popover.tsx`, `lib/scores.ts` |
 | Draft note and tag | One note under the name, one "Draft" tag, and a draft footer | `components/panel/Panel.tsx` (`DraftNote`), `components/ui/Tag.tsx`, `components/panel/Sections.tsx` (`Footer`) |
-| Where in Kerala | Best chance line, then parks with evidence labels: the park's source for confirmed, "Probably here, not yet confirmed", "Park not confirmed yet" | `components/panel/Sections.tsx` (`BestChance`, `Places`, `LinkEvidence`) |
-| How to spot | Guided visits first, riskier ways last with a short risk note, and a park-page link | `components/panel/Sections.tsx` (`HowToSpot`) |
+| Where in Kerala | Best chance line, then parks with evidence labels: the park's source for confirmed, "Probably here, not confirmed yet." with what it rests on (for GBIF counts: "N records within X km of the park since 2015", X from the park's `radiusKm`), "No source for this park yet." | `components/panel/Sections.tsx` (`BestChance`, `Places`, `LinkEvidence`) |
+| How to spot | Guided visits first, riskier ways last with a short risk note, and a park-page link. Draft ways carry a line under their heading (`copy/panel.ts`, `waysDraft`) | `components/panel/Sections.tsx` (`HowToSpot`) |
 | Trend | The trend as a word. No chart yet, so no "(see trend)" link | `components/panel/Sections.tsx` (`Trend`) |
-| Relatives | Up to five relatives and up to five other places | `components/panel/Sections.tsx` (`Relatives`) |
+| Relatives | Up to five relatives and up to five other places. A relative's link adds a history step (Back returns to the animal you were reading); Close still goes back to where the panel was opened (`state/store.ts`, `openAnimalBySlug(slug, { step: true })`, the entry's `depth`) | `components/panel/Sections.tsx` (`Relatives`) |
 | Section bar and menu | Overview, Where, How to spot, Trend, Relatives, and a menu with "Flag for review" and "View sources" | `components/ui/SectionBar.tsx`, `components/ui/Menu.tsx`, `components/panel/Panel.tsx` |
 | Panel pages | Each animal has its own page, so a shared link reads before any script runs | `pages/in/kerala/[animal]/`, `components/panel/serverData.ts`, `pages/data/animals/[slug].json.ts` |
 
@@ -87,7 +87,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
-| Form | A dialog with a reason and a note, an optional email, and the privacy line | `components/flag/FlagDialog.tsx`, `components/flag/flagState.ts`, `components/ui/Dialog.tsx` |
+| Form | A dialog with a reason and a note, an optional email (only when an endpoint is set; the GitHub version asks for none), and the privacy line | `components/flag/FlagDialog.tsx`, `components/flag/flagState.ts`, `components/ui/Dialog.tsx` |
 | Send | A post to the endpoint. Success says "Thanks. We got your note." only if the send worked. A limit of 5 flags an hour per browser | `components/flag/send.ts` (`ctn.flags.sent`) |
 | Endpoint script | The Google Apps Script the owner pastes. It adds one spreadsheet row per flag and drops spam | `tools/flag-endpoint/Code.gs`, `tools/flag-endpoint/README.md` |
 | Fallback | With no endpoint set, the button reads "Continue on GitHub" and opens a pre-filled issue | `components/flag/send.ts` |
@@ -103,7 +103,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
 | How we score | How risk, spotting and trend are worked out, with the score words | `pages/how-we-score.astro`, `copy/pages.ts`, `lib/scores.ts` |
-| Sources | Sources, licences, how many facts are sourced, draft and checked, and every photo credit in full | `pages/sources.astro`, `copy/pages.ts`, `data/published/version.json` |
+| Sources | Sources, licences, how many facts are sourced, draft and checked, and every photo credit in full, each link named for its site (Wikimedia Commons or iNaturalist) | `pages/sources.astro`, `copy/pages.ts`, `data/published/version.json` |
 | Not found (404) | "We don't have this animal yet." with search and "See all animals" | `pages/404.astro`, `components/states/NotFound.tsx` |
 | Page shell | Header with wordmark, search and links; skip link | `components/app/BaseLayout.astro`, `components/states/PageShell.astro`, `copy/site.ts` |
 | Phone page | On a narrow screen: a note that the site works best on a computer, above the readable animal page, with no map | `components/states/PhoneNote.tsx`, `styles/phone.css`, mounted in `components/app/App.tsx` |
@@ -151,7 +151,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 
 | Part | What it is | Where |
 | --- | --- | --- |
-| Curated files | One JSON file per animal and per park, plus towns. Every fact has a status (draft, sourced, checked) and a basis. Featured animals in `animals/`, light "More to spot" records (`tier: "more"`) in `animals-more/` | `data/curated/animals/`, `data/curated/animals-more/` (notes `NOTES-M3a.md`, `NOTES-M3b.md`), `data/curated/parks/`, `data/curated/towns.json` |
+| Curated files | One JSON file per animal and per park, plus towns. Every fact has a status (draft, sourced, checked) and a basis. Featured animals in `animals/`, light "More to spot" records (`tier: "more"`) in `animals-more/` | `data/curated/animals/`, `data/curated/animals-more/` (notes `NOTES-M3a.md`, `NOTES-M3b.md`, `NOTES-M5-photos.md`), `data/curated/parks/`, `data/curated/towns.json` |
 | Schema | The one schema for build, tests and fetchers. `CuratedLightAnimal` is the lighter record: name, risk, parks (may be empty), one "look for" line, photo. `kindGroup()` maps a kind word to a kind chip | `scripts/data/schema.mjs` |
 | Tiers and the photo rule | The folder sets the tier. An animal with no photo is not published and is listed in `version.json` (`unpublished`). A light animal with no park counts on no pin | `scripts/data/build-data.mjs` |
 | Build | Merges curated, source snapshots, evidence and audit into the published files | `scripts/data/build-data.mjs` |
@@ -169,7 +169,8 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Part | What it does | Where |
 | --- | --- | --- |
 | Wikidata | Names, Red List category, park coordinates and areas. Logs disagreements for a person | `scripts/fetch/wikidata.mjs`, `data/sources/wikidata.json`, `data/sources/wikidata-report.json` |
-| Photos | Fetches Commons photos, credits and licences; makes three WebP sizes; strips email addresses from credits | `scripts/fetch/photos.mjs`, `data/sources/commons.json`, `data/sources/commons-report.json`, `public/photos/` |
+| Photos | Fetches Commons photos, credits and licences; makes three WebP sizes; strips email addresses from credits. Covers the 40 featured animals only. The 74 light photos (17 from iNaturalist) were fetched once by `scripts/candidates/`; their credits live in the curated files and reach `data/published/animals/`, not `commons.json` | `scripts/fetch/photos.mjs`, `data/sources/commons.json`, `data/sources/commons-report.json`, `public/photos/` |
+| Candidates (one-off) | The scripts and shortlists that made the 74 light records: Wikidata names and risk, Commons and iNaturalist photos, iNaturalist risk values, "look for" lines. Read before adding animals | `scripts/candidates/`, `data/candidates/` |
 | GBIF | Counts precise records near each park. Blurred records never confirm a link. Run it for new animals before the build (`--only <slugs>`; `--listed-parks` counts only the parks a record lists, about five times faster) | `scripts/fetch/gbif.mjs`, `data/sources/gbif-evidence.json`, `data/sources/gbif-report.json` |
 | Links | Checks the web links in the data | `scripts/fetch/links.mjs`, `data/sources/links-report.json` |
 | Runner and summary | Runs the steps and writes a readable summary of what changed | `scripts/fetch/refresh.mjs`, `scripts/fetch/summary.mjs`, `scripts/fetch/lib/` |
@@ -209,7 +210,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Visual | Screenshots of the kit and the main screens. Linux-only baselines, so local only | `npm run test:visual` | `tests/visual/` |
 | Performance | Largest paint and roam frame time | `npm run test:perf` | `tests/perf/` |
 
-`npm run check` runs, in order: `check:data` (build and validate the data), `check:copy` (`scripts/check/copy-lint.mjs`: em dashes, exclamation marks, US spellings, banned words), `check:external` (`scripts/check/no-external.mjs`: no request outside the base path or host), `check:types`, `test:unit`, and the size budget (`scripts/check/size-budget.mjs`, skipped if there is no `dist/`). Run `npm run check:size` after a build. Config: `playwright.config.ts`, `vitest.config.ts`. The test plan is in build plan section 5.
+`npm run check` runs, in order: `check:data` (build and validate the data), `check:copy` (`scripts/check/copy-lint.mjs`: em dashes, exclamation marks, US spellings, banned words), `check:external` (`scripts/check/no-external.mjs`: no request outside the base path or host), `check:types`, `test:unit`, and the size budget (`scripts/check/size-budget.mjs`, skipped if there is no `dist/`). Run `npm run check:size` after a build; it prints the map library on its own line and the real first-view total against the plan's 330 KB. Config: `playwright.config.ts`, `vitest.config.ts`. The test plan is in build plan section 5.
 
 ## 13. Deploy
 
@@ -257,18 +258,19 @@ From `docs/research/2026-12-05-launch-review/reports/integration.md`, `reports/t
 **Data**
 
 - Nothing is "checked" by a person. Every fact is draft or sourced. Who checks facts after the demo is open (OQ-L3 in the launch review).
-- Neyyar and Shendurney have no animals, because no author lists them. They show as plain dots. A person should review the `gbif_only` suggestions in `data/sources/gbif-report.json` and the `parks_missing` entries in `data/audit/disputes.json`.
+- Neyyar (5 light animals) and Shendurney (1) have few animals and are dots at the first view. A person should review the `gbif_only` suggestions in `data/sources/gbif-report.json` and the `parks_missing` entries in `data/audit/disputes.json`.
 - The great hornbill's "Best chance" line is hidden because the blind audit disputes it.
 - The king cobra's risk category is hidden after the 2024 species split.
-- A 10 km park radius is too large for Mangalavanam, Kadalundi, Kumarakom and Chulannur. Wikidata coordinates are wrong for Thattekad, Kumarakom and Neyyar (curated values are kept).
-- "Jeep safari in Parambikulam" is in 13 files and is unconfirmed.
+- The four small bird sanctuaries count GBIF records within 0.2 to 1.1 km. The round 10 km circle is still used for Thattekad, Aralam, Chinnar, Eravikulam, Silent Valley and Idukki, about 12 times the area of Thattekad (final review F2, decision 1C at the next refresh). The panel and "How we score" now say the distance. Wikidata coordinates are wrong for Thattekad, Kumarakom and Neyyar (curated values are kept).
+- The flag endpoint is not set on the live site, so flags go to GitHub (owner decision 7).
 - The Vazhachal 2026 survey lists the Malabar grey hornbill as Least Concern; our file says Vulnerable (OQ-2 in the species-locations doc).
 
 **App**
 
 - Panel photos shown whole leave paper-coloured bands at the sides. A focal point per photo would be better.
 - No "(see trend)" chart until a count series is sourced.
-- Choosing a park, group or sort replaces the history entry, so Back leaves the page. Decide if Back should undo a park.
+- Choosing a park, group or sort replaces the history entry, so Back leaves the page. Decide if Back should undo a park (owner decision 3, final review).
+- Periyar (75 animals) and Thattekad (63) are plain dots at 1280 x 720: Periyar's pin would touch Idukki's dot by 1 px and the controls' box. Giving Periyar its pin covers the one patch where a roaming animal can stand at the first view, and the roam tests need one there (final-fixes.md, F5).
 - At the whole-state view only one or two roamers fit while staying on land and clear of pins. Zoomed in, four to six fit. This is an open design question.
 - There is no "Skip to map" link; only "Skip to the animal list".
 
@@ -281,6 +283,6 @@ From `docs/research/2026-12-05-launch-review/reports/integration.md`, `reports/t
 
 **Process and docs**
 
-- The root `README.md` still says "Planning. No app code yet."; the app now exists.
+- The size check counts the map library on its own line (438 KB gzip with its worker). The real first-view script is about 484 KB against the plan's 330 KB (final review F14, `docs/learnings.md`).
 - Kerala is hard-coded in the schema and scripts (park list, bounding box, routes, tile bounds). The multi-state step (G6) makes the state a setting.
 - The nature digest and Goa are planned and not built. "More to spot" animals never roam (OQ-1 in the more-animals plan).

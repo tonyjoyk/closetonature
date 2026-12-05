@@ -39,8 +39,8 @@ not ours. It keeps its own licence. Checked on 5 December 2026.
 
 ## Photos and illustrations from outside
 
-- Animal photos (Wikimedia Commons): added per file with author, licence name and links, when the data is built. None are in the repo yet.
-- Red List category: IUCN assessment, read through Wikidata (CC0). "IUCN Red List category, read from Wikidata on [date]". No IUCN files are kept.
+- Animal photos, one per animal, from Wikimedia Commons and iNaturalist, each under its own licence (CC0, public domain, CC BY or CC BY-SA). Resized copies are in `public/photos/`. Each photo's author, licence and link to its source page are in the animal's published data and on the site's Sources page. We made each photo smaller; tiles and pins show part of it.
+- Red List category: IUCN assessment, read through Wikidata (CC0), or for a few animals through iNaturalist's taxon page. "IUCN Red List category, read from Wikidata on [date]" or "read from iNaturalist". No IUCN files are kept.
 - Sighting counts: GBIF (records CC0, CC BY or CC BY-NC). Counts only, cited with the date.
 
 ## Code and fonts used

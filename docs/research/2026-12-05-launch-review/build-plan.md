@@ -792,7 +792,7 @@ Run each check and write yes or no with the command output or file path as evide
 2. `npm run test:e2e` and `npm run test:a11y` exit 0.
 3. `dist/index.html`, `dist/404.html`, `dist/sources/index.html`, `dist/how-we-score/index.html` exist, and one folder per animal under `dist/in/kerala/`.
 4. No file under `dist/` contains `fonts.googleapis`, `localhost`, or an `href` or `src` starting with `"/"` that does not start with `"/closetonature/"`.
-5. Every file in `public/photos/` has an entry with author and licence in `data/sources/commons.json`.
+5. Every animal's photo in `public/photos/` has an author and a licence in its published file, `data/published/animals/<slug>.json` (`photo.value.author`, `photo.value.licence`). Featured animals' credits come from `data/sources/commons.json`; the light records' credits are stored in their curated files (final review F12).
 6. `LICENSE`, `LICENSE-content.md`, `NOTICE.md` exist. `git ls-files` shows no `.env`, no `*.user.toml`, no `node_modules`.
 7. No tracked file contains `ID_0` together with `ENGTYPE_1` (the old outline).
 8. Every page in `dist/` has the `noindex` meta tag.
