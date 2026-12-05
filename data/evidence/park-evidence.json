@@ -12,7 +12,8 @@
   "blocked": "one of the 24 links blocked in data/audit/disputes.json",
   "threatened": "a curated link for an animal in category VU, EN or CR",
   "other-park": "the evidence names one of our 16 parks that is not on the curated list",
-  "extra": "a non-threatened curated link settled in passing"
+  "extra": "a non-threatened curated link settled in passing",
+  "decision": "a link the owner added by decision on 5 Dec 2026, from evidence already in this file"
  },
  "links": [
   {
@@ -1653,6 +1654,21 @@
    "quote": "the Kumarakom heronry clear pure stands of Phragmites karka, where Black-crowned Night-Heron Nycticorax nycticorax ... nests",
    "checked_on": "2026-12-05",
    "link_type": "extra"
+  },
+  {
+   "animal": "purple-frog",
+   "park": "idukki",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Thomas et al. (2014). Vocal behavior of the elusive purple frog of India (Nasikabatrachus sahyadrensis). PLoS ONE 9(2): e84809. CC BY 4.0, full text via Europe PMC",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3917828/fullTextXML",
+   "year": 2014,
+   "quote": "Calling males were recorded between 20 and 29 April 2012 in ... a tribal settlement area on the outskirts of the Idukki Wildlife Sanctuary, Kerala.",
+   "checked_on": "2026-12-05",
+   "link_type": "decision",
+   "points_to_park": "",
+   "other_sources": [],
+   "note": "Added by the build agent on 5 Dec 2026 for the owner's decision 3 (Idukki Wildlife Sanctuary as a 17th park). Same source as the purple-frog entries above, opened on 5 Dec 2026. The calling males were on the outskirts of the sanctuary, not inside it, so this is a supporting (tier 3) source and the link is 'likely', not 'confirmed'."
   }
  ]
 }

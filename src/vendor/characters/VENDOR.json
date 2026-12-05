@@ -1,0 +1,26 @@
+{
+ "note": "Written by scripts/vendor-characters.mjs. Do not edit by hand.",
+ "source": "commit 6408bfe",
+ "script": "a228bf1209a643d84baddc82711fe50096e5238a79be96614bafeb1815e0de68",
+ "sources": {
+  "docs/design/characters/v2/engine/character.js": "fd84bf4cd10ba7331c0967f5e435ad0cca3602037bb6f4db4347938eded5e177",
+  "docs/design/characters/v2/engine/ik.js": "f2aeefca95e2e71858b34e025647a77be39c1e2a475f83e6ccca24b8713f7d35",
+  "docs/design/characters/v2/engine/index.js": "11c7c616d08f6b99cca0209f4aa3a2314eb02ed4407b45411f445a27749b2fd9",
+  "docs/design/characters/v2/engine/path.js": "cf2f98310f14daaf60c4669e1f6dab7a3995abd94c0a7168fb6e9cb910f21256",
+  "docs/design/characters/v2/engine/rig.js": "b68d07a84f5dcaa590d48592e5324577fafbdc96fd414f56efd4c121f1ad0f68",
+  "docs/design/characters/v2/engine/shading.js": "18c601b63ca4bf8e25a114b0a52154b418fb6bb55a534cfbc6b745cac6938f07",
+  "docs/design/characters/v2/engine/springs.js": "b04aeb000960d866fbda02f3a27cf8c1df86c58a4f38510a21d71144482e8898",
+  "docs/design/characters/v2/engine/util.js": "0121c7530b7cf9458468b756bf6e9d4da3888c3761ea79e2ae18511e1879a6ef",
+  "docs/design/characters/v2/data/elephant.json": "b3f7db55fca1474795fefb255255d9f9ac9d38f9053f5dcf50379a904ec6733f",
+  "docs/design/characters/v2/data/gaur.json": "1941c580b2f36d8cdb7c7b788672cdd07d1887a7897dd240692ebd010fa370aa",
+  "docs/design/characters/v2/data/hornbill.json": "da4da38c0f7653d1dcf1cd695df1f8c34731a43bb74f51ff3289e9c7450bfdc9",
+  "docs/design/characters/v2/data/macaque.json": "61c368615e84097e1bb7ea6b0b1dc4ee1d7e0b3a457600cb48d0b9c2a96c1108",
+  "docs/design/characters/v2/data/peafowl.json": "2bfa1c716e969eecdc0a6fad86870c25b92859a77d6afe3133deb722a9307e5f",
+  "docs/design/characters/v2/data/purplefrog.json": "e84439fe49a93eca8d828f40be93a437e582aa048093dd35ac4e5da67c4d1d22",
+  "docs/design/characters/v2/data/squirrel.json": "942fbd9dd265d929eea9c78403628cc4ce4cb6299363d3133a969f91610eca1f",
+  "docs/design/characters/v2/data/tahr.json": "8ec2af59925b5a81bcd659362c56662d7c2e4446823b341f6d67bcb6a1d6fc41",
+  "docs/design/characters/roam/roam.js": "cf104911ba572481781742d66ee1f1279eb749c198d91a4328b84ed849e94d34",
+  "docs/design/characters/roam/data/masks.json": "c99ce82f67aab28139955bc06c04c51d3d3e01f0805350e025bae21940a5381a",
+  "public/geo/kerala-outline.geojson": "9eb76038146af4400a827586797a5823990e3ea3db1b197934823019a93fb174"
+ }
+}

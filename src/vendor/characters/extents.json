@@ -1,0 +1,144 @@
+{
+ "elephant": {
+  "size": 48,
+  "special": "dustBath",
+  "specialSeconds": 8.8,
+  "base": {
+   "fwd": 48,
+   "back": 38,
+   "up": 49,
+   "down": 4
+  },
+  "specialBox": {
+   "fwd": 61,
+   "back": 27,
+   "up": 55,
+   "down": 4
+  }
+ },
+ "gaur": {
+  "size": 48,
+  "special": "headToss",
+  "specialSeconds": 4.9,
+  "base": {
+   "fwd": 33,
+   "back": 32,
+   "up": 49,
+   "down": 4
+  },
+  "specialBox": {
+   "fwd": 37,
+   "back": 35,
+   "up": 51,
+   "down": 4
+  }
+ },
+ "hornbill": {
+  "size": 48,
+  "special": "casqueTurn",
+  "specialSeconds": 4.3,
+  "base": {
+   "fwd": 40,
+   "back": 41,
+   "up": 55,
+   "down": 4
+  },
+  "specialBox": {
+   "fwd": 35,
+   "back": 33,
+   "up": 54,
+   "down": 4
+  },
+  "glideBox": {
+   "fwd": 41,
+   "back": 36,
+   "up": 84,
+   "down": 4
+  }
+ },
+ "macaque": {
+  "size": 48,
+  "special": "sitGroom",
+  "specialSeconds": 9.4,
+  "base": {
+   "fwd": 33,
+   "back": 48,
+   "up": 49,
+   "down": 5
+  },
+  "specialBox": {
+   "fwd": 33,
+   "back": 63,
+   "up": 52,
+   "down": 5
+  }
+ },
+ "peafowl": {
+  "size": 48,
+  "special": "fan",
+  "specialSeconds": 11.6,
+  "base": {
+   "fwd": 20,
+   "back": 44,
+   "up": 50,
+   "down": 3
+  },
+  "specialBox": {
+   "fwd": 30,
+   "back": 47,
+   "up": 65,
+   "down": 3
+  }
+ },
+ "purplefrog": {
+  "size": 32,
+  "special": "puff",
+  "specialSeconds": 5.2,
+  "base": {
+   "fwd": 39,
+   "back": 42,
+   "up": 37,
+   "down": 4
+  },
+  "specialBox": {
+   "fwd": 36,
+   "back": 32,
+   "up": 36,
+   "down": 4
+  }
+ },
+ "squirrel": {
+  "size": 48,
+  "special": "tailFlick",
+  "specialSeconds": 4.4,
+  "base": {
+   "fwd": 29,
+   "back": 48,
+   "up": 51,
+   "down": 4
+  },
+  "specialBox": {
+   "fwd": 28,
+   "back": 51,
+   "up": 53,
+   "down": 4
+  }
+ },
+ "tahr": {
+  "size": 48,
+  "special": "lookUp",
+  "specialSeconds": 5.4,
+  "base": {
+   "fwd": 28,
+   "back": 28,
+   "up": 49,
+   "down": 4
+  },
+  "specialBox": {
+   "fwd": 29,
+   "back": 28,
+   "up": 49,
+   "down": 4
+  }
+ }
+}

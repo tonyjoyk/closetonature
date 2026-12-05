@@ -1,0 +1,9 @@
+{
+  "slug": "idukki",
+  "wikidata_id": "Q6808944",
+  "name": {"value": "Idukki Wildlife Sanctuary", "status": "sourced", "basis": "Title of the English Wikipedia sitelink on Wikidata item Q6808944, fetched on 5 Dec 2026. The item's English label is the same words in lower case (\"Idukki wildlife sanctuary\"); its located-in (P131) is item Q301821.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6808944.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "short_name": {"value": "Idukki", "status": "draft", "basis": "Short name for the map pin, after the other parks' short names."},
+  "kind": {"value": "wildlife-sanctuary", "status": "draft", "basis": "Wildlife sanctuary, from its name; Wikidata item Q6808944 is an instance of items Q1377575 and Q473972, read on 5 Dec 2026."},
+  "position": {"value": {"lon": 76.967, "lat": 9.781}, "status": "sourced", "basis": "Coordinates (P625) of Wikidata item Q6808944, fetched on 5 Dec 2026 (9.7806 N, 76.9667 E), rounded. Checked by eye: in the middle of Idukki district, about 36 km south of Munnar and 33 km north-west of the Periyar point, by the Idukki reservoir.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6808944.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "radius_km": {"value": 10, "status": "draft", "basis": "Rough radius for the GBIF evidence step, for a protected area of about 105 square kilometres, from general knowledge; the same 10 km as the other sanctuaries of that size."}
+}

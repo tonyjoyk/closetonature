@@ -12,7 +12,7 @@
     {"kind": "jeep-safari", "text": "Jeep safari in Wayanad", "park": "wayanad", "risky": false},
     {"kind": "jeep-safari", "text": "Jeep safari in Parambikulam", "park": "parambikulam", "risky": false}
   ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
-  "parks": {"value": ["periyar", "parambikulam", "wayanad"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},
+  "parks": {"value": ["periyar", "parambikulam", "wayanad", "eravikulam", "vazhachal-athirappilly"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs). Added on 5 Dec 2026 by the owner's decision 4 on the evidence in data/evidence/park-evidence.json: Eravikulam and Vazhachal (national leopard survey report, 2024)."},
   "favourite_food": {"value": "Deer, wild pigs, monkeys and smaller animals.", "status": "draft", "basis": "General knowledge of its diet."},
   "relatives": {"value": ["Lion", "Tiger", "Jaguar", "Snow leopard"], "status": "draft", "basis": "The other big cats in its genus, from general knowledge."},
   "also_found_in": {"value": ["Karnataka", "Maharashtra", "Sri Lanka", "Kenya", "South Africa"], "status": "draft", "basis": "Places within its wild range, from general knowledge."}

@@ -243,13 +243,16 @@ export const Disputes = z.strictObject({
   disputes: z.array(z.strictObject({ animal: Slug, field: z.string().min(1), park: ParkSlug.optional(), reason: Text })),
 });
 
+/** Tiers are written as "1" to "4" in the research file; numbers are accepted too. */
+const EvidenceTier = z.union([z.number().int().min(1).max(4), z.enum(['1', '2', '3', '4']).transform(Number)]);
+
 const EvidenceSourceRow = z.looseObject({
   source_title: Text,
   url: HttpsUrl,
   year: z.number().int().nullable(),
   quote: z.string().nullable().optional(),
   checked_on: IsoDate,
-  tier: z.number().int().min(1).max(4).nullable().optional(),
+  tier: EvidenceTier.nullable().optional(),
 });
 
 /**
@@ -263,7 +266,7 @@ export const ParkEvidenceFile = z.looseObject({
       animal: Slug,
       park: Slug,
       verdict: z.enum(['confirmed', 'likely', 'not found', 'contradicted']),
-      tier: z.number().int().min(1).max(4).nullable(),
+      tier: EvidenceTier.nullable(),
       source_title: Text.nullable(),
       url: HttpsUrl.nullable(),
       year: z.number().int().nullable(),

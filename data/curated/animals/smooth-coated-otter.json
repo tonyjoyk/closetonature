@@ -12,7 +12,7 @@
   "ways_to_see": { "value": [
     {"kind": "boat", "text": "Boat ride on Periyar lake", "park": "periyar", "risky": false}
   ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
-  "parks": {"value": ["periyar"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs). Only one park is listed because the others are less certain."},
+  "parks": {"value": ["periyar", "parambikulam"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs). Only one park was listed at first because the others are less certain. Added on 5 Dec 2026 by the owner's decision 4 on the evidence in data/evidence/park-evidence.json: Parambikulam (Journal of Threatened Taxa, 2016)."},
   "favourite_food": {"value": "Fish.", "status": "draft", "basis": "General knowledge of its diet."},
   "relatives": {"value": ["Eurasian otter", "Asian small-clawed otter", "Hairy-nosed otter"], "status": "draft", "basis": "Animals in the same genus or family, from general knowledge."},
   "also_found_in": {"value": ["Karnataka", "Madhya Pradesh", "Malaysia", "Iraq"], "status": "draft", "basis": "Places within its wild range, from general knowledge."}
