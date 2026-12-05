@@ -103,3 +103,17 @@ Keep variety: at most 4 per family, and a floor per group (birds about 28, mamma
 | M4 | Tier support in schema, build, list and animal page; tests | Opus 5.5 |
 | M5 | Sample audit of 15 light records against live sources | Fable 5.2 |
 | M6 | Covered by the persona walkthrough and the final review | Fable 5.2 |
+
+## 7. As built (M4, 5 Dec 2026)
+
+Design calls made while building the tiers. Each is in `docs/decisions.md`.
+
+- **Tier by folder.** `data/curated/animals/` holds featured animals (`tier` may be left out); `data/curated/animals-more/` holds light records, which must say `tier: "more"`. A file in the wrong folder fails the build. Schema: `CuratedLightAnimal` in `scripts/data/schema.mjs`.
+- **Photo rule for both tiers.** An animal with no photo, or whose photo files are missing, is left out with a warning and listed in `version.json` (`unpublished`). A featured animal whose photo files are missing still fails the build, since that means a broken fetch.
+- **No park.** A light record may have an empty park list. It counts on no pin. Its tile says "No park source yet" and its page says "Lives in Kerala. No source names a park for it yet."
+- **Loading as the visitor scrolls.** Every tile, light ones too, is in the server HTML, so the list reads without script and the browser's find works. The "More to spot" tiles are laid out and painted only as they come near the view (`content-visibility: auto`), and their photos load lazily. Adding tiles with script on scroll was not used: it would hide animals from readers without script and from the page's own find.
+- **When the tiers merge.** The two parts show only in the default view: all groups, "Easiest to spot", no search, no park. Anything else gives one list, sorted as chosen, featured first on ties. The same tie rule picks the photo on a map pin.
+- **Kind chips.** When reptiles or amphibians are chosen, a quieter second row offers Snakes, Lizards, Turtles and tortoises, or Frogs and Toads, each with a count; a kind with no animals is not shown, and the row is hidden when only one kind is left. The crocodile shows under all reptiles only. The chip is not kept in the address. Kinds come from a plain `kind` word on each record (added to the ten featured reptiles and amphibians too) through `kindGroup()` in the schema.
+- **Light tile.** Name, then the kind word for reptiles and amphibians and the risk word, then the parks line. No spotting word.
+- **Light page.** The same panel: photo and short credit, name linked to Wikipedia, one line "This is a short entry: where it lives in Kerala and what to look for.", the risk card alone, Where in Kerala with the ladder's labels, What to look for with a "Read more on Wikipedia" link, and the footer. The section bar shows Overview, Where and Look for only.
+- **Photo credit.** The panel shows `credit_short` when it exists; the Sources page shows the full credit.

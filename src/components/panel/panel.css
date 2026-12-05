@@ -392,3 +392,34 @@
 .ap-photo-frame img[data-fit='contain'] {
   object-fit: contain;
 }
+
+/* A light entry ("More to spot"): one line that says it is short, and the risk card alone. */
+.ap-short {
+  margin: 0 0 var(--space-3);
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+.ap-scores--one {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 280px;
+}
+.ap-noplace {
+  margin: 0;
+}
+
+/* Narrow windows (and 200% zoom on a 1280 px window) give the panel 16 px of padding (src/styles/phone.css).
+   The bar reaches to the panel's edges by the same 16 px, not 24, so the page never scrolls sideways,
+   and its links wrap rather than run past the edge. */
+@media (max-width: 719px) {
+  .ap-bar {
+    margin-left: calc(-1 * var(--space-4));
+    margin-right: calc(-1 * var(--space-4));
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+  .ap-bar .ui-sectionbar ul {
+    flex-wrap: wrap;
+    column-gap: var(--space-4);
+    row-gap: 0;
+  }
+}

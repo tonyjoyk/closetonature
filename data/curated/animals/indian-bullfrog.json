@@ -1,6 +1,7 @@
 {
   "slug": "indian-bullfrog",
   "group": "amphibians",
+  "kind": "frog",
   "scientific_name": "Hoplobatrachus tigerinus",
   "wikidata_id": "Q221745",
   "common_name": {"value": "Indian bullfrog", "status": "draft", "basis": "Common English name, from general knowledge; the Wikidata English label read on 2026-12-05 is \"Hoplobatrachus tigerinus\", so it stays a draft until a person checks it."},

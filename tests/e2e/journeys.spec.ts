@@ -21,6 +21,8 @@ async function ready(page: Page, path = 'in/kerala/') {
 /** The words the tile must carry, from the published counts. */
 function livesIn(parks: number, confirmed: number): string {
   const n = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : many}`;
+  // A light ("More to spot") animal with no park source yet says so in words.
+  if (parks === 0) return 'No park source yet';
   if (confirmed >= parks) return `Lives in ${n(parks, 'park', 'parks')}`;
   if (confirmed === 0) return parks === 1 ? '1 park, not confirmed yet' : `${n(parks, 'park', 'parks')}, none confirmed yet`;
   return `${n(parks, 'park', 'parks')}, ${confirmed} confirmed`;

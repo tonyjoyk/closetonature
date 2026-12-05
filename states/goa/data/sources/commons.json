@@ -1,0 +1,766 @@
+{
+  "source": "Wikimedia Commons",
+  "licence": "Per file: CC0, public domain, CC BY or CC BY-SA",
+  "retrieved": "2026-12-05",
+  "animals": {
+    "bengal-monitor": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Bengal_monitor_(Varanus_bengalensis)_Photograph_by_Shantanu_Kuveskar.jpg",
+          "author": "Shantanu Kuveskar",
+          "credit_short": "Shantanu Kuveskar, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Lead image of the English Wikipedia article \"Bengal monitor\"; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Bengal_monitor_(Varanus_bengalensis)_Photograph_by_Shantanu_Kuveskar.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "bengal-tiger": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg",
+          "author": "Tisha Mukherjee",
+          "credit_short": "Tisha Mukherjee, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q80952; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "bicoloured-frog": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Bicolored_Frog_(_Clinotarsus_curtipes_).jpg",
+          "author": "Anand2202",
+          "credit_short": "Anand2202, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q2275896; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Bicolored_Frog_(_Clinotarsus_curtipes_).jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "black-footed-grey-langur": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Semnopithecus_hypoleucos.JPG",
+          "author": "D momaya at English Wikipedia",
+          "credit_short": "D momaya at English Wikipedia, CC BY 2.5",
+          "licence": "CC BY 2.5",
+          "licence_url": "https://creativecommons.org/licenses/by/2.5"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q980085; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Semnopithecus_hypoleucos.JPG",
+          "licence": "CC BY 2.5",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "bonnet-macaque": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Arun_image19.jpg",
+          "author": "No machine-readable author provided. M.arunprasad assumed (based on copyright claims).",
+          "credit_short": "M.arunprasad, CC BY 2.5",
+          "licence": "CC BY 2.5",
+          "licence_url": "https://creativecommons.org/licenses/by/2.5"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q520949; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Arun_image19.jpg",
+          "licence": "CC BY 2.5",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "crested-serpent-eagle": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Spilornis_cheela_(Bandipur,_2008).jpg",
+          "author": "Yathin S Krishnappa",
+          "credit_short": "Yathin S Krishnappa, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q431212; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Spilornis_cheela_(Bandipur,_2008).jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "dhole": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Dhole_(Asiatic_wild_dog)_cropped.jpg",
+          "author": "Davidvraju",
+          "credit_short": "Davidvraju, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q132585; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Dhole_(Asiatic_wild_dog)_cropped.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "flame-throated-bulbul": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Flame-throated_bulbul_(Rubigula_gularis).jpg",
+          "author": "Shino jacob koottanad",
+          "credit_short": "Shino jacob koottanad, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q83024430; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Flame-throated_bulbul_(Rubigula_gularis).jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "four-horned-antelope": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Four-horned_Antelope.JPG",
+          "author": "Mohan Raj",
+          "credit_short": "Mohan Raj, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q273580; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Four-horned_Antelope.JPG",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "gaur": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Indian_Gaur_from_anaimalai_hills_JEG5290.jpg",
+          "author": "PJeganathan",
+          "credit_short": "PJeganathan, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q174296; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Indian_Gaur_from_anaimalai_hills_JEG5290.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "great-hornbill": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Great_hornbill_Photograph_by_Shantanu_Kuveskar.jpg",
+          "author": "Shantanu Kuveskar",
+          "credit_short": "Shantanu Kuveskar, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q232768; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Great_hornbill_Photograph_by_Shantanu_Kuveskar.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "grey-junglefowl": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Gallus_sonneratii_(Bandipur).jpg",
+          "author": "Yathin S Krishnappa",
+          "credit_short": "Yathin S Krishnappa, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q304434; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Gallus_sonneratii_(Bandipur).jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "hump-nosed-pit-viper": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Babysnake800pix.jpg",
+          "author": "Vssekm at en.wikipedia",
+          "credit_short": "Vssekm at en.wikipedia, Public domain",
+          "licence": "Public domain"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q2715959; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Babysnake800pix.jpg",
+          "licence": "Public domain",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "indian-ocean-humpback-dolphin": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Dolphin-Musandam_2.jpg",
+          "author": "Mandy",
+          "credit_short": "Mandy, CC BY 2.0",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q3017051; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Dolphin-Musandam_2.jpg",
+          "licence": "CC BY 2.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "indian-pangolin": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Scaly_ant_eater_by_Dushy_Ranetunge_2.jpg",
+          "author": "Dushy Ranetunge",
+          "credit_short": "Dushy Ranetunge, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q752467; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Scaly_ant_eater_by_Dushy_Ranetunge_2.jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "indian-rock-python": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Pratik_jain_dahod_python.JPG",
+          "author": "Pratik Jain",
+          "credit_short": "Pratik Jain, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q245183; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Pratik_jain_dahod_python.JPG",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "king-cobra": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Ophiophagus_hannah_381373252.jpg",
+          "author": "Max Tibby",
+          "credit_short": "Max Tibby, CC0 1.0",
+          "licence": "CC0 1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q48186; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Ophiophagus_hannah_381373252.jpg",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "leopard": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Male_leopard_-_Mara.jpg",
+          "author": "Sumeet Moghe",
+          "credit_short": "Sumeet Moghe, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q34706; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Male_leopard_-_Mara.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "lesser-whistling-duck": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Dendrocygna_javanica_(Lesser_Whistling_Duck_-_Zwergpfeifgans)_Weltvogelpark_Walsrode_2012-009.jpg",
+          "author": "Olaf Oliviero Riemer",
+          "credit_short": "Olaf Oliviero Riemer, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q244284; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Dendrocygna_javanica_(Lesser_Whistling_Duck_-_Zwergpfeifgans)_Weltvogelpark_Walsrode_2012-009.jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-giant-squirrel": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Indian_giant_squirrel_in_Kuldiha_Wildlife_Sanctuary_March_2025_by_Tisha_Mukherjee_01.jpg",
+          "author": "Tisha Mukherjee",
+          "credit_short": "Tisha Mukherjee, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q2668978; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Indian_giant_squirrel_in_Kuldiha_Wildlife_Sanctuary_March_2025_by_Tisha_Mukherjee_01.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-gliding-frog": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Rhacophorus_malabaricus.jpg",
+          "author": "L. Shyamal",
+          "credit_short": "L. Shyamal, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q2715883; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Rhacophorus_malabaricus.jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-grey-hornbill": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Ocyceros_griseus_-India-6-4c.jpg",
+          "author": "derivative work: Snowmanradio (talk) Ocyceros_griseus_-India-6.jpg: Lip Kee Yap",
+          "credit_short": "Lip Kee Yap, edited by Snowmanradio, CC BY-SA 2.0",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q1094387; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Ocyceros_griseus_-India-6-4c.jpg",
+          "licence": "CC BY-SA 2.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-parakeet": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Psittacula_columboides_(male)_-Kerala_-India-8-4c.jpg",
+          "author": "derivative work: Snowmanradio (talk) Psittacula_columboides_(male)_-Kerala_-India-8.jpg: Lip Kee Yap",
+          "credit_short": "Lip Kee Yap, edited by Snowmanradio, CC BY-SA 2.0",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q1007526; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Psittacula_columboides_(male)_-Kerala_-India-8-4c.jpg",
+          "licence": "CC BY-SA 2.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-pied-hornbill": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Malabar_pied_hornbill_(Anthracoceros_coronatus)_male.jpg",
+          "author": "Charles J. Sharp",
+          "credit_short": "Charles J. Sharp, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q908959; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Malabar_pied_hornbill_(Anthracoceros_coronatus)_male.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-pit-viper": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Malabar_pit_viper_silent_valley.jpg",
+          "author": "Chinmayisk",
+          "credit_short": "Chinmayisk, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q109232820; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Malabar_pit_viper_silent_valley.jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-tree-toad": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:PedostibesTuberculosus2.jpg",
+          "author": "L. Shyamal Shyamal",
+          "credit_short": "L. Shyamal Shyamal, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q2715878; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:PedostibesTuberculosus2.jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-trogon": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Male_Malabar_Trogon_(crop).jpg",
+          "author": "Male_Malabar_Trogon.jpg: Cks3976 (Subramanya CK) derivative work: Praveenp (Uploaded with derivativeFX)",
+          "credit_short": "Cks3976 (Subramanya CK), edited by Praveenp, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q1274580; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Male_Malabar_Trogon_(crop).jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-whistling-thrush": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Back_Whistling_Thrush_Sheikalmudi_Feb26_A7CR_10052.jpg",
+          "author": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email or write on my talk page, for my information. Please contact me before commercial use. Please do not upload an edited image here without consulting me. I would like to make corrections only at my own source to ensure that the changes improve the image and are preserved. Otherwise you may upload an edited image with a new name. Please use one of the templates derivative or extract.",
+          "credit_short": "Timothy A. Gonsalves, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q1063234; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Back_Whistling_Thrush_Sheikalmudi_Feb26_A7CR_10052.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malayan-night-heron": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:55594021_Yongfu_Bridge,_Taipei_City_%2BID_2411215%2B002_0005.jpg",
+          "author": "林高志",
+          "credit_short": "林高志, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q764171; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:55594021_Yongfu_Bridge,_Taipei_City_%2BID_2411215%2B002_0005.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "mugger-crocodile": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Marsh_crocodile_-_Basking_in_the_sun.jpg",
+          "author": "Karunakar Rayker from India",
+          "credit_short": "Karunakar Rayker from India, CC BY-SA 2.0",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q81207; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Marsh_crocodile_-_Basking_in_the_sun.jpg",
+          "licence": "CC BY-SA 2.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "olive-ridley-turtle": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Lepidochelys_olivacea.jpg",
+          "author": "Bernard Gagnon",
+          "credit_short": "Bernard Gagnon, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q282385; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Lepidochelys_olivacea.jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "oriental-darter": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Darter_I_IMG_8195.jpg",
+          "author": "J.M.Garg",
+          "credit_short": "J.M.Garg, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q282242; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Darter_I_IMG_8195.jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "sambar": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:A_Sambal_Deer_at_Peace.jpg",
+          "author": "Rashityagi",
+          "credit_short": "Rashityagi, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q229337; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:A_Sambal_Deer_at_Peace.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "sloth-bear": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:SlothBear.jpg",
+          "author": "Saumitra Newalkar",
+          "credit_short": "Saumitra Newalkar, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q145016; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:SlothBear.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "smooth-coated-otter": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:2006-kabini-otter.jpg",
+          "author": "Yathin S Krishnappa",
+          "credit_short": "Yathin S Krishnappa, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q754737; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:2006-kabini-otter.jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "spotted-deer": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Spotted_Deer_Kanha.jpg",
+          "author": "Davidvraju",
+          "credit_short": "Davidvraju, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q232054; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Spotted_Deer_Kanha.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "sri-lanka-frogmouth": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Srilankan_Frogmouth_RJM_8824.jpg",
+          "author": "Renjuuu",
+          "credit_short": "Renjuuu, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q1267780; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Srilankan_Frogmouth_RJM_8824.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "white-bellied-sea-eagle": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Ceylon_Fish_Eagle_At_Yala_National_Park.jpg",
+          "author": "Manelka Jayasundara",
+          "credit_short": "Manelka Jayasundara, CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q45974; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Ceylon_Fish_Eagle_At_Yala_National_Park.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "grey-slender-loris": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Slender_Loris.jpg",
+          "author": "Kalyan Varma (Kalyanvarma)",
+          "credit_short": "Kalyan Varma (Kalyanvarma), CC BY-SA 4.0",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q262590; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Slender_Loris.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "indian-muntjac": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:MUNTJAC_NHOLE.jpg",
+          "author": "Cks3976",
+          "credit_short": "Cks3976, CC BY-SA 3.0",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q3867231; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:MUNTJAC_NHOLE.jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    }
+  }
+}

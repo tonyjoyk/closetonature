@@ -1,6 +1,7 @@
 {
   "slug": "indian-star-tortoise",
   "group": "reptiles",
+  "kind": "tortoise",
   "scientific_name": "Geochelone elegans",
   "wikidata_id": "Q846461",
   "common_name": {"value": "Indian star tortoise", "status": "sourced", "basis": "Matches the English label of Wikidata item Q846461, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q846461.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},

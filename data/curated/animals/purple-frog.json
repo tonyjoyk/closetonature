@@ -1,6 +1,7 @@
 {
   "slug": "purple-frog",
   "group": "amphibians",
+  "kind": "burrowing frog",
   "scientific_name": "Nasikabatrachus sahyadrensis",
   "wikidata_id": "Q311152",
   "common_name": {"value": "Purple frog", "status": "sourced", "basis": "Matches the English label of the Wikidata item for this species, read on 2026-12-05.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q311152", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},

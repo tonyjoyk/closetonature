@@ -55,7 +55,10 @@ export const easiestAt = computed<Map<string, IndexAnimal>>(() => {
   for (const a of groupAnimals.value) {
     for (const p of a.parks) {
       const best = m.get(p);
-      if (!best || (a.spot ?? 0) > (best.spot ?? 0) || ((a.spot ?? 0) === (best.spot ?? 0) && a.name.localeCompare(best.name, 'en') < 0)) m.set(p, a);
+      // On a tie, a featured animal (full guide) wins over a light one, then the name decides.
+      const tie = (a.spot ?? 0) === (best?.spot ?? 0);
+      const tierFirst = best && tie && a.tier !== best.tier ? a.tier === 'featured' : null;
+      if (!best || (a.spot ?? 0) > (best.spot ?? 0) || tierFirst === true || (tie && tierFirst === null && a.name.localeCompare(best.name, 'en') < 0)) m.set(p, a);
     }
   }
   return m;

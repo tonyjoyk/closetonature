@@ -1,6 +1,7 @@
 {
   "slug": "mugger-crocodile",
   "group": "reptiles",
+  "kind": "crocodile",
   "scientific_name": "Crocodylus palustris",
   "wikidata_id": "Q81207",
   "common_name": {"value": "Mugger crocodile", "status": "draft", "basis": "Common English name used in Kerala, from general knowledge. The English label of Wikidata item Q81207 is \"Indus Crocodile\", so it is not sourced."},

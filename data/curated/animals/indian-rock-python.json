@@ -1,6 +1,7 @@
 {
   "slug": "indian-rock-python",
   "group": "reptiles",
+  "kind": "python",
   "scientific_name": "Python molurus",
   "wikidata_id": "Q245183",
   "common_name": {"value": "Indian rock python", "status": "draft", "basis": "Common English name used in Kerala, from general knowledge. The English label of Wikidata item Q245183 is \"Python molurus\", so it is not sourced."},

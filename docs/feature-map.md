@@ -6,7 +6,7 @@ Related: [decisions.md](decisions.md) (what was decided, and where it is recorde
 
 ## Start here
 
-1. **Product:** a static site (Astro, one Preact island, MapLibre) that shows the animals of Kerala on a map and in a list, with a guide for each. 40 animals, 17 parks, 10 towns today. Kerala only, desktop first, English only.
+1. **Product:** a static site (Astro, one Preact island, MapLibre) that shows the animals of Kerala on a map and in a list. 40 featured animals with a full guide, plus a second tier, "More to spot", with a short entry each (the count is in `data/published/version.json`, `tiers`). 17 parks, 10 towns today. Kerala only, desktop first, English only.
 2. **Rules you must not widen:** the scope locks in `CLAUDE.md`. Facts not checked by a person show "Draft, not checked yet".
 3. **Setup:** `npm ci`. Playwright is pinned to 1.63.0 and must not be reinstalled.
 4. **Build:** `npm run build` (builds the data, then the site into `dist/`). Local preview: `npm run preview` (port 4321).
@@ -45,7 +45,9 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
-| Tiles | A photo, name, group, and words for risk and spotting, with one "Draft" line | `components/ui/Tile.tsx`, `components/list/ListPane.tsx`, `lib/scores.ts` |
+| Tiles | A photo, name, group, and words for risk and spotting, with one "Draft" line. A light tile has the kind word (reptiles, amphibians), the risk word and the parks line, or "No park source yet" | `components/ui/Tile.tsx`, `components/list/ListPane.tsx`, `lib/scores.ts`, `copy/list.ts` (`lightWords`) |
+| More to spot | In the default view, the 40 featured animals, then a real heading "More to spot" with its count and the light tiles, painted as they near the view, photos lazy. Any group, other sort, search or park merges both tiers, featured first on ties | `components/list/ListPane.tsx`, `state/list.ts` (`tiersApart`, `listAnimals`, `sortWithTiers`), `components/list/list.css` |
+| Kind chips | With reptiles or amphibians chosen, a quieter second row: Snakes, Lizards, Turtles and tortoises; Frogs, Toads, with counts. Not in the URL | `components/list/ListPane.tsx`, `state/list.ts` (`KIND_CHIPS`, `kind`, `kindCounts`), `kindGroup()` in `scripts/data/schema.mjs` |
 | Filters | Chips for all, mammals, birds, reptiles, amphibians, with counts | `components/list/ListPane.tsx`, `components/ui/Chip.tsx` |
 | Sort | A menu: spotting, name, risk, nearest (only when location is known) | `components/list/ListPane.tsx`, `components/ui/Menu.tsx`, `state/list.ts` |
 | Search | A header box that finds animals and parks by part of a name, with a no-results state | `components/list/HeaderSearch.tsx`, `components/list/SearchBox.tsx`, `components/list/EmptyList.tsx`, `lib/search.ts` |
@@ -57,14 +59,15 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 - **Copy:** `copy/list.ts`. **Styles:** `components/list/list.css`.
 - **Data it reads:** `data/published/kerala.index.json`.
 - **Built by:** `scripts/data/build-data.mjs`.
-- **Tests:** `tests/unit/search.test.ts`, `tests/unit/store.test.ts`, `tests/unit/url.test.ts`, `tests/unit/scores.test.ts`, `tests/e2e/list.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/e2e/smoke.spec.ts`.
-- **Rules:** state and keyboard contract in the build plan section 2.8; screens S02, S03, S04, S11, S12, S13 in `docs/design/README.md`; the list follows the chosen park, not the map view (LR-S17 in the launch review).
+- **Tests:** `tests/unit/search.test.ts`, `tests/unit/store.test.ts`, `tests/unit/url.test.ts`, `tests/unit/scores.test.ts`, `tests/unit/tiers.test.ts`, `tests/e2e/list.spec.ts`, `tests/e2e/more.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/e2e/smoke.spec.ts`.
+- **Rules:** state and keyboard contract in the build plan section 2.8; screens S02, S03, S04, S11, S12, S13 in `docs/design/README.md`; the list follows the chosen park, not the map view (LR-S17 in the launch review); the two tiers in `docs/research/2026-12-05-more-animals/README.md` sections 3 and 7.
 
 ## 3. The animal panel
 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
-| Photo and credit | One photo with author and licence. Tall photos are shown whole. "No photo yet" if missing | `components/panel/Panel.tsx`, `components/ui/NoPhoto.tsx` |
+| Photo and credit | One photo with the short credit (`credit_short`, else author and licence); the full credit is on the Sources page. Tall photos are shown whole | `components/panel/Panel.tsx`, `components/ui/NoPhoto.tsx` |
+| Light entry ("More to spot") | The same panel with only what it has: a short-entry line, the risk card alone, Where in Kerala (or "Lives in Kerala. No source names a park for it yet."), What to look for with a Wikipedia link, the footer. Section bar: Overview, Where, Look for | `components/panel/Sections.tsx` (`LightSections`, `LookFor`, `RiskCard`), `components/panel/Panel.tsx` (`LIGHT_IDS`), `copy/panel.ts` (`lightEntry`) |
 | Score cards | Risk, chance of spotting and trend, each as a word, with an (i) popover | `components/panel/Sections.tsx` (`Scores`), `components/ui/ScoreCard.tsx`, `components/ui/Popover.tsx`, `lib/scores.ts` |
 | Draft note and tag | One note under the name, one "Draft" tag, and a draft footer | `components/panel/Panel.tsx` (`DraftNote`), `components/ui/Tag.tsx`, `components/panel/Sections.tsx` (`Footer`) |
 | Where in Kerala | Best chance line, then parks with evidence labels: the park's source for confirmed, "Probably here, not yet confirmed", "Park not confirmed yet" | `components/panel/Sections.tsx` (`BestChance`, `Places`, `LinkEvidence`) |
@@ -77,7 +80,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 - **Copy:** `copy/panel.ts`. **Styles:** `components/panel/panel.css`. **Helpers:** `components/panel/format.ts`, `state/panel.ts`.
 - **Data it reads:** `data/published/animals/<slug>.json`, `data/published/version.json`, `public/photos/`.
 - **Built by:** `scripts/data/build-data.mjs`, with `scripts/data/evidence-ladder.mjs` for the park labels; photos by `scripts/fetch/photos.mjs`.
-- **Tests:** `tests/e2e/panel.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/unit/scores.test.ts`, `tests/a11y/states.spec.ts`.
+- **Tests:** `tests/e2e/panel.spec.ts`, `tests/e2e/more.spec.ts` (light page, no-park page, short credit), `tests/e2e/journeys.spec.ts`, `tests/unit/scores.test.ts`, `tests/a11y/states.spec.ts`.
 - **Rules:** the "How we score" page; `docs/research/2026-12-05-species-locations/README.md` (park labels); build plan section 2.4 (what each fact status shows); screens S05 to S08.
 
 ## 4. Flag for review
@@ -148,8 +151,9 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 
 | Part | What it is | Where |
 | --- | --- | --- |
-| Curated files | One JSON file per animal and per park, plus towns. Every fact has a status (draft, sourced, checked) and a basis | `data/curated/animals/`, `data/curated/parks/`, `data/curated/towns.json` |
-| Schema | The one schema for build, tests and fetchers | `scripts/data/schema.mjs` |
+| Curated files | One JSON file per animal and per park, plus towns. Every fact has a status (draft, sourced, checked) and a basis. Featured animals in `animals/`, light "More to spot" records (`tier: "more"`) in `animals-more/` | `data/curated/animals/`, `data/curated/animals-more/` (notes `NOTES-M3a.md`, `NOTES-M3b.md`), `data/curated/parks/`, `data/curated/towns.json` |
+| Schema | The one schema for build, tests and fetchers. `CuratedLightAnimal` is the lighter record: name, risk, parks (may be empty), one "look for" line, photo. `kindGroup()` maps a kind word to a kind chip | `scripts/data/schema.mjs` |
+| Tiers and the photo rule | The folder sets the tier. An animal with no photo is not published and is listed in `version.json` (`unpublished`). A light animal with no park counts on no pin | `scripts/data/build-data.mjs` |
 | Build | Merges curated, source snapshots, evidence and audit into the published files | `scripts/data/build-data.mjs` |
 | Validation | Fails the build on bad data: unknown park, more than 5 relatives, photo with no licence, a URL on a draft fact | `scripts/data/validate.mjs` (`npm run check:data`) |
 | Evidence ladder | Four tiers of proof for "this animal lives in this park". It labels each link confirmed, likely or unconfirmed | `scripts/data/evidence-ladder.mjs`, `data/evidence/park-evidence.json`, `data/evidence/sources.json` |
@@ -157,8 +161,8 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Blind audit | A second model's answers, and the disputes that hide a fact | `data/audit/blind.json`, `data/audit/disputes.json`, `data/audit/verification.json` |
 | Published files | The index, one file per animal, and the version with fact counts. Generated and git-ignored | `data/published/` |
 
-- **Tests:** `tests/unit/data-build.test.ts`, `tests/unit/evidence-ladder.test.ts`.
-- **Rules:** build plan section 2.4; `docs/research/2026-12-05-species-locations/README.md`; `docs/research/2026-12-05-launch-review/reports/data-audit.md`.
+- **Tests:** `tests/unit/data-build.test.ts` (tier rules use the fixtures in `tests/unit/fixtures/animals-more/`), `tests/unit/evidence-ladder.test.ts`.
+- **Rules:** build plan section 2.4; `docs/research/2026-12-05-more-animals/README.md` sections 4, 5 and 7; `docs/research/2026-12-05-species-locations/README.md`; `docs/research/2026-12-05-launch-review/reports/data-audit.md`.
 
 ## 9. Fetch scripts and the Refresh data workflow
 
@@ -241,7 +245,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Launch review, build plan and task reports | `docs/research/2026-12-05-launch-review/` |
 | Character study | `docs/research/2026-12-05-character-study/` |
 | Evidence for park links | `docs/research/2026-12-05-species-locations/README.md` |
-| Plan for about 100 animals (planned, not built) | `docs/research/2026-12-05-more-animals/README.md` |
+| Plan for about 100 animals, and what was built (section 7) | `docs/research/2026-12-05-more-animals/README.md`, `shortlist.md` |
 | Future versions: nature digest and Goa (planned, not started) | `_bmad-output/future/README.md` |
 | BMAD skills (never edit) | `.claude/skills/` |
 
@@ -257,12 +261,10 @@ From `docs/research/2026-12-05-launch-review/reports/integration.md`, `reports/t
 - The king cobra's risk category is hidden after the 2024 species split.
 - A 10 km park radius is too large for Mangalavanam, Kadalundi, Kumarakom and Chulannur. Wikidata coordinates are wrong for Thattekad, Kumarakom and Neyyar (curated values are kept).
 - "Jeep safari in Parambikulam" is in 13 files and is unconfirmed.
-- The Malabar whistling thrush has no photo and shows "No photo yet".
 - The Vazhachal 2026 survey lists the Malabar grey hornbill as Least Concern; our file says Vulnerable (OQ-2 in the species-locations doc).
 
 **App**
 
-- The animal page scrolls sideways at 200% zoom. The section bar (`.ap-bar` in `src/components/panel/panel.css`) is 656 px wide in a 640 px window. This is the one failing test, in `tests/a11y/states.spec.ts`.
 - Panel photos shown whole leave paper-coloured bands at the sides. A focal point per photo would be better.
 - No "(see trend)" chart until a count series is sourced.
 - Choosing a park, group or sort replaces the history entry, so Back leaves the page. Decide if Back should undo a park.
@@ -280,4 +282,4 @@ From `docs/research/2026-12-05-launch-review/reports/integration.md`, `reports/t
 
 - The root `README.md` still says "Planning. No app code yet."; the app now exists.
 - Kerala is hard-coded in the schema and scripts (park list, bounding box, routes, tile bounds). The multi-state step (G6) makes the state a setting.
-- The plan for about 100 animals, the nature digest and Goa are planned and not built.
+- The nature digest and Goa are planned and not built. "More to spot" animals never roam (OQ-1 in the more-animals plan).

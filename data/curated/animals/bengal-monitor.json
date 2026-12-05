@@ -1,6 +1,7 @@
 {
   "slug": "bengal-monitor",
   "group": "reptiles",
+  "kind": "monitor lizard",
   "scientific_name": "Varanus bengalensis",
   "wikidata_id": "Q756805",
   "common_name": {"value": "Bengal monitor", "status": "draft", "basis": "Common English name used in Kerala, from general knowledge. The English label of Wikidata item Q756805 is \"Varanus bengalensis\", so it is not sourced."},

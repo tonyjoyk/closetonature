@@ -1,6 +1,7 @@
 {
   "slug": "malabar-gliding-frog",
   "group": "amphibians",
+  "kind": "tree frog",
   "scientific_name": "Rhacophorus malabaricus",
   "wikidata_id": "Q2715883",
   "common_name": {"value": "Malabar gliding frog", "status": "draft", "basis": "Common English name, from general knowledge; the Wikidata English label read on 2026-12-05 is \"Rhacophorus malabaricus\", so it stays a draft until a person checks it."},

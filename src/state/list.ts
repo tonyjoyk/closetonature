@@ -112,7 +112,7 @@ const desc = (x: number | null, y: number | null) => (y ?? -1) - (x ?? -1);
  */
 export function sortWithTiers(list: readonly IndexAnimal[], s: Sort, distance?: (a: IndexAnimal) => number): IndexAnimal[] {
   const key = (x: IndexAnimal, y: IndexAnimal): number => {
-    if (s === 'name') return 0;
+    if (s === 'name') return byName(x, y);
     if (s === 'risk') return desc(x.risk.number, y.risk.number);
     if (s === 'nearest' && distance) {
       const d = distance(x) - distance(y);

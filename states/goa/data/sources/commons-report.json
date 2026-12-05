@@ -1,0 +1,650 @@
+{
+  "retrieved": "2026-12-05",
+  "animals": {
+    "bengal-monitor": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Bengal_monitor_(Varanus_bengalensis)_Photograph_by_Shantanu_Kuveskar.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Shantanu Kuveskar",
+      "credit_short": "Shantanu Kuveskar, CC BY-SA 4.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "bengal-tiger": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Tisha Mukherjee",
+      "credit_short": "Tisha Mukherjee, CC BY-SA 4.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "bicoloured-frog": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Bicolored_Frog_(_Clinotarsus_curtipes_).jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Anand2202",
+      "credit_short": "Anand2202, CC BY-SA 4.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "black-footed-grey-langur": {
+      "status": "accepted",
+      "file": "File:Semnopithecus hypoleucos.JPG",
+      "from": "Image on Wikidata item Q980085",
+      "licence": "CC BY 2.5",
+      "author": "D momaya at English Wikipedia",
+      "credit_short": "D momaya at English Wikipedia, CC BY 2.5",
+      "sha1": "91813f692c63eebed0d829d33b5f6fcb2235dbc4",
+      "original": {
+        "width": 343,
+        "height": 494
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 184,
+          "bytes": 4330
+        },
+        {
+          "size": 480,
+          "width": 343,
+          "height": 494,
+          "bytes": 29798
+        },
+        {
+          "size": 1200,
+          "width": 343,
+          "height": 494,
+          "bytes": 29798
+        }
+      ]
+    },
+    "bonnet-macaque": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Arun_image19.jpg",
+      "licence": "CC BY 2.5",
+      "author": "No machine-readable author provided. M.arunprasad assumed (based on copyright claims).",
+      "credit_short": "M.arunprasad, CC BY 2.5",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "crested-serpent-eagle": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Spilornis_cheela_(Bandipur,_2008).jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "Yathin S Krishnappa",
+      "credit_short": "Yathin S Krishnappa, CC BY-SA 3.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "dhole": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Dhole_(Asiatic_wild_dog)_cropped.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Davidvraju",
+      "credit_short": "Davidvraju, CC BY-SA 4.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "flame-throated-bulbul": {
+      "status": "accepted",
+      "file": "File:Flame-throated bulbul (Rubigula gularis).jpg",
+      "from": "Image on Wikidata item Q83024430",
+      "licence": "CC BY-SA 4.0",
+      "author": "Shino jacob koottanad",
+      "credit_short": "Shino jacob koottanad, CC BY-SA 4.0",
+      "sha1": "6c5e8cff980ab3815031e434c822ff0b3abdd997",
+      "original": {
+        "width": 1371,
+        "height": 1976
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 184,
+          "bytes": 2906
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 692,
+          "bytes": 21992
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 1730,
+          "bytes": 98102
+        }
+      ]
+    },
+    "four-horned-antelope": {
+      "status": "accepted",
+      "file": "File:Four-horned Antelope.JPG",
+      "from": "Image on Wikidata item Q273580",
+      "licence": "CC BY-SA 3.0",
+      "author": "Mohan Raj",
+      "credit_short": "Mohan Raj, CC BY-SA 3.0",
+      "sha1": "44499d4cf2049a047f775b4925cae1a91bc9e65d",
+      "original": {
+        "width": 390,
+        "height": 405
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 133,
+          "bytes": 3494
+        },
+        {
+          "size": 480,
+          "width": 390,
+          "height": 405,
+          "bytes": 24358
+        },
+        {
+          "size": 1200,
+          "width": 390,
+          "height": 405,
+          "bytes": 24358
+        }
+      ]
+    },
+    "gaur": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Indian_Gaur_from_anaimalai_hills_JEG5290.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "PJeganathan",
+      "credit_short": "PJeganathan, CC BY-SA 4.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "great-hornbill": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Great_hornbill_Photograph_by_Shantanu_Kuveskar.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Shantanu Kuveskar",
+      "credit_short": "Shantanu Kuveskar, CC BY-SA 4.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "grey-junglefowl": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Gallus_sonneratii_(Bandipur).jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "Yathin S Krishnappa",
+      "credit_short": "Yathin S Krishnappa, CC BY-SA 3.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "grey-slender-loris": {
+      "status": "accepted",
+      "file": "File:Slender Loris.jpg",
+      "from": "Image on Wikidata item Q262590",
+      "licence": "CC BY-SA 4.0",
+      "author": "Kalyan Varma (Kalyanvarma)",
+      "credit_short": "Kalyan Varma (Kalyanvarma), CC BY-SA 4.0",
+      "sha1": "5622d8afb9e8c245e573eb2c2e03660252c68ec4",
+      "original": {
+        "width": 800,
+        "height": 533
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 85,
+          "bytes": 2152
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 15882
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 800,
+          "bytes": 49980
+        }
+      ]
+    },
+    "hump-nosed-pit-viper": {
+      "status": "accepted",
+      "file": "File:Babysnake800pix.jpg",
+      "from": "Image on Wikidata item Q2715959",
+      "licence": "Public domain",
+      "author": "Vssekm at en.wikipedia",
+      "credit_short": "Vssekm at en.wikipedia, Public domain",
+      "sha1": "e615b201d16d213d71d3c3678e66fd0cdfec59ed",
+      "original": {
+        "width": 800,
+        "height": 534
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 85,
+          "bytes": 2496
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 28154
+        },
+        {
+          "size": 1200,
+          "width": 800,
+          "height": 534,
+          "bytes": 44986
+        }
+      ]
+    },
+    "indian-muntjac": {
+      "status": "accepted",
+      "file": "File:MUNTJAC NHOLE.jpg",
+      "from": "Image on Wikidata item Q3867231",
+      "licence": "CC BY-SA 3.0",
+      "author": "Cks3976",
+      "credit_short": "Cks3976, CC BY-SA 3.0",
+      "sha1": "59c25879e92ff2854def72b355c2e7c5b514b7c9",
+      "original": {
+        "width": 729,
+        "height": 481
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 84,
+          "bytes": 2068
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 317,
+          "bytes": 20300
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 792,
+          "bytes": 95370
+        }
+      ]
+    },
+    "indian-ocean-humpback-dolphin": {
+      "status": "accepted",
+      "file": "File:Dolphin-Musandam 2.jpg",
+      "from": "Image on Wikidata item Q3017051",
+      "licence": "CC BY 2.0",
+      "author": "Mandy",
+      "credit_short": "Mandy, CC BY 2.0",
+      "sha1": "de6b18230eb08b212c9ae81b422968cf14ccefe5",
+      "original": {
+        "width": 744,
+        "height": 558
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 96,
+          "bytes": 2788
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 360,
+          "bytes": 40960
+        },
+        {
+          "size": 1200,
+          "width": 744,
+          "height": 558,
+          "bytes": 82694
+        }
+      ]
+    },
+    "indian-pangolin": {
+      "status": "accepted",
+      "file": "File:Scaly ant eater by Dushy Ranetunge 2.jpg",
+      "from": "Image on Wikidata item Q752467",
+      "licence": "CC BY-SA 3.0",
+      "author": "Dushy Ranetunge",
+      "credit_short": "Dushy Ranetunge, CC BY-SA 3.0",
+      "sha1": "10448f7ae5cd9bb1d430ca9a87c8c951bc12f3f3",
+      "original": {
+        "width": 600,
+        "height": 399
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 85,
+          "bytes": 1934
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 319,
+          "bytes": 21084
+        },
+        {
+          "size": 1200,
+          "width": 600,
+          "height": 399,
+          "bytes": 29686
+        }
+      ]
+    },
+    "indian-rock-python": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Pratik_jain_dahod_python.JPG",
+      "licence": "CC BY-SA 3.0",
+      "author": "Pratik Jain",
+      "credit_short": "Pratik Jain, CC BY-SA 3.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "king-cobra": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Ophiophagus_hannah_381373252.jpg",
+      "licence": "CC0 1.0",
+      "author": "Max Tibby",
+      "credit_short": "Max Tibby, CC0 1.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "leopard": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Male_leopard_-_Mara.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Sumeet Moghe",
+      "credit_short": "Sumeet Moghe, CC BY-SA 4.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "lesser-whistling-duck": {
+      "status": "accepted",
+      "file": "File:Dendrocygna javanica (Lesser Whistling Duck - Zwergpfeifgans) Weltvogelpark Walsrode 2012-009.jpg",
+      "from": "Image on Wikidata item Q244284",
+      "licence": "CC BY-SA 3.0",
+      "author": "Olaf Oliviero Riemer",
+      "credit_short": "Olaf Oliviero Riemer, CC BY-SA 3.0",
+      "sha1": "c941031a704308404902d41fd80983664aecd74d",
+      "original": {
+        "width": 3000,
+        "height": 1987
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 85,
+          "bytes": 1702
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 318,
+          "bytes": 16146
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 795,
+          "bytes": 66434
+        }
+      ]
+    },
+    "malabar-giant-squirrel": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Indian_giant_squirrel_in_Kuldiha_Wildlife_Sanctuary_March_2025_by_Tisha_Mukherjee_01.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Tisha Mukherjee",
+      "credit_short": "Tisha Mukherjee, CC BY-SA 4.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "malabar-gliding-frog": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Rhacophorus_malabaricus.jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "L. Shyamal",
+      "credit_short": "L. Shyamal, CC BY-SA 3.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "malabar-grey-hornbill": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Ocyceros_griseus_-India-6-4c.jpg",
+      "licence": "CC BY-SA 2.0",
+      "author": "derivative work: Snowmanradio (talk) Ocyceros_griseus_-India-6.jpg: Lip Kee Yap",
+      "credit_short": "Lip Kee Yap, edited by Snowmanradio, CC BY-SA 2.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "malabar-parakeet": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Psittacula_columboides_(male)_-Kerala_-India-8-4c.jpg",
+      "licence": "CC BY-SA 2.0",
+      "author": "derivative work: Snowmanradio (talk) Psittacula_columboides_(male)_-Kerala_-India-8.jpg: Lip Kee Yap",
+      "credit_short": "Lip Kee Yap, edited by Snowmanradio, CC BY-SA 2.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "malabar-pied-hornbill": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Malabar_pied_hornbill_(Anthracoceros_coronatus)_male.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Charles J. Sharp",
+      "credit_short": "Charles J. Sharp, CC BY-SA 4.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "malabar-pit-viper": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Malabar_pit_viper_silent_valley.jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "Chinmayisk",
+      "credit_short": "Chinmayisk, CC BY-SA 3.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "malabar-tree-toad": {
+      "status": "accepted",
+      "file": "File:PedostibesTuberculosus2.jpg",
+      "from": "Image on Wikidata item Q2715878",
+      "licence": "CC BY-SA 3.0",
+      "author": "L. Shyamal Shyamal",
+      "credit_short": "L. Shyamal Shyamal, CC BY-SA 3.0",
+      "sha1": "2c724e3db1f48ba98572f86ba0eb71d44db55a2e",
+      "original": {
+        "width": 1610,
+        "height": 1208
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 96,
+          "bytes": 1536
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 360,
+          "bytes": 16732
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 900,
+          "bytes": 93408
+        }
+      ]
+    },
+    "malabar-trogon": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Male_Malabar_Trogon_(crop).jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "Male_Malabar_Trogon.jpg: Cks3976 (Subramanya CK) derivative work: Praveenp (Uploaded with derivativeFX)",
+      "credit_short": "Cks3976 (Subramanya CK), edited by Praveenp, CC BY-SA 3.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "malabar-whistling-thrush": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Back_Whistling_Thrush_Sheikalmudi_Feb26_A7CR_10052.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email or write on my talk page, for my information. Please contact me before commercial use. Please do not upload an edited image here without consulting me. I would like to make corrections only at my own source to ensure that the changes improve the image and are preserved. Otherwise you may upload an edited image with a new name. Please use one of the templates derivative or extract.",
+      "credit_short": "Timothy A. Gonsalves, CC BY-SA 4.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "malayan-night-heron": {
+      "status": "accepted",
+      "file": "File:55594021 Yongfu Bridge, Taipei City +ID 2411215+002 0005.jpg",
+      "from": "Image on Wikidata item Q764171",
+      "licence": "CC BY-SA 4.0",
+      "author": "林高志",
+      "credit_short": "林高志, CC BY-SA 4.0",
+      "sha1": "be09c4990a48174716c49d6136c04793ea03a4c2",
+      "original": {
+        "width": 4202,
+        "height": 3849
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 117,
+          "bytes": 5862
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 440,
+          "bytes": 85720
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 1099,
+          "bytes": 352380
+        }
+      ]
+    },
+    "mugger-crocodile": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Marsh_crocodile_-_Basking_in_the_sun.jpg",
+      "licence": "CC BY-SA 2.0",
+      "author": "Karunakar Rayker from India",
+      "credit_short": "Karunakar Rayker from India, CC BY-SA 2.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "olive-ridley-turtle": {
+      "status": "accepted",
+      "file": "File:Lepidochelys olivacea.jpg",
+      "from": "Image on Wikidata item Q282385",
+      "licence": "CC BY-SA 3.0",
+      "author": "Bernard Gagnon",
+      "credit_short": "Bernard Gagnon, CC BY-SA 3.0",
+      "sha1": "02815e7158ea482a54d765c4c36becd48bb4270e",
+      "original": {
+        "width": 2462,
+        "height": 1744
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 90,
+          "bytes": 1226
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 340,
+          "bytes": 41026
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 850,
+          "bytes": 313058
+        }
+      ]
+    },
+    "oriental-darter": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Darter_I_IMG_8195.jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "J.M.Garg",
+      "credit_short": "J.M.Garg, CC BY-SA 3.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "sambar": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:A_Sambal_Deer_at_Peace.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Rashityagi",
+      "credit_short": "Rashityagi, CC BY-SA 4.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "sloth-bear": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:SlothBear.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Saumitra Newalkar",
+      "credit_short": "Saumitra Newalkar, CC BY-SA 4.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "smooth-coated-otter": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:2006-kabini-otter.jpg",
+      "licence": "CC BY-SA 3.0",
+      "author": "Yathin S Krishnappa",
+      "credit_short": "Yathin S Krishnappa, CC BY-SA 3.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "spotted-deer": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Spotted_Deer_Kanha.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Davidvraju",
+      "credit_short": "Davidvraju, CC BY-SA 4.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "sri-lanka-frogmouth": {
+      "status": "shared",
+      "file": "https://commons.wikimedia.org/wiki/File:Srilankan_Frogmouth_RJM_8824.jpg",
+      "licence": "CC BY-SA 4.0",
+      "author": "Renjuuu",
+      "credit_short": "Renjuuu, CC BY-SA 4.0",
+      "reason": "shared with Kerala: files are in the repo public/photos/, fact copied from data/sources/commons.json"
+    },
+    "white-bellied-sea-eagle": {
+      "status": "accepted",
+      "file": "File:Ceylon Fish Eagle At Yala National Park.jpg",
+      "from": "Image on Wikidata item Q45974",
+      "licence": "CC BY-SA 4.0",
+      "author": "Manelka Jayasundara",
+      "credit_short": "Manelka Jayasundara, CC BY-SA 4.0",
+      "sha1": "fa8f7886e01e1c3fbce510b52f46d0a805780a83",
+      "original": {
+        "width": 3000,
+        "height": 2000
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 85,
+          "bytes": 1716
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 19050
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 800,
+          "bytes": 84240
+        }
+      ]
+    }
+  }
+}

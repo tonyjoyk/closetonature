@@ -7,6 +7,7 @@ import {
   bestChance as bestCopy,
   footer as footerCopy,
   howToSpot as spotCopy,
+  lightEntry,
   more as moreCopy,
   panelText,
   places as placesCopy,
@@ -71,24 +72,41 @@ function ShowOnMap({ park, name, onShowPark }: { park: string; name: string; onS
 
 // ---------------------------------------------------------------- overview
 
+const info = (copy: { infoLabel: string; infoTitle: string; info: string[] }, align: 'start' | 'end') => (
+  <Popover label={copy.infoLabel} title={copy.infoTitle} align={align}>
+    {copy.info.map((p) => (
+      <p key={p}>{p}</p>
+    ))}
+    <p>
+      <a class="ui-link" href={url('how-we-score/')}>
+        {scoreCards.howWeScore}
+      </a>
+    </p>
+  </Popover>
+);
+
+function RiskCard({ animal, align }: { animal: PublishedAnimal; align: 'start' | 'end' }) {
+  const category = animal.risk?.value.category ?? null;
+  const held = !!animal.held?.includes('risk');
+  const risk = animal.risk ? (animal.risk.value.number ?? riskNumber(category)) : null;
+  return (
+    <ScoreCard
+      id="score-risk"
+      label={scoreCards.risk.label}
+      word={riskWord(category, held)}
+      value={risk}
+      readout={risk !== null ? outOfTen(risk) : undefined}
+      info={info(scoreCards.risk, align)}
+      action={anyDraft(animal.risk) ? <DraftTag show /> : undefined}
+      note={held ? scoreWords.heldNote.risk : animal.risk ? (animal.risk.status === 'draft' ? scoreCards.risk.draftNote : scoreCards.risk.note) : undefined}
+    />
+  );
+}
+
 function Scores({ animal, onJump }: Pick<SectionsProps, 'animal' | 'onJump'>) {
   const spot = animal.spotting?.value.score ?? null;
-  const category = animal.risk?.value.category ?? null;
   const held = (f: 'spotting' | 'risk' | 'trend') => !!animal.held?.includes(f);
-  const risk = animal.risk ? (animal.risk.value.number ?? riskNumber(category)) : null;
   const trend = animal.trend?.value ?? null;
-  const info = (copy: { infoLabel: string; infoTitle: string; info: string[] }, align: 'start' | 'end') => (
-    <Popover label={copy.infoLabel} title={copy.infoTitle} align={align}>
-      {copy.info.map((p) => (
-        <p key={p}>{p}</p>
-      ))}
-      <p>
-        <a class="ui-link" href={url('how-we-score/')}>
-          {scoreCards.howWeScore}
-        </a>
-      </p>
-    </Popover>
-  );
   return (
     <div class="ap-scores">
       <ScoreCard
@@ -111,16 +129,7 @@ function Scores({ animal, onJump }: Pick<SectionsProps, 'animal' | 'onJump'>) {
         }
         note={held('spotting') ? scoreWords.heldNote.spot : undefined}
       />
-      <ScoreCard
-        id="score-risk"
-        label={scoreCards.risk.label}
-        word={riskWord(category, held('risk'))}
-        value={risk}
-        readout={risk !== null ? outOfTen(risk) : undefined}
-        info={info(scoreCards.risk, 'end')}
-        action={anyDraft(animal.risk) ? <DraftTag show /> : undefined}
-        note={held('risk') ? scoreWords.heldNote.risk : animal.risk ? (animal.risk.status === 'draft' ? scoreCards.risk.draftNote : scoreCards.risk.note) : undefined}
-      />
+      <RiskCard animal={animal} align="end" />
       <ScoreCard
         id="score-trend"
         label={scoreCards.trend.label}
@@ -227,6 +236,7 @@ function Places({ animal, park, onShowPark }: Pick<SectionsProps, 'animal' | 'pa
       <Heading id="places-h">
         {placesCopy.heading}
       </Heading>
+      {rows.length === 0 && <p class="ap-noplace">{placesCopy.noPark}</p>}
       <ul class="ap-places">
         {rows.map((r) => {
           const p = park(r.park)!;
@@ -439,8 +449,56 @@ function Footer({ animal, onFlag }: Pick<SectionsProps, 'animal' | 'onFlag'>) {
   );
 }
 
+// ---------------------------------------------------------------- light entries ("More to spot")
+
+/** The "look for" line of a light entry, and its Wikipedia link. */
+function LookFor({ animal }: Pick<SectionsProps, 'animal'>) {
+  const line = animal.look_for?.value ?? null;
+  const wiki = animal.wikipedia?.value ?? null;
+  if (!line && !wiki) return null;
+  return (
+    <section class="ap-section" id="look-for" aria-labelledby="look-for-h">
+      <Heading id="look-for-h">{lightEntry.lookForHeading}</Heading>
+      {line && <p>{line}</p>}
+      {wiki && (
+        <p>
+          <a class="ui-link" href={wiki} target="_blank" rel="noopener noreferrer">
+            {lightEntry.readMore}
+            <OutArrow />
+            <NewTab />
+          </a>
+        </p>
+      )}
+    </section>
+  );
+}
+
+/**
+ * A light entry (more-animals plan, section 3): only the sections it has. A line says it is a short entry,
+ * then the risk card, Where in Kerala, what to look for and the footer. No empty sections.
+ */
+function LightSections(props: SectionsProps) {
+  const { animal, park, onShowPark } = props;
+  return (
+    <>
+      <div id="overview" class="ap-overview" aria-label={panelText.sections.overview} role="group">
+        <p class="ap-short">{lightEntry.shortEntry}</p>
+        {(animal.risk || animal.held?.includes('risk')) && (
+          <div class="ap-scores ap-scores--one">
+            <RiskCard animal={animal} align="start" />
+          </div>
+        )}
+      </div>
+      <Places animal={animal} park={park} onShowPark={onShowPark} />
+      <LookFor animal={animal} />
+      <Footer animal={animal} onFlag={props.onFlag} />
+    </>
+  );
+}
+
 export function Sections(props: SectionsProps) {
   const { animal, park, onShowPark } = props;
+  if (animal.tier === 'more') return <LightSections {...props} />;
   return (
     <>
       <div id="overview" class="ap-overview" aria-label={panelText.sections.overview} role="group">

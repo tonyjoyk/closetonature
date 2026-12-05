@@ -4,11 +4,13 @@ import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-type Animal = { slug: string; name: string; group: string; spot: number | null; risk: { number: number | null }; parks: string[] };
+type Animal = { slug: string; name: string; group: string; tier: 'featured' | 'more'; spot: number | null; risk: { number: number | null }; parks: string[] };
 type Park = { slug: string; name: string; shortName: string };
 const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };
 const ANIMALS = INDEX.animals;
 const byName = (a: Animal, b: Animal) => a.name.localeCompare(b.name, 'en');
+// On a tie, a featured animal comes before a "More to spot" one (more-animals plan, section 3).
+const tierRank = (a: Animal) => (a.tier === 'featured' ? 0 : 1);
 const BIRDS = ANIMALS.filter((a) => a.group === 'birds');
 // The park with the most animals, so the scope tests do not depend on one park's data.
 const PARK = [...INDEX.parks].sort((a, b) => ANIMALS.filter((x) => x.parks.includes(b.slug)).length - ANIMALS.filter((x) => x.parks.includes(a.slug)).length)[0];
@@ -53,7 +55,7 @@ test.describe('list', () => {
 
   test('the sort menu orders the tiles', async ({ page }) => {
     await ready(page);
-    const easiest = [...ANIMALS].sort((a, b) => (b.spot ?? -1) - (a.spot ?? -1) || byName(a, b));
+    const easiest = [...ANIMALS].sort((a, b) => (b.spot ?? -1) - (a.spot ?? -1) || tierRank(a) - tierRank(b) || byName(a, b));
     await expect(tiles(page).first()).toHaveAttribute('data-slug', easiest[0].slug);
 
     await page.getByRole('button', { name: /Sort by/ }).click();
@@ -66,7 +68,7 @@ test.describe('list', () => {
     await expect(page.getByRole('menuitemradio', { name: 'Name, A to Z' })).toHaveAttribute('aria-checked', 'true');
     await expect(page.getByRole('menuitemradio', { name: 'Nearest to you' })).toHaveCount(0); // location unknown
     await page.getByRole('menuitemradio', { name: 'Most at risk first' }).click();
-    const risky = [...ANIMALS].sort((a, b) => (b.risk.number ?? -1) - (a.risk.number ?? -1) || byName(a, b));
+    const risky = [...ANIMALS].sort((a, b) => (b.risk.number ?? -1) - (a.risk.number ?? -1) || tierRank(a) - tierRank(b) || byName(a, b));
     await expect(tiles(page).first()).toHaveAttribute('data-slug', risky[0].slug);
   });
 

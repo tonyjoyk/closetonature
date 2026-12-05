@@ -1,0 +1,273 @@
+{
+  "retrieved": "2026-12-05",
+  "since": 2015,
+  "note": "Counts only. Box lon 73.6-74.4, lat 14.8-15.9, then inside the Goa outline (0.03 degree tolerance). Captive records left out.",
+  "animals": {
+    "smooth-coated-otter": {
+      "status": "resolved",
+      "gbif_name": "Lutrogale perspicillata",
+      "taxon_key": 2433686,
+      "in_box": 34,
+      "in_goa_not_captive": 29,
+      "precise_lt_5km": 0,
+      "obscured_ge_5km": 26,
+      "unknown_precision": 3,
+      "inside_a_park_circle_precise": {},
+      "inside_a_park_circle_any": {
+        "cotigao": 1
+      },
+      "precise_nearest_park_km": [],
+      "cells": {
+        "15.40,73.95": 3,
+        "15.30,73.95": 2,
+        "15.55,73.85": 2,
+        "15.40,73.90": 2,
+        "15.45,73.90": 2,
+        "15.40,73.80": 1,
+        "15.75,73.90": 1,
+        "15.40,73.85": 1
+      },
+      "basis": {
+        "HUMAN_OBSERVATION": 29
+      },
+      "datasets": {
+        "iNaturalist research-grade observations": 26,
+        "c6b86c40-ff71-4e5e-902c-111f400d0d56": 3
+      },
+      "years": {
+        "2017": 4,
+        "2019": 3,
+        "2020": 1,
+        "2023": 7,
+        "2024": 1,
+        "2025": 11,
+        "2026": 2
+      }
+    },
+    "bengal-monitor": {
+      "status": "resolved",
+      "gbif_name": "Varanus bengalensis",
+      "taxon_key": 2470669,
+      "in_box": 74,
+      "in_goa_not_captive": 66,
+      "precise_lt_5km": 55,
+      "obscured_ge_5km": 4,
+      "unknown_precision": 7,
+      "inside_a_park_circle_precise": {
+        "bhagwan-mahaveer-mollem": 2
+      },
+      "inside_a_park_circle_any": {
+        "bhagwan-mahaveer-mollem": 4,
+        "cotigao": 1
+      },
+      "precise_nearest_park_km": [
+        -3.4,
+        -1.5,
+        0.1,
+        0.9,
+        3.2,
+        3.3,
+        3.5,
+        3.9,
+        3.9,
+        4,
+        4,
+        4.4,
+        4.8,
+        4.8,
+        5.1,
+        5.2,
+        5.8,
+        6,
+        6.5,
+        7.4,
+        7.6,
+        8.1,
+        8.5,
+        9.3,
+        9.7,
+        9.7,
+        9.8,
+        10,
+        10.6,
+        10.8,
+        12.1,
+        12.9,
+        13.7,
+        13.9,
+        13.9,
+        14,
+        16.3,
+        18.3,
+        19.3,
+        19.4,
+        19.5,
+        20.6,
+        20.9,
+        21.2,
+        21.3,
+        21.5,
+        23.9,
+        24,
+        24.4,
+        24.4,
+        24.4,
+        24.4,
+        25.4,
+        27.3,
+        28.1
+      ],
+      "cells": {
+        "15.30,73.90": 6,
+        "15.55,73.90": 5,
+        "15.60,73.80": 3,
+        "15.50,73.90": 3,
+        "15.50,73.80": 2,
+        "15.30,74.00": 2,
+        "15.45,74.10": 2,
+        "15.25,73.95": 2
+      },
+      "basis": {
+        "HUMAN_OBSERVATION": 66
+      },
+      "datasets": {
+        "iNaturalist research-grade observations": 64,
+        "c6b86c40-ff71-4e5e-902c-111f400d0d56": 2
+      },
+      "years": {
+        "2017": 2,
+        "2018": 2,
+        "2019": 2,
+        "2020": 3,
+        "2021": 4,
+        "2022": 5,
+        "2023": 5,
+        "2024": 9,
+        "2025": 14,
+        "2026": 20
+      }
+    },
+    "mugger-crocodile": {
+      "status": "resolved",
+      "gbif_name": "Crocodylus palustris",
+      "taxon_key": 2441350,
+      "in_box": 131,
+      "in_goa_not_captive": 123,
+      "precise_lt_5km": 1,
+      "obscured_ge_5km": 88,
+      "unknown_precision": 34,
+      "inside_a_park_circle_precise": {},
+      "inside_a_park_circle_any": {
+        "mhadei": 5,
+        "cotigao": 1
+      },
+      "precise_nearest_park_km": [
+        8.3
+      ],
+      "cells": {
+        "15.50,73.95": 27,
+        "15.45,74.10": 10,
+        "15.50,73.90": 7,
+        "15.45,73.85": 6,
+        "15.45,73.90": 6,
+        "15.55,73.90": 5,
+        "15.60,73.95": 5,
+        "15.50,73.85": 4
+      },
+      "basis": {
+        "HUMAN_OBSERVATION": 123
+      },
+      "datasets": {
+        "iNaturalist research-grade observations": 88,
+        "c6b86c40-ff71-4e5e-902c-111f400d0d56": 34,
+        "8a863029-f435-446a-821e-275f4f641165": 1
+      },
+      "years": {
+        "2015": 2,
+        "2016": 4,
+        "2017": 6,
+        "2018": 1,
+        "2019": 12,
+        "2020": 1,
+        "2021": 13,
+        "2022": 13,
+        "2023": 9,
+        "2024": 11,
+        "2025": 32,
+        "2026": 19
+      }
+    },
+    "indian-ocean-humpback-dolphin": {
+      "status": "resolved",
+      "gbif_name": "Sousa plumbea",
+      "taxon_key": 2440506,
+      "in_box": 43,
+      "in_goa_not_captive": 25,
+      "precise_lt_5km": 3,
+      "obscured_ge_5km": 22,
+      "unknown_precision": 0,
+      "inside_a_park_circle_precise": {},
+      "inside_a_park_circle_any": {},
+      "precise_nearest_park_km": [
+        2.8,
+        2.8,
+        28
+      ],
+      "cells": {
+        "15.50,73.80": 3,
+        "15.50,73.85": 2,
+        "15.70,73.70": 2,
+        "15.10,74.00": 2,
+        "14.95,74.15": 1,
+        "15.35,73.90": 1,
+        "15.20,74.15": 1,
+        "15.45,73.90": 1
+      },
+      "basis": {
+        "HUMAN_OBSERVATION": 25
+      },
+      "datasets": {
+        "iNaturalist research-grade observations": 22,
+        "8a863029-f435-446a-821e-275f4f641165": 3
+      },
+      "years": {
+        "2016": 1,
+        "2018": 2,
+        "2020": 1,
+        "2023": 2,
+        "2024": 1,
+        "2025": 16,
+        "2026": 2
+      }
+    },
+    "olive-ridley-turtle": {
+      "status": "resolved",
+      "gbif_name": "Lepidochelys olivacea",
+      "taxon_key": 2442153,
+      "in_box": 9,
+      "in_goa_not_captive": 3,
+      "precise_lt_5km": 0,
+      "obscured_ge_5km": 3,
+      "unknown_precision": 0,
+      "inside_a_park_circle_precise": {},
+      "inside_a_park_circle_any": {},
+      "precise_nearest_park_km": [],
+      "cells": {
+        "15.70,73.75": 1,
+        "14.90,74.05": 1,
+        "15.40,73.95": 1
+      },
+      "basis": {
+        "HUMAN_OBSERVATION": 3
+      },
+      "datasets": {
+        "iNaturalist research-grade observations": 3
+      },
+      "years": {
+        "2024": 1,
+        "2025": 1,
+        "2026": 1
+      }
+    }
+  }
+}

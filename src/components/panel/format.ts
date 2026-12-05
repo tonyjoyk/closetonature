@@ -79,6 +79,7 @@ function facts(a: PublishedAnimal): Fact[] {
     a.favourite_food,
     a.relatives,
     a.also_found_in,
+    a.look_for,
     // A park link counts as sourced once the evidence ladder confirms it; its source is named in the section.
     ...a.parks.map((l): Fact => ({ status: l.status === 'confirmed' ? 'sourced' : 'draft' })),
   ];
@@ -126,6 +127,7 @@ export const PART_KEYS = [
   'favourite_food',
   'relatives',
   'also_found_in',
+  'look_for',
 ] as const;
 export type PartKey = (typeof PART_KEYS)[number];
 

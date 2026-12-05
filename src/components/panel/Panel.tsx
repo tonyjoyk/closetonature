@@ -15,8 +15,10 @@ import { serverDetail } from './serverData';
 import './panel.css';
 import LoadError from '../states/LoadError';
 
-type SectionId = 'overview' | 'places' | 'how-to-spot' | 'trend' | 'relatives';
-const SECTION_IDS: SectionId[] = ['overview', 'places', 'how-to-spot', 'trend', 'relatives'];
+type SectionId = 'overview' | 'places' | 'how-to-spot' | 'trend' | 'relatives' | 'look-for';
+const SECTION_IDS: SectionId[] = ['overview', 'places', 'how-to-spot', 'trend', 'relatives', 'look-for'];
+/** A light entry ("More to spot") has only these sections. */
+const LIGHT_IDS: SectionId[] = ['overview', 'places', 'look-for'];
 const FLAG_EVENT = 'ctn:open-flag'; // listened to by the flag form (src/components/flag)
 
 let hydrated = false;
@@ -232,7 +234,11 @@ export default function Panel() {
     setUi({ flagOpen: true });
   }
 
-  const sections = SECTION_IDS.filter((id) => id !== 'relatives' || (animal && (animal.relatives || animal.also_found_in))).map((id) => ({
+  const light = (animal?.tier ?? index.tier) === 'more';
+  const sections = (light ? LIGHT_IDS : SECTION_IDS.filter((id) => id !== 'look-for'))
+    .filter((id) => id !== 'relatives' || (animal && (animal.relatives || animal.also_found_in)))
+    .filter((id) => id !== 'look-for' || (animal && (animal.look_for || animal.wikipedia)))
+    .map((id) => ({
     id,
     label: panelText.sections[id],
     href: id === 'overview' ? '#overview' : `#${id}`,
@@ -270,7 +276,7 @@ export default function Panel() {
           <figcaption class="ap-credit">
             {photo ? (
               <a href={photo.file_page} target="_blank" rel="noopener noreferrer">
-                {panelText.photoCredit(photo.author, photo.licence)}
+                {photo.credit_short ? panelText.photoCreditShort(photo.credit_short) : panelText.photoCredit(photo.author, photo.licence)}
                 <OutArrow />
                 <NewTab />
               </a>

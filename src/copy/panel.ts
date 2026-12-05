@@ -58,6 +58,8 @@ export const panelText = {
 
   // Top of the panel (CH-26)
   photoCredit: (author: string, licence: string) => `Photo: ${author}, ${licence}`,
+  /** the short credit (author name and licence, already joined); the full credit is on the Sources page */
+  photoCreditShort: (credit: string) => `Photo: ${credit}`,
   photoAlt: (name: string) => name,
   noPhoto: 'No photo yet',
   morePhotos: 'More photos on Wikipedia',
@@ -80,6 +82,7 @@ export const panelText = {
     'how-to-spot': 'How to spot',
     trend: 'Trend',
     relatives: 'Relatives',
+    'look-for': 'Look for',
   },
 
   draft: 'Draft',
@@ -108,6 +111,7 @@ export const panelText = {
       favourite_food: 'favourite food',
       relatives: 'close relatives',
       also_found_in: 'also found in',
+      look_for: 'what to look for',
     },
   },
 };
@@ -196,6 +200,15 @@ export const places = {
   gbifRecords: (records: number, since: number | null) => `, ${plural(records, 'record', 'records')} near the park${since ? ` since ${since}` : ''}`,
   end: '.',
   howWeConfirm: 'How we confirm a park',
+  /** a light entry with no park link: sightings are blurred and no source names a park yet */
+  noPark: 'Lives in Kerala. No source names a park for it yet.',
+};
+
+/** A light entry, "More to spot" (more-animals plan, section 3). */
+export const lightEntry = {
+  shortEntry: 'This is a short entry: where it lives in Kerala and what to look for.',
+  lookForHeading: 'What to look for',
+  readMore: 'Read more on Wikipedia',
 };
 
 /** How to spot it (CH-31). */

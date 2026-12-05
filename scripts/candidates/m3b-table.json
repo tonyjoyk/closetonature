@@ -1,0 +1,1288 @@
+[
+ {
+  "slug": "wayanad-bush-frog",
+  "sci": "Pseudophilautus wynaadensis",
+  "group": "amphibians",
+  "taxon_id": 26433,
+  "family": "Rhacophoridae",
+  "inat_name": "Waynad bush frog",
+  "qid": "Q2699382",
+  "common": "Wayanad bush frog",
+  "namesrc": "wp_lead",
+  "kind": "tree or bush frog",
+  "wp_item": "Q2699382",
+  "wp": {
+   "title": "Pseudophilautus wynaadensis",
+   "url": "https://en.wikipedia.org/wiki/Pseudophilautus_wynaadensis"
+  },
+  "label": "Philautus wynaadensis",
+  "p225": [
+   "Pseudophilautus wynaadensis"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 2,
+  "preferred": true,
+  "riskmode": "ok",
+  "p18": [
+   "Raorchestes tympanum crescent WG.jpg"
+  ],
+  "parks": [
+   "thattekad",
+   "periyar",
+   "aralam",
+   "parambikulam",
+   "peechi-vazhani"
+  ],
+  "genus_sub": "Tree frogs",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Pseudophilautus wynaadensis"
+ },
+ {
+  "slug": "kerala-warty-frog",
+  "sci": "Minervarya keralensis",
+  "group": "amphibians",
+  "taxon_id": 717509,
+  "family": "Dicroglossidae",
+  "inat_name": "Kerala Warty Frog",
+  "qid": "Q112922559",
+  "common": "Kerala warty frog",
+  "namesrc": "wp_lead",
+  "kind": "other frog",
+  "wp_item": "Q112922559",
+  "wp": {
+   "title": "Minervarya keralensis",
+   "url": "https://en.wikipedia.org/wiki/Minervarya_keralensis"
+  },
+  "label": "Minervarya keralensis",
+  "p225": [
+   "Minervarya keralensis"
+  ],
+  "status": [
+   "Q278113"
+  ],
+  "nstatus": 2,
+  "preferred": true,
+  "riskmode": "ok",
+  "p18": [],
+  "parks": [
+   "periyar",
+   "parambikulam",
+   "shendurney",
+   "thattekad",
+   "neyyar"
+  ],
+  "genus_sub": "Pond and burrowing frogs",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Minervarya keralensis"
+ },
+ {
+  "slug": "western-ghats-flying-lizard",
+  "sci": "Draco dussumieri",
+  "group": "reptiles",
+  "taxon_id": 31198,
+  "family": "Agamidae",
+  "inat_name": "Western Ghats Flying Lizard",
+  "qid": "Q3014692",
+  "common": "Western Ghats flying lizard",
+  "namesrc": "p1843",
+  "kind": "lizard",
+  "wp_item": "Q3014692",
+  "wp": {
+   "title": "Draco dussumieri",
+   "url": "https://en.wikipedia.org/wiki/Draco_dussumieri"
+  },
+  "label": "Draco dussumieri",
+  "p225": [
+   "Draco dussumieri"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Draco dussumieri.jpg",
+   "Draco dussumieri Nelliyampathy.jpg",
+   "DracoDussumieriFemaleCrop.jpg"
+  ],
+  "parks": [
+   "thattekad",
+   "aralam",
+   "periyar",
+   "vazhachal-athirappilly",
+   "neyyar"
+  ],
+  "genus_sub": null,
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Draco dussumieri"
+ },
+ {
+  "slug": "hump-nosed-viper",
+  "sci": "Hypnale hypnale",
+  "group": "reptiles",
+  "taxon_id": 68530,
+  "family": "Viperidae",
+  "inat_name": "Hump-nosed Viper",
+  "qid": "Q2715959",
+  "common": "Hump-nosed viper",
+  "namesrc": "wp_lead",
+  "kind": "viper",
+  "wp_item": "Q2715959",
+  "wp": {
+   "title": "Hypnale hypnale",
+   "url": "https://en.wikipedia.org/wiki/Hypnale_hypnale"
+  },
+  "label": "Hypnale hypnale",
+  "p225": [
+   "Hypnale hypnale"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Babysnake800pix.jpg"
+  ],
+  "parks": [
+   "thattekad",
+   "peechi-vazhani",
+   "aralam",
+   "parambikulam",
+   "neyyar"
+  ],
+  "genus_sub": "Vipers",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Hypnale hypnale"
+ },
+ {
+  "slug": "common-green-forest-lizard",
+  "sci": "Calotes calotes",
+  "group": "reptiles",
+  "taxon_id": 31276,
+  "family": "Agamidae",
+  "inat_name": "Common Green Forest Lizard",
+  "qid": "Q2705165",
+  "common": "Common green forest lizard",
+  "namesrc": "p1843",
+  "kind": "lizard",
+  "wp_item": "Q2705165",
+  "wp": {
+   "title": "Calotes calotes",
+   "url": "https://en.wikipedia.org/wiki/Calotes_calotes"
+  },
+  "label": "Calotes calotes",
+  "p225": [
+   "Calotes calotes"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Calotes calotes in Sri Lanka - June 2017.jpg"
+  ],
+  "parks": [
+   "thattekad",
+   "periyar",
+   "chinnar",
+   "eravikulam",
+   "neyyar"
+  ],
+  "genus_sub": null,
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Calotes calotes"
+ },
+ {
+  "slug": "anamala-pit-viper",
+  "sci": "Craspedocephalus anamallensis",
+  "group": "reptiles",
+  "taxon_id": 1304809,
+  "family": "Viperidae",
+  "inat_name": "Anamala Pit Viper",
+  "qid": "Q118489339",
+  "common": "Anamala pit viper",
+  "namesrc": "label",
+  "kind": "viper",
+  "wp_item": "Q118489339",
+  "wp": {
+   "title": "Craspedocephalus anamallensis",
+   "url": "https://en.wikipedia.org/wiki/Craspedocephalus_anamallensis"
+  },
+  "label": "Anamala pit viper",
+  "p225": [
+   "Craspedocephalus anamallensis"
+  ],
+  "status": [],
+  "nstatus": 0,
+  "preferred": false,
+  "riskmode": "none",
+  "p18": [
+   "Craspedocephalus anamallensis 455060465.jpg"
+  ],
+  "parks": [
+   "thattekad",
+   "periyar",
+   "peechi-vazhani",
+   "eravikulam",
+   "vazhachal-athirappilly"
+  ],
+  "genus_sub": "Vipers",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Craspedocephalus anamallensis"
+ },
+ {
+  "slug": "elliots-forest-lizard",
+  "sci": "Monilesaurus ellioti",
+  "group": "reptiles",
+  "taxon_id": 797728,
+  "family": "Agamidae",
+  "inat_name": "Elliot's Forest Lizard",
+  "qid": "Q2934377",
+  "common": "Elliot's forest lizard",
+  "namesrc": "wp_lead",
+  "kind": "lizard",
+  "wp_item": "Q2934377",
+  "wp": {
+   "title": "Monilesaurus ellioti",
+   "url": "https://en.wikipedia.org/wiki/Monilesaurus_ellioti"
+  },
+  "label": "Calotes ellioti",
+  "p225": [
+   "Calotes ellioti"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "held:Wikidata item is under the older name Calotes ellioti",
+  "p18": [
+   "Elliot's forest lizard Calotes ellioti.JPG"
+  ],
+  "parks": [
+   "aralam",
+   "thattekad",
+   "periyar",
+   "vazhachal-athirappilly"
+  ],
+  "genus_sub": null,
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Monilesaurus_ellioti"
+ },
+ {
+  "slug": "western-tree-frog",
+  "sci": "Polypedates occidentalis",
+  "group": "amphibians",
+  "taxon_id": 66517,
+  "family": "Rhacophoridae",
+  "inat_name": "Western Tree Frog",
+  "qid": "Q3395722",
+  "common": "Western tree frog",
+  "namesrc": "wp_title",
+  "kind": "tree or bush frog",
+  "wp_item": "Q3395722",
+  "wp": {
+   "title": "Western tree frog",
+   "url": "https://en.wikipedia.org/wiki/Western_tree_frog"
+  },
+  "label": "Polypedates occidentalis",
+  "p225": [
+   "Polypedates occidentalis"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 2,
+  "preferred": true,
+  "riskmode": "ok",
+  "p18": [
+   "Western tree frog-Polypedates occidentalis.jpg"
+  ],
+  "parks": [
+   "periyar",
+   "thattekad",
+   "aralam"
+  ],
+  "genus_sub": "Tree frogs",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Polypedates occidentalis"
+ },
+ {
+  "slug": "peninsular-rock-agama",
+  "sci": "Psammophilus dorsalis",
+  "group": "reptiles",
+  "taxon_id": 31408,
+  "family": "Agamidae",
+  "inat_name": "Rock Dragon",
+  "qid": "Q3017882",
+  "common": "Peninsular rock agama",
+  "namesrc": "wp_title",
+  "kind": "lizard",
+  "wp_item": "Q3017882",
+  "wp": {
+   "title": "Peninsular rock agama",
+   "url": "https://en.wikipedia.org/wiki/Peninsular_rock_agama"
+  },
+  "label": "Psammophilus dorsalis",
+  "p225": [
+   "Psammophilus dorsalis"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Peninsular Rock Agama (Psammophilus dorsalis)- Male breeding plumage- in Hyderabad, AP W IMG 7714.jpg",
+   "Peninsular Rock agama -psammophilus dorsalis from Nilambur IMG 8942.jpg",
+   "Female South Indian or Peninsular Rock Agama.jpg"
+  ],
+  "parks": [
+   "thattekad",
+   "chinnar",
+   "vazhachal-athirappilly"
+  ],
+  "genus_sub": null,
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Psammophilus dorsalis"
+ },
+ {
+  "slug": "indian-black-turtle",
+  "sci": "Melanochelys trijuga",
+  "group": "reptiles",
+  "taxon_id": 39959,
+  "family": "Geoemydidae",
+  "inat_name": "Indian Black Turtle",
+  "qid": "Q2704304",
+  "common": "Indian black turtle",
+  "namesrc": "wp_title",
+  "kind": "turtle",
+  "wp_item": "Q2704304",
+  "wp": {
+   "title": "Indian black turtle",
+   "url": "https://en.wikipedia.org/wiki/Indian_black_turtle"
+  },
+  "label": "Melanochelys trijuga",
+  "p225": [
+   "Melanochelys trijuga"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Melanochelys trijuga.jpg"
+  ],
+  "parks": [
+   "periyar",
+   "thattekad"
+  ],
+  "genus_sub": null,
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Melanochelys trijuga"
+ },
+ {
+  "slug": "oriental-rat-snake",
+  "sci": "Ptyas mucosa",
+  "group": "reptiles",
+  "taxon_id": 28868,
+  "family": "Colubridae",
+  "inat_name": "Oriental Rat Snake",
+  "qid": "Q2338867",
+  "common": "Oriental rat snake",
+  "namesrc": "wp_title",
+  "kind": "rat snake",
+  "wp_item": "Q2338867",
+  "wp": {
+   "title": "Oriental rat snake",
+   "url": "https://en.wikipedia.org/wiki/Oriental_rat_snake"
+  },
+  "label": "Ptyas mucosus",
+  "p225": [
+   "Ptyas mucosa"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "AB083 Ptyas mucosos.JPG",
+   "Indian Rat Snake (Grey and Yellow).jpg"
+  ],
+  "parks": [
+   "periyar",
+   "thattekad"
+  ],
+  "genus_sub": "Rat snakes",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Ptyas mucosa"
+ },
+ {
+  "slug": "walls-vine-snake",
+  "sci": "Ahaetulla isabellina",
+  "group": "reptiles",
+  "taxon_id": 1161476,
+  "family": "Colubridae",
+  "inat_name": "Wall's Vine Snake",
+  "qid": "Q102109396",
+  "common": "Wall's vine snake",
+  "namesrc": "wp_lead",
+  "kind": "vine or tree snake",
+  "wp_item": "Q102109396",
+  "wp": {
+   "title": "Ahaetulla isabellina",
+   "url": "https://en.wikipedia.org/wiki/Ahaetulla_isabellina"
+  },
+  "label": "Ahaetulla isabellina",
+  "p225": [
+   "Ahaetulla isabellina"
+  ],
+  "status": [],
+  "nstatus": 0,
+  "preferred": false,
+  "riskmode": "none",
+  "p18": [
+   "Green vine.jpg"
+  ],
+  "parks": [
+   "thattekad",
+   "parambikulam",
+   "periyar"
+  ],
+  "genus_sub": "Vine and tree snakes",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Ahaetulla isabellina"
+ },
+ {
+  "slug": "travancore-wolf-snake",
+  "sci": "Lycodon travancoricus",
+  "group": "reptiles",
+  "taxon_id": 29550,
+  "family": "Colubridae",
+  "inat_name": "Travancore Wolf Snake",
+  "qid": "Q2713955",
+  "common": "Travancore wolf snake",
+  "namesrc": "wp_lead",
+  "kind": "other snake",
+  "wp_item": "Q2713955",
+  "wp": {
+   "title": "Lycodon travancoricus",
+   "url": "https://en.wikipedia.org/wiki/Lycodon_travancoricus"
+  },
+  "label": "Lycodon travancoricus",
+  "p225": [
+   "Lycodon travancoricus"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Lycodon travancoricus.jpeg"
+  ],
+  "parks": [
+   "periyar",
+   "thattekad"
+  ],
+  "genus_sub": "Other snakes",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Lycodon travancoricus"
+ },
+ {
+  "slug": "nilgiri-keelback",
+  "sci": "Sahyadriophis beddomei",
+  "group": "reptiles",
+  "taxon_id": 1499804,
+  "family": "Colubridae",
+  "inat_name": "Nilgiri keelback",
+  "qid": "Q122585500",
+  "common": "Nilgiri keelback",
+  "namesrc": "wp_title",
+  "kind": "keelback",
+  "wp_item": "Q2384401",
+  "wp": {
+   "title": "Nilgiri keelback",
+   "url": "https://en.wikipedia.org/wiki/Nilgiri_keelback"
+  },
+  "label": "Sahyadriophis beddomei",
+  "p225": [
+   "Sahyadriophis beddomei"
+  ],
+  "status": [],
+  "nstatus": 0,
+  "preferred": false,
+  "riskmode": "none",
+  "p18": [
+   "Sahyadriophis beddomei (10.3390-taxonomy3030024) Figure 9 (cropped).png",
+   "Amphiesma beddomei head.jpg"
+  ],
+  "parks": [
+   "periyar",
+   "aralam"
+  ],
+  "genus_sub": "Other snakes",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Nilgiri_keelback"
+ },
+ {
+  "slug": "chequered-keelback",
+  "sci": "Fowlea piscator",
+  "group": "reptiles",
+  "taxon_id": 966799,
+  "family": "Colubridae",
+  "inat_name": "Chequered Keelback",
+  "qid": "Q107333332",
+  "common": "Chequered keelback",
+  "namesrc": "inat",
+  "kind": "keelback",
+  "wp_item": "Q2717987",
+  "wp": {
+   "title": "Checkered keelback",
+   "url": "https://en.wikipedia.org/wiki/Checkered_keelback"
+  },
+  "label": "Fowlea piscator",
+  "p225": [
+   "Fowlea piscator"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Xenochrophis piscator sal.jpg"
+  ],
+  "parks": [
+   "thattekad"
+  ],
+  "genus_sub": "Keelbacks",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Fowlea piscator"
+ },
+ {
+  "slug": "anils-bush-frog",
+  "sci": "Raorchestes anili",
+  "group": "amphibians",
+  "taxon_id": 66358,
+  "family": "Rhacophoridae",
+  "inat_name": "Anil's Bush Frog",
+  "qid": "Q28064565",
+  "common": "Anil's bush frog",
+  "namesrc": "wp_lead",
+  "kind": "tree or bush frog",
+  "wp_item": "Q28064565",
+  "wp": {
+   "title": "Raorchestes anili",
+   "url": "https://en.wikipedia.org/wiki/Raorchestes_anili"
+  },
+  "label": "Raorchestes anili",
+  "p225": [
+   "Raorchestes anili"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Raorchestes anili calling.jpg"
+  ],
+  "parks": [
+   "periyar",
+   "aralam"
+  ],
+  "genus_sub": "Bush frogs",
+  "shortlist_wp": "http://en.wikipedia.org/wiki/Raorchestes_anili"
+ },
+ {
+  "slug": "jayarams-bush-frog",
+  "sci": "Raorchestes jayarami",
+  "group": "amphibians",
+  "taxon_id": 70913,
+  "family": "Rhacophoridae",
+  "inat_name": "Jayaram's Bush Frog",
+  "qid": "Q3419073",
+  "common": "Jayaram's bush frog",
+  "namesrc": "p1843",
+  "kind": "tree or bush frog",
+  "wp_item": "Q3419073",
+  "wp": {
+   "title": "Raorchestes jayarami",
+   "url": "https://en.wikipedia.org/wiki/Raorchestes_jayarami"
+  },
+  "label": "Raorchestes jayarami",
+  "p225": [
+   "Raorchestes jayarami"
+  ],
+  "status": [
+   "Q96377276"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Jayarami.jpg",
+   "Male Raorchestes jayarami calling.jpg"
+  ],
+  "parks": [
+   "periyar"
+  ],
+  "genus_sub": "Bush frogs",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Raorchestes jayarami"
+ },
+ {
+  "slug": "skittering-frog",
+  "sci": "Euphlyctis cyanophlyctis",
+  "group": "amphibians",
+  "taxon_id": 26093,
+  "family": "Dicroglossidae",
+  "inat_name": "Common skittering frog",
+  "qid": "Q633639",
+  "common": "Skittering frog",
+  "namesrc": "wp_lead",
+  "kind": "other frog",
+  "wp_item": "Q633639",
+  "wp": {
+   "title": "Euphlyctis cyanophlyctis",
+   "url": "https://en.wikipedia.org/wiki/Euphlyctis_cyanophlyctis"
+  },
+  "label": "Euphlyctis cyanophlyctis",
+  "p225": [
+   "Euphlyctis cyanophlyctis"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Euphlyctis cyanophlyctus fem sal.jpg",
+   "Fejervarya Bosipota Hoogly West Bengal India 14.09.2014.jpg"
+  ],
+  "parks": [
+   "thattekad",
+   "wayanad"
+  ],
+  "genus_sub": "Pond and burrowing frogs",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Euphlyctis cyanophlyctis"
+ },
+ {
+  "slug": "variable-bush-frog",
+  "sci": "Raorchestes akroparallagi",
+  "group": "amphibians",
+  "taxon_id": 70908,
+  "family": "Rhacophoridae",
+  "inat_name": "Variable Bush Frog",
+  "qid": "Q3419063",
+  "common": "Variable bush frog",
+  "namesrc": "p1843",
+  "kind": "tree or bush frog",
+  "wp_item": "Q3419063",
+  "wp": {
+   "title": "Raorchestes akroparallagi",
+   "url": "https://en.wikipedia.org/wiki/Raorchestes_akroparallagi"
+  },
+  "label": "Raorchestes akroparallagi",
+  "p225": [
+   "Raorchestes akroparallagi"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Raorchestes akroparallagi Wynaad.jpg"
+  ],
+  "parks": [
+   "aralam"
+  ],
+  "genus_sub": "Bush frogs",
+  "shortlist_wp": "http://en.wikipedia.org/wiki/Raorchestes_akroparallagi"
+ },
+ {
+  "slug": "malabar-vine-snake",
+  "sci": "Ahaetulla malabarica",
+  "group": "reptiles",
+  "taxon_id": 1161475,
+  "family": "Colubridae",
+  "inat_name": "Malabar Vine Snake",
+  "qid": "Q102109394",
+  "common": "Malabar vine snake",
+  "namesrc": "wp_lead",
+  "kind": "vine or tree snake",
+  "wp_item": "Q102109394",
+  "wp": {
+   "title": "Ahaetulla malabarica",
+   "url": "https://en.wikipedia.org/wiki/Ahaetulla_malabarica"
+  },
+  "label": "Ahaetulla malabarica",
+  "p225": [
+   "Ahaetulla malabarica"
+  ],
+  "status": [],
+  "nstatus": 0,
+  "preferred": false,
+  "riskmode": "none",
+  "p18": [],
+  "parks": [
+   "aralam"
+  ],
+  "genus_sub": "Vine and tree snakes",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Ahaetulla malabarica"
+ },
+ {
+  "slug": "painted-globular-frog",
+  "sci": "Uperodon taprobanicus",
+  "group": "amphibians",
+  "taxon_id": 476582,
+  "family": "Microhylidae",
+  "inat_name": "Painted Globular Frog",
+  "qid": "Q28024322",
+  "common": "Painted globular frog",
+  "namesrc": "wp_lead",
+  "kind": "other frog",
+  "wp_item": "Q28024322",
+  "wp": {
+   "title": "Uperodon taprobanicus",
+   "url": "https://en.wikipedia.org/wiki/Uperodon_taprobanicus"
+  },
+  "label": "Uperodon taprobanicus",
+  "p225": [
+   "Uperodon taprobanicus"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "PaintedFrog.jpg"
+  ],
+  "parks": [
+   "parambikulam"
+  ],
+  "genus_sub": "Narrow-mouthed frogs",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Uperodon_taprobanicus"
+ },
+ {
+  "slug": "trinket-snake",
+  "sci": "Coelognathus helena",
+  "group": "reptiles",
+  "taxon_id": 30264,
+  "family": "Colubridae",
+  "inat_name": "Trinket Snake",
+  "qid": "Q280938",
+  "common": "Trinket snake",
+  "namesrc": "wp_title",
+  "kind": "rat snake",
+  "wp_item": "Q280938",
+  "wp": {
+   "title": "Trinket snake",
+   "url": "https://en.wikipedia.org/wiki/Trinket_snake"
+  },
+  "label": "Coelognathus helena",
+  "p225": [
+   "Coelognathus helena"
+  ],
+  "status": [],
+  "nstatus": 0,
+  "preferred": false,
+  "riskmode": "none",
+  "p18": [
+   "Coelognathus helena - Hopeland - 118243648.jpeg"
+  ],
+  "parks": [
+   "periyar"
+  ],
+  "genus_sub": "Rat snakes",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Coelognathus helena"
+ },
+ {
+  "slug": "urban-golden-backed-frog",
+  "sci": "Hylarana urbis",
+  "group": "amphibians",
+  "taxon_id": 1677651,
+  "family": "Ranidae",
+  "inat_name": "Urban Golden-backed Frog",
+  "qid": "Q18435906",
+  "common": "Urban golden-backed frog",
+  "namesrc": "inat",
+  "kind": "stream frog",
+  "wp_item": "Q18435906",
+  "wp": null,
+  "label": "Hylarana urbis",
+  "p225": [
+   "Hylarana urbis"
+  ],
+  "status": [],
+  "nstatus": 0,
+  "preferred": false,
+  "riskmode": "none",
+  "p18": [
+   "Indosylvirana urbis-Kadavoor-2017-05-05-002.jpg"
+  ],
+  "parks": [
+   "thattekad"
+  ],
+  "genus_sub": "Stream and wood frogs",
+  "shortlist_wp": null
+ },
+ {
+  "slug": "malabar-torrent-toad",
+  "sci": "Blaira ornata",
+  "group": "amphibians",
+  "taxon_id": 1250320,
+  "family": "Bufonidae",
+  "inat_name": "Malabar Torrent Toad",
+  "qid": "Q1394471",
+  "common": "Malabar torrent toad",
+  "namesrc": "wp_lead",
+  "kind": "toad",
+  "wp_item": "Q1394471",
+  "wp": {
+   "title": "Blaira ornata",
+   "url": "https://en.wikipedia.org/wiki/Blaira_ornata"
+  },
+  "label": "Ghatophryne ornata",
+  "p225": [
+   "Ghatophryne ornata"
+  ],
+  "status": [
+   "Q278113"
+  ],
+  "nstatus": 2,
+  "preferred": true,
+  "riskmode": "held:Wikidata item is under the older name Ghatophryne ornata and gives two Red List statuses",
+  "p18": [
+   "Ghatophryne ornata or Malabar Torrent Toad.jpg",
+   "Front view and Posture.jpg"
+  ],
+  "parks": [],
+  "genus_sub": "Toads",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Blaira_ornata"
+ },
+ {
+  "slug": "wynad-keelback",
+  "sci": "Amphiesma monticola",
+  "group": "reptiles",
+  "taxon_id": 1403186,
+  "family": "Colubridae",
+  "inat_name": "Wynad Keelback",
+  "qid": "Q2844215",
+  "common": "Wynad keelback",
+  "namesrc": "wp_lead",
+  "kind": "keelback",
+  "wp_item": "Q2844215",
+  "wp": {
+   "title": "Amphiesma monticola",
+   "url": "https://en.wikipedia.org/wiki/Amphiesma_monticola"
+  },
+  "label": "Amphiesma monticola",
+  "p225": [
+   "Amphiesma monticola"
+  ],
+  "status": [],
+  "nstatus": 0,
+  "preferred": false,
+  "riskmode": "none",
+  "p18": [
+   "Amphiesma monticola.jpg"
+  ],
+  "parks": [
+   "periyar"
+  ],
+  "genus_sub": "Keelbacks",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Amphiesma_monticola"
+ },
+ {
+  "slug": "indian-cobra",
+  "sci": "Naja naja",
+  "group": "reptiles",
+  "taxon_id": 53492,
+  "family": "Elapidae",
+  "inat_name": "Indian Cobra",
+  "qid": "Q192754",
+  "common": "Indian cobra",
+  "namesrc": "wp_title",
+  "kind": "cobra or krait",
+  "wp_item": "Q192754",
+  "wp": {
+   "title": "Indian cobra",
+   "url": "https://en.wikipedia.org/wiki/Indian_cobra"
+  },
+  "label": "Indian cobra",
+  "p225": [
+   "Naja naja"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Cobra hood.jpg"
+  ],
+  "parks": [
+   "periyar"
+  ],
+  "genus_sub": "Cobras and kraits",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Naja naja"
+ },
+ {
+  "slug": "beautiful-dancing-frog",
+  "sci": "Micrixalus adonis",
+  "group": "amphibians",
+  "taxon_id": 476760,
+  "family": "Micrixalidae",
+  "inat_name": "Beautiful Dancing Frog",
+  "qid": "Q16862979",
+  "common": "Beautiful dancing frog",
+  "namesrc": "p1843",
+  "kind": "dancing frog",
+  "wp_item": "Q16862979",
+  "wp": {
+   "title": "Micrixalus adonis",
+   "url": "https://en.wikipedia.org/wiki/Micrixalus_adonis"
+  },
+  "label": "Micrixalus adonis",
+  "p225": [
+   "Micrixalus adonis"
+  ],
+  "status": [],
+  "nstatus": 0,
+  "preferred": false,
+  "riskmode": "none",
+  "p18": [
+   "Micrixalus adonis.jpg"
+  ],
+  "parks": [],
+  "genus_sub": "Dancing frogs",
+  "shortlist_wp": "http://en.wikipedia.org/wiki/Micrixalus_adonis"
+ },
+ {
+  "slug": "kallar-dancing-frog",
+  "sci": "Micrixalus herrei",
+  "group": "amphibians",
+  "taxon_id": 476763,
+  "family": "Micrixalidae",
+  "inat_name": "Kallar Dancing Frog",
+  "qid": "Q16863140",
+  "common": "Kallar dancing frog",
+  "namesrc": "inat",
+  "kind": "dancing frog",
+  "wp_item": "Q16863140",
+  "wp": {
+   "title": "Micrixalus herrei",
+   "url": "https://en.wikipedia.org/wiki/Micrixalus_herrei"
+  },
+  "label": "Micrixalus herrei",
+  "p225": [
+   "Micrixalus herrei"
+  ],
+  "status": [],
+  "nstatus": 0,
+  "preferred": false,
+  "riskmode": "none",
+  "p18": [],
+  "parks": [],
+  "genus_sub": "Dancing frogs",
+  "shortlist_wp": "http://en.wikipedia.org/wiki/Micrixalus_herrei"
+ },
+ {
+  "slug": "black-coral-snake",
+  "sci": "Calliophis nigrescens",
+  "group": "reptiles",
+  "taxon_id": 30431,
+  "family": "Elapidae",
+  "inat_name": "Black Coralsnake",
+  "qid": "Q2934225",
+  "common": "Black coral snake",
+  "namesrc": "wp_lead",
+  "kind": "cobra or krait",
+  "wp_item": "Q2934225",
+  "wp": {
+   "title": "Calliophis nigrescens",
+   "url": "https://en.wikipedia.org/wiki/Calliophis_nigrescens"
+  },
+  "label": "Calliophis nigrescens",
+  "p225": [
+   "Calliophis nigrescens"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Calliophis nigrescens (1).jpg"
+  ],
+  "parks": [],
+  "genus_sub": "Cobras and kraits",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Calliophis nigrescens"
+ },
+ {
+  "slug": "fungoid-frog",
+  "sci": "Hylarana malabaricus",
+  "group": "amphibians",
+  "taxon_id": 1677700,
+  "family": "Ranidae",
+  "inat_name": "Malabar Fungoid Frog",
+  "qid": "Q28050925",
+  "common": "Fungoid frog",
+  "namesrc": "wp_title",
+  "kind": "stream frog",
+  "wp_item": "Q28050925",
+  "wp": {
+   "title": "Fungoid frog",
+   "url": "https://en.wikipedia.org/wiki/Fungoid_frog"
+  },
+  "label": "Hydrophylax malabaricus",
+  "p225": [
+   "Hydrophylax malabaricus"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "held:iNaturalist says Hylarana malabaricus, Wikidata and Wikipedia say Hydrophylax malabaricus",
+  "p18": [
+   "Hylarana malabarica-Madayippara.jpg"
+  ],
+  "parks": [],
+  "genus_sub": "Stream and wood frogs",
+  "shortlist_wp": null
+ },
+ {
+  "slug": "russells-viper",
+  "sci": "Daboia russelii",
+  "group": "reptiles",
+  "taxon_id": 30687,
+  "family": "Viperidae",
+  "inat_name": "Russell's Viper",
+  "qid": "Q330548",
+  "common": "Russell's viper",
+  "namesrc": "wp_title",
+  "kind": "viper",
+  "wp_item": "Q330548",
+  "wp": {
+   "title": "Russell's viper",
+   "url": "https://en.wikipedia.org/wiki/Russell%27s_viper"
+  },
+  "label": "Daboia russelii",
+  "p225": [
+   "Daboia russelii"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Daboia russelii A Chawla01.jpg"
+  ],
+  "parks": [],
+  "genus_sub": "Vipers",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Daboia russelii"
+ },
+ {
+  "slug": "common-krait",
+  "sci": "Bungarus caeruleus",
+  "group": "reptiles",
+  "taxon_id": 96224,
+  "family": "Elapidae",
+  "inat_name": "Common Krait",
+  "qid": "Q2910062",
+  "common": "Common krait",
+  "namesrc": "wp_title",
+  "kind": "cobra or krait",
+  "wp_item": "Q2910062",
+  "wp": {
+   "title": "Common krait",
+   "url": "https://en.wikipedia.org/wiki/Common_krait"
+  },
+  "label": "Common Krait",
+  "p225": [
+   "Bungarus caeruleus"
+  ],
+  "status": [
+   "Q211005"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Bungarus caerulus.jpg"
+  ],
+  "parks": [],
+  "genus_sub": "Cobras and kraits",
+  "shortlist_wp": "http://en.wikipedia.org/wiki/Common_krait"
+ },
+ {
+  "slug": "large-scaled-pit-viper",
+  "sci": "Craspedocephalus macrolepis",
+  "group": "reptiles",
+  "taxon_id": 1304707,
+  "family": "Viperidae",
+  "inat_name": "Large-scaled Pit Viper",
+  "qid": "Q679436",
+  "common": "Large-scaled pit viper",
+  "namesrc": "wp_lead",
+  "kind": "viper",
+  "wp_item": "Q679436",
+  "wp": {
+   "title": "Craspedocephalus macrolepis",
+   "url": "https://en.wikipedia.org/wiki/Craspedocephalus_macrolepis"
+  },
+  "label": "Trimeresurus macrolepis",
+  "p225": [
+   "Trimeresurus macrolepis"
+  ],
+  "status": [
+   "Q719675"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "held:Wikidata item is under the older name Trimeresurus macrolepis",
+  "p18": [
+   "Trimeresurus macrolepis profile.jpg"
+  ],
+  "parks": [],
+  "genus_sub": "Vipers",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Craspedocephalus macrolepis"
+ },
+ {
+  "slug": "vub-night-frog",
+  "sci": "Nyctibatrachus vrijeuni",
+  "group": "amphibians",
+  "taxon_id": 134760,
+  "family": "Nyctibatrachidae",
+  "inat_name": "VUB Night Frog",
+  "qid": "Q1948060",
+  "common": "VUB night frog",
+  "namesrc": "wp_title",
+  "kind": "night frog",
+  "wp_item": "Q1948060",
+  "wp": {
+   "title": "VUB night frog",
+   "url": "https://en.wikipedia.org/wiki/VUB_night_frog"
+  },
+  "label": "Nyctibatrachus vrijeuni",
+  "p225": [
+   "Nyctibatrachus vrijeuni"
+  ],
+  "status": [],
+  "nstatus": 0,
+  "preferred": false,
+  "riskmode": "none",
+  "p18": [],
+  "parks": [],
+  "genus_sub": "Night frogs",
+  "shortlist_wp": "http://en.wikipedia.org/wiki/VUB_night_frog"
+ },
+ {
+  "slug": "wayanad-night-frog",
+  "sci": "Nyctibatrachus grandis",
+  "group": "amphibians",
+  "taxon_id": 134752,
+  "family": "Nyctibatrachidae",
+  "inat_name": "Wayanad Night Frog",
+  "qid": "Q3346621",
+  "common": "Wayanad night frog",
+  "namesrc": "p1843",
+  "kind": "night frog",
+  "wp_item": "Q3346621",
+  "wp": {
+   "title": "Nyctibatrachus grandis",
+   "url": "https://en.wikipedia.org/wiki/Nyctibatrachus_grandis"
+  },
+  "label": "Nyctibatrachus grandis",
+  "p225": [
+   "Nyctibatrachus grandis"
+  ],
+  "status": [],
+  "nstatus": 0,
+  "preferred": false,
+  "riskmode": "none",
+  "p18": [
+   "Nyctibatrachus grandis.jpg"
+  ],
+  "parks": [],
+  "genus_sub": "Night frogs",
+  "shortlist_wp": "https://en.wikipedia.org/wiki/Nyctibatrachus grandis"
+ },
+ {
+  "slug": "two-lined-black-earth-snake",
+  "sci": "Melanophidium bilineatum",
+  "group": "reptiles",
+  "taxon_id": 32403,
+  "family": "Uropeltidae",
+  "inat_name": "Two-lined Black Earth Snake",
+  "qid": "Q2105589",
+  "common": "Two-lined black earth snake",
+  "namesrc": "p1843",
+  "kind": "earth snake",
+  "wp_item": "Q2105589",
+  "wp": {
+   "title": "Melanophidium bilineatum",
+   "url": "https://en.wikipedia.org/wiki/Melanophidium_bilineatum"
+  },
+  "label": "Melanophidium bilineatum",
+  "p225": [
+   "Melanophidium bilineatum"
+  ],
+  "status": [
+   "Q278113"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "IridescentShieldtail.jpg"
+  ],
+  "parks": [],
+  "genus_sub": "Shieldtails",
+  "shortlist_wp": "http://en.wikipedia.org/wiki/Melanophidium_bilineatum"
+ },
+ {
+  "slug": "spotted-earth-snake",
+  "sci": "Uropeltis maculata",
+  "group": "reptiles",
+  "taxon_id": 540301,
+  "family": "Uropeltidae",
+  "inat_name": "Spotted Earth Snake",
+  "qid": "Q2648444",
+  "common": "Spotted earth snake",
+  "namesrc": "wp_lead",
+  "kind": "earth snake",
+  "wp_item": "Q2648444",
+  "wp": {
+   "title": "Uropeltis maculata",
+   "url": "https://en.wikipedia.org/wiki/Uropeltis_maculata"
+  },
+  "label": "Uropeltis maculata",
+  "p225": [
+   "Uropeltis maculatus"
+  ],
+  "status": [
+   "Q3245245"
+  ],
+  "nstatus": 1,
+  "preferred": false,
+  "riskmode": "ok",
+  "p18": [
+   "Spotted earth snake Uropeltis maculata.jpg"
+  ],
+  "parks": [],
+  "genus_sub": "Shieldtails",
+  "shortlist_wp": "http://en.wikipedia.org/wiki/Uropeltis_maculata"
+ }
+]

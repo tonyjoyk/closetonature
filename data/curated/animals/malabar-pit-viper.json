@@ -1,6 +1,7 @@
 {
   "slug": "malabar-pit-viper",
   "group": "reptiles",
+  "kind": "pit viper",
   "scientific_name": "Craspedocephalus malabaricus",
   "wikidata_id": "Q109232820",
   "common_name": {"value": "Malabar pit viper", "status": "sourced", "basis": "Matches the English label of Wikidata item Q109232820, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q109232820.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},

@@ -1,6 +1,7 @@
 {
   "slug": "bicoloured-frog",
   "group": "amphibians",
+  "kind": "frog",
   "scientific_name": "Clinotarsus curtipes",
   "wikidata_id": "Q2275896",
   "common_name": {"value": "Bicoloured frog", "status": "draft", "basis": "Common English name, from general knowledge; the Wikidata English label read on 2026-12-05 is \"Bicolored frog\", so it stays a draft until a person checks it."},

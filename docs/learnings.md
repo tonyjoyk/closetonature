@@ -43,6 +43,8 @@ Related: [decisions.md](decisions.md) (what was decided and where it is recorded
 
 ## Design and usability
 
+- **A bar that bleeds to its container's edge must follow the container's padding at every width.** The panel's section bar used negative margins of 24 px, while the narrow layout (and 200% zoom) cut the panel's padding to 16 px, so the page scrolled sideways by 16 px. *Now:* the bar's margins change in the same breakpoint as the padding; the zoom test in `tests/a11y/states.spec.ts` guards it.
+- **A tie rule must not outrank the sort key.** The first version of "featured first on ties" treated the A to Z sort as all ties and put every featured animal before every light one. A unit test caught it. *Now:* for the name sort, the name is the key, and the tier only breaks real ties (`sortWithTiers` in `src/state/list.ts`).
 - **Hover previews must end when the pointer leaves.** A preview that stays behind looks like a bug. Keyboard focus still previews.
 - **"Low risk" read as "safe to be near".** *Now:* "Not threatened". Words on risk are about the species, never about danger to people.
 - **Too many "Draft" tags make a screen anxious.** *Now:* one line on the list and one tag in the panel that opens the detail.
@@ -57,4 +59,7 @@ Related: [decisions.md](decisions.md) (what was decided and where it is recorded
 - **Make a script take its state from a config file, then prove the old state still builds the same.** The Goa tile scripts read one config per state; run with the Kerala config they reproduce Kerala's tiles byte for byte at zooms 6 to 10. That is the test to repeat for every script that becomes multi-state.
 - **A small state needs deeper zoom, not more tiles.** Goa is about a tenth of Kerala, so its tiles run from zoom 8 to 13 where Kerala's run 6 to 11, for about the same count and size.
 - **Some animals have no park yet.** Five Goa animals (otter, monitor, mugger, dolphin, olive ridley) have no verified Goa park, and the schema forces one, so a flagged placeholder was used. The multi-state step should allow an animal to be listed for a state with "No source for a park yet" and a place type such as coast or river.
+- **Where the fetch scripts are tied to Kerala** (found while running them for Goa): the default root, the outline and bounding box, the `inKerala` test, the park slug list and the GBIF schema, the Kerala build guard, and a `/kerala/i` filter on Wikidata search suggestions. The multi-state step must turn each into a state setting.
+- **Sighting records support few park links in a small state.** In Goa only 13 of 80 park links have three or more exact-location records, and 30 of 40 animals have no supported park. Published checklists matter even more there than in Kerala.
+- **Photo originals can be refused while thumbnails work.** Wikimedia returned 429 for two original files; the Goa copy of the photo script falls back to a large thumbnail. Kerala's script should get the same fallback when the scripts merge.
 - **Shared animals share a slug.** An animal in two states keeps one slug, one photo and one set of global facts; only the state parts differ.

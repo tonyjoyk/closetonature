@@ -1,6 +1,7 @@
 {
   "slug": "king-cobra",
   "group": "reptiles",
+  "kind": "cobra",
   "scientific_name": "Ophiophagus hannah",
   "wikidata_id": "Q48186",
   "common_name": {"value": "King cobra", "status": "sourced", "basis": "Matches the English label of Wikidata item Q48186, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q48186.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},

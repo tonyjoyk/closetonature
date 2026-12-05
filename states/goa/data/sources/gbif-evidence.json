@@ -1,0 +1,329 @@
+{
+  "source": "GBIF.org",
+  "retrieved": "2026-12-05",
+  "licence": "Counts of occurrence records only. The records are CC0, CC BY or CC BY-NC.",
+  "citation": "GBIF.org (2026-12-05) GBIF Occurrence Search https://www.gbif.org/occurrence/search",
+  "since": 2015,
+  "records": {
+    "bengal-monitor": {
+      "bhagwan-mahaveer-mollem": 2,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "bengal-tiger": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "bicoloured-frog": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "black-footed-grey-langur": {
+      "bhagwan-mahaveer-mollem": 3,
+      "bondla": 3,
+      "cotigao": 2,
+      "mhadei": 1,
+      "netravali": 1,
+      "salim-ali": 0
+    },
+    "bonnet-macaque": {
+      "bhagwan-mahaveer-mollem": 24,
+      "bondla": 4,
+      "cotigao": 2,
+      "mhadei": 0,
+      "netravali": 2,
+      "salim-ali": 1
+    },
+    "crested-serpent-eagle": {
+      "bhagwan-mahaveer-mollem": 2,
+      "bondla": 0,
+      "cotigao": 2,
+      "mhadei": 0,
+      "netravali": 1,
+      "salim-ali": 0
+    },
+    "dhole": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "flame-throated-bulbul": {
+      "bhagwan-mahaveer-mollem": 10,
+      "bondla": 0,
+      "cotigao": 2,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "four-horned-antelope": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "gaur": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "great-hornbill": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 1,
+      "salim-ali": 0
+    },
+    "grey-junglefowl": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 1,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "grey-slender-loris": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 1,
+      "mhadei": 0,
+      "netravali": 1,
+      "salim-ali": 0
+    },
+    "hump-nosed-pit-viper": {
+      "bhagwan-mahaveer-mollem": 38,
+      "bondla": 0,
+      "cotigao": 5,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "indian-muntjac": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "indian-ocean-humpback-dolphin": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "indian-pangolin": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "indian-rock-python": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "king-cobra": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "leopard": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "lesser-whistling-duck": {
+      "bhagwan-mahaveer-mollem": 1,
+      "bondla": 0,
+      "cotigao": 1,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "malabar-giant-squirrel": {
+      "bhagwan-mahaveer-mollem": 15,
+      "bondla": 1,
+      "cotigao": 1,
+      "mhadei": 1,
+      "netravali": 2,
+      "salim-ali": 0
+    },
+    "malabar-gliding-frog": {
+      "bhagwan-mahaveer-mollem": 13,
+      "bondla": 0,
+      "cotigao": 2,
+      "mhadei": 1,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "malabar-grey-hornbill": {
+      "bhagwan-mahaveer-mollem": 13,
+      "bondla": 1,
+      "cotigao": 2,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "malabar-parakeet": {
+      "bhagwan-mahaveer-mollem": 5,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "malabar-pied-hornbill": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "malabar-pit-viper": {
+      "bhagwan-mahaveer-mollem": 11,
+      "bondla": 0,
+      "cotigao": 1,
+      "mhadei": 5,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "malabar-tree-toad": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "malabar-trogon": {
+      "bhagwan-mahaveer-mollem": 5,
+      "bondla": 0,
+      "cotigao": 2,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "malabar-whistling-thrush": {
+      "bhagwan-mahaveer-mollem": 4,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "malayan-night-heron": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "mugger-crocodile": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "olive-ridley-turtle": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "oriental-darter": {
+      "bhagwan-mahaveer-mollem": 1,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "sambar": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "sloth-bear": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "smooth-coated-otter": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "spotted-deer": {
+      "bhagwan-mahaveer-mollem": 1,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "sri-lanka-frogmouth": {
+      "bhagwan-mahaveer-mollem": 8,
+      "bondla": 0,
+      "cotigao": 0,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    },
+    "white-bellied-sea-eagle": {
+      "bhagwan-mahaveer-mollem": 0,
+      "bondla": 0,
+      "cotigao": 1,
+      "mhadei": 0,
+      "netravali": 0,
+      "salim-ali": 0
+    }
+  }
+}
