@@ -49,11 +49,11 @@ export const scaleAbout = (pts, [cx, cy], k) => pts.map(([x, y, f]) => [cx + (x 
 // ground. c: centre points from inside the body down to just above the
 // ground; w: widths; toe/heel: how far the sole reaches past the last width.
 // paw: a soft hand or foot (rounded toe and heel) instead of a hoof's corners.
-export function legOutline(c, w, { toe = 1.5, heel = 0.3, ground = 0, startCap = 0.5, paw = false } = {}) {
+export function legOutline(c, w, { toe = 1.5, heel = 0.3, ground = 0, startCap = 0.5, paw = false, instep = [0.55, 3.3] } = {}) {
   return tube(c, w, {
     startCap,
     endCap: (p, d, n, wd) => (paw
-      ? [[p[0] - wd / 2 - heel, ground - 1.4], [p[0] - wd / 2 - heel + 1.6, ground, 'c'], [p[0] + wd / 2 + toe - 2, ground, 'c'], [p[0] + wd / 2 + toe, ground - 1.5], [p[0] + wd / 2 + toe * 0.55, ground - 3.3]]
+      ? [[p[0] - wd / 2 - heel, ground - 1.4], [p[0] - wd / 2 - heel + 1.6, ground, 'c'], [p[0] + wd / 2 + toe - 2, ground, 'c'], [p[0] + wd / 2 + toe, ground - 1.5], [p[0] + wd / 2 + toe * instep[0], ground - instep[1]]]
       : [[p[0] - wd / 2 - heel, ground, 'c'], [p[0] + wd / 2 + toe, ground, 'c']]),
   });
 }

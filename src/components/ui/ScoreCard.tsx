@@ -13,9 +13,8 @@ export interface ScoreBarProps {
 
 export function ScoreBar({ value, outOf = 10, label }: ScoreBarProps) {
   const cells = Array.from({ length: outOf }, (_, i) => i < Math.round(value));
-  const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' as const };
   return (
-    <span class="ui-bar" {...a11y}>
+    <span class="ui-bar" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
       {cells.map((on, i) => (
         <i key={i} class="ui-bar-cell" data-on={on ? 'true' : 'false'} />
       ))}

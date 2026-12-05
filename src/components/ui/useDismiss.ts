@@ -4,7 +4,7 @@
 import type { RefObject } from 'preact';
 import { useEffect } from 'preact/hooks';
 
-export function useDismiss(open: boolean, root: RefObject<HTMLElement>, close: (returnFocus: boolean) => void) {
+export function useDismiss(open: boolean, root: RefObject<HTMLElement | null>, close: (returnFocus: boolean) => void) {
   useEffect(() => {
     if (!open) return;
     const onPointer = (e: Event) => {
