@@ -18,13 +18,15 @@ Use Fable for the three steps where taste and hard reasoning set the quality cei
 
 | Decision | Options | Recommendation | Owner's call |
 | --- | --- | --- | --- |
-| Use Fable for the engine, art and art review | A) Yes, as below · B) Fable for art only · C) Opus only | A | |
-| Store the art as data (outlines and bones in JSON) instead of hand-written drawing code | A) Data · B) Code | A: a designer can later redraw any animal in Figma or Inkscape and the engine animates it | |
-| Maximum review rounds per character | A) 2 · B) 3 · C) Until the reviewer passes it | B: 3 rounds, then remaining issues go to you | |
-| Build a small pose-tweaking page in the browser | A) Now · B) Only if tuning poses becomes the bottleneck | B | |
+| Use Fable for the engine, art and art review | A) Yes, as below · B) Fable for art only · C) Opus only | A | A (5 Dec) |
+| Store the art as data (outlines and bones in JSON) instead of hand-written drawing code | A) Data · B) Code | A: a designer can later redraw any animal in Figma or Inkscape and the engine animates it | A (5 Dec) |
+| Maximum review rounds per character | A) 2 · B) 3 · C) Until the reviewer passes it | B: 3 rounds, then remaining issues go to you | B (5 Dec) |
+| Build a small pose-tweaking page in the browser | A) Now · B) Only if tuning poses becomes the bottleneck | B | B (5 Dec) |
 
 ### What changed since last version
 
+- 5 Dec: you approved all four recommendations. Work started.
+- Timing: the roaming simulation and the engine v2 with the elephant pilot start now, in parallel with the Opus first pass. They live in their own folders (`characters/roam/`, `characters/v2/`), so nothing collides. The first pass is still finished, because it is the "before".
 - First version.
 
 ### Open questions
@@ -47,9 +49,9 @@ Use Fable for the three steps where taste and hard reasoning set the quality cei
 | # | Step | Model, effort | Output | Gate before the next step |
 | --- | --- | --- | --- | --- |
 | 0 | First art pass (running now) | Opus 5.5 | Engine v1, 11 characters, renders | Owner sees it on Miro as the "before" |
-| 1 | Engine v2: bending outlines, pose blending, follow-through chains, state machine | **Fable 5.2, high** | `characters/engine/` v2 with tests | Engine tests pass (section 5) |
-| 2 | Character art as data, all 8 roamers | **Fable 5.2, high** | `characters/data/<species>.json` and renders | Script gates pass for every species |
-| 3 | Art director review | **Fable 5.2, high**, fresh context, read-only | `characters/review/round-N.md` with pass or fix per character | Pass, or back to step 2 (3 rounds at most) |
+| 1 | Engine v2: bending outlines, pose blending, follow-through chains, state machine | **Fable 5.2, high** | `characters/v2/engine/` with tests | Engine tests pass (section 5) |
+| 2 | Character art as data, all 8 roamers | **Fable 5.2, high** | `characters/v2/data/<species>.json` and renders | Script gates pass for every species |
+| 3 | Art director review | **Fable 5.2, high**, fresh context, read-only | `characters/v2/review/<species>-round-N.md` with pass or fix per character | Pass, or back to step 2 (3 rounds at most) |
 | 4 | Guides: Thavala, Kaaka, Aana (and the logo) | **Fable 5.2, high**, same maker and reviewer pairing | data, renders, review | Same as steps 2 and 3 |
 | 5 | Roaming and crowding simulation and its tests | **Fable 5.2, high** | `characters/roam/` and simulation logs | Simulation assertions pass |
 | 6 | Sample screens (S02–S05, map key, loading, no results, flag sent, phone, paused) | Opus 5.5 | PNG and HTML in `design/final/screens-characters/` | Visual check at 1280×720 |
