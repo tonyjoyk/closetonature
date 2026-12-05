@@ -3,9 +3,9 @@
 //
 // 1. Parks come in rank order (open animal's parks, selected park, most animals in the filter).
 // 2. Each park in view gets a full pin unless the pin would overlap a pin already placed, cover the
-//    dot of a park ranked above it, or sit under a map control. Then it is a dot.
-// 3. Dots never vanish: every park in view is a pin or a dot, and the map draws dots above pins.
-//    Only parks outside the view are hidden.
+//    point of another park, or sit under a map control. Then it is a dot. A pin never hides a park,
+//    so in a tight cluster the park whose pin covers nothing wins, and zooming in opens the rest.
+// 3. Dots never vanish: every park in view is a pin or a dot. Only parks outside the view are hidden.
 // 4. Labels go right of the mark, or flip left if the right side would cover a pin, a dot, a label
 //    or a control. A label the visitor asked for (select, focus, hover) always shows.
 // 5. Towns and place names show only where they cover nothing else.
@@ -113,8 +113,8 @@ export function declutter(input: DeclutterInput): DeclutterResult {
     if (pin) {
       const parts = PIN_PARTS.map((b) => shift(b, p.x, p.y));
       const placed = [...pinBoxes.values()].flat();
-      const higherDots = visible.filter((q) => out[q.slug]?.mode === 'dot').map((q) => cores.get(q.slug)!);
-      pin = !parts.some((b) => hitsAny(b, placed) || hitsAny(b, higherDots) || hitsAny(b, obstacles));
+      const otherCores = visible.filter((q) => q.slug !== p.slug).map((q) => cores.get(q.slug)!);
+      pin = !parts.some((b) => hitsAny(b, placed) || hitsAny(b, otherCores) || hitsAny(b, obstacles));
       if (pin) pinBoxes.set(p.slug, parts);
     }
     out[p.slug] = { mode: pin ? 'pin' : 'dot', label: null };

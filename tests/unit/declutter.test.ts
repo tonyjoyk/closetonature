@@ -50,13 +50,16 @@ describe('declutter', () => {
     expect(count(r, 'pin')).toBeLessThanOrEqual(10);
   });
 
-  it('places pins in rank order: the first park is always a pin', () => {
-    const parks = defaultView();
-    const r = declutter({ parks, width: 640, height: 668 });
-    expect(r.parks[parks[0].slug].mode).toBe('pin');
-    // Reversing the rank can change who wins a crowded spot, but never the total in view.
-    const rev = declutter({ parks: [...parks].reverse(), width: 640, height: 668 });
-    expect(rev.parks[parks[parks.length - 1].slug].mode).toBe('pin');
+  it('places pins in rank order: of two parks whose pins would touch, the higher-ranked one wins', () => {
+    const parks = [
+      { slug: 'a', x: 100, y: 100 },
+      { slug: 'b', x: 140, y: 110 },
+    ];
+    expect(declutter({ parks, width: 400, height: 400 }).parks.a.mode).toBe('pin');
+    expect(declutter({ parks, width: 400, height: 400 }).parks.b.mode).toBe('dot');
+    const rev = declutter({ parks: [...parks].reverse(), width: 400, height: 400 });
+    expect(rev.parks.b.mode).toBe('pin');
+    expect(rev.parks.a.mode).toBe('dot');
   });
 
   it('turns the lower-ranked of two overlapping parks into a dot', () => {
@@ -72,13 +75,14 @@ describe('declutter', () => {
     expect(r.parks.b.mode).toBe('dot');
   });
 
-  it('never lets a pin cover the dot of a park ranked above it', () => {
+  it('never lets a pin cover another park', () => {
     const parks = defaultView();
     const r = declutter({ parks, width: 640, height: 668 });
-    for (const [i, p] of parks.entries()) {
+    for (const p of parks) {
       if (r.parks[p.slug].mode !== 'pin') continue;
       const parts = PIN_PARTS.map((b) => shift(b, p.x, p.y));
-      for (const q of parks.slice(0, i)) {
+      for (const q of parks) {
+        if (q.slug === p.slug) continue;
         const core = shift(DOT_CORE, q.x, q.y);
         expect(parts.some((b) => overlaps(b, core)), `${p.slug} covers ${q.slug}`).toBe(false);
       }
@@ -101,8 +105,8 @@ describe('declutter', () => {
   it('keeps dots when zoomed out: dots never vanish, only parks outside the view are hidden', () => {
     const many = Array.from({ length: 30 }, (_, i) => ({ slug: `p${i}`, x: 200 + (i % 5) * 3, y: 200 + i * 2 }));
     const r = declutter({ parks: [...many, { slug: 'far', x: 2000, y: 200 }], width: 400, height: 400 });
-    expect(count(r, 'pin')).toBe(1);
-    expect(count(r, 'dot')).toBe(29);
+    expect(count(r, 'pin') + count(r, 'dot')).toBe(30);
+    expect(count(r, 'dot')).toBeGreaterThanOrEqual(29);
     expect(r.parks.far.mode).toBe('hidden');
   });
 

@@ -82,7 +82,7 @@
 .map-card {
   position: absolute;
   z-index: 20;
-  width: 300px;
+  width: 236px;
   max-width: calc(100% - 2 * var(--space-4));
   padding: var(--space-4);
   border: var(--line-control) solid var(--control-line);
@@ -264,4 +264,7 @@
 }
 .app:has(> [data-area='map'][data-state='failed']) .map-corner {
   display: none;
+}
+.map-empty {
+  width: 280px;
 }
