@@ -1,0 +1,20 @@
+{
+  "slug": "malabar-trogon",
+  "group": "birds",
+  "scientific_name": "Harpactes fasciatus",
+  "wikidata_id": "Q1274580",
+  "common_name": {"value": "Malabar trogon", "status": "sourced", "basis": "Matches the English label of the Wikidata item for this species, read on 2026-12-05.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q1274580", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "wikipedia": {"value": "https://en.wikipedia.org/wiki/Malabar_trogon", "status": "sourced", "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q1274580", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "risk_category": {"value": "LC", "status": "sourced", "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Q1274580", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "spotting": {"value": {"score": 4, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: quiet and still, so it is easy to miss without a guide."},
+  "best_chance": {"value": {"park": "thattekad", "months": [11, 12, 1, 2, 3, 4], "time_of_day": "7 to 10 am"}, "status": "draft", "basis": "Thattekad is a well-known site for it, from general knowledge."},
+  "how_to_spot": {"value": ["Best time: 7 to 10 am, in the shade of tall trees.", "Season: November to April, in the dry season.", "Look for: A bird with a red belly and a black head, sitting very still on a branch in the middle of the forest.", "Listen for: Soft, mewing calls from inside the forest.", "Bring: Binoculars. Move slowly and stop often."], "status": "draft", "basis": "General knowledge of the bird and its habits."},
+  "ways_to_see": { "value": [
+    {"kind": "guided-walk", "text": "Guided bird walk at Thattekad Bird Sanctuary.", "park": "thattekad", "risky": false},
+    {"kind": "guided-walk", "text": "Guided nature walk at Periyar Tiger Reserve.", "park": "periyar", "risky": false}
+  ], "status": "draft", "basis": "Common ways birders see it, from general knowledge; no operator, price or timing is implied."},
+  "parks": {"value": ["thattekad", "periyar", "parambikulam", "silent-valley", "aralam"], "status": "draft", "basis": "Evergreen and moist forest parks where birders report it, from general knowledge."},
+  "favourite_food": {"value": "Insects, such as caterpillars and moths.", "status": "draft", "basis": "General knowledge of its diet."},
+  "relatives": {"value": ["Red-headed trogon", "Orange-breasted trogon"], "status": "draft", "basis": "Other Asian trogons, from general knowledge."},
+  "also_found_in": {"value": ["Sri Lanka", "Karnataka", "Goa", "Tamil Nadu"], "status": "draft", "basis": "Places within its range, from general knowledge."}
+}

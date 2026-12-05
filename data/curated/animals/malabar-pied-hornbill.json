@@ -1,0 +1,21 @@
+{
+  "slug": "malabar-pied-hornbill",
+  "group": "birds",
+  "scientific_name": "Anthracoceros coronatus",
+  "wikidata_id": "Q908959",
+  "common_name": {"value": "Malabar pied hornbill", "status": "draft", "basis": "Common English name, from general knowledge; the Wikidata English label read on 2026-12-05 is \"Indian Pied Hornbill\", so it stays a draft until a person checks it."},
+  "wikipedia": {"value": "https://en.wikipedia.org/wiki/Malabar_pied_hornbill", "status": "sourced", "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q908959", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "risk_category": {"value": "NT", "status": "sourced", "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Q908959", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."},
+  "spotting": {"value": {"score": 4, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: seen regularly at a few sites such as Athirappilly, but scarce elsewhere in Kerala."},
+  "best_chance": {"value": {"park": "vazhachal-athirappilly", "months": [12, 1, 2, 3, 4], "time_of_day": "6 to 9 am"}, "status": "draft", "basis": "Athirappilly and Vazhachal are well-known places to see it, from general knowledge; the months are a rough guide."},
+  "how_to_spot": {"value": ["Best time: 6 to 9 am, when it flies between fruiting trees.", "Season: December to April, in the dry season.", "Look for: A large black and white hornbill with a big yellow bill and casque, often near rivers.", "Listen for: Loud, harsh cackles and the whoosh of its wings.", "Bring: Binoculars. Wear dull colours and talk quietly."], "status": "draft", "basis": "General knowledge of the bird and its habits."},
+  "ways_to_see": { "value": [
+    {"kind": "guided-walk", "text": "Guided bird walk at Thattekad Bird Sanctuary.", "park": "thattekad", "risky": false},
+    {"kind": "road-drive", "text": "Early morning drive on the forest road from Athirappilly to Vazhachal.", "park": "vazhachal-athirappilly", "risky": true, "risk_note": "Wild elephants use this road, so stay in your vehicle and keep your distance."}
+  ], "status": "draft", "basis": "Common ways birders see it, from general knowledge; no operator, price or timing is implied."},
+  "parks": {"value": ["vazhachal-athirappilly", "thattekad", "parambikulam", "aralam"], "status": "draft", "basis": "Places in Kerala where birders report it, from general knowledge."},
+  "favourite_food": {"value": "Fruit, especially figs, and sometimes small animals.", "status": "draft", "basis": "General knowledge of the hornbill diet."},
+  "relatives": {"value": ["Oriental pied hornbill", "Great hornbill", "Malabar grey hornbill", "Rhinoceros hornbill"], "status": "draft", "basis": "Other hornbills, from general knowledge."},
+  "also_found_in": {"value": ["Sri Lanka", "Karnataka", "Goa"], "status": "draft", "basis": "Places within its range, from general knowledge."}
+}

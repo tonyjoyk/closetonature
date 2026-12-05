@@ -31,7 +31,7 @@ const FAR = { fx: 5, hx: 6, y: -2.2 };
 
 // ------------------------------------------------------------------ palette
 const day = {
-  coat: '#5e4d43', coatHi: '#726053', coatMid: '#51423a', coatShade: '#41352f', coatLight: '#d8c8b0', coatFar: '#3a2f2a',
+  coat: '#5b483d', coatHi: '#6f594b', coatMid: '#4e3d34', coatShade: '#3f312a', coatLight: '#d8c8b0', coatFar: '#382d27',
   saddle: '#c2b9a8', saddleHi: '#d3cbbb', saddleShade: '#a89f8f',
   horn: '#8f8474', hornShade: '#6f6558', hornFar: '#5d554b',
   stripe: '#b3a898', knee: '#cdc3b1', nose: '#2f2825',
@@ -54,7 +54,7 @@ const data = {
     far: { base: 'coatFar' },
     hoof: { base: 'hoof' },
     hornFar: { base: 'hornFar' },
-    near: { base: 'coat', hi: 'coatHi', shade: 'coatShade', rim: 'coatLight', rimAbove: -58 },
+    near: { base: 'coat', hi: 'coatHi', shade: 'coatShade', rim: 'coatLight', rimAbove: -52, hiScale: 0.75 },
     form: { base: 'coatMid' },
     saddle: { base: 'saddle', shade: 'saddleShade', shadeScale: 0.6 },
     stripe: { base: 'stripe' },
@@ -84,7 +84,7 @@ const data = {
   chains: [],
   parts: [
     { id: 'tail', surface: 'far', bind: 'tail', d: blob(TAIL) },
-    { id: 'legFH', surface: 'far', bind: { chain: 'legFH' }, d: blob(far(legOutline(HIND_C, HIND_W), FAR.hx)) },
+    { id: 'legFH', surface: 'far', bind: { chain: 'legFH' }, d: blob(far(legOutline(HIND_C, HIND_W, { startCap: 0.2 }), FAR.hx)) },
     { id: 'legFF', surface: 'far', bind: { chain: 'legFF' }, d: blob(far(legOutline(FORE_C, FORE_W), FAR.fx)) },
     { id: 'hornF', surface: 'hornFar', bind: 'head', d: blob(tube(shift(HORN_C, 5, -0.5), HORN_W, { startCap: 0.3 })) },
     { id: 'earF', surface: 'far', bind: 'earF', d: blob(shift(EAR, 4, -1.5)) },

@@ -1,0 +1,14 @@
+{
+  "slug": "bicoloured-frog",
+  "group": "amphibians",
+  "scientific_name": "Clinotarsus curtipes",
+  "wikidata_id": "Q2275896",
+  "common_name": {"value": "Bicoloured frog", "status": "draft", "basis": "Common English name, from general knowledge; the Wikidata English label read on 2026-12-05 is \"Bicolored frog\", so it stays a draft until a person checks it."},
+  "wikipedia": {"value": "https://en.wikipedia.org/wiki/Bicolored_frog", "status": "sourced", "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q2275896", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "risk_category": {"value": "LC", "status": "sourced", "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05; the item has two statements and the preferred one is used.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Q2275896", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "spotting": {"value": {"score": 3, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: lives on the floor of wet forest and is seen mostly on night walks."},
+  "how_to_spot": {"value": ["Best time: After dark, near forest streams.", "Season: The monsoon and the months after it.", "Look for: A frog with a pale back and dark sides, on the forest floor near streams.", "Bring: A torch."], "status": "draft", "basis": "General knowledge of the frog and its habits; its call is left out because it is not known well enough."},
+  "parks": {"value": ["periyar", "parambikulam", "silent-valley", "wayanad", "aralam"], "status": "draft", "basis": "Wet forest parks of the Western Ghats in Kerala, from general knowledge."},
+  "favourite_food": {"value": "Insects and other small animals of the forest floor.", "status": "draft", "basis": "General knowledge of frog diets."},
+  "also_found_in": {"value": ["Karnataka", "Tamil Nadu", "Goa"], "status": "draft", "basis": "It lives only in the Western Ghats; these states hold parts of them, from general knowledge."}
+}

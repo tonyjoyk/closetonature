@@ -40,7 +40,7 @@ export function compile(data) {
     const sole = [ankle[0], toe[1]];
     skinChains[L.id] = { bones: [first, first + 1, first + 2], joints: [hip, knee, ankle, sole], blend: L.blend || [8, 4] };
     return {
-      id: L.id, parent: boneIndex[L.parent], first, hip, knee, ankle, toe,
+      id: L.id, parent: boneIndex[L.parent], first, hip, knee, ankle, toe, tuck: L.tuck || null, tuckRot: L.tuckRot ?? 0,
       l1: Math.hypot(knee[0] - hip[0], knee[1] - hip[1]), l2: Math.hypot(ankle[0] - knee[0], ankle[1] - knee[1]),
       a1: Math.atan2(knee[1] - hip[1], knee[0] - hip[0]), a2: Math.atan2(ankle[1] - knee[1], ankle[0] - knee[0]),
       bend: L.bend ?? 1, offset: data.gait.offsets[L.id] ?? 0, limit: L.limit || null,

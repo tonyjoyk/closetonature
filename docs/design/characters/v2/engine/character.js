@@ -436,6 +436,7 @@ export class Character {
       if (this.hop) this.hopFoot(L, f, moved); else this.stepFoot(L, f, moved, dt);
       let tox = f.x, toy = L.toe[1] - f.lift;
       if (this.alt > 0 && L.tuck) {
+        if (this.hop) f.ax = L.toe[0] + this.hop.ax; // it will land with its feet under it
         // in flight the feet leave the ground and fold up under the body
         const k = smooth(clamp(this.alt / (rig.data.glide.tuckAt ?? 12), 0, 1));
         tox = lerp(tox, mapX(Mp, L.tuck[0], L.tuck[1]), k); toy = lerp(Math.min(toy, L.toe[1] - this.alt * 0.2), mapY(Mp, L.tuck[0], L.tuck[1]), k);

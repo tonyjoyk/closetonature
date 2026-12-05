@@ -48,10 +48,13 @@ export const scaleAbout = (pts, [cx, cy], k) => pts.map(([x, y, f]) => [cx + (x 
 // A leg drawn as a tube down its centre line, ending in a flat sole on the
 // ground. c: centre points from inside the body down to just above the
 // ground; w: widths; toe/heel: how far the sole reaches past the last width.
-export function legOutline(c, w, { toe = 1.5, heel = 0.3, ground = 0, startCap = 0.5 } = {}) {
+// paw: a soft hand or foot (rounded toe and heel) instead of a hoof's corners.
+export function legOutline(c, w, { toe = 1.5, heel = 0.3, ground = 0, startCap = 0.5, paw = false } = {}) {
   return tube(c, w, {
     startCap,
-    endCap: (p, d, n, wd) => [[p[0] - wd / 2 - heel, ground, 'c'], [p[0] + wd / 2 + toe, ground, 'c']],
+    endCap: (p, d, n, wd) => (paw
+      ? [[p[0] - wd / 2 - heel, ground - 1.4], [p[0] - wd / 2 - heel + 1.6, ground, 'c'], [p[0] + wd / 2 + toe - 2, ground, 'c'], [p[0] + wd / 2 + toe, ground - 1.5], [p[0] + wd / 2 + toe * 0.55, ground - 3.3]]
+      : [[p[0] - wd / 2 - heel, ground, 'c'], [p[0] + wd / 2 + toe, ground, 'c']]),
   });
 }
 // The lower part of a leg as its own outline (a pale stocking, a dark sock):

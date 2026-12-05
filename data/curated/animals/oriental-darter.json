@@ -1,0 +1,21 @@
+{
+  "slug": "oriental-darter",
+  "group": "birds",
+  "scientific_name": "Anhinga melanogaster",
+  "wikidata_id": "Q282242",
+  "common_name": {"value": "Oriental darter", "status": "sourced", "basis": "Matches the English label of the Wikidata item for this species, read on 2026-12-05.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q282242", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "wikipedia": {"value": "https://en.wikipedia.org/wiki/Oriental_darter", "status": "sourced", "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q282242", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "risk_category": {"value": "LC", "status": "sourced", "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Q282242", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."},
+  "spotting": {"value": {"score": 7, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: often seen drying its wings on perches over water."},
+  "best_chance": {"value": {"park": "kumarakom", "months": [11, 12, 1, 2, 3], "time_of_day": "7 to 10 am"}, "status": "draft", "basis": "Kumarakom has large waterbird colonies, from general knowledge; the months are a rough guide."},
+  "how_to_spot": {"value": ["Best time: 7 to 10 am, when it fishes and then dries its wings.", "Season: November to March is a good time for waterbirds.", "Look for: A dark bird with a long, thin, snake-like neck, swimming low in the water or sitting with wings spread.", "Bring: Binoculars."], "status": "draft", "basis": "General knowledge of the bird and its habits; it is also called the snakebird."},
+  "ways_to_see": { "value": [
+    {"kind": "guided-walk", "text": "Walk the trail through Kumarakom Bird Sanctuary.", "park": "kumarakom", "risky": false},
+    {"kind": "boat", "text": "Boat ride on the lake at Periyar Tiger Reserve.", "park": "periyar", "risky": false}
+  ], "status": "draft", "basis": "Common ways visitors see waterbirds in these parks, from general knowledge; no operator, price or timing is implied."},
+  "parks": {"value": ["kumarakom", "thattekad", "mangalavanam", "periyar"], "status": "draft", "basis": "Parks with lakes, rivers or backwaters where it nests or fishes, from general knowledge."},
+  "favourite_food": {"value": "Fish, which it spears under water with its sharp bill.", "status": "draft", "basis": "General knowledge of its diet."},
+  "relatives": {"value": ["African darter", "Australasian darter", "Anhinga"], "status": "draft", "basis": "The other darters, from general knowledge."},
+  "also_found_in": {"value": ["Sri Lanka", "Bangladesh", "Myanmar", "Indonesia"], "status": "draft", "basis": "Places within its range, from general knowledge."}
+}

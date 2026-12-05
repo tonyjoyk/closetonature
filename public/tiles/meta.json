@@ -1,0 +1,16 @@
+{
+ "style": "relief-natural (Contour V1 Full relief)",
+ "format": "webp",
+ "tileSize": 256,
+ "minzoom": 6,
+ "maxzoom": 11,
+ "bounds": [
+  74.37,
+  7.79,
+  77.91,
+  13.3
+ ],
+ "tiles": 82,
+ "bytes": 163924,
+ "attribution": "ESA WorldCover 2021 (CC BY 4.0) \u00b7 Elevation: Mapzen Terrain Tiles (SRTM, USGS, NOAA) \u00b7 Boundary: geoBoundaries (CC BY 4.0)"
+}

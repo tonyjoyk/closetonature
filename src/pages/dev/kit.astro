@@ -1,0 +1,455 @@
+---
+// Component kit (T03): every component in every state, in both looks, with the contrast pairs
+// measured in the browser. Not linked from the site. Tested by tests/visual/kit.spec.ts.
+// The words on this page are sample text for developers, not site copy, so they are not in src/copy/.
+import BaseLayout from '../../components/app/BaseLayout.astro';
+import { Button, Chip, Dot, IconButton, MapLabel, Menu, NoPhoto, Pin, Popover, ScoreBar, ScoreCard, SectionBar, SkeletonTile, Tag, Tile } from '../../components/ui';
+import { KitChips, KitDialog, KitDialogStatic, KitDraftTile, KitScores } from '../../components/ui/kit/KitDemos';
+// Until T07's tiles exist, the crops come from the design base maps (brief T03, step 3).
+import reliefNatural from '../../../docs/design/branding/basemaps/kerala-relief-natural-640x668.webp';
+import reliefMuted from '../../../docs/design/branding/basemaps/kerala-relief-muted-640x668.webp';
+
+// A stand-in for a colour photo: real photos arrive with the data refresh (T06).
+const samplePhoto = (a: string, b: string, c: string) =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100"><rect width="160" height="100" fill="${a}"/><ellipse cx="62" cy="58" rx="40" ry="24" fill="${b}"/><circle cx="104" cy="40" r="17" fill="${b}"/><path d="M118 38l26 5-25 8z" fill="${c}"/><circle cx="108" cy="36" r="3" fill="#1e2b2f"/></svg>`,
+  )}`;
+const photoA = samplePhoto('#7fa35b', '#2b2b28', '#e8b62c');
+const photoB = samplePhoto('#c9b089', '#7a5a3c', '#3d2f22');
+const photoC = samplePhoto('#5d8f8a', '#b7482e', '#f0d9a0');
+
+// Three crops of the 640 by 668 base map, shown at 4 times size: [left, top] of a 98 by 58 window.
+const ZOOM = 4;
+const crops = [
+  { id: 'forest', title: 'Dark forest', x: 258, y: 146 },
+  { id: 'land', title: 'Pale land', x: 298, y: 268 },
+  { id: 'sea', title: 'Sea', x: 60, y: 300 },
+];
+const cropStyle = (img: string, c: { x: number; y: number }) =>
+  `background-image:url(${img});background-size:${640 * ZOOM}px ${668 * ZOOM}px;background-position:${-c.x * ZOOM}px ${-c.y * ZOOM}px`;
+
+const sections = [
+  { id: 'overview', label: 'Overview', href: '#kit-panel' },
+  { id: 'places', label: 'Where', href: '#kit-panel' },
+  { id: 'how-to-spot', label: 'How to spot', href: '#kit-panel' },
+  { id: 'trend', label: 'Trend', href: '#kit-panel' },
+  { id: 'relatives', label: 'Relatives', href: '#kit-panel' },
+];
+const menuItems = [
+  { id: 'copy', label: 'Copy link' },
+  { id: 'flag', label: 'Flag for review' },
+  { id: 'sources', label: 'View sources' },
+];
+const sortItems = [
+  { id: 'spot', label: 'Easiest to spot' },
+  { id: 'name', label: 'Name, A to Z' },
+  { id: 'risk', label: 'Most at risk' },
+];
+
+// Colour pairs the components use. `min` is the WCAG floor for that use.
+type Pair = { use: string; fg: string; bg: string; min: number; kind: 'text' | 'control' | 'focus' };
+const pairs: Pair[] = [
+  { kind: 'text', use: 'Body text on the page', fg: '--ink', bg: '--paper', min: 4.5 },
+  { kind: 'text', use: 'Body text on cards and controls', fg: '--ink', bg: '--surface', min: 4.5 },
+  { kind: 'text', use: 'Quiet text on the page', fg: '--ink-soft', bg: '--paper', min: 4.5 },
+  { kind: 'text', use: 'Quiet text and placeholders on cards', fg: '--ink-soft', bg: '--surface', min: 4.5 },
+  { kind: 'text', use: 'Text in the best-chance box', fg: '--ink', bg: '--accent-soft', min: 4.5 },
+  { kind: 'text', use: 'Quiet text in the best-chance box', fg: '--ink-soft', bg: '--accent-soft', min: 4.5 },
+  { kind: 'text', use: 'Text on a control under the pointer', fg: '--ink', bg: '--hover', min: 4.5 },
+  { kind: 'text', use: 'Primary button and chosen chip text', fg: '--on-accent', bg: '--accent', min: 4.5 },
+  { kind: 'text', use: 'Primary button text under the pointer', fg: '--on-accent', bg: '--accent-strong', min: 4.5 },
+  { kind: 'text', use: 'Tooltip, pressed button, solid badge', fg: '--surface', bg: '--ink', min: 4.5 },
+  { kind: 'text', use: 'Missing-photo label and pin initials', fg: '--photo-ink', bg: '--photo-bg', min: 4.5 },
+  { kind: 'text', use: 'Draft tag', fg: '--ink', bg: '--paper', min: 4.5 },
+  { kind: 'text', use: 'Map label and count badge on white', fg: '--ink', bg: '--halo', min: 4.5 },
+  { kind: 'text', use: 'Neighbour and sea names on their halo', fg: '--ink-soft', bg: '--halo', min: 4.5 },
+  { kind: 'text', use: 'Count inside a faded pin', fg: '--map-faded-line', bg: '--map-faded-fill', min: 4.5 },
+  { kind: 'control', use: 'Control outline on a white control', fg: '--control-line', bg: '--surface', min: 3 },
+  { kind: 'control', use: 'Control outline against the page', fg: '--control-line', bg: '--paper', min: 3 },
+  { kind: 'control', use: 'Primary button and chosen chip against the page', fg: '--accent', bg: '--paper', min: 3 },
+  { kind: 'control', use: 'Score bar cells on a card', fg: '--accent', bg: '--surface', min: 3 },
+  { kind: 'control', use: 'Current section underline', fg: '--accent', bg: '--paper', min: 3 },
+  { kind: 'control', use: 'Disabled outline and tag outline', fg: '--ink-soft', bg: '--paper', min: 3 },
+  { kind: 'control', use: 'Pin ring and dot against the white halo', fg: '--ink', bg: '--halo', min: 3 },
+  { kind: 'control', use: 'Dashed ring against its white edge', fg: '--accent', bg: '--halo', min: 3 },
+  { kind: 'control', use: 'Faded pin outline against its paper disc', fg: '--map-faded-line', bg: '--map-faded-fill', min: 3 },
+  { kind: 'focus', use: 'Focus ring on the page', fg: '--focus', bg: '--paper', min: 3 },
+  { kind: 'focus', use: 'Focus ring on cards', fg: '--focus', bg: '--surface', min: 3 },
+  { kind: 'focus', use: 'Focus ring in the best-chance box', fg: '--focus', bg: '--accent-soft', min: 3 },
+  { kind: 'focus', use: 'Focus ring on the map, against its white edge', fg: '--focus', bg: '--halo', min: 3 },
+];
+
+const swatches = [
+  ['--paper', 'Paper', 'Page, list, sheets'],
+  ['--surface', 'Surface', 'Cards, tiles, controls'],
+  ['--ink', 'Ink', 'Text, outlines, pins'],
+  ['--ink-soft', 'Slate', 'Quiet text'],
+  ['--accent', 'Lagoon', 'The one accent'],
+  ['--accent-soft', 'Pale lagoon', 'Best-chance box'],
+  ['--line', 'Line', 'Hairlines, decoration'],
+  ['--line-strong', 'Strong line', 'Card outlines, decoration'],
+  ['--map-faded-fill', 'Faded fill', 'Faded pin disc'],
+  ['--map-faded-line', 'Faded line', 'Faded pin outline'],
+  ['--photo-bg', 'Photo grey', 'Missing photo'],
+  ['--skeleton', 'Skeleton', 'Loading tiles'],
+];
+const themes = [
+  { cls: 'theme-contour', name: 'Contour V1', map: reliefNatural.src, grey: false },
+  { cls: 'theme-mono', name: 'Mono', map: reliefMuted.src, grey: true },
+];
+---
+<BaseLayout title="Component kit">
+  <main id="main" class="kit">
+    <header class="kit-head">
+      <h1>Component kit</h1>
+      <p class="ui-quiet">Every component in every state. Sample text and stand-in photos. Rules are in DESIGN.md.</p>
+      <p><button type="button" class="ui-btn ui-btn--sm" id="kit-theme" aria-pressed="false">Show the whole page in the mono look</button></p>
+    </header>
+
+    <section class="kit-section" id="kit-tokens" aria-labelledby="kit-tokens-h">
+      <h2 id="kit-tokens-h">Tokens</h2>
+      <div class="kit-cols">
+        <div>
+          <h3 class="ui-label">Colour</h3>
+          <ul class="kit-swatches">
+            {swatches.map(([token, name, use]) => (
+              <li>
+                <span class="kit-swatch" style={`background:var(${token})`}></span>
+                <span><strong>{name}</strong><br /><span class="ui-label">{token}</span><br /><span class="ui-small ui-quiet">{use}</span></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="ui-label">Type</h3>
+          <p class="kit-type-h1">Great hornbill</p>
+          <p class="ui-small ui-quiet">Heading, Fraunces 600. Name 27 px, section 20 px, tile 16 px.</p>
+          <p class="kit-type-h2">Where in Kerala</p>
+          <p class="kit-gap">Best chance: Thattekad, November to April, 6 to 9 am. Listen for loud, whooshing wingbeats.</p>
+          <p class="ui-small ui-quiet">Body, Instrument Sans 400 and 600. Body 15 px, secondary 13 px.</p>
+          <p class="ui-label kit-gap">Chance of spotting</p>
+          <p class="ui-small ui-quiet">Labels, DM Mono 500, 12 px, sentence case.</p>
+          <h3 class="ui-label kit-gap">Space, radius, focus</h3>
+          <div class="kit-row">
+            {[4, 8, 12, 16, 20, 24, 32].map((n) => <span class="kit-space" style={`width:${n}px`} title={`${n} px`}></span>)}
+            <span class="ui-small ui-quiet">4 to 32 px</span>
+          </div>
+          <div class="kit-row">
+            <span class="kit-radius" style="border-radius:var(--radius-cell)"></span>
+            <span class="kit-radius" style="border-radius:var(--radius-control)"></span>
+            <span class="kit-radius" style="border-radius:var(--radius)"></span>
+            <span class="kit-radius" style="border-radius:var(--radius-pill)"></span>
+            <span class="ui-small ui-quiet">2, 10, 12 px and pill</span>
+          </div>
+          <div class="kit-row">
+            <span class="ui-btn kit-focus">Focus ring</span>
+            <span class="ui-small ui-quiet">3 px lagoon, 2 px away</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-section" id="kit-controls" aria-labelledby="kit-controls-h">
+      <h2 id="kit-controls-h">Buttons, chips, tags and fields</h2>
+      <div class="kit-cols">
+        <div>
+          <h3 class="ui-label">Button</h3>
+          <div class="kit-row">
+            <Button variant="primary">Use my location</Button>
+            <Button>Not now</Button>
+            <Button>Close <span aria-hidden="true">✕</span></Button>
+            <Button size="sm">Copy link</Button>
+          </div>
+          <div class="kit-row">
+            <span class="ui-btn ui-btn--primary kit-hover-primary">Under the pointer</span>
+            <span class="ui-btn kit-hover">Under the pointer</span>
+            <span class="ui-btn kit-focus">In focus</span>
+            <Button disabled>Not available</Button>
+          </div>
+          <h3 class="ui-label">Icon button, with its tooltip</h3>
+          <div class="kit-row kit-row--tips">
+            <IconButton label="Zoom in" shape="square">+</IconButton>
+            <IconButton label="Zoom out" shape="square" data-tip-open="true">−</IconButton>
+            <IconButton label="More actions">⋯</IconButton>
+            <IconButton label="About this score" size="sm">i</IconButton>
+            <Button>All of Kerala</Button>
+            <Button size="sm" aria-pressed="true">Pause animals</Button>
+          </div>
+          <h3 class="ui-label">Link</h3>
+          <p><a class="ui-link" href="#kit-controls">How we score</a> · <a href="#kit-controls">Show on map</a> · <span class="ui-quiet">quiet text</span></p>
+        </div>
+        <div>
+          <h3 class="ui-label">Chip: filter, try it</h3>
+          <KitChips client:load />
+          <h3 class="ui-label">Chip: scope, link, label</h3>
+          <div class="kit-row">
+            <Chip kind="remove" removeLabel="Thattekad. Show all of Kerala">Thattekad</Chip>
+            <Chip kind="link" href="#kit-controls" photo={photoA}>Great hornbill</Chip>
+            <Chip kind="link" href="#kit-controls" photo={photoB}>Asian elephant</Chip>
+            <Chip kind="static">Wild figs</Chip>
+            <Chip kind="static">Large insects</Chip>
+          </div>
+          <h3 class="ui-label">Tag</h3>
+          <div class="kit-row">
+            <h2 class="kit-h2-inline">How to spot it <Tag>Draft</Tag></h2>
+            <Tag>Draft</Tag>
+          </div>
+          <h3 class="ui-label">Fields</h3>
+          <div class="kit-fields">
+            <label class="ui-field">
+              <span class="sr-only">Search</span>
+              <input class="ui-input" type="search" placeholder="Search animals or parks" />
+            </label>
+            <label class="ui-radio"><input type="radio" name="kit-radio" checked /> A fact or number is wrong</label>
+            <label class="ui-radio"><input type="radio" name="kit-radio" /> The photo is wrong</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-section" id="kit-tiles" aria-labelledby="kit-tiles-h">
+      <h2 id="kit-tiles-h">Tiles</h2>
+      <div class="kit-tiles-layout">
+        <ul class="tiles kit-tiles">
+          <li><Tile href="#kit-tiles" slug="kit-a" name="Great hornbill" words="Hard to spot · Vulnerable" meta="Lives in 4 parks" photo={{ src: photoA, width: 480, height: 300 }} noPhotoLabel="No photo yet" /><p class="kit-cap">Normal</p></li>
+          <li><Tile href="#kit-tiles" slug="kit-b" name="Asian elephant" words="Good chance · Endangered" meta="Lives in 5 parks" photo={{ src: photoB, width: 480, height: 300 }} noPhotoLabel="No photo yet" active /><p class="kit-cap">In focus, tapped or under the pointer</p></li>
+          <li><span class="kit-focus-wrap"><Tile href="#kit-tiles" slug="kit-c" name="Malabar trogon" words="Hard to spot · Low risk" meta="Lives in 2 parks" photo={{ src: photoC, width: 480, height: 300 }} noPhotoLabel="No photo yet" /></span><p class="kit-cap">Keyboard focus ring</p></li>
+          <li><KitDraftTile /><p class="kit-cap">No photo, with a tag</p></li>
+          <li><SkeletonTile /><p class="kit-cap">Loading</p></li>
+        </ul>
+        <div class="kit-sidebar">
+          <h3 class="ui-label">Sidebar form, 240 px</h3>
+          <ul class="tiles" data-compact="true">
+            <li><Tile compact href="#kit-tiles" slug="kit-e" name="Nilgiri tahr" photo={{ src: photoB, width: 128, height: 128 }} noPhotoLabel="No photo yet" /></li>
+            <li><Tile compact href="#kit-tiles" slug="kit-f" name="Great hornbill" photo={{ src: photoA, width: 128, height: 128 }} noPhotoLabel="No photo yet" current /></li>
+            <li><Tile compact href="#kit-tiles" slug="kit-g" name="Malabar trogon" photo={{ src: photoC, width: 128, height: 128 }} noPhotoLabel="No photo yet" active /></li>
+            <li><Tile compact href="#kit-tiles" slug="kit-h" name="Wayanad bush frog" noPhotoLabel="No photo yet" /></li>
+            <li><SkeletonTile compact /></li>
+          </ul>
+        </div>
+        <div class="kit-nophoto">
+          <h3 class="ui-label">Missing photo, panel size</h3>
+          <div class="kit-nophoto-box"><NoPhoto label="No photo yet" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-section" id="kit-panel" aria-labelledby="kit-panel-h">
+      <h2 id="kit-panel-h">Score cards, section bar, popover, menu</h2>
+      <div class="kit-panel-width">
+        <SectionBar label="Sections" items={sections} current="overview" />
+        <div class="kit-scores">
+          <KitScores client:load />
+        </div>
+        <p class="ui-callout kit-gap"><strong>Best chance:</strong> Thattekad, November to April, 6 to 9 am. <a class="ui-link" href="#kit-panel">Show on map</a></p>
+        <div class="kit-scores kit-gap">
+          <ScoreCard id="kit-s4" label="Risk of extinction" word="Not assessed yet" />
+          <ScoreCard id="kit-s5" label="Population trend" word="No trend yet" />
+          <ScoreCard id="kit-s6" label="Chance of spotting" word="Easy to spot" value={9} readout="9 out of 10" />
+        </div>
+      </div>
+      <div class="kit-side">
+        <h3 class="ui-label">Popover: closed, then open</h3>
+        <div class="kit-row kit-row--right">
+          <Popover client:load label="About the risk of extinction" title="What this means" align="start">
+            <p>Risk is about the animal, not about danger to you.</p>
+          </Popover>
+          <Popover client:load label="About the chance of spotting" title="How we work out this score" align="start" defaultOpen>
+            <p>This is an editor's estimate for the demo. <strong>It is not a promise.</strong></p>
+            <p><a class="ui-link" href="#kit-panel">How we score</a></p>
+          </Popover>
+        </div>
+        <div class="kit-spacer-pop"></div>
+        <h3 class="ui-label">Menu: actions open, choices closed</h3>
+        <div class="kit-row">
+          <Menu client:load label="More actions" trigger="⋯" items={menuItems} align="start" defaultOpen />
+          <Menu client:load label="Sort animals" trigger="Easiest to spot" triggerKind="text" items={sortItems} selectedId="spot" align="start" />
+        </div>
+        <div class="kit-spacer-menu"></div>
+        <h3 class="ui-label">Score bar on its own</h3>
+        <div class="kit-row">
+          <ScoreBar value={1} label="1 out of 10" />
+          <ScoreBar value={7} label="7 out of 10" />
+          <ScoreBar value={10} label="10 out of 10" />
+        </div>
+        <h3 class="ui-label">Risk note</h3>
+        <p class="ui-risk-note"><strong>Forest road drive.</strong> Wild elephants use this road. Stay in your vehicle and keep your distance.</p>
+      </div>
+    </section>
+
+    <section class="kit-section" id="kit-dialog" aria-labelledby="kit-dialog-h">
+      <h2 id="kit-dialog-h">Dialog</h2>
+      <div class="kit-cols">
+        <div>
+          <KitDialogStatic />
+        </div>
+        <div>
+          <p class="kit-gap">The real dialog is modal. It keeps focus inside, closes on Esc and returns focus to the button.</p>
+          <p class="kit-gap"><KitDialog client:load /></p>
+        </div>
+      </div>
+    </section>
+
+    {themes.map((t) => (
+      <section class={`kit-section kit-theme ${t.cls}`} id={`kit-map-${t.cls}`} data-theme={t.cls} aria-labelledby={`kit-map-h-${t.cls}`}>
+        <h2 id={`kit-map-h-${t.cls}`}>Map marks on the base map: {t.name}</h2>
+        <div class="kit-crops">
+          {crops.map((c) => (
+            <figure class="kit-crop" data-crop={c.id} data-theme={t.cls}>
+              <div class="kit-crop-bg" data-grey={t.grey ? 'true' : undefined} style={cropStyle(t.map, c)}></div>
+              <div class="kit-marks">
+                <span data-mark="pin-normal"><Pin name={`Periyar Tiger Reserve, 22 animals. Sample on ${c.title}, ${t.name}`} count={22} photo={photoA} /></span>
+                <span data-mark="pin-selected"><Pin name={`Thattekad Bird Sanctuary, 31 animals. Sample on ${c.title}, ${t.name}`} count={31} photo={photoC} state="selected" /></span>
+                <span data-mark="pin-focused"><Pin name={`Wayanad Wildlife Sanctuary, 27 animals. Sample on ${c.title}, ${t.name}`} count={27} photo={photoB} focused /></span>
+                <span data-mark="pin-ring"><Pin name={`Parambikulam Tiger Reserve, 33 animals. Sample on ${c.title}, ${t.name}`} count={33} photo={photoA} ring /></span>
+                <span data-mark="pin-faded"><Pin name={`Chinnar Wildlife Sanctuary, 18 animals. Sample on ${c.title}, ${t.name}`} count={18} state="faded" /></span>
+                <span data-mark="pin-initials"><Pin name={`Aralam Wildlife Sanctuary, 7 animals. Sample on ${c.title}, ${t.name}`} count={7} initials="AE" /></span>
+              </div>
+              <div class="kit-marks kit-marks--dots">
+                <span data-mark="dot-normal"><Dot name={`Peppara, dot. Sample on ${c.title}, ${t.name}`} /></span>
+                <span data-mark="dot-selected"><Dot name={`Neyyar, selected dot. Sample on ${c.title}, ${t.name}`} state="selected" /></span>
+                <span data-mark="dot-focused"><Dot name={`Idukki, focused dot. Sample on ${c.title}, ${t.name}`} focused /></span>
+                <span data-mark="dot-ring"><Dot name={`Peechi, ringed dot. Sample on ${c.title}, ${t.name}`} ring /></span>
+                <span data-mark="dot-faded"><Dot name={`Chimmony, faded dot. Sample on ${c.title}, ${t.name}`} state="faded" /></span>
+                <MapLabel kind="park">Periyar</MapLabel>
+                <MapLabel kind="park" selected>Thattekad</MapLabel>
+              </div>
+              <div class="kit-marks kit-marks--labels">
+                <MapLabel kind="town">Kochi</MapLabel>
+                <MapLabel kind="region">Tamil Nadu</MapLabel>
+                <MapLabel kind="sea">Arabian Sea</MapLabel>
+                <span data-mark="ctl"><IconButton label={`Zoom in. Sample on ${c.title}, ${t.name}`} data-tip="Zoom in" shape="square" onMap class="kit-focus-map">+</IconButton></span>
+              </div>
+              <figcaption>{c.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="ui-small ui-quiet kit-gap">Top row: pin, selected, in focus, animal's park (dashed ring), faded, no photo. Second row: dot, selected, in focus, animal's park, faded, park label, selected label. Third row: town, neighbour, sea, map control in focus.</p>
+      </section>
+    ))}
+
+    {themes.map((t) => (
+      <section class={`kit-section kit-theme ${t.cls}`} id={`kit-contrast-${t.cls}`} aria-labelledby={`kit-contrast-h-${t.cls}`}>
+        <h2 id={`kit-contrast-h-${t.cls}`}>Contrast, measured in this browser: {t.name}</h2>
+        <table class="kit-table" data-contrast-table={t.cls}>
+          <thead><tr><th scope="col">Use</th><th scope="col">Pair</th><th scope="col">Sample</th><th scope="col">Ratio</th><th scope="col">Floor</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            {pairs.map((p) => (
+              <tr data-pair data-kind={p.kind} data-fg={p.fg} data-bg={p.bg} data-min={p.min}>
+                <th scope="row">{p.use}</th>
+                <td class="ui-label">{p.fg} on {p.bg}</td>
+                <td><span class="kit-pair" style={`color:var(${p.fg});background:var(${p.bg});border-color:var(${p.fg})`} aria-hidden="true">Aa</span></td>
+                <td data-ratio></td>
+                <td>{p.min} to 1</td>
+                <td data-result></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    ))}
+
+    <section class="kit-section kit-theme theme-mono" id="kit-mono" aria-labelledby="kit-mono-h">
+      <h2 id="kit-mono-h">The mono look, same components</h2>
+      <div class="kit-row">
+        <Button variant="primary">Use my location</Button>
+        <Button>Not now</Button>
+        <span class="ui-btn kit-focus">In focus</span>
+        <Chip pressed>All</Chip>
+        <Chip count={15}>Birds</Chip>
+        <Chip kind="remove" removeLabel="Thattekad. Show all of Kerala, mono sample">Thattekad</Chip>
+        <Tag>Draft</Tag>
+      </div>
+      <div class="kit-mono-grid">
+        <Tile href="#kit-mono" slug="kit-m1" name="Great hornbill" words="Hard to spot · Vulnerable" meta="Lives in 4 parks" photo={{ src: photoA, width: 480, height: 300 }} noPhotoLabel="No photo yet" />
+        <ScoreCard id="kit-m2" label="Chance of spotting" word="Hard to spot" value={4} readout="4 out of 10" />
+        <ScoreCard id="kit-m3" label="Risk of extinction" word="Not assessed yet" />
+        <p class="ui-callout"><strong>Best chance:</strong> Thattekad, November to April, 6 to 9 am.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Fills the contrast tables from the colours the browser computed, and wires the theme switch.
+    const lin = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    const lum = (rgb: number[]) => 0.2126 * lin(rgb[0] / 255) + 0.7152 * lin(rgb[1] / 255) + 0.0722 * lin(rgb[2] / 255);
+    const parse = (s: string) => (s.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+    function fill() {
+      document.querySelectorAll<HTMLElement>('tr[data-pair]').forEach((row) => {
+        const sample = row.querySelector<HTMLElement>('.kit-pair');
+        if (!sample) return;
+        const cs = getComputedStyle(sample);
+        const a = lum(parse(cs.color));
+        const b = lum(parse(cs.backgroundColor));
+        const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        const shown = Math.floor(ratio * 100) / 100;
+        row.dataset.measured = String(shown);
+        row.querySelector('[data-ratio]')!.textContent = `${shown.toFixed(2)} to 1`;
+        row.querySelector('[data-result]')!.textContent = shown >= Number(row.dataset.min) ? 'Pass' : 'Fail';
+      });
+    }
+    fill();
+    const button = document.getElementById('kit-theme');
+    button?.addEventListener('click', () => {
+      const on = document.documentElement.classList.toggle('theme-mono');
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      fill();
+    });
+  </script>
+</BaseLayout>
+
+<style is:global>
+  .kit { padding: var(--space-5) var(--space-6) 80px; max-width: 1280px; margin: 0 auto; }
+  .kit-head { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+  .kit-section { padding: var(--space-5) 0; border-top: 1px solid var(--line-strong); position: relative; }
+  .kit-section > h2 { margin-bottom: var(--space-4); }
+  .kit-section.kit-theme { padding: var(--space-5) var(--space-4); margin: 0 calc(-1 * var(--space-4)); }
+  .kit h3.ui-label { margin: var(--space-4) 0 var(--space-2); font-family: var(--font-label); letter-spacing: 0; }
+  .kit h3.ui-label:first-child { margin-top: 0; }
+  .kit-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+  .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .kit-row--tips { padding-top: 30px; }
+  .kit-gap { margin-top: var(--space-3); }
+  .kit-cap { margin-top: 6px; font-size: var(--text-small); color: var(--ink-soft); }
+  .kit-swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+  .kit-swatches li { display: flex; gap: var(--space-2); align-items: flex-start; line-height: 1.3; }
+  .kit-swatch { flex: none; width: 40px; height: 40px; border-radius: var(--radius-control); border: 1px solid var(--line-strong); }
+  .kit-type-h1 { font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: var(--text-h1); letter-spacing: var(--heading-tracking); line-height: 1.2; }
+  .kit-type-h2 { font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: var(--text-h2); letter-spacing: var(--heading-tracking); margin-top: var(--space-2); }
+  .kit-space { display: inline-block; height: 16px; background: var(--accent); }
+  .kit-radius { display: inline-block; width: 44px; height: 28px; border: var(--line-control) solid var(--control-line); background: var(--surface); }
+  .kit-h2-inline { font-size: var(--text-h2); }
+  .kit-fields { display: grid; gap: var(--space-2); max-width: 340px; }
+  /* Kit-only stand-ins for states that need a pointer or the keyboard. */
+  .kit-focus, .kit-focus-wrap > .tile { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+  .kit-focus-map { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); box-shadow: 0 0 0 var(--focus-offset) var(--halo), 0 0 0 calc(var(--focus-offset) + var(--focus-width) + 2px) var(--halo); }
+  .kit-hover { background: var(--hover); }
+  .kit-hover-primary { background: var(--accent-strong); border-color: var(--accent-strong); }
+  .kit-focus-wrap { display: block; height: 100%; }
+  .kit-tiles-layout { display: grid; grid-template-columns: 1fr 240px 200px; gap: var(--space-6); align-items: start; }
+  .kit-tiles { grid-template-columns: repeat(5, 1fr); gap: var(--space-3); }
+  .kit-tiles > li { display: flex; flex-direction: column; }
+  .kit-tiles > li > :first-child { flex: 1; }
+  .kit-nophoto-box { height: 150px; border-radius: var(--radius-photo); overflow: hidden; }
+  .kit-panel-width { width: 556px; }
+  #kit-panel { display: grid; grid-template-columns: 556px 1fr; gap: 0 var(--space-8); }
+  #kit-panel > h2 { grid-column: 1 / -1; }
+  .kit-scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: var(--space-3); align-items: start; }
+  .kit-spacer-pop { height: 150px; }
+  .kit-spacer-menu { height: 130px; }
+  .kit-crops { display: grid; grid-template-columns: repeat(3, 392px); gap: var(--space-4); }
+  .kit-crop { position: relative; margin: 0; width: 392px; }
+  .kit-crop-bg { position: absolute; left: 0; top: 0; width: 392px; height: 232px; border-radius: var(--radius); background-repeat: no-repeat; }
+  .kit-crop-bg[data-grey='true'] { filter: grayscale(1); }
+  .kit-marks { position: relative; display: flex; align-items: center; gap: 14px; height: 92px; padding: 14px 18px 0; }
+  .kit-marks--dots { height: 60px; padding-top: 0; gap: 12px; }
+  .kit-marks--labels { height: 80px; padding-top: 0; gap: 16px; }
+  .kit-marks--labels [data-mark='ctl'] { margin-left: auto; margin-right: 8px; }
+  .kit-crop figcaption { margin-top: 6px; font-size: var(--text-small); color: var(--ink-soft); }
+  .kit-table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+  .kit-table th, .kit-table td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); font-weight: 400; }
+  .kit-table thead th { font-weight: 700; border-bottom: var(--line-control) solid var(--ink); }
+  .kit-table tbody th { font-weight: 600; }
+  .kit-pair { display: inline-block; padding: 1px 8px; border: 2px solid; border-radius: 6px; font-weight: 700; }
+  .kit-mono-grid { display: grid; grid-template-columns: 190px 178px 178px 1fr; gap: var(--space-3); align-items: start; }
+</style>
