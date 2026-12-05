@@ -46,7 +46,9 @@ def seawater(g, lc, sea):
     wet = ((lc == 0) | (lc == 80)).astype(np.float32)
     s = g.cells(km)
     share = gaussian_filter(sea.astype(np.float32) * wet, s) / np.maximum(gaussian_filter(wet, s), 1e-3)
-    return np.where(sea, base, np.minimum(base, 0) + 0) * 0 + np.where(wet > 0, np.maximum(base, share * (wet > 0)), base)
+    # sea cells keep their soft coast and fade near an estuary; estuary and lake cells take the
+    # share of sea around them; land keeps the plain mask
+    return np.where(sea, base * share, np.where(wet > 0, share, base)).astype(np.float32)
 
 
 def layers(g):
@@ -66,7 +68,9 @@ def layers(g):
         ('rivok', lambda: np.clip((gaussian_filter(dem, g.cells(0.3)) - RIVER_MIN_M) / 10, 0, 1)
                           * (1 - np.clip(gaussian_filter(((lc == 80) | (lc == 0)).astype(np.float32), g.cells(0.15)) * 2, 0, 1))),
     ]:
-        L[name] = cached(g, f'L_{name}_{s}_{EXAGGERATION[g.name]}_{HS_SMOOTH[g.name]}_{RIVER_MIN_M}', fn)
+        blend = CFG['masks'].get('sea_blend_km', 0)
+        key = f'L_{name}_{s}_{EXAGGERATION[g.name]}_{HS_SMOOTH[g.name]}_{RIVER_MIN_M}' + (f'_b{blend}' if blend and name == 'seawater' else '')
+        L[name] = cached(g, key, fn)
     L['fw'] = forest_weight(g)
     L['k'] = kerala_mask(g, sea)
     return L

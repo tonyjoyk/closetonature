@@ -18,7 +18,7 @@
     "fine": {"cells_per_degree": 6000, "wc_overview": 0, "dem_zoom": 12, "pad": 0.04, "exaggeration": 0.8, "hs_smooth": 2.0, "smooth": 1.2}
   },
   "sea_seeds": [[73.40, 15.30], [73.45, 14.80], [73.45, 15.90]],
-  "masks": {"sea_inlet_km": 0.6, "close_lakes_km": 5.6, "feather_km": 0.15, "coast_km": 1.5},
+  "masks": {"sea_inlet_km": 0.6, "sea_regrow": "disc", "sea_blend_km": 0.5, "close_lakes_km": 5.6, "feather_km": 0.15, "coast_km": 1.5, "islands_km": 6, "island_max_km2": 20},
   "forest": {"smooth_cells": 8, "relief_cells": 71, "height_from": 100, "height_span": 160, "relief_from": 80, "relief_span": 140, "post_smooth_cells": 6},
   "supersample": {"8": 8, "9": 4},
   "rivers": {"min_area_km2": 40, "min_height_m": 4, "per_zoom": {"8": [700, 0.9], "9": [400, 1.0], "10": [250, 1.15], "11": [150, 1.35], "12": [80, 1.6], "13": [60, 2.0]}},
