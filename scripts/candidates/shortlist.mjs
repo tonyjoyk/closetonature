@@ -32,12 +32,14 @@ const INAT = 'https://api.inaturalist.org/v1';
 
 export const GROUPS = {
   mammals: { iconic: 'Mammalia', floor: 12 },
-  birds: { iconic: 'Aves', floor: 30 },
-  reptiles: { iconic: 'Reptilia', floor: 10 },
-  amphibians: { iconic: 'Amphibia', floor: 8 },
+  birds: { iconic: 'Aves', floor: 28 },
+  reptiles: { iconic: 'Reptilia', floor: 18 },
+  amphibians: { iconic: 'Amphibia', floor: 14 },
 };
 export const SETTINGS = {
-  target: 60, // about 60 animals in all; the group floors add up to this
+  target: 72, // about 72 animals in all; the group floors add up to this
+  minSnakes: 12, // herping (owner, 5 Dec 2026)
+  minFrogs: 12,
   maxPerFamily: 4,
   minKeralaRecords: 5, // fewer research-grade records than this in Kerala: too rarely seen to rank
   parkMinRecords: 3, // exact records for a park to count as "has records" (GBIF_MIN_RECORDS in schema.mjs)
@@ -108,6 +110,60 @@ export const EXCLUDED_GROUPS = [
   { rank: 'family', name: 'Sylviidae', reason: 'Warblers and whitethroats: look-alikes.' },
 ];
 
+/**
+ * Herping (owner, 5 Dec 2026): snakes and frogs get their own minimum, are not held to the family cap, and are
+ * spread over these kinds (the best of each kind first). A kind matches any ancestor's name, or the genus.
+ */
+export const SUBGROUPS = {
+  snakes: { match: { name: 'Serpentes' }, min: 'minSnakes', label: 'Snakes' },
+  frogs: { match: { name: 'Anura' }, min: 'minFrogs', label: 'Frogs and toads' },
+};
+export const KINDS = [
+  { sub: 'snakes', kind: 'Vipers', name: 'Viperidae' },
+  { sub: 'snakes', kind: 'Cobras and kraits', name: 'Elapidae' },
+  { sub: 'snakes', kind: 'Shieldtails', name: 'Uropeltidae' },
+  { sub: 'snakes', kind: 'Keelbacks', name: 'Natricidae' },
+  { sub: 'snakes', kind: 'Rat snakes', name: ['Ptyas', 'Coelognathus', 'Argyrogena', 'Gonyosoma', 'Elaphe', 'Lycodon'] },
+  { sub: 'snakes', kind: 'Vine and tree snakes', name: ['Ahaetulla', 'Dendrelaphis', 'Chrysopelea', 'Boiga'] },
+  { sub: 'snakes', kind: 'Pythons and boas', name: ['Pythonidae', 'Erycidae'] },
+  { sub: 'frogs', kind: 'Bush frogs', name: 'Raorchestes' },
+  { sub: 'frogs', kind: 'Tree frogs', name: 'Rhacophoridae' },
+  { sub: 'frogs', kind: 'Night frogs', name: 'Nyctibatrachidae' },
+  { sub: 'frogs', kind: 'Dancing frogs', name: 'Micrixalidae' },
+  { sub: 'frogs', kind: 'Stream and wood frogs', name: ['Ranidae', 'Ranixalidae'] },
+  { sub: 'frogs', kind: 'Toads', name: 'Bufonidae' },
+  { sub: 'frogs', kind: 'Narrow-mouthed frogs', name: 'Microhylidae' },
+  { sub: 'frogs', kind: 'Pond and burrowing frogs', name: 'Dicroglossidae' },
+];
+const KIND_ORDER = KINDS.map((k) => k.kind);
+
+/**
+ * Snakes and frogs that may look alike to an ordinary visitor. They are kept (lighter rule) and flagged for the
+ * coordinator to look at: a person decides. One line each.
+ */
+export const LOOKALIKE_REVIEW = [
+  { genus: 'Minervarya', reason: 'Cricket frogs: several species look alike.' },
+  { genus: 'Fejervarya', reason: 'Cricket frogs: several species look alike.' },
+  { genus: 'Microhyla', reason: 'Narrow-mouthed frogs: small and similar.' },
+  { genus: 'Raorchestes', reason: 'Bush frogs: many small species, some tell-apart only by call.' },
+  { genus: 'Nyctibatrachus', reason: 'Night frogs: many species look alike.' },
+  { genus: 'Dendrelaphis', reason: 'Bronzeback tree snakes: several species look alike.' },
+  { genus: 'Oligodon', reason: 'Kukri snakes: look-alikes.' },
+  { genus: 'Lycodon', reason: 'Wolf snakes: several species look alike.' },
+  { genus: 'Amphiesma', reason: 'Keelbacks: some look alike.' },
+  { genus: 'Hydrophis', reason: 'Sea snakes: look-alikes.' },
+];
+
+/** Subgroup, kind and look-alike review flag from a species' ancestors. */
+export function classify(name, ancestors = []) {
+  const names = new Set([...ancestors.map((a) => a.name), String(name).split(' ')[0]].filter(Boolean).map((n) => n.toLowerCase()));
+  const has = (n) => (Array.isArray(n) ? n : [n]).some((x) => names.has(x.toLowerCase()));
+  const sub = Object.entries(SUBGROUPS).find(([, g]) => has(g.match.name))?.[0] ?? null;
+  const kind = sub ? KINDS.find((k) => k.sub === sub && has(k.name))?.kind ?? (sub === 'snakes' ? 'Other snakes' : 'Other frogs') : null;
+  const review = sub ? LOOKALIKE_REVIEW.find((r) => names.has(r.genus.toLowerCase()))?.reason ?? null : null;
+  return { subgroup: sub, kind, lookalike_review: review };
+}
+
 /** Species already in data/curated/animals under another name than iNaturalist uses (taxonomy moves). */
 export const ALREADY_COVERED_ALIASES = [
   { name: 'Ophiophagus hannah', reason: 'King cobra, already in the 40 (taxonomy has split it).' },
@@ -155,14 +211,15 @@ export function exclusionReason(sp, curatedNames) {
  * are only looked up for animals that could actually be chosen.
  * Returns Map(taxon id -> reason) for every candidate that was considered and not chosen.
  */
-export async function select(eligible, { photoOk, groups = GROUPS, target = SETTINGS.target, maxPerFamily = SETTINGS.maxPerFamily }) {
+export async function select(eligible, { photoOk, groups = GROUPS, target = SETTINGS.target, maxPerFamily = SETTINGS.maxPerFamily, minSub = { snakes: SETTINGS.minSnakes, frogs: SETTINGS.minFrogs } }) {
   const chosen = [];
   const notChosen = new Map();
   const perFamily = new Map();
   const taken = new Set();
+  const capped = (c) => !c.subgroup && (perFamily.get(c.family_key) ?? 0) >= maxPerFamily; // no family cap for snakes and frogs
   const tryTake = async (c) => {
     if (taken.has(c.id) || notChosen.has(c.id)) return false;
-    if ((perFamily.get(c.family_key) ?? 0) >= maxPerFamily) return false; // reason set at the end
+    if (capped(c)) return false; // reason set at the end
     if (!(await photoOk(c))) {
       notChosen.set(c.id, 'No openly licensed photo (CC0, CC BY or CC BY-SA) found on iNaturalist or Wikimedia Commons.');
       return false;
@@ -172,20 +229,37 @@ export async function select(eligible, { photoOk, groups = GROUPS, target = SETT
     perFamily.set(c.family_key, (perFamily.get(c.family_key) ?? 0) + 1);
     return true;
   };
-  for (const [g, { floor }] of Object.entries(groups)) {
+  // 1. Snakes and frogs: a spread over kinds, best of each kind first, until the minimum is met.
+  for (const [sub, min] of Object.entries(minSub)) {
+    const pool = eligible.filter((x) => x.subgroup === sub);
     let n = 0;
+    for (let round = 0; n < min; round++) {
+      let progressed = false;
+      for (const kind of [...KIND_ORDER, 'Other snakes', 'Other frogs']) {
+        if (n >= min) break;
+        const next = pool.filter((x) => x.kind === kind && !taken.has(x.id) && !notChosen.has(x.id))[0];
+        if (next && (await tryTake(next))) { n += 1; progressed = true; }
+        else if (next) progressed = true; // rejected for its photo: try the next one in this kind on the next round
+      }
+      if (!progressed) break;
+    }
+  }
+  // 2. Group floors.
+  for (const [g, { floor }] of Object.entries(groups)) {
+    let n = chosen.filter((x) => x.group === g).length;
     for (const c of eligible.filter((x) => x.group === g)) {
       if (n >= floor) break;
       if (await tryTake(c)) n += 1;
     }
   }
+  // 3. Best of the rest up to the target.
   for (const c of eligible) {
     if (chosen.length >= target) break;
     await tryTake(c);
   }
   for (const c of eligible) {
     if (taken.has(c.id) || notChosen.has(c.id)) continue;
-    if ((perFamily.get(c.family_key) ?? 0) >= maxPerFamily) notChosen.set(c.id, `Its family already has ${maxPerFamily} animals on the list.`);
+    if (capped(c)) notChosen.set(c.id, `Its family already has ${maxPerFamily} animals on the list.`);
     else notChosen.set(c.id, 'Ranked below the cut: the list is full and its group had enough higher-scoring animals.');
   }
   return { chosen, notChosen };
@@ -426,6 +500,8 @@ async function main() {
       threatened_category: threatened,
       western_ghats_endemic: endemic,
       western_ghats_endemic_source: endemic ? 'iNaturalist Western Ghats checklist lists it as endemic' : null,
+      ...classify(s.name, d?.ancestors),
+      parks_note: null,
       wikipedia_url: d?.wikipedia_url ?? s.wikipedia_url,
       photo: null,
       scores: null,
@@ -449,6 +525,7 @@ async function main() {
     if (ex) { c.reason = ex.reason; c.exclusion = ex.kind; }
     else if (c.kerala_records < SETTINGS.minKeralaRecords) { c.reason = `Fewer than ${SETTINGS.minKeralaRecords} research-grade records in Kerala: too rarely seen to rank.`; c.exclusion = 'too-few-records'; }
     else if (!c._d || c.kerala_observers == null) { c.reason = 'Details could not be fetched from iNaturalist in this run.'; c.exclusion = 'not-fetched'; }
+    else if (c.parks_with_records.length === 0 && c.subgroup) { c.parks_note = `No park has ${SETTINGS.parkMinRecords} or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.`; eligible.push(c); }
     else if (c.parks_with_records.length === 0) { c.reason = `No park has ${SETTINGS.parkMinRecords} or more exact-location records (the place is hidden for the species, or it is not recorded in our parks).`; c.exclusion = 'no-park-records'; }
     else eligible.push(c);
     if (c.exclusion) kinds[c.exclusion] = (kinds[c.exclusion] ?? 0) + 1;
@@ -489,7 +566,7 @@ async function main() {
   for (const c of eligible) {
     if (chosenIds.has(c.taxon_id)) {
       c.chosen = true;
-      c.reason = `Chosen: rank ${eligible.indexOf(c) + 1} of ${eligible.length} eligible by score.`;
+      c.reason = `Chosen: rank ${eligible.indexOf(c) + 1} of ${eligible.length} eligible by score${c.kind ? ` (counted as ${c.kind.toLowerCase()}, so kept for variety)` : ''}.${c.parks_note ? ' ' + c.parks_note : ''}${c.lookalike_review ? ' Flag for the coordinator: ' + c.lookalike_review : ''}`;
     } else {
       c.reason = notChosen.get(c.taxon_id) ?? c.reason;
     }
@@ -503,6 +580,7 @@ async function main() {
     sources: { place: `iNaturalist place ${place.id} (${place.name})`, api: INAT, observation_filter: 'research grade, not captive', park_records: `exact location only (not obscured, no geoprivacy, accuracy known and below min(${SETTINGS.maxPreciseM} m, park radius)), observed since ${SETTINGS.parkSince}` },
     settings: SETTINGS,
     groups: GROUPS,
+    herping: { SUBGROUPS, KINDS, LOOKALIKE_REVIEW },
     exclusions: { species: EXCLUDED_SPECIES, groups: EXCLUDED_GROUPS, already_covered_aliases: ALREADY_COVERED_ALIASES },
     park_exact_records_total: parkTotals,
     counts: {
@@ -511,6 +589,9 @@ async function main() {
       left_out_by_rule: kinds,
       eligible: eligible.length,
       chosen: chosen.length,
+      snakes_chosen: chosen.filter((c) => c.subgroup === 'snakes').length,
+      frogs_chosen: chosen.filter((c) => c.subgroup === 'frogs').length,
+      lookalike_flagged_chosen: chosen.filter((c) => c.lookalike_review).length,
       chosen_by_group: Object.fromEntries(Object.keys(GROUPS).map((g) => [g, chosen.filter((c) => c.group === g).length])),
     },
     not_fetched: gaps,
@@ -525,6 +606,7 @@ async function main() {
 export function renderMarkdown(out, parkName) {
   const nm = (c) => c.common_name ?? '(no English name on iNaturalist)';
   const parks = (c) => {
+    if (!c.parks_with_records.length) return '';
     const names = c.parks_with_records.map((p) => parkName.get(p.park) ?? p.park);
     return names.length > 4 ? `${names.slice(0, 4).join(', ')} and ${names.length - 4} more` : names.join(', ');
   };
@@ -539,15 +621,28 @@ export function renderMarkdown(out, parkName) {
   L.push('');
   L.push('How to read it: "Seen in N parks" means 3 or more exact-location records in each of those parks since 2015. "Photographed by" counts people with research-grade records anywhere in Kerala. Threatened means vulnerable, endangered or critically endangered on the IUCN Red List as iNaturalist shows it. Western Ghats endemic is shown only where iNaturalist\'s Western Ghats checklist says so; a blank means no source said so, not that it is not endemic.');
   L.push('');
-  for (const [g] of Object.entries(GROUPS)) {
-    const rows = chosen.filter((x) => x.group === g);
-    L.push(`## ${g[0].toUpperCase() + g.slice(1)} (${rows.length})`);
+  const table = (title, rows, kind) => {
+    L.push(`### ${title} (${rows.length})`);
     L.push('');
-    L.push('| # | Common name | Group | Why it is interesting | Parks | Photo found |');
-    L.push('| --- | --- | --- | --- | --- | --- |');
-    rows.forEach((x, i) => L.push(`| ${i + 1} | ${nm(x)} | ${g.replace(/s$/, '')} | ${whyInteresting(x)} | ${parks(x)} | ${x.photo?.found ? 'yes' : 'no'} |`));
+    L.push(`| # | Common name | ${kind ? 'Kind | ' : ''}Why it is interesting | Parks | Photo found |`);
+    L.push(`| --- | --- | ${kind ? '--- | ' : ''}--- | --- | --- |`);
+    rows.forEach((x, i) => L.push(`| ${i + 1} | ${nm(x)}${x.lookalike_review ? ' (check: look-alikes)' : ''} | ${kind ? `${x.kind} | ` : ''}${whyInteresting(x)} | ${parks(x) || 'none with exact records'} | ${x.photo?.found ? 'yes' : 'no'} |`));
     L.push('');
-  }
+  };
+  L.push('## Mammals and birds');
+  L.push('');
+  table('Mammals', chosen.filter((x) => x.group === 'mammals'));
+  table('Birds', chosen.filter((x) => x.group === 'birds'));
+  L.push('## Reptiles');
+  L.push('');
+  table('Snakes', chosen.filter((x) => x.subgroup === 'snakes'), true);
+  table('Other reptiles', chosen.filter((x) => x.group === 'reptiles' && x.subgroup !== 'snakes'));
+  L.push('## Amphibians');
+  L.push('');
+  table('Frogs and toads', chosen.filter((x) => x.subgroup === 'frogs'), true);
+  table('Other amphibians', chosen.filter((x) => x.group === 'amphibians' && x.subgroup !== 'frogs'));
+  L.push('Snakes and frogs may be listed without parks: sightings of threatened ones are blurred. Their park links start as "No source for this park yet". Entries marked "check: look-alikes" are kept under the lighter rule for snakes and frogs and need the coordinator\'s eye.');
+  L.push('');
   L.push('## Left out and why');
   L.push('');
   L.push('The 20 highest-scoring species that were not chosen.');

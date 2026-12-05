@@ -54,4 +54,7 @@ Related: [decisions.md](decisions.md) (what was decided and where it is recorded
 
 - **Keep a state's work in its own folder until the app is ready for it.** Goa is built under `states/goa/` with the same file shapes as Kerala, so the Kerala demo is never at risk.
 - **Kerala is hard-coded in the schema and scripts** (the park slug list, the bounding box, routes, tile bounds). The Goa data could only be validated through a mapping script. *Now:* the multi-state step (plan G6) makes the state a setting; until then, new states copy and adapt scripts inside their own folder.
+- **Make a script take its state from a config file, then prove the old state still builds the same.** The Goa tile scripts read one config per state; run with the Kerala config they reproduce Kerala's tiles byte for byte at zooms 6 to 10. That is the test to repeat for every script that becomes multi-state.
+- **A small state needs deeper zoom, not more tiles.** Goa is about a tenth of Kerala, so its tiles run from zoom 8 to 13 where Kerala's run 6 to 11, for about the same count and size.
+- **Some animals have no park yet.** Five Goa animals (otter, monitor, mugger, dolphin, olive ridley) have no verified Goa park, and the schema forces one, so a flagged placeholder was used. The multi-state step should allow an animal to be listed for a state with "No source for a park yet" and a place type such as coast or river.
 - **Shared animals share a slug.** An animal in two states keeps one slug, one photo and one set of global facts; only the state parts differ.

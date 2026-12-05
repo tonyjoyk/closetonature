@@ -6,9 +6,9 @@ Goa is built here, beside the Kerala demo, so nothing in the live Kerala site ch
 
 | Step | What | Model | Status |
 | --- | --- | --- | --- |
-| G1 | Dataset A: parks, mammals, reptiles | Sonnet 5.5 | Started |
-| G2 | Dataset B: birds, amphibians, towns | Sonnet 5.5 | Started |
-| G3 | Base map tiles and outline for Goa | Opus 5.5 | Started |
+| G1 | Dataset A: parks, mammals, reptiles | Sonnet 5.5 | Done: 6 parks, 23 animals (`data/curated/NOTES-G1.md`) |
+| G2 | Dataset B: birds, amphibians, towns | Sonnet 5.5 | Done: 17 animals, 8 towns (`data/curated/NOTES-G2.md`) |
+| G3 | Base map tiles and outline for Goa | Opus 5.5 | Done: 1,204 tiles, zoom 8 to 13, 2.2 MB (`scripts/tiles/README.md`) |
 | G4 | Fetch photos, Wikidata and GBIF snapshots for Goa | Sonnet 5.5 | After G1 and G2 |
 | G5 | Park evidence for threatened animals (evidence ladder) | Opus 5.5 | After G1 and G2 |
 | G6 | Make the app multi-state: `/in/goa/`, state config, per-state data and tiles | Opus 5.5, design check by Fable 5.2 | After the Kerala demo is final |
