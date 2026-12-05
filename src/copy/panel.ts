@@ -147,7 +147,7 @@ export const howToSpot = {
   waysHeading: 'Ways to see it',
   waysIntro: 'Visits with a guide or the Forest Department are listed first.',
   checkOpen: 'Check the park is open',
-  checkOpenLabel: (park: string) => `Check ${park} is open`,
+  checkOpenLabel: (park: string) => `Check the park is open, ${park}`,
   riskLabel: 'Riskier way to see it',
 };
 

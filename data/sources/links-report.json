@@ -1,0 +1,2138 @@
+{
+  "checked": "2026-12-05",
+  "counts": {
+    "ok": 184,
+    "unreachable": 12,
+    "blocked": 39
+  },
+  "removed": [],
+  "dead_in_curated_files": [],
+  "links": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2006-kabini-otter.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.smooth-coated-otter.photo.value.file_page",
+        "data/sources/commons.json: animals.smooth-coated-otter.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:A_Sambal_Deer_at_Peace.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.sambar.photo.value.file_page",
+        "data/sources/commons.json: animals.sambar.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ardea_purpurea_(Domaine_des_oiseaux).jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.purple-heron.photo.value.file_page",
+        "data/sources/commons.json: animals.purple-heron.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Arun_image19.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.bonnet-macaque.photo.value.file_page",
+        "data/sources/commons.json: animals.bonnet-macaque.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bengal_monitor_(Varanus_bengalensis)_Photograph_by_Shantanu_Kuveskar.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.bengal-monitor.photo.value.file_page",
+        "data/sources/commons.json: animals.bengal-monitor.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.bengal-tiger.photo.value.file_page",
+        "data/sources/commons.json: animals.bengal-tiger.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bicolored_Frog_(_Clinotarsus_curtipes_).jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.bicoloured-frog.photo.value.file_page",
+        "data/sources/commons.json: animals.bicoloured-frog.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Darter_I_IMG_8195.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.oriental-darter.photo.value.file_page",
+        "data/sources/commons.json: animals.oriental-darter.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Dhole_(Asiatic_wild_dog)_cropped.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.dhole.photo.value.file_page",
+        "data/sources/commons.json: animals.dhole.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Elephas_maximus_(Bandipur).jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.asian-elephant.photo.value.file_page",
+        "data/sources/commons.json: animals.asian-elephant.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_Rainbirder_-_Giant_Squirrel_(Ratufa_macroura).jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.grizzled-giant-squirrel.photo.value.file_page",
+        "data/sources/commons.json: animals.grizzled-giant-squirrel.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Gallus_sonneratii_(Bandipur).jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.grey-junglefowl.photo.value.file_page",
+        "data/sources/commons.json: animals.grey-junglefowl.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Great_hornbill_Photograph_by_Shantanu_Kuveskar.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.great-hornbill.photo.value.file_page",
+        "data/sources/commons.json: animals.great-hornbill.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:HoplobatrachusTigerinus.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.indian-bullfrog.photo.value.file_page",
+        "data/sources/commons.json: animals.indian-bullfrog.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Indian_Gaur_from_anaimalai_hills_JEG5290.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.gaur.photo.value.file_page",
+        "data/sources/commons.json: animals.gaur.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Indian_giant_squirrel_in_Kuldiha_Wildlife_Sanctuary_March_2025_by_Tisha_Mukherjee_01.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.malabar-giant-squirrel.photo.value.file_page",
+        "data/sources/commons.json: animals.malabar-giant-squirrel.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Indian_Peacock_in_Tholpetty_Wildlife_Sanctuary_01.JPG",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.indian-peafowl.photo.value.file_page",
+        "data/sources/commons.json: animals.indian-peafowl.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Indian_star_tortoise_-_Houston_Zoo_-_cropped.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.indian-star-tortoise.photo.value.file_page",
+        "data/sources/commons.json: animals.indian-star-tortoise.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lion_Tailed_Macaque_aggression.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.lion-tailed-macaque.photo.value.file_page",
+        "data/sources/commons.json: animals.lion-tailed-macaque.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Malabar_pied_hornbill_(Anthracoceros_coronatus)_male.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.malabar-pied-hornbill.photo.value.file_page",
+        "data/sources/commons.json: animals.malabar-pied-hornbill.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Malabar_pit_viper_silent_valley.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.malabar-pit-viper.photo.value.file_page",
+        "data/sources/commons.json: animals.malabar-pit-viper.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Male_leopard_-_Mara.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.leopard.photo.value.file_page",
+        "data/sources/commons.json: animals.leopard.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Male_Malabar_Trogon_(crop).jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.malabar-trogon.photo.value.file_page",
+        "data/sources/commons.json: animals.malabar-trogon.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Marsh_crocodile_-_Basking_in_the_sun.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.mugger-crocodile.photo.value.file_page",
+        "data/sources/commons.json: animals.mugger-crocodile.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Nasikabatrachus_sahyadrensis.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.purple-frog.photo.value.file_page",
+        "data/sources/commons.json: animals.purple-frog.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:NILGIRI_LANGUR_Trachypithecus_johnii.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.nilgiri-langur.photo.value.file_page",
+        "data/sources/commons.json: animals.nilgiri-langur.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Nilgiri_tahr_(Nilgiritragus_hylocrius)_female.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.nilgiri-tahr.photo.value.file_page",
+        "data/sources/commons.json: animals.nilgiri-tahr.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Nycticorax_nycticorax_nycticorax,_Camargue_(33620984464).jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.black-crowned-night-heron.photo.value.file_page",
+        "data/sources/commons.json: animals.black-crowned-night-heron.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ocyceros_griseus_-India-6-4c.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.malabar-grey-hornbill.photo.value.file_page",
+        "data/sources/commons.json: animals.malabar-grey-hornbill.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ophiophagus_hannah_381373252.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.king-cobra.photo.value.file_page",
+        "data/sources/commons.json: animals.king-cobra.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Pratik_jain_dahod_python.JPG",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.indian-rock-python.photo.value.file_page",
+        "data/sources/commons.json: animals.indian-rock-python.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Psittacula_columboides_(male)_-Kerala_-India-8-4c.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.malabar-parakeet.photo.value.file_page",
+        "data/sources/commons.json: animals.malabar-parakeet.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Rhacophorus_malabaricus.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.malabar-gliding-frog.photo.value.file_page",
+        "data/sources/commons.json: animals.malabar-gliding-frog.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:SlothBear.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.sloth-bear.photo.value.file_page",
+        "data/sources/commons.json: animals.sloth-bear.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Spilornis_cheela_(Bandipur,_2008).jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.crested-serpent-eagle.photo.value.file_page",
+        "data/sources/commons.json: animals.crested-serpent-eagle.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Spotted_Deer_Kanha.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.spotted-deer.photo.value.file_page",
+        "data/sources/commons.json: animals.spotted-deer.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Srilankan_Frogmouth_RJM_8824.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.sri-lanka-frogmouth.photo.value.file_page",
+        "data/sources/commons.json: animals.sri-lanka-frogmouth.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Whimbrel_Numenius_phaeopus.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.whimbrel.photo.value.file_page",
+        "data/sources/commons.json: animals.whimbrel.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:White-bellied_Treepie_2.jpg",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/commons.json: animals.white-bellied-treepie.photo.value.file_page",
+        "data/sources/commons.json: animals.white-bellied-treepie.photo.source.url"
+      ]
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "result": "unreachable",
+      "status": null,
+      "detail": "the proxy refused the connection (host not allowed)",
+      "found_in": [
+        "data/sources/commons.json: animals.grizzled-giant-squirrel.photo.value.licence_url",
+        "data/sources/commons.json: animals.malabar-grey-hornbill.photo.value.licence_url",
+        "data/sources/commons.json: animals.malabar-parakeet.photo.value.licence_url",
+        "data/sources/commons.json: animals.mugger-crocodile.photo.value.licence_url",
+        "data/sources/commons.json: animals.purple-heron.photo.value.licence_url"
+      ]
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by-sa/2.5",
+      "result": "unreachable",
+      "status": null,
+      "detail": "the proxy refused the connection (host not allowed)",
+      "found_in": [
+        "data/sources/commons.json: animals.indian-bullfrog.photo.value.licence_url",
+        "data/sources/commons.json: animals.whimbrel.photo.value.licence_url"
+      ]
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "result": "unreachable",
+      "status": null,
+      "detail": "the proxy refused the connection (host not allowed)",
+      "found_in": [
+        "data/sources/commons.json: animals.asian-elephant.photo.value.licence_url",
+        "data/sources/commons.json: animals.crested-serpent-eagle.photo.value.licence_url",
+        "data/sources/commons.json: animals.grey-junglefowl.photo.value.licence_url",
+        "data/sources/commons.json: animals.indian-rock-python.photo.value.licence_url",
+        "data/sources/commons.json: animals.indian-star-tortoise.photo.value.licence_url",
+        "data/sources/commons.json: animals.malabar-pit-viper.photo.value.licence_url",
+        "data/sources/commons.json: animals.oriental-darter.photo.value.licence_url",
+        "data/sources/commons.json: animals.purple-frog.photo.value.licence_url",
+        "data/sources/commons.json: animals.smooth-coated-otter.photo.value.licence_url",
+        "data/sources/commons.json: animals.malabar-trogon.photo.value.licence_url"
+      ]
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "result": "unreachable",
+      "status": null,
+      "detail": "the proxy refused the connection (host not allowed)",
+      "found_in": [
+        "data/sources/commons.json: animals.malabar-gliding-frog.photo.value.licence_url"
+      ]
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "result": "unreachable",
+      "status": null,
+      "detail": "the proxy refused the connection (host not allowed)",
+      "found_in": [
+        "data/sources/commons.json: animals.bicoloured-frog.photo.value.licence_url",
+        "data/sources/commons.json: animals.dhole.photo.value.licence_url",
+        "data/sources/commons.json: animals.gaur.photo.value.licence_url",
+        "data/sources/commons.json: animals.great-hornbill.photo.value.licence_url",
+        "data/sources/commons.json: animals.indian-peafowl.photo.value.licence_url",
+        "data/sources/commons.json: animals.leopard.photo.value.licence_url",
+        "data/sources/commons.json: animals.lion-tailed-macaque.photo.value.licence_url",
+        "data/sources/commons.json: animals.malabar-giant-squirrel.photo.value.licence_url",
+        "data/sources/commons.json: animals.malabar-pied-hornbill.photo.value.licence_url",
+        "data/sources/commons.json: animals.nilgiri-langur.photo.value.licence_url",
+        "data/sources/commons.json: animals.nilgiri-tahr.photo.value.licence_url",
+        "data/sources/commons.json: animals.sambar.photo.value.licence_url",
+        "data/sources/commons.json: animals.sloth-bear.photo.value.licence_url",
+        "data/sources/commons.json: animals.spotted-deer.photo.value.licence_url",
+        "data/sources/commons.json: animals.sri-lanka-frogmouth.photo.value.licence_url",
+        "data/sources/commons.json: animals.white-bellied-treepie.photo.value.licence_url",
+        "data/sources/commons.json: animals.bengal-tiger.photo.value.licence_url",
+        "data/sources/commons.json: animals.bengal-monitor.photo.value.licence_url"
+      ]
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by/2.0",
+      "result": "unreachable",
+      "status": null,
+      "detail": "the proxy refused the connection (host not allowed)",
+      "found_in": [
+        "data/sources/commons.json: animals.black-crowned-night-heron.photo.value.licence_url"
+      ]
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by/2.5",
+      "result": "unreachable",
+      "status": null,
+      "detail": "the proxy refused the connection (host not allowed)",
+      "found_in": [
+        "data/sources/commons.json: animals.bonnet-macaque.photo.value.licence_url"
+      ]
+    },
+    {
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "result": "unreachable",
+      "status": null,
+      "detail": "the proxy refused the connection (host not allowed)",
+      "found_in": [
+        "data/sources/commons.json: animals.king-cobra.photo.value.licence_url"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&format=json&titles=Thattekad_Bird_Sanctuary",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/thattekad.json: position.source.url"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&format=json&titles=Aralam_Butterfly_Sanctuary",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/aralam.json: name.source.url"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&format=json&titles=Neyyar_Wildlife_Sanctuary",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/neyyar.json: position.source.url"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Asian_elephant",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.asian-elephant.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Bengal_monitor",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.bengal-monitor.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Bengal_tiger",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.bengal-tiger.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Bicolored_frog",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.bicoloured-frog.wikipedia.value",
+        "data/curated/animals/bicoloured-frog.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Black-crowned_night_heron",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.black-crowned-night-heron.wikipedia.value",
+        "data/curated/animals/black-crowned-night-heron.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Blue-winged_parakeet",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-parakeet.wikipedia.value",
+        "data/curated/animals/malabar-parakeet.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Bonnet_macaque",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.bonnet-macaque.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Chital",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.spotted-deer.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Craspedocephalus_malabaricus",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-pit-viper.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Crested_serpent_eagle",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.crested-serpent-eagle.wikipedia.value",
+        "data/curated/animals/crested-serpent-eagle.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Dhole",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.dhole.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Eurasian_whimbrel",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.whimbrel.wikipedia.value",
+        "data/curated/animals/whimbrel.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Gaur",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.gaur.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Great_hornbill",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.great-hornbill.wikipedia.value",
+        "data/curated/animals/great-hornbill.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Grey_junglefowl",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.grey-junglefowl.wikipedia.value",
+        "data/curated/animals/grey-junglefowl.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Grizzled_giant_squirrel",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.grizzled-giant-squirrel.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Hoplobatrachus_tigerinus",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.indian-bullfrog.wikipedia.value",
+        "data/curated/animals/indian-bullfrog.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Indian_giant_squirrel",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-giant-squirrel.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Indian_peafowl",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.indian-peafowl.wikipedia.value",
+        "data/curated/animals/indian-peafowl.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Indian_python",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.indian-rock-python.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Indian_star_tortoise",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.indian-star-tortoise.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/King_cobra",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.king-cobra.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Leopard",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.leopard.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Lion-tailed_macaque",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.lion-tailed-macaque.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Malabar_gliding_frog",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-gliding-frog.wikipedia.value",
+        "data/curated/animals/malabar-gliding-frog.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Malabar_grey_hornbill",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-grey-hornbill.wikipedia.value",
+        "data/curated/animals/malabar-grey-hornbill.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Malabar_pied_hornbill",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-pied-hornbill.wikipedia.value",
+        "data/curated/animals/malabar-pied-hornbill.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Malabar_trogon",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-trogon.wikipedia.value",
+        "data/curated/animals/malabar-trogon.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Malabar_whistling_thrush",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-whistling-thrush.wikipedia.value",
+        "data/curated/animals/malabar-whistling-thrush.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mugger_crocodile",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.mugger-crocodile.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Nilgiri_langur",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.nilgiri-langur.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Nilgiri_tahr",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.nilgiri-tahr.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Oriental_darter",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.oriental-darter.wikipedia.value",
+        "data/curated/animals/oriental-darter.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Purple_frog",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.purple-frog.wikipedia.value",
+        "data/curated/animals/purple-frog.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Purple_heron",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.purple-heron.wikipedia.value",
+        "data/curated/animals/purple-heron.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Sambar_deer",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.sambar.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Sloth_bear",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.sloth-bear.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Smooth-coated_otter",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.smooth-coated-otter.wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Sri_Lanka_frogmouth",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.sri-lanka-frogmouth.wikipedia.value",
+        "data/curated/animals/sri-lanka-frogmouth.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/White-bellied_treepie",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.white-bellied-treepie.wikipedia.value",
+        "data/curated/animals/white-bellied-treepie.json: wikipedia.value"
+      ]
+    },
+    {
+      "url": "https://eravikulam.org/",
+      "result": "unreachable",
+      "status": null,
+      "detail": "the proxy refused the connection (host not allowed)",
+      "found_in": [
+        "data/sources/wikidata.json: parks.eravikulam.official_url.value"
+      ]
+    },
+    {
+      "url": "https://shendurney.com/",
+      "result": "unreachable",
+      "status": null,
+      "detail": "the proxy refused the connection (host not allowed)",
+      "found_in": [
+        "data/sources/wikidata.json: parks.shendurney.official_url.value"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/12427/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.smooth-coated-otter.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/12558/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.bonnet-macaque.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/12559/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.lion-tailed-macaque.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/13143/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.sloth-bear.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/136899/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.bengal-tiger.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/15954/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.leopard.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/164579/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.bengal-monitor.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/177540/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.king-cobra.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/19378/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-giant-squirrel.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/19381/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.grizzled-giant-squirrel.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22679203/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.grey-junglefowl.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22679435/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.indian-peafowl.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22682421/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-grey-hornbill.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22682433/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-pied-hornbill.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22682453/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.great-hornbill.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22682830/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-trogon.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22685489/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-parakeet.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22689603/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.sri-lanka-frogmouth.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22693178/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.whimbrel.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22695293/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.crested-serpent-eagle.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22696712/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.oriental-darter.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22697031/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.purple-heron.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22697211/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.black-crowned-night-heron.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22705846/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.white-bellied-treepie.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/22708324/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-whistling-thrush.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/2891/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.gaur.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/39430/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.indian-star-tortoise.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/41783/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.spotted-deer.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/41790/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.sambar.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/44694/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.nilgiri-langur.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/5667/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.mugger-crocodile.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/58051/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.purple-frog.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/58301/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.indian-bullfrog.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/58583/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.bicoloured-frog.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/58894358/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.indian-rock-python.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/59001/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-gliding-frog.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/5953/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.dhole.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/7140/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.asian-elephant.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.iucnredlist.org/details/9917/0",
+      "result": "blocked",
+      "status": 403,
+      "found_in": [
+        "data/sources/wikidata.json: animals.nilgiri-tahr.risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.keralatourism.org/periyar/periyar-tiger-reserve.php",
+      "result": "unreachable",
+      "status": null,
+      "detail": "the proxy refused the connection (host not allowed)",
+      "found_in": [
+        "data/sources/wikidata.json: parks.periyar.official_url.value"
+      ]
+    },
+    {
+      "url": "https://www.parambikulam.org/",
+      "result": "unreachable",
+      "status": null,
+      "detail": "the proxy refused the connection (host not allowed)",
+      "found_in": [
+        "data/sources/wikidata.json: parks.parambikulam.official_url.value"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q1006240",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: towns.palakkad.name.source.url",
+        "data/sources/wikidata.json: towns.palakkad.position.source.url",
+        "data/curated/towns.json: towns.6.name.source.url",
+        "data/curated/towns.json: towns.6.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q1007526",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-parakeet.wikipedia.source.url",
+        "data/curated/animals/malabar-parakeet.json: wikipedia.source.url",
+        "data/curated/animals/malabar-parakeet.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q1025124",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: towns.munnar.name.source.url",
+        "data/sources/wikidata.json: towns.munnar.position.source.url",
+        "data/curated/towns.json: towns.9.name.source.url",
+        "data/curated/towns.json: towns.9.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q103928246",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.nilgiri-langur.common_name.source.url",
+        "data/sources/wikidata.json: animals.nilgiri-langur.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q1055842",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.grizzled-giant-squirrel.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q1063234",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-whistling-thrush.common_name.source.url",
+        "data/sources/wikidata.json: animals.malabar-whistling-thrush.wikipedia.source.url",
+        "data/curated/animals/malabar-whistling-thrush.json: common_name.source.url",
+        "data/curated/animals/malabar-whistling-thrush.json: wikipedia.source.url",
+        "data/curated/animals/malabar-whistling-thrush.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q109232820",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-pit-viper.common_name.source.url",
+        "data/sources/wikidata.json: animals.malabar-pit-viper.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q1094387",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-grey-hornbill.common_name.source.url",
+        "data/sources/wikidata.json: animals.malabar-grey-hornbill.wikipedia.source.url",
+        "data/curated/animals/malabar-grey-hornbill.json: common_name.source.url",
+        "data/curated/animals/malabar-grey-hornbill.json: wikipedia.source.url",
+        "data/curated/animals/malabar-grey-hornbill.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q1194252",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.eravikulam.name.source.url",
+        "data/sources/wikidata.json: parks.eravikulam.position.source.url",
+        "data/sources/wikidata.json: parks.eravikulam.official_url.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q126216",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.black-crowned-night-heron.common_name.source.url",
+        "data/sources/wikidata.json: animals.black-crowned-night-heron.wikipedia.source.url",
+        "data/curated/animals/black-crowned-night-heron.json: common_name.source.url",
+        "data/curated/animals/black-crowned-night-heron.json: wikipedia.source.url",
+        "data/curated/animals/black-crowned-night-heron.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q1267780",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.sri-lanka-frogmouth.common_name.source.url",
+        "data/sources/wikidata.json: animals.sri-lanka-frogmouth.wikipedia.source.url",
+        "data/curated/animals/sri-lanka-frogmouth.json: common_name.source.url",
+        "data/curated/animals/sri-lanka-frogmouth.json: wikipedia.source.url",
+        "data/curated/animals/sri-lanka-frogmouth.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q1274580",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-trogon.common_name.source.url",
+        "data/sources/wikidata.json: animals.malabar-trogon.wikipedia.source.url",
+        "data/curated/animals/malabar-trogon.json: common_name.source.url",
+        "data/curated/animals/malabar-trogon.json: wikipedia.source.url",
+        "data/curated/animals/malabar-trogon.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q13111992",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.chulannur.name.source.url",
+        "data/sources/wikidata.json: parks.chulannur.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q132585",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.dhole.common_name.source.url",
+        "data/sources/wikidata.json: animals.dhole.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q133006",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.asian-elephant.common_name.source.url",
+        "data/sources/wikidata.json: animals.asian-elephant.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q145016",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.sloth-bear.common_name.source.url",
+        "data/sources/wikidata.json: animals.sloth-bear.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q1591852",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.white-bellied-treepie.common_name.source.url",
+        "data/sources/wikidata.json: animals.white-bellied-treepie.wikipedia.source.url",
+        "data/curated/animals/white-bellied-treepie.json: common_name.source.url",
+        "data/curated/animals/white-bellied-treepie.json: wikipedia.source.url",
+        "data/curated/animals/white-bellied-treepie.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q160488",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.purple-heron.common_name.source.url",
+        "data/sources/wikidata.json: animals.purple-heron.wikipedia.source.url",
+        "data/curated/animals/purple-heron.json: common_name.source.url",
+        "data/curated/animals/purple-heron.json: wikipedia.source.url",
+        "data/curated/animals/purple-heron.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q163798",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: towns.thrissur.name.source.url",
+        "data/sources/wikidata.json: towns.thrissur.position.source.url",
+        "data/curated/towns.json: towns.5.name.source.url",
+        "data/curated/towns.json: towns.5.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q167715",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: towns.thiruvananthapuram.name.source.url",
+        "data/sources/wikidata.json: towns.thiruvananthapuram.position.source.url",
+        "data/curated/towns.json: towns.0.name.source.url",
+        "data/curated/towns.json: towns.0.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q174296",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.gaur.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q176792",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.silent-valley.name.source.url",
+        "data/sources/wikidata.json: parks.silent-valley.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q1800",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: towns.kochi.name.source.url",
+        "data/sources/wikidata.json: towns.kochi.position.source.url",
+        "data/curated/towns.json: towns.4.name.source.url",
+        "data/curated/towns.json: towns.4.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q18858",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.whimbrel.wikipedia.source.url",
+        "data/curated/animals/whimbrel.json: wikipedia.source.url",
+        "data/curated/animals/whimbrel.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q22111959",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.nilgiri-tahr.common_name.source.url",
+        "data/sources/wikidata.json: animals.nilgiri-tahr.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q221745",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.indian-bullfrog.wikipedia.source.url",
+        "data/curated/animals/indian-bullfrog.json: wikipedia.source.url",
+        "data/curated/animals/indian-bullfrog.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q2275896",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.bicoloured-frog.wikipedia.source.url",
+        "data/curated/animals/bicoloured-frog.json: wikipedia.source.url",
+        "data/curated/animals/bicoloured-frog.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q229337",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.sambar.common_name.source.url",
+        "data/sources/wikidata.json: animals.sambar.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q232054",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.spotted-deer.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q232768",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.great-hornbill.common_name.source.url",
+        "data/sources/wikidata.json: animals.great-hornbill.wikipedia.source.url",
+        "data/curated/animals/great-hornbill.json: common_name.source.url",
+        "data/curated/animals/great-hornbill.json: wikipedia.source.url",
+        "data/curated/animals/great-hornbill.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q245183",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.indian-rock-python.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q2668978",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-giant-squirrel.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q2715883",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-gliding-frog.wikipedia.source.url",
+        "data/curated/animals/malabar-gliding-frog.json: wikipedia.source.url",
+        "data/curated/animals/malabar-gliding-frog.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q282242",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.oriental-darter.common_name.source.url",
+        "data/sources/wikidata.json: animals.oriental-darter.wikipedia.source.url",
+        "data/curated/animals/oriental-darter.json: common_name.source.url",
+        "data/curated/animals/oriental-darter.json: wikipedia.source.url",
+        "data/curated/animals/oriental-darter.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q28729",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: towns.kozhikode.name.source.url",
+        "data/sources/wikidata.json: towns.kozhikode.position.source.url",
+        "data/curated/towns.json: towns.7.name.source.url",
+        "data/curated/towns.json: towns.7.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q304434",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.grey-junglefowl.common_name.source.url",
+        "data/sources/wikidata.json: animals.grey-junglefowl.wikipedia.source.url",
+        "data/curated/animals/grey-junglefowl.json: common_name.source.url",
+        "data/curated/animals/grey-junglefowl.json: wikipedia.source.url",
+        "data/curated/animals/grey-junglefowl.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q311152",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.purple-frog.common_name.source.url",
+        "data/sources/wikidata.json: animals.purple-frog.wikipedia.source.url",
+        "data/curated/animals/purple-frog.json: common_name.source.url",
+        "data/curated/animals/purple-frog.json: wikipedia.source.url",
+        "data/curated/animals/purple-frog.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q321475",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: towns.kollam.name.source.url",
+        "data/sources/wikidata.json: towns.kollam.position.source.url",
+        "data/curated/towns.json: towns.1.name.source.url",
+        "data/curated/towns.json: towns.1.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q34706",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.leopard.common_name.source.url",
+        "data/sources/wikidata.json: animals.leopard.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q3522009",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.chinnar.name.source.url",
+        "data/sources/wikidata.json: parks.chinnar.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q3595858",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.wayanad.name.source.url",
+        "data/sources/wikidata.json: parks.wayanad.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q3635169",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.parambikulam.name.source.url",
+        "data/sources/wikidata.json: parks.parambikulam.position.source.url",
+        "data/sources/wikidata.json: parks.parambikulam.official_url.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q37564",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.kadalundi.name.source.url",
+        "data/sources/wikidata.json: parks.kadalundi.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q431212",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.crested-serpent-eagle.common_name.source.url",
+        "data/sources/wikidata.json: animals.crested-serpent-eagle.wikipedia.source.url",
+        "data/curated/animals/crested-serpent-eagle.json: common_name.source.url",
+        "data/curated/animals/crested-serpent-eagle.json: wikipedia.source.url",
+        "data/curated/animals/crested-serpent-eagle.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q4783879",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.aralam.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q4789666",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: towns.kannur.name.source.url",
+        "data/sources/wikidata.json: towns.kannur.position.source.url",
+        "data/curated/towns.json: towns.8.name.source.url",
+        "data/curated/towns.json: towns.8.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q48186",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.king-cobra.common_name.source.url",
+        "data/sources/wikidata.json: animals.king-cobra.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q506518",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.lion-tailed-macaque.common_name.source.url",
+        "data/sources/wikidata.json: animals.lion-tailed-macaque.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q520949",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.bonnet-macaque.common_name.source.url",
+        "data/sources/wikidata.json: animals.bonnet-macaque.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q548153",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.periyar.position.source.url",
+        "data/sources/wikidata.json: parks.periyar.official_url.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q585026",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: towns.alappuzha.name.source.url",
+        "data/sources/wikidata.json: towns.alappuzha.position.source.url",
+        "data/curated/towns.json: towns.2.name.source.url",
+        "data/curated/towns.json: towns.2.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q61865",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.indian-peafowl.common_name.source.url",
+        "data/sources/wikidata.json: animals.indian-peafowl.wikipedia.source.url",
+        "data/curated/animals/indian-peafowl.json: common_name.source.url",
+        "data/curated/animals/indian-peafowl.json: wikipedia.source.url",
+        "data/curated/animals/indian-peafowl.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q6443537",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.kumarakom.name.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q659887",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: towns.kottayam.name.source.url",
+        "data/sources/wikidata.json: towns.kottayam.position.source.url",
+        "data/curated/towns.json: towns.3.name.source.url",
+        "data/curated/towns.json: towns.3.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q6748692",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.mangalavanam.name.source.url",
+        "data/sources/wikidata.json: parks.mangalavanam.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q6772512",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.thattekad.name.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q6807544",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.neyyar.name.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q7160147",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.peechi-vazhani.name.source.url",
+        "data/sources/wikidata.json: parks.peechi-vazhani.position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q7494223",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: parks.shendurney.name.source.url",
+        "data/sources/wikidata.json: parks.shendurney.position.source.url",
+        "data/sources/wikidata.json: parks.shendurney.official_url.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q754737",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.smooth-coated-otter.common_name.source.url",
+        "data/sources/wikidata.json: animals.smooth-coated-otter.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q756805",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.bengal-monitor.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q80952",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.bengal-tiger.common_name.source.url",
+        "data/sources/wikidata.json: animals.bengal-tiger.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q81207",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.mugger-crocodile.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q846461",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.indian-star-tortoise.common_name.source.url",
+        "data/sources/wikidata.json: animals.indian-star-tortoise.wikipedia.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Q908959",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/sources/wikidata.json: animals.malabar-pied-hornbill.wikipedia.source.url",
+        "data/curated/animals/malabar-pied-hornbill.json: wikipedia.source.url",
+        "data/curated/animals/malabar-pied-hornbill.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q103928246.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/nilgiri-langur.json: common_name.source.url",
+        "data/curated/animals/nilgiri-langur.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1055842.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/grizzled-giant-squirrel.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q109232820.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/malabar-pit-viper.json: common_name.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1194252.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/eravikulam.json: name.source.url",
+        "data/curated/parks/eravikulam.json: position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q13111992.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/chulannur.json: name.source.url",
+        "data/curated/parks/chulannur.json: position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q132585.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/dhole.json: common_name.source.url",
+        "data/curated/animals/dhole.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q133006.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/asian-elephant.json: common_name.source.url",
+        "data/curated/animals/asian-elephant.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q145016.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/sloth-bear.json: common_name.source.url",
+        "data/curated/animals/sloth-bear.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q174296.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/gaur.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q176792.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/silent-valley.json: name.source.url",
+        "data/curated/parks/silent-valley.json: position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q22111959.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/nilgiri-tahr.json: common_name.source.url",
+        "data/curated/animals/nilgiri-tahr.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q229337.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/sambar.json: common_name.source.url",
+        "data/curated/animals/sambar.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q232054.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/spotted-deer.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q245183.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/indian-rock-python.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q2477212.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/malabar-pit-viper.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q2668978.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/malabar-giant-squirrel.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34706.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/leopard.json: common_name.source.url",
+        "data/curated/animals/leopard.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q3522009.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/chinnar.json: name.source.url",
+        "data/curated/parks/chinnar.json: position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q3595858.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/wayanad.json: name.source.url",
+        "data/curated/parks/wayanad.json: position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q3635169.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/parambikulam.json: name.source.url",
+        "data/curated/parks/parambikulam.json: position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q37564.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/kadalundi.json: name.source.url",
+        "data/curated/parks/kadalundi.json: position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q4783879.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/aralam.json: position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q48186.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/king-cobra.json: common_name.source.url",
+        "data/curated/animals/king-cobra.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q506518.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/lion-tailed-macaque.json: common_name.source.url",
+        "data/curated/animals/lion-tailed-macaque.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q520949.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/bonnet-macaque.json: common_name.source.url",
+        "data/curated/animals/bonnet-macaque.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q548153.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/periyar.json: position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6443537.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/kumarakom.json: name.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6748692.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/mangalavanam.json: name.source.url",
+        "data/curated/parks/mangalavanam.json: position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6772512.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/thattekad.json: name.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6807544.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/neyyar.json: name.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q7160147.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/peechi-vazhani.json: name.source.url",
+        "data/curated/parks/peechi-vazhani.json: position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q7494223.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/parks/shendurney.json: name.source.url",
+        "data/curated/parks/shendurney.json: position.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q754737.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/smooth-coated-otter.json: common_name.source.url",
+        "data/curated/animals/smooth-coated-otter.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q756805.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/bengal-monitor.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q80952.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/bengal-tiger.json: common_name.source.url",
+        "data/curated/animals/bengal-tiger.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q81207.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/mugger-crocodile.json: risk_category.source.url"
+      ]
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q846461.json",
+      "result": "ok",
+      "status": 200,
+      "found_in": [
+        "data/curated/animals/indian-star-tortoise.json: common_name.source.url",
+        "data/curated/animals/indian-star-tortoise.json: risk_category.source.url"
+      ]
+    }
+  ]
+}

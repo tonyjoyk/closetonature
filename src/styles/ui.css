@@ -869,3 +869,11 @@ a.ui-chip:hover {
     outline: 2px solid CanvasText;
   }
 }
+
+/* Pins and dots draw their own focus ring with a white edge (2.4). The page-wide :focus-visible outline
+   in base.css has the same specificity and comes later in the cascade, so turn it off here, for every
+   place a pin or dot is used (map and kit). */
+.ui-pin:focus-visible,
+.ui-dot:focus-visible {
+  outline: none;
+}

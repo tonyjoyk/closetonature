@@ -2,6 +2,7 @@
 // Words follow ux-audit CH-2, CH-3, CH-17 to CH-20, CH-23 and CH-38.
 import type { AnimalGroup, IndexAnimal } from '../lib/types';
 import type { Group, Sort } from '../lib/url';
+import { riskWord, spotBand, spotWord } from '../lib/scores';
 
 type RiskCategory = IndexAnimal['risk']['category'];
 
@@ -52,30 +53,9 @@ export const list = {
   noPhoto: 'No photo yet',
   draft: 'Draft',
   livesIn: (parks: number) => `Lives in ${plural(parks, 'park', 'parks')}`,
-  /** CH-20: spotting word for a score from 1 to 10 */
-  spotWord: (spot: number | null) =>
-    spot === null ? null : spot >= 8 ? 'Easy to spot' : spot >= 5 ? 'Good chance' : spot >= 3 ? 'Hard to spot' : 'Very hard to spot',
-  /** CH-20: risk of extinction in words, from the Red List category */
-  riskWord: (category: RiskCategory) => {
-    switch (category) {
-      case 'LC':
-        return 'Low risk';
-      case 'NT':
-        return 'Near threatened';
-      case 'VU':
-        return 'Vulnerable';
-      case 'EN':
-        return 'Endangered';
-      case 'CR':
-        return 'Critically endangered';
-      case 'EW':
-        return 'Extinct in the wild';
-      case 'DD':
-        return 'Not enough data';
-      default:
-        return 'Not assessed yet';
-    }
-  },
+  /** CH-20: tile words come from the one source the panel uses (src/lib/scores.ts, words in copy/panel.ts). */
+  spotWord: (spot: number | null) => (spotBand(spot) ? spotWord(spot) : null),
+  riskWord: (category: RiskCategory) => riskWord(category),
   tileWords: (spot: number | null, category: RiskCategory) =>
     [list.spotWord(spot), list.riskWord(category)].filter(Boolean).join(' · '),
 

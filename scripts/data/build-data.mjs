@@ -117,6 +117,23 @@ export function decideLinks({ author, authorStatus, blindParks, gbifRecords, dis
   return out;
 }
 
+/**
+ * Interim "unconfirmed park" rule (owner's direction, 5 Dec 2026): threatened animals stay findable at
+ * park level. Runs only when the link rule above leaves an animal with no park. It then publishes the
+ * author's parks that the blind audit could not confirm (listed as unsure, or the audit has no entry for
+ * the animal), marked "unconfirmed". A park the audit contradicts (it named its parks and left this one
+ * out, not as unsure) stays hidden. A later evidence ladder replaces this one function.
+ * @param {{ author: string[], authorStatus: string, blindEntry: { parks?: string[], parks_unsure?: string[] } | null | undefined, gbifRecords: Record<string, number> | null }} p
+ * @returns {{ park: string, evidence: 'listed', status: string, records: number|null, viaGbif: false }[]}
+ */
+export function unconfirmedLinks({ author, authorStatus, blindEntry, gbifRecords }) {
+  const unsure = blindEntry ? new Set(blindEntry.parks_unsure ?? []) : null;
+  return [...new Set(author)]
+    .sort()
+    .filter((park) => unsure === null || unsure.has(park))
+    .map((park) => ({ park, evidence: 'listed', status: authorStatus, records: gbifRecords?.[park] ?? null, viaGbif: false }));
+}
+
 /** Strips internal fields from a fact for publishing and counts its status. */
 function publishFact(f, counts, value) {
   if (!f) return null;
@@ -253,13 +270,21 @@ export function buildData(inputs) {
 
     const gbifRecords = gbif?.records[slug] ?? null;
     for (const p of Object.keys(gbifRecords ?? {})) if (!parks.has(p)) errors.push(`gbif-evidence.json: ${slug} names unknown park "${p}".`);
-    const links = decideLinks({
+    let links = decideLinks({
       author: a.parks.value,
       authorStatus: a.parks.status,
       blindParks: blind ? (blind.animals[slug]?.parks ?? []) : null,
       gbifRecords,
       disputedParks,
     }).filter((l) => parks.has(l.park));
+    let parksStatus = 'confirmed';
+    if (links.length === 0 && blind) {
+      links = unconfirmedLinks({ author: a.parks.value, authorStatus: a.parks.status, blindEntry: blind.animals[slug], gbifRecords }).filter((l) => parks.has(l.park));
+      if (links.length > 0) {
+        parksStatus = 'unconfirmed';
+        warnings.push(`${slug}: no park passed the link rule; publishing ${links.map((l) => l.park).join(', ')} as "unconfirmed" (interim rule).`);
+      }
+    }
     if (links.length === 0) errors.push(`${file}: no published park. Each animal needs at least one.`);
     if (a.best_chance && !links.some((l) => l.park === a.best_chance.value.park)) {
       warnings.push(`${slug}: best_chance park "${a.best_chance.value.park}" is not a published park.`);
@@ -324,6 +349,7 @@ export function buildData(inputs) {
       how_to_spot: publishFact(a.how_to_spot, counts),
       ways_to_see: ways,
       parks: parkLinks,
+      parks_status: parksStatus,
       favourite_food: publishFact(a.favourite_food, counts),
       relatives: publishFact(a.relatives, counts),
       also_found_in: publishFact(a.also_found_in, counts),
@@ -358,6 +384,7 @@ export function buildData(inputs) {
       trend: a.trend?.value.direction ?? null,
       photo: a.photo ? { s128: a.photo.value.src.s128, s480: a.photo.value.src.s480, alt: a.photo.value.alt ?? a.name.value } : null,
       parks: a.parks.map((l) => l.park),
+      parks_status: a.parks_status,
       draft: a.draft,
     })),
     parks: [...parks.values()]

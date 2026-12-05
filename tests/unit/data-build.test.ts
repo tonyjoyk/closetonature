@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildData, decideLinks, loadInputs, mergeFields } from '../../scripts/data/build-data.mjs';
+import { buildData, decideLinks, loadInputs, mergeFields, unconfirmedLinks } from '../../scripts/data/build-data.mjs';
 import { CuratedAnimal, RISK_NUMBER, fact, linkFact } from '../../scripts/data/schema.mjs';
 import { z } from 'zod';
 
@@ -79,10 +79,51 @@ describe('merge rules (plan 2.4)', () => {
   });
 });
 
+describe('interim unconfirmed park rule (owner, 5 Dec 2026)', () => {
+  it('publishes the author parks the blind audit marked unsure, and none it contradicts', () => {
+    const links = unconfirmedLinks({
+      author: ['silent-valley', 'parambikulam', 'periyar'],
+      authorStatus: 'draft',
+      blindEntry: { parks: [], parks_unsure: ['parambikulam', 'periyar', 'thattekad'] },
+      gbifRecords: { parambikulam: 2 },
+    });
+    expect(links.map((l) => [l.park, l.evidence, l.status, l.records])).toEqual([
+      ['parambikulam', 'listed', 'draft', 2],
+      ['periyar', 'listed', 'draft', null],
+    ]);
+  });
+
+  it('publishes the author parks when the audit has no entry for the animal', () => {
+    const links = unconfirmedLinks({ author: ['periyar'], authorStatus: 'draft', blindEntry: undefined, gbifRecords: null });
+    expect(links.map((l) => l.park)).toEqual(['periyar']);
+  });
+
+  it('leaves confirmed animals alone and marks the fallback in the published data', () => {
+    const inputs = loadInputs();
+    inputs.blind = {
+      animals: {
+        x: { parks: [], parks_unsure: ['periyar'] },
+        y: { parks: ['wayanad'] },
+        z: { parks: ['wayanad'], parks_unsure: [] },
+      },
+    };
+    inputs.disputes = { disputes: [{ animal: 'x', field: 'parks', park: 'periyar', reason: 'Author list only; the audit is unsure.' }] };
+    inputs.gbif = null;
+    const mk = (slug: string, parks: string[]) => ({ file: `data/curated/animals/${slug}.json`, data: { slug, group: 'birds', scientific_name: `X ${slug}`, common_name: draft(slug.toUpperCase()), parks: draft(parks) } });
+    inputs.animals = [mk('x', ['periyar']), mk('y', ['wayanad', 'periyar']), mk('z', ['periyar'])];
+    const r = buildData(inputs);
+    // z: the audit named its parks and left periyar out, so the fallback does not apply.
+    expect(r.errors.join('\n')).toMatch(/z\.json: no published park/);
+    expect(r.errors.join('\n')).not.toMatch(/x\.json|y\.json/);
+    expect(r.warnings.join('\n')).toMatch(/x: no park passed the link rule; publishing periyar as "unconfirmed"/);
+  });
+});
+
 describe('build on the repo data', () => {
   it('builds without errors, with pin counts equal to linked animals and no scientific names published', () => {
     const r = buildData(loadInputs());
     expect(r.errors).toEqual([]);
+    for (const a of r.index.animals) expect(['confirmed', 'unconfirmed']).toContain(a.parks_status);
     for (const p of r.index.parks) {
       expect(p.count).toBe(r.index.animals.filter((a: { parks: string[] }) => a.parks.includes(p.slug)).length);
     }

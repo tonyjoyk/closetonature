@@ -215,7 +215,7 @@ export const GbifEvidence = z.strictObject({
 
 /** data/audit/blind.json (T15). Only `parks` is used by the build; the rest feeds disputes.json. */
 export const BlindAudit = z.looseObject({
-  animals: z.record(Slug, z.looseObject({ parks: z.array(ParkSlug).optional() })),
+  animals: z.record(Slug, z.looseObject({ parks: z.array(ParkSlug).optional(), parks_unsure: z.array(ParkSlug).optional() })),
 });
 
 /** data/audit/disputes.json (T15). A disputed fact is not published. `park` narrows a dispute to one link. */
@@ -243,6 +243,13 @@ export const PubPhoto = Photo.extend({
 });
 
 export const LinkEvidence = z.enum(['seen-often', 'seen-sometimes', 'listed']);
+
+/**
+ * Whether the published park list passed the link rule (plan 2.4), or is the author's list published
+ * under the interim "unconfirmed park" rule (build-data.mjs, unconfirmedLinks) so a threatened animal
+ * stays findable at park level.
+ */
+export const ParksStatus = z.enum(['confirmed', 'unconfirmed']);
 
 export const PublishedAnimal = z.strictObject({
   slug: Slug,
@@ -279,6 +286,7 @@ export const PublishedAnimal = z.strictObject({
       }),
     )
     .min(1),
+  parks_status: ParksStatus,
   favourite_food: pubFact(Text).nullable(),
   relatives: pubFact(z.array(Text).max(MAX_RELATIVES)).nullable(),
   also_found_in: pubFact(z.array(Text).max(MAX_ALSO_FOUND_IN)).nullable(),
@@ -294,6 +302,7 @@ export const IndexAnimal = z.strictObject({
   trend: z.enum(TREND_DIRECTIONS).nullable(),
   photo: z.strictObject({ s128: Text, s480: Text, alt: Text }).nullable(),
   parks: z.array(ParkSlug).min(1),
+  parks_status: ParksStatus,
   draft: z.boolean(),
 });
 

@@ -12,6 +12,8 @@
   /* beats MapLibre's own .maplibregl-map { position: relative } */
   position: absolute;
   inset: 0;
+  /* Its own stacking context: marker z-indexes (100 to 401) stay below the cards and controls (20). */
+  z-index: 0;
 }
 .map-canvas.maplibregl-map {
   font: inherit;
@@ -269,9 +271,3 @@
   width: 280px;
 }
 
-/* Pins and dots draw their own focus ring with a white edge (DESIGN.md 2.4); the page-wide square
-   outline from base.css must not be drawn on top of it. */
-.map-canvas .ui-pin:focus-visible,
-.map-canvas .ui-dot:focus-visible {
-  outline: none;
-}
