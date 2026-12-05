@@ -7,6 +7,7 @@ const BASE = process.env.SITE_BASE ?? '/closetonature/';
 // The tile count follows the published data, so the test holds as the dataset grows.
 const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8'));
 const ANIMAL_COUNT: number = INDEX.animals.length;
+const AMPHIBIANS: { slug: string; name: string }[] = INDEX.animals.filter((a: { group: string }) => a.group === 'amphibians');
 
 /** Records every request the page makes. */
 function recordRequests(page: Page): URL[] {
@@ -48,10 +49,11 @@ test.describe('smoke @smoke', () => {
   });
 
   test('a deep link opens the animal, and Close goes to the home page', async ({ page }) => {
-    await page.goto('in/kerala/purple-frog/?group=amphibians');
-    await expect(page.locator('#panel-name')).toHaveText('Purple frog');
+    const frog = AMPHIBIANS[0];
+    await page.goto(`in/kerala/${frog.slug}/?group=amphibians`);
+    await expect(page.locator('#panel-name')).toHaveText(frog.name);
     await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
-    await expect(page.locator('[data-area="list"] a.tile')).toHaveCount(1);
+    await expect(page.locator('[data-area="list"] a.tile')).toHaveCount(AMPHIBIANS.length);
     await page.getByRole('button', { name: 'Close' }).click();
     await expect(page).toHaveURL(new RegExp(`${BASE}in/kerala/\\?group=amphibians$`));
   });

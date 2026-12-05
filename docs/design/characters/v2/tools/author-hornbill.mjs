@@ -31,13 +31,13 @@ const BILL_UP = hd([[25.5, -91.5], [37, -91.5], [49, -88], [58, -81], [64, -71.5
 const BILL_LOW = hd([[25, -81.5], [34, -80.8], [43, -78.8], [52, -74.5], [59.5, -68.8], [65, -63.4, 'c'], [56, -66.5], [46, -70.4], [37, -72.6], [29.5, -74], [24.5, -75]]);
 const BILL_TIP = hd([[57, -80], [64, -71.5], [66, -63, 'c'], [60, -69.5]]);
 const BILL_TIP_SOFT = hd([[50, -87], [58, -81], [64, -71.5], [66, -63, 'c'], [59, -70], [52, -75]]);
-const CASQUE = hd([[16, -91.5, 'c'], [17.5, -98.5], [25, -101.6], [33, -100], [41, -102], [46.5, -100.6, 'c'], [43.6, -97.4], [47, -94.4, 'c'], [40, -91.6], [30, -90.4], [22, -90.6]]);
+const CASQUE = hd([[16.5, -90, 'c'], [17, -98.4, 'c'], [24.5, -100.6], [32, -99.3], [40, -100.6], [46.4, -101, 'c'], [43.4, -97.6], [46.8, -94.2, 'c'], [39, -90], [27, -88.6]]);
 const CASQUE_TOP = null;
 const CASQUE_FRONT = null;
-const CASQUE_BACK = hd([[16, -91.5, 'c'], [17.5, -98.5], [20.6, -100.2], [20.2, -90.8]]);
+const CASQUE_BACK = hd([[16.5, -90, 'c'], [17, -98.4, 'c'], [20.4, -99.6], [20.4, -89.4]]);
 const EYE = [23.4 + HD[0], -85.4 + HD[1]];
-const WASH_SOFT = [[8.5, -79], [14, -85], [24, -83], [23, -71], [21, -61], [14, -50], [3, -50], [2.5, -62], [5.5, -71]];
-const WASH = [[9.5, -79], [14.5, -84], [21.5, -83], [20, -73], [18, -64], [12.5, -57], [6, -59], [6.5, -69]];
+const WASH_SOFT = [[8.5, -78], [13, -83], [18, -82], [18.5, -72], [17, -63], [12, -54], [4.5, -55], [4, -64], [6, -71]];
+const WASH = [[9.5, -77.5], [13, -81.5], [16.5, -80], [16, -72], [14, -65], [10.5, -60], [6.5, -62], [7, -70]];
 const lid = (drop) => blob([[EYE[0] - 3.3, EYE[1] - 0.4], [EYE[0] - 2.1, EYE[1] - 2.8], [EYE[0], EYE[1] - 3.5], [EYE[0] + 2.1, EYE[1] - 2.8], [EYE[0] + 3.3, EYE[1] - 0.4], [EYE[0] + 2, EYE[1] - 2.4 + drop], [EYE[0], EYE[1] - 3 + drop * 1.1], [EYE[0] - 2, EYE[1] - 2.4 + drop]]);
 
 // The wing as two edges from the shoulder to the tip: leading (L) and trailing (T).
@@ -75,7 +75,7 @@ const FAR = [3.2, -1.2];
 // ------------------------------------------------------------------ palette
 const day = {
   black: '#38373e', blackHi: '#4a4952', blackShade: '#27262c', blackLight: '#8a8d9c', blackFar: '#2a292f',
-  neck: '#efe5c6', neckHi: '#f7f0da', neckShade: '#d0c095', neckLight: '#fffaea', washSoft: '#eeda98', wash: '#e9c95e',
+  neck: '#efe5c6', neckHi: '#f7f0da', neckShade: '#d0c095', neckLight: '#fffaea', washSoft: '#eedc9e', wash: '#e8cb6a',
   white: '#f0ebdf', whiteShade: '#cfc7b6', bar: '#eddc9c',
   bill: '#f0c64c', billHi: '#f7d976', billShade: '#d9a640', billLow: '#e3b85a', billTip: '#e8983c', billTipSoft: '#ecb044', casque: '#f2bd3c', casqueTop: '#f7d262',
   leg: '#625d55', legFar: '#4c4842', iris: '#b2382c', eye: '#17110f', glint: '#ffffff', lid: '#2a292f',
@@ -102,7 +102,7 @@ const data = {
     neck: { base: 'neck', hi: 'neckHi', shade: 'neckShade', rim: 'neckLight', hiScale: 0.4, shadeScale: 0.9 },
     face: { base: 'black' },
     billLow: { base: 'billLow', shade: 'billShade', shadeScale: 0.4 },
-    bill: { base: 'bill', hi: 'billHi', shade: 'billShade', rim: 'neckLight', hiScale: 0.2, shadeScale: 0.5 },
+    bill: { base: 'bill', hi: 'billHi', shade: 'billShade', hiScale: 0.2, shadeScale: 0.5 },
     billTip: { base: 'billTip' },
     billTipSoft: { base: 'billTipSoft' },
     washSoft: { base: 'washSoft' },
