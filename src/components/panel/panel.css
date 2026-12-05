@@ -388,8 +388,23 @@
 }
 
 
-/* Tall photos are shown whole (see fitPhoto in Panel.tsx). */
+/* Tall photos are shown whole (see fitPhoto in Panel.tsx). The space beside them is a soft, blurred copy
+   of the same photo, so the frame never shows as a grey box. No extra file is fetched. */
+.ap-photo-frame[data-fit='contain'] {
+  position: relative;
+  isolation: isolate;
+}
+.ap-photo-frame[data-fit='contain']::before {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  z-index: -1;
+  background: var(--photo) center / cover no-repeat;
+  filter: blur(22px) saturate(0.85) brightness(0.92);
+  opacity: 0.7;
+}
 .ap-photo-frame img[data-fit='contain'] {
+  position: relative;
   object-fit: contain;
 }
 

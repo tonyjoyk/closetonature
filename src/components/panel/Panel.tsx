@@ -46,11 +46,19 @@ function embedJson(a: PublishedAnimal): string {
 
 /**
  * Most photos are taller than the 2.4 to 1 frame. Cropping them cuts off heads, so a photo narrower than
- * 1.4 to 1 is shown whole, on the photo background, and only wide photos fill the frame.
+ * 1.4 to 1 is shown whole, over a blurred copy of itself, and only wide photos fill the frame.
  */
 function fitPhoto(img: HTMLImageElement | null) {
   if (!img || !img.complete || !img.naturalWidth) return;
-  img.dataset.fit = img.naturalWidth / img.naturalHeight < 1.4 ? 'contain' : 'cover';
+  const fit = img.naturalWidth / img.naturalHeight < 1.4 ? 'contain' : 'cover';
+  img.dataset.fit = fit;
+  // The frame fills the space beside a tall photo with a soft, blurred copy of the same file (panel.css).
+  const frame = img.parentElement;
+  if (frame) {
+    frame.dataset.fit = fit;
+    if (fit === 'contain') frame.style.setProperty('--photo', `url("${img.currentSrc || img.src}")`);
+    else frame.style.removeProperty('--photo');
+  }
 }
 
 /**

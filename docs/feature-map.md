@@ -66,7 +66,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
-| Photo and credit | One photo with the short credit (`credit_short`, else author and licence); the full credit is on the Sources page. Tall photos are shown whole | `components/panel/Panel.tsx`, `components/ui/NoPhoto.tsx` |
+| Photo and credit | One photo with the short credit (`credit_short`, else author and licence); the full credit is on the Sources page. Tall photos are shown whole, over a soft blurred copy of the same photo (no grey box) | `components/panel/Panel.tsx` (`fitPhoto`), `components/panel/panel.css`, `components/ui/NoPhoto.tsx` |
 | Light entry ("More to spot") | The same panel with only what it has: a short-entry line, the risk card alone, Where in Kerala (or "Lives in Kerala. No source names a park for it yet."), What to look for with a Wikipedia link, the footer. Section bar: Overview, Where, Look for | `components/panel/Sections.tsx` (`LightSections`, `LookFor`, `RiskCard`), `components/panel/Panel.tsx` (`LIGHT_IDS`), `copy/panel.ts` (`lightEntry`) |
 | Score cards | Risk, chance of spotting and trend, each as a word, with an (i) popover | `components/panel/Sections.tsx` (`Scores`), `components/ui/ScoreCard.tsx`, `components/ui/Popover.tsx`, `lib/scores.ts` |
 | Draft note and tag | One note under the name, one "Draft" tag, and a draft footer | `components/panel/Panel.tsx` (`DraftNote`), `components/ui/Tag.tsx`, `components/panel/Sections.tsx` (`Footer`) |
@@ -170,7 +170,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | --- | --- | --- |
 | Wikidata | Names, Red List category, park coordinates and areas. Logs disagreements for a person | `scripts/fetch/wikidata.mjs`, `data/sources/wikidata.json`, `data/sources/wikidata-report.json` |
 | Photos | Fetches Commons photos, credits and licences; makes three WebP sizes; strips email addresses from credits | `scripts/fetch/photos.mjs`, `data/sources/commons.json`, `data/sources/commons-report.json`, `public/photos/` |
-| GBIF | Counts precise records near each park. Blurred records never confirm a link | `scripts/fetch/gbif.mjs`, `data/sources/gbif-evidence.json`, `data/sources/gbif-report.json` |
+| GBIF | Counts precise records near each park. Blurred records never confirm a link. Run it for new animals before the build (`--only <slugs>`; `--listed-parks` counts only the parks a record lists, about five times faster) | `scripts/fetch/gbif.mjs`, `data/sources/gbif-evidence.json`, `data/sources/gbif-report.json` |
 | Links | Checks the web links in the data | `scripts/fetch/links.mjs`, `data/sources/links-report.json` |
 | Runner and summary | Runs the steps and writes a readable summary of what changed | `scripts/fetch/refresh.mjs`, `scripts/fetch/summary.mjs`, `scripts/fetch/lib/` |
 | Workflow | Runs the steps in GitHub, pushes `data/sources/` and `public/photos/` to a branch `data/refresh-<date>` for review. It never pushes to `main` | `.github/workflows/data-refresh.yml`, `data/refresh-request.json` |

@@ -17,7 +17,10 @@
 // The species is matched by its scientific name, exactly; a fuzzy or higher-rank match is unresolved.
 // An HTTP error on one count keeps the previous count for that animal and park. Losing the network
 // stops the step and keeps the last snapshot.
-// Usage: node scripts/fetch/gbif.mjs [--root <dir>] [--only slug,slug]
+// --listed-parks counts only the parks each animal's record lists. It is about five times faster and is
+// meant for the light "More to spot" records, whose other parks were already counted when they were chosen
+// (data/candidates/). Without it every park is counted, which also gives the "gbif_only" suggestions.
+// Usage: node scripts/fetch/gbif.mjs [--root <dir>] [--only slug,slug] [--listed-parks]
 import { join } from 'node:path';
 import { GBIF_MIN_RECORDS, GBIF_SINCE, GbifEvidence, PARK_SLUGS } from '../data/schema.mjs';
 import {
@@ -139,7 +142,7 @@ export function parkPositions(curatedParks, wikidataSnapshot) {
   return out;
 }
 
-export async function run({ root, only, client, log = console.log }) {
+export async function run({ root, only, client, listedParksOnly = false, log = console.log }) {
   const dir = sourcesDir(root);
   const curated = loadCurated(root, only);
   const allParks = loadCurated(root).parks; // every park, even with --only
@@ -156,6 +159,7 @@ export async function run({ root, only, client, log = console.log }) {
     records[a.slug] = {};
     report.counts[a.slug] = {};
     for (const slug of PARK_SLUGS) {
+      if (listedParksOnly && !a.parks.includes(slug)) continue;
       const park = parks.get(slug);
       if (!park) {
         report.errors.push(`${a.slug}: park "${slug}" has no curated file with a position and radius; not counted.`);
@@ -195,7 +199,7 @@ if (isMain(import.meta.url)) {
   const client = createClient({ minIntervalMs: { 'api.gbif.org': 300, default: 1000 }, log: console.log });
   let result;
   try {
-    result = await run({ root, only, client });
+    result = await run({ root, only, client, listedParksOnly: process.argv.includes('--listed-parks') });
   } catch (e) {
     if (e instanceof NetworkError) exitUnreachable(e, 'GBIF step stopped');
     console.error(`GBIF step failed: ${e.message}. Nothing in data/sources/ was changed.`);
