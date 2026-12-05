@@ -1,19 +1,13 @@
 {
-  "slug": "northern-red-muntjac",
+  "slug": "barking-deer",
   "group": "mammals",
   "scientific_name": "Muntiacus vaginalis",
   "tier": "more",
   "wikidata_id": "Q3867231",
   "common_name": {
-    "value": "Northern red muntjac",
-    "status": "sourced",
-    "basis": "Title of the English Wikipedia article linked from Wikidata item Q3867231 (English label \"Muntiacus vaginalis\"), read on 2026-12-05.",
-    "source": {
-      "name": "Wikidata",
-      "licence": "CC0 1.0",
-      "retrieved": "2026-12-05",
-      "url": "https://www.wikidata.org/wiki/Q3867231"
-    }
+    "value": "Barking deer",
+    "status": "draft",
+    "basis": "The name visitors in Kerala use (audit of 5 Dec 2026, decision D2). The linked Wikipedia article is titled \"Northern red muntjac\"; some lists treat the south Indian animals as a separate species."
   },
   "wikipedia": {
     "value": "https://en.wikipedia.org/wiki/Northern_red_muntjac",
@@ -46,9 +40,9 @@
     "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
   },
   "look_for": {
-    "value": "A small, reddish-brown deer, also called the barking deer, that gives a sharp bark.",
+    "value": "A small, reddish-brown deer that gives a sharp, dog-like bark when alarmed.",
     "status": "draft",
-    "basis": "Written from general knowledge, not checked."
+    "basis": "Rewritten on 5 Dec 2026 after the independent audit (docs/research/2026-12-05-more-animals/audit-m5.md). Written from general knowledge and the record's photo, not checked."
   },
   "photo": {
     "value": {

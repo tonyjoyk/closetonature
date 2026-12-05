@@ -46,9 +46,9 @@
     "basis": "exact-location sightings near this park"
   },
   "look_for": {
-    "value": "A round, plump frog with a small pointed head and a patterned back, often hidden on the ground.",
+    "value": "A round, plump frog with a short snout and red-brown patches on a grey back, hiding in tree holes or on the ground.",
     "status": "draft",
-    "basis": "written from general knowledge, not checked"
+    "basis": "Rewritten on 5 Dec 2026 after the independent audit (docs/research/2026-12-05-more-animals/audit-m5.md). Written from general knowledge and the record's photo, not checked."
   },
   "photo": {
     "value": {

@@ -38,9 +38,9 @@
     "basis": "exact-location sightings near this park"
   },
   "look_for": {
-    "value": "A lizard with a ridge of spines along its back, resting on tree trunks in the forest.",
+    "value": "A small forest lizard with a white spot under the eye and a few spines behind the head. Breeding males turn black with an orange-red head.",
     "status": "draft",
-    "basis": "written from general knowledge, not checked"
+    "basis": "Rewritten on 5 Dec 2026 after the independent audit (docs/research/2026-12-05-more-animals/audit-m5.md). Written from general knowledge and the record's photo, not checked."
   },
   "photo": {
     "value": {

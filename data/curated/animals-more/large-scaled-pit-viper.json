@@ -16,6 +16,16 @@
       "retrieved": "2026-12-05"
     }
   },
+  "risk_category": {
+    "value": "NT",
+    "status": "sourced",
+    "basis": "IUCN Red List status as iNaturalist gives it for taxon 1304707, read from the iNaturalist API on 2026-12-05. Wikidata has no status for this species. Not compared with the Red List itself.",
+    "source": {
+      "name": "IUCN Red List category, read from iNaturalist",
+      "url": "https://www.inaturalist.org/taxa/1304707",
+      "retrieved": "2026-12-05"
+    }
+  },
   "wikipedia": {
     "value": "https://en.wikipedia.org/wiki/Craspedocephalus_macrolepis",
     "status": "sourced",
@@ -33,9 +43,9 @@
     "basis": "sightings of this animal are blurred to protect it; no park source yet"
   },
   "look_for": {
-    "value": "A green to brownish snake with a broad head and large scales, coiled on low branches.",
+    "value": "A bright green snake with a broad head covered in large scales, coiled on low branches.",
     "status": "draft",
-    "basis": "written from general knowledge, not checked"
+    "basis": "Rewritten on 5 Dec 2026 after the independent audit (docs/research/2026-12-05-more-animals/audit-m5.md). Written from general knowledge and the record's photo, not checked."
   },
   "photo": {
     "value": {

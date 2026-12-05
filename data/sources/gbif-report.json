@@ -682,7 +682,7 @@
       "status": "unresolved",
       "reason": "GBIF has no exact match for \"Sahyadriophis beddomei\" (match type NONE)"
     },
-    "northern-red-muntjac": {
+    "barking-deer": {
       "scientific_name": "Muntiacus vaginalis",
       "status": "resolved",
       "key": 4262429,
@@ -890,7 +890,7 @@
       "rank": "SPECIES",
       "matchStatus": "ACCEPTED"
     },
-    "wynad-keelback": {
+    "wayanad-keelback": {
       "scientific_name": "Amphiesma monticola",
       "status": "resolved",
       "key": 9487120,
@@ -10975,7 +10975,7 @@
         "radius_km": 10
       }
     },
-    "northern-red-muntjac": {
+    "barking-deer": {
       "periyar": {
         "total": 5,
         "captive": 0,
@@ -11984,7 +11984,7 @@
         "radius_km": 10
       }
     },
-    "wynad-keelback": {
+    "wayanad-keelback": {
       "periyar": {
         "total": 5,
         "captive": 0,

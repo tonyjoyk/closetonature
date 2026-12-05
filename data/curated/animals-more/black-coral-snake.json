@@ -4,7 +4,7 @@
   "scientific_name": "Calliophis nigrescens",
   "tier": "more",
   "wikidata_id": "Q2934225",
-  "kind": "cobra or krait",
+  "kind": "coral snake",
   "common_name": {
     "value": "Black coral snake",
     "status": "sourced",
@@ -44,9 +44,9 @@
     "basis": "sightings of this animal are blurred to protect it; no park source yet"
   },
   "look_for": {
-    "value": "A slim, glossy black snake with a bright red or orange head, moving among leaf litter.",
+    "value": "A slim, glossy snake with a bright red belly. Some are plain dark above, others are red with five black stripes, like the one in the photo.",
     "status": "draft",
-    "basis": "written from general knowledge, not checked"
+    "basis": "Rewritten on 5 Dec 2026 after the independent audit (docs/research/2026-12-05-more-animals/audit-m5.md). Written from general knowledge and the record's photo, not checked."
   },
   "photo": {
     "value": {

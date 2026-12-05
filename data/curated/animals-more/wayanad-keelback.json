@@ -1,20 +1,14 @@
 {
-  "slug": "wynad-keelback",
+  "slug": "wayanad-keelback",
   "group": "reptiles",
   "scientific_name": "Amphiesma monticola",
   "tier": "more",
   "wikidata_id": "Q2844215",
   "kind": "keelback",
   "common_name": {
-    "value": "Wynad keelback",
-    "status": "sourced",
-    "basis": "The name used in the first sentence of the English Wikipedia article \"Amphiesma monticola\", opened on 2026-12-05; the article title is the scientific name. Capital letters set to sentence case. The spelling \"Wynad\" is the sources'; the district is spelt Wayanad.",
-    "source": {
-      "name": "English Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Amphiesma_monticola",
-      "licence": "CC BY-SA 4.0",
-      "retrieved": "2026-12-05"
-    }
+    "value": "Wayanad keelback",
+    "status": "draft",
+    "basis": "Spelt \"Wayanad\" to match the other records and the district's present spelling (audit of 5 Dec 2026). Sources also write \"Wynad keelback\"."
   },
   "wikipedia": {
     "value": "https://en.wikipedia.org/wiki/Amphiesma_monticola",

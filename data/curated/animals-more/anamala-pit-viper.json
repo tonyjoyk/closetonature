@@ -39,9 +39,9 @@
     "basis": "exact-location sightings near this park"
   },
   "look_for": {
-    "value": "A green or brownish snake with a broad, triangular head, usually coiled on a low branch.",
+    "value": "A green or brownish snake with a broad, triangular head, usually coiled on a low branch. Long known as the Malabar pit viper.",
     "status": "draft",
-    "basis": "written from general knowledge, not checked"
+    "basis": "Rewritten on 5 Dec 2026 after the independent audit (docs/research/2026-12-05-more-animals/audit-m5.md). Written from general knowledge and the record's photo, not checked."
   },
   "photo": {
     "value": {

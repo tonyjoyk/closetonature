@@ -16,6 +16,16 @@
       "retrieved": "2026-12-05"
     }
   },
+  "risk_category": {
+    "value": "VU",
+    "status": "sourced",
+    "basis": "IUCN Red List status as iNaturalist gives it for taxon 1677651, read from the iNaturalist API on 2026-12-05. Wikidata has no status for this species. Not compared with the Red List itself.",
+    "source": {
+      "name": "IUCN Red List category, read from iNaturalist",
+      "url": "https://www.inaturalist.org/taxa/1677651",
+      "retrieved": "2026-12-05"
+    }
+  },
   "parks": {
     "value": [
       "thattekad"

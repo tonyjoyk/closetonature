@@ -50,9 +50,9 @@
     "basis": "exact-location sightings near this park"
   },
   "look_for": {
-    "value": "A small lizard that glides between tree trunks on wing-like flaps of skin along its sides and rests head-down on bark.",
+    "value": "A small lizard that glides between tree trunks on wing-like flaps of skin along its sides, and is hard to see when it clings to bark.",
     "status": "draft",
-    "basis": "written from general knowledge, not checked"
+    "basis": "Rewritten on 5 Dec 2026 after the independent audit (docs/research/2026-12-05-more-animals/audit-m5.md). Written from general knowledge and the record's photo, not checked."
   },
   "photo": {
     "value": {

@@ -4,7 +4,7 @@
   "scientific_name": "Hylarana malabaricus",
   "tier": "more",
   "wikidata_id": "Q28050925",
-  "kind": "stream frog",
+  "kind": "other frog",
   "common_name": {
     "value": "Fungoid frog",
     "status": "sourced",
@@ -13,6 +13,17 @@
       "name": "English Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Fungoid_frog",
       "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q28050925, which names this frog under another genus (same species). Opened on 2026-12-05 by the independent audit. The rating may date from before the northern animals were split off in 2015.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q28050925",
+      "licence": "CC0 1.0",
       "retrieved": "2026-12-05"
     }
   },
@@ -33,9 +44,9 @@
     "basis": "sightings of this animal are blurred to protect it; no park source yet"
   },
   "look_for": {
-    "value": "A medium-sized frog with long legs and rough, mottled brown skin, found near forest streams and pools.",
+    "value": "A frog with a smooth orange-red back, black sides and yellow bands on its legs, found on the forest floor and near pools.",
     "status": "draft",
-    "basis": "written from general knowledge, not checked"
+    "basis": "Rewritten on 5 Dec 2026 after the independent audit (docs/research/2026-12-05-more-animals/audit-m5.md). Written from general knowledge and the record's photo, not checked."
   },
   "photo": {
     "value": {

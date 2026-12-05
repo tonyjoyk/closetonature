@@ -44,9 +44,9 @@
     "basis": "sightings of this animal are blurred to protect it; no park source yet"
   },
   "look_for": {
-    "value": "A small, shiny snake with a blunt tail and pale spots on its sides, found in damp soil.",
+    "value": "A small, shiny dark snake with a blunt tail and red spots along its sides, found in damp soil.",
     "status": "draft",
-    "basis": "written from general knowledge, not checked"
+    "basis": "Rewritten on 5 Dec 2026 after the independent audit (docs/research/2026-12-05-more-animals/audit-m5.md). Written from general knowledge and the record's photo, not checked."
   },
   "photo": {
     "value": {

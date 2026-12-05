@@ -47,9 +47,9 @@
     "basis": "exact-location sightings near this park"
   },
   "look_for": {
-    "value": "A dark turtle with a high, rounded shell and pale streaks on its head, found in ponds and slow rivers.",
+    "value": "A dark turtle with three low ridges along its shell, often with pale marks on the head, found in ponds and slow rivers.",
     "status": "draft",
-    "basis": "written from general knowledge, not checked"
+    "basis": "Rewritten on 5 Dec 2026 after the independent audit (docs/research/2026-12-05-more-animals/audit-m5.md). Written from general knowledge and the record's photo, not checked."
   },
   "photo": {
     "value": {
