@@ -233,7 +233,7 @@ function HowToSpot({ animal, park }: Pick<SectionsProps, 'animal' | 'park'>) {
                     </p>
                   )}
                   <p class="ap-way-title">{w.text}</p>
-                  {p && <p class="ap-way-park">{p.name}</p>}
+                  {p && !w.text.includes(p.shortName) && <p class="ap-way-park">{p.name}</p>}
                   {w.risky && w.risk_note && <p class="ap-way-note">{w.risk_note}</p>}
                   {link && p && (
                     <a class="ui-link ap-way-link" href={link} target="_blank" rel="noopener noreferrer" aria-label={`${spotCopy.checkOpenLabel(p.name)} ${panelText.newTab}`}>
@@ -356,7 +356,7 @@ function Footer({ animal, onFlag }: Pick<SectionsProps, 'animal' | 'onFlag'>) {
         <a class="ui-link" href={url('sources/')}>
           {footerCopy.sourcesLink}
         </a>
-        <span aria-hidden="true"> · </span>
+        <span aria-hidden="true">·</span>
         <button type="button" class="ap-linkbtn" onClick={onFlag}>
           {footerCopy.flag}
         </button>

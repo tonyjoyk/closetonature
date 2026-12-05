@@ -74,13 +74,14 @@ export function summarise({ wikidata, commons, gbif, links, steps = null }) {
     const pairs = Object.values(gbif.counts ?? {}).flatMap((c) => Object.values(c)).filter((p) => p.curated !== false);
     out.push(
       '',
-      `Records since ${gbif.since} within each park's radius, without captive records or records less precise than ${gbif.max_uncertainty_m / 1000} km.`,
+      `Records since ${gbif.since} within each park's radius, without captive records. Only records placed to better than the park radius and ${(gbif.max_precise_m ?? 5000) / 1000} km count as evidence.`,
       '',
       `- Species matched: ${taxa.filter(([, t]) => t.status === 'resolved').length} of ${taxa.length}`,
       `- Curated animal and park pairs counted: ${pairs.length}`,
       `- Seen often (20 or more): ${pairs.filter((p) => p.kept >= 20).length}`,
       `- Seen sometimes (3 to 19): ${pairs.filter((p) => p.kept >= 3 && p.kept < 20).length}`,
       `- Under 3: ${pairs.filter((p) => p.kept < 3).length}`,
+      `- Records not used as evidence, in those pairs: ${pairs.reduce((n, p) => n + (p.obscured ?? 0), 0)} with hidden or coarse coordinates, ${pairs.reduce((n, p) => n + (p.unknown_precision ?? 0), 0)} with unknown precision`,
     );
     const extra = Object.entries(gbif.gbif_only ?? {});
     if (extra.length) {

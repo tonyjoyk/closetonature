@@ -4,8 +4,6 @@ import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const BASE = process.env.SITE_BASE ?? '/closetonature/';
-
 type Animal = { slug: string; name: string; group: string; spot: number | null; risk: { number: number | null }; parks: string[] };
 type Park = { slug: string; name: string; shortName: string };
 const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };

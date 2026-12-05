@@ -412,7 +412,15 @@ export class Character {
     const fly = smooth(clamp(this.air / 0.5, 0, 1));        // the body levels out as it climbs
     // the downstroke is quicker than the upstroke
     const beat = Math.sin(this.flap - 0.35 * Math.sin(this.flap));
-    const w = lerp(gl.soar ?? 0.2, beat, this.flapAmt);
+    // flap.range: how far a beat swings (default the full -1..1); flareWing: where the wings are held to brake
+    const fr = gl.flap.range;
+    let w = lerp(gl.soar ?? 0.2, fr ? lerp(fr[0], fr[1], (beat + 1) / 2) : beat, this.flapAmt);
+    if (gl.flareWing != null) w = lerp(w, gl.flareWing, flare);
+    // keys: poses at a share of the flight, each fading in and out over `w` (take-off crouch, landing squash)
+    if (gl.keys && flying && p != null) for (const k of gl.keys) {
+      const kw = Math.max(0, 1 - Math.abs(p - k.at) / k.w);
+      if (kw > 0) { const v = this.rig.poses[k.pose], e = smooth(kw); for (let i = 0; i < v.length; i++) ch[i] += v[i] * e; }
+    }
     if (gl.wing[2]) {
       // three outlines: raised, lowered, and level between them (so the wing never folds flat mid-beat)
       ch[CI[gl.wing[0]]] += open * Math.max(0, w);

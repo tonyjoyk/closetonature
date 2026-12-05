@@ -1,0 +1,216 @@
+// Animal panel (T10): open, deep link, Back, Esc, Close, section jumps, popovers and the menu by
+// keyboard, empty fields, the page without script, and axe with a popover and the menu open.
+// Runs against the built site under the base path. Animals are picked from the published data.
+import { readdirSync, readFileSync } from 'node:fs';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+
+const BASE = process.env.SITE_BASE ?? '/closetonature/';
+const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as {
+  animals: { slug: string; name: string; trend: string | null }[];
+};
+const PUB = (slug: string) => JSON.parse(readFileSync(`data/published/animals/${slug}.json`, 'utf8'));
+const SCIENTIFIC = readdirSync('data/curated/animals').map((f) => JSON.parse(readFileSync(`data/curated/animals/${f}`, 'utf8')).scientific_name.toLowerCase() as string);
+
+const nameKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const byName = new Map(INDEX.animals.map((a) => [nameKey(a.name), a]));
+const MAIN = INDEX.animals.find((a) => a.slug === 'great-hornbill') ?? INDEX.animals[0];
+const NO_TREND = INDEX.animals.find((a) => a.trend === null);
+const NO_RELATIVES = INDEX.animals.find((a) => { const p = PUB(a.slug); return !p.relatives && !p.also_found_in; });
+const WITH_RELATIVE = INDEX.animals
+  .map((a) => ({ a, rel: ((PUB(a.slug).relatives?.value ?? []) as string[]).map((n) => byName.get(nameKey(n))).find((r) => r && r.slug !== a.slug) }))
+  .find((x) => x.rel);
+
+const hydrated = (page: Page) => page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+const panel = (page: Page) => page.locator('[data-area="panel"]');
+
+async function openFromTile(page: Page, slug: string) {
+  await page.goto('in/kerala/');
+  await hydrated(page);
+  const tile = page.locator(`a.tile[data-slug="${slug}"]`).first();
+  await tile.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(new RegExp(`${BASE}in/kerala/${slug}/`));
+}
+
+test.describe('animal panel', () => {
+  test('opens from a tile with focus on the name; Esc closes and focus returns to the tile', async ({ page }) => {
+    await openFromTile(page, MAIN.slug);
+    await expect(page.locator('#panel-name')).toHaveText(MAIN.name);
+    await expect(page.locator('#panel-name')).toBeFocused();
+    await expect(page.getByRole('region', { name: 'Animal details' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page).toHaveURL(new RegExp(`${BASE}in/kerala/$`));
+    await expect(panel(page)).toHaveCount(0);
+    await expect(page.locator(`a.tile[data-slug="${MAIN.slug}"]`).first()).toBeFocused();
+  });
+
+  test('Back and Close both close the panel', async ({ page }) => {
+    await openFromTile(page, MAIN.slug);
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${BASE}in/kerala/$`));
+    await expect(panel(page)).toHaveCount(0);
+
+    await page.goForward();
+    await expect(page.locator('#panel-name')).toHaveText(MAIN.name);
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${BASE}in/kerala/$`));
+    await expect(panel(page)).toHaveCount(0);
+  });
+
+  test('a deep link opens the panel and needs no request for its data', async ({ page }) => {
+    const fetched: string[] = [];
+    page.on('request', (r) => r.url().includes('/data/animals/') && fetched.push(r.url()));
+    await page.goto(`in/kerala/${MAIN.slug}/`);
+    await hydrated(page);
+    await expect(page.locator('#panel-name')).toHaveText(MAIN.name);
+    await expect(page.getByText('Chance of spotting')).toBeVisible();
+    expect(fetched).toEqual([]);
+  });
+
+  test('the page reads without script, with no scientific name', async ({ browser, baseURL }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL });
+    const page = await ctx.newPage();
+    await page.goto(`in/kerala/${MAIN.slug}/`);
+    await expect(page.locator('#panel-name')).toHaveText(MAIN.name);
+    for (const text of ['Chance of spotting', 'Risk of extinction', 'Population trend', 'Where in Kerala', 'How to spot it']) {
+      await expect(page.getByText(text, { exact: false }).first()).toBeVisible();
+    }
+    const pub = PUB(MAIN.slug);
+    if (pub.draft) await expect(page.getByText('Draft. Not checked yet.')).toBeVisible();
+    const body = ((await page.locator('body').innerText()) + (await page.title())).toLowerCase();
+    expect(SCIENTIFIC.filter((s) => body.includes(s))).toEqual([]);
+    await ctx.close();
+  });
+
+  test('the section bar and "(how?)" jump to sections and update the hash', async ({ page }) => {
+    await page.goto(`in/kerala/${MAIN.slug}/`);
+    await hydrated(page);
+    const bar = page.getByRole('navigation', { name: 'Sections' });
+    await bar.getByRole('link', { name: 'Where' }).click();
+    await expect(page).toHaveURL(/#places$/);
+    await expect(page.locator('#places-h')).toBeFocused();
+    await expect(bar.getByRole('link', { name: 'Where' })).toHaveAttribute('aria-current', 'location');
+
+    await bar.getByRole('link', { name: 'Overview' }).click();
+    await page.getByRole('link', { name: /\(how\?\)/ }).click();
+    await expect(page).toHaveURL(/#how-to-spot$/);
+    await expect(page.locator('#how-to-spot-h')).toBeFocused();
+    await expect(page.locator('#how-to-spot-h')).toBeInViewport();
+
+    // Jumps replace the URL, so Back still leaves the animal.
+    await page.goBack();
+    await expect(page).not.toHaveURL(new RegExp(`${MAIN.slug}/#`));
+  });
+
+  test('a deep link with a section hash shows that section', async ({ page }) => {
+    await page.goto(`in/kerala/${MAIN.slug}/#how-to-spot`);
+    await hydrated(page);
+    await expect(page.locator('#how-to-spot-h')).toBeInViewport();
+  });
+
+  test('each (i) popover opens with Enter and closes with Esc, leaving the panel open', async ({ page }) => {
+    await page.goto(`in/kerala/${MAIN.slug}/`);
+    await hydrated(page);
+    for (const name of ['About the chance of spotting', 'About the risk of extinction', 'About the population trend']) {
+      const button = page.getByRole('button', { name });
+      await button.focus();
+      await page.keyboard.press('Enter');
+      await expect(button).toHaveAttribute('aria-expanded', 'true');
+      await expect(page.getByRole('group', { name })).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(button).toHaveAttribute('aria-expanded', 'false');
+      await expect(button).toBeFocused();
+      await expect(panel(page)).toHaveCount(1);
+    }
+  });
+
+  test('the ⋯ menu works by keyboard and Flag for review opens the form', async ({ page }) => {
+    await page.goto(`in/kerala/${MAIN.slug}/`);
+    await hydrated(page);
+    const more = page.getByRole('button', { name: 'More actions' });
+    await more.focus();
+    await page.keyboard.press('Enter');
+    const menu = page.getByRole('menu', { name: 'More actions' });
+    await expect(menu.getByRole('menuitem')).toHaveText(['Copy link', 'Flag for review', 'View sources']);
+    await expect(menu.getByRole('menuitem', { name: 'Copy link' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(menu.getByRole('menuitem', { name: 'Flag for review' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(more).toBeFocused();
+    await expect(panel(page)).toHaveCount(1);
+
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog')).toBeVisible();
+  });
+
+  test('Copy link copies the animal page address', async ({ page, context, baseURL }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(`in/kerala/${MAIN.slug}/?group=birds`);
+    await hydrated(page);
+    await page.getByRole('button', { name: 'Copy link', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Link copied.' })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(new URL(`in/kerala/${MAIN.slug}/`, baseURL).href);
+  });
+
+  test('"Show on map" selects the park', async ({ page }) => {
+    await page.goto(`in/kerala/${MAIN.slug}/`);
+    await hydrated(page);
+    await page.locator('#places').getByRole('button', { name: /Show on map/ }).first().click();
+    await expect(page).toHaveURL(/[?&]park=[a-z-]+/);
+    await expect(page.locator('#panel-name')).toHaveText(MAIN.name);
+  });
+
+  test('empty fields show their empty states', async ({ page }) => {
+    test.skip(!NO_TREND && !NO_RELATIVES, 'no animal with empty fields in the published data');
+    if (NO_TREND) {
+      await page.goto(`in/kerala/${NO_TREND.slug}/`);
+      await hydrated(page);
+      await expect(page.locator('#score-trend-label').locator('..').locator('..')).toContainText('No trend yet');
+      await expect(page.locator('#trend')).toContainText('No trend yet.');
+    }
+    if (NO_RELATIVES) {
+      await page.goto(`in/kerala/${NO_RELATIVES.slug}/`);
+      await hydrated(page);
+      await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Relatives' })).toHaveCount(0);
+      await expect(page.locator('#relatives')).toHaveCount(0);
+    }
+    // No photo in the data yet shows the missing-photo state, never a broken image.
+    const photo = PUB(MAIN.slug).photo;
+    if (!photo) {
+      await page.goto(`in/kerala/${MAIN.slug}/`);
+      await expect(panel(page).getByText('No photo yet')).toBeVisible();
+    }
+  });
+
+  test('a relative in the guide opens its own panel', async ({ page }) => {
+    test.skip(!WITH_RELATIVE, 'no relative in the guide');
+    const { a, rel } = WITH_RELATIVE!;
+    await page.goto(`in/kerala/${a.slug}/`);
+    await hydrated(page);
+    await page.locator('#relatives').getByRole('link', { name: new RegExp(rel!.name) }).click();
+    await expect(page).toHaveURL(new RegExp(`${BASE}in/kerala/${rel!.slug}/$`));
+    await expect(page.locator('#panel-name')).toHaveText(rel!.name);
+    await expect(page.locator('#panel-name')).toBeFocused();
+  });
+
+  test('axe finds no serious issue with a popover open, or with the menu open', async ({ page }) => {
+    await page.goto(`in/kerala/${MAIN.slug}/`);
+    await hydrated(page);
+    const serious = async () =>
+      (await new AxeBuilder({ page }).include('[data-area="panel"]').analyze()).violations
+        .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+        .map((v) => `${v.id}: ${v.help} (${v.nodes.length})`);
+
+    await page.getByRole('button', { name: 'About the chance of spotting' }).click();
+    expect(await serious()).toEqual([]);
+    await page.keyboard.press('Escape');
+
+    await page.getByRole('button', { name: 'More actions' }).click();
+    await expect(page.getByRole('menu', { name: 'More actions' })).toBeVisible();
+    expect(await serious()).toEqual([]);
+  });
+});

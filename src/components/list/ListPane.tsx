@@ -166,17 +166,14 @@ export default function ListPane() {
             align={compact ? 'start' : 'end'}
           />
         </span>
+        {compact && g !== 'all' && (
+          <Chip kind="remove" removeLabel={copy.clearGroup(copy.groups[g])} onClick={thenFocusHeading(() => setGroup('all'))} data-scope="group">
+            {copy.groups[g]}
+          </Chip>
+        )}
       </div>
 
-      {compact ? (
-        g !== 'all' && (
-          <div class="list-controls">
-            <Chip kind="remove" removeLabel={copy.clearGroup(copy.groups[g])} onClick={thenFocusHeading(() => setGroup('all'))} data-scope="group">
-              {copy.groups[g]}
-            </Chip>
-          </div>
-        )
-      ) : (
+      {!compact && (
         <div class="list-controls list-groups" role="group" aria-label={copy.groupsLabel}>
           {GROUPS.map((x: Group) => (
             <Chip key={x} pressed={g === x} count={x === 'all' ? undefined : c[x]} onClick={() => setGroup(x)} data-group={x}>

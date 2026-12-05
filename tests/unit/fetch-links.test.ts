@@ -148,7 +148,7 @@ describe('refresh runner and summary', () => {
         towns: {},
       },
       commons: { animals: { a: { status: 'accepted', rejected: [{ file: 'File:X.jpg', reason: 'licence "CC BY-NC 4.0" is not allowed' }] } } },
-      gbif: { since: 2015, max_uncertainty_m: 10000, taxa: { a: { status: 'resolved' } }, counts: { a: { periyar: { kept: 25 } } }, errors: [] },
+      gbif: { since: 2015, max_precise_m: 5000, taxa: { a: { status: 'resolved' } }, counts: { a: { periyar: { kept: 25 } } }, errors: [] },
       links: { checked: '2026-12-05', counts: { ok: 3, dead: 1 }, links: [{ url: 'https://gone.example/', result: 'dead', found_in: ['x'] }], removed: [], dead_in_curated_files: [] },
       steps: [{ name: 'wikidata', ok: true, code: 0 }, { name: 'photos', ok: false, code: 2 }],
     });

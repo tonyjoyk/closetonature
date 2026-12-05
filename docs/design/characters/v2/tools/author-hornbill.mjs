@@ -1,6 +1,6 @@
 // Authoring aid for data/hornbill.json (schema 1). Run: node tools/author-hornbill.mjs
 // Great hornbill. Silhouette marks: the huge yellow down-curved bill with the
-// flat casque on top, the pale yellow neck, the black body with one pale wing
+// casque that is one mass with it, the pale yellow neck, the black body with one pale wing
 // bar, and the long white tail with one black band.
 // Body plan: hopper on two feet (gait.hop) that can also fly (glide).
 // The wing beat is adapted from the birds in Walking for Nothing,
@@ -27,14 +27,17 @@ const NECK_C = [[1, -45], [8.5, -56], [14.5, -67], [18, -75]];
 const NECK_W = [26, 26, 20.5, 18.5];
 const HEAD = hd(ellipsePts(19, -83, 11, 10.6));
 const FACE = hd([[21.5, -93.6], [27.5, -91.5], [30.5, -85.5], [29.5, -78], [24.5, -73], [18, -73.2], [15.2, -78.5], [16.4, -86.5]]);
-const BILL_UP = hd([[25.5, -91.5], [36, -91], [46.5, -86.5], [54, -79], [58, -69.5, 'c'], [50.5, -74.5], [42, -78.4], [33, -80], [26, -80]]);
-const BILL_LOW = hd([[25, -81.5], [34, -80.8], [42.5, -79], [50.5, -75.2], [57, -70, 'c'], [48.5, -71], [38.5, -72.8], [30, -74], [24.5, -75]]);
-const BILL_TIP = hd([[47, -86.5], [54, -79], [58, -69.5, 'c'], [50.5, -74.5], [45, -77.6]]);
-const CASQUE = hd([[10.5, -91.5, 'c'], [12.5, -98], [22, -101], [33, -101], [41, -99.6, 'c'], [38.6, -96], [40, -92.5, 'c'], [30, -90.6], [20, -91]]);
-const CASQUE_TOP = hd([[13, -97.5], [22, -100.6], [33, -100.6], [40.4, -99.4], [39.4, -97.6], [32, -97.8], [22, -97.6], [14, -95.6]]);
-const CASQUE_FRONT = hd([[36.4, -100.4], [41, -99.6, 'c'], [38.6, -96], [40, -92.5, 'c'], [36, -91.6]]);
-const CASQUE_BACK = hd([[10.5, -91.5, 'c'], [12.5, -98], [16, -99.4], [15, -91.2]]);
+const BILL_UP = hd([[25.5, -91.5], [37, -91.5], [49, -88], [58, -81], [64, -71.5], [66, -63, 'c'], [59, -70], [50, -75.5], [41, -78.6], [33, -80], [26, -80]]);
+const BILL_LOW = hd([[25, -81.5], [34, -80.8], [43, -78.8], [52, -74.5], [59.5, -68.8], [65, -63.4, 'c'], [56, -66.5], [46, -70.4], [37, -72.6], [29.5, -74], [24.5, -75]]);
+const BILL_TIP = hd([[57, -80], [64, -71.5], [66, -63, 'c'], [60, -69.5]]);
+const BILL_TIP_SOFT = hd([[50, -87], [58, -81], [64, -71.5], [66, -63, 'c'], [59, -70], [52, -75]]);
+const CASQUE = hd([[16, -91.5, 'c'], [17.5, -98.5], [25, -101.6], [33, -100], [41, -102], [46.5, -100.6, 'c'], [43.6, -97.4], [47, -94.4, 'c'], [40, -91.6], [30, -90.4], [22, -90.6]]);
+const CASQUE_TOP = null;
+const CASQUE_FRONT = null;
+const CASQUE_BACK = hd([[16, -91.5, 'c'], [17.5, -98.5], [20.6, -100.2], [20.2, -90.8]]);
 const EYE = [23.4 + HD[0], -85.4 + HD[1]];
+const WASH_SOFT = [[8.5, -79], [14, -85], [24, -83], [23, -71], [21, -61], [14, -50], [3, -50], [2.5, -62], [5.5, -71]];
+const WASH = [[9.5, -79], [14.5, -84], [21.5, -83], [20, -73], [18, -64], [12.5, -57], [6, -59], [6.5, -69]];
 const lid = (drop) => blob([[EYE[0] - 3.3, EYE[1] - 0.4], [EYE[0] - 2.1, EYE[1] - 2.8], [EYE[0], EYE[1] - 3.5], [EYE[0] + 2.1, EYE[1] - 2.8], [EYE[0] + 3.3, EYE[1] - 0.4], [EYE[0] + 2, EYE[1] - 2.4 + drop], [EYE[0], EYE[1] - 3 + drop * 1.1], [EYE[0] - 2, EYE[1] - 2.4 + drop]]);
 
 // The wing as two edges from the shoulder to the tip: leading (L) and trailing (T).
@@ -44,42 +47,46 @@ const unfly = (pts) => turn(pts, C, -FLY);
 const WINGS = {
   folded: { L: [[11, -57.5], [-1, -58], [-13, -52], [-23, -42], [-31, -33]], T: [[15, -44], [7, -35.5], [-3, -29], [-14, -24], [-26, -21]], tip: [-35, -24] },
   up: { L: unfly([[14, -47], [14, -66], [9, -88], [0, -106], [-11, -118]]), T: unfly([[-18, -44], [-23, -58], [-24, -76], [-24, -94], [-22, -110]]), tip: unfly([[-19, -121]])[0] },
-  level: { L: unfly([[14, -46], [15.5, -53], [11.5, -60], [3, -65], [-8, -67]]), T: unfly([[-18, -43], [-24.5, -44.5], [-27.5, -49], [-27.5, -56], [-23.5, -62.5]]), tip: unfly([[-17, -67]])[0] },
-  down: { L: unfly([[14, -44], [16, -30], [13, -15], [7, -3], [-1, 5]]), T: unfly([[-18, -42], [-22, -30], [-22, -17], [-19, -6], [-13, 2]]), tip: unfly([[-8, 8]])[0] },
+  // level: held out and swept back, seen a little from the side, so its full length shows
+  level: { L: unfly([[14, -47], [-4, -41.5], [-18, -32], [-30, -20], [-39, -8.5]]), T: unfly([[10, -36], [1, -25.5], [-9, -15.5], [-20, -7.5], [-31, -2.5]]), tip: unfly([[-38, -2]])[0] },
 };
 const wingOutline = (w) => blob([...w.L, w.tip, ...[...w.T].reverse()]);
 // a band between two shares of the way from the trailing to the leading edge
 const wingBand = (w, a, b) => blob([...mixPts(w.T, w.L, b), ...mixPts(w.T, w.L, a).reverse()]);
 const far = (w, dx, dy, k = 1) => ({ L: shift(turn(w.L, C, 0, k), dx, dy), T: shift(turn(w.T, C, 0, k), dx, dy), tip: shift(turn([w.tip], C, 0, k), dx, dy)[0] });
-const wingPart = (id, surface, f, extra = {}) => ({ id, surface, bind: 'body', d: f(WINGS.folded), shapes: { up: f(WINGS.up), down: f(WINGS.down), level: f(WINGS.level) }, ...extra });
-const FARW = { folded: far(WINGS.folded, 2, 2, 0.7), up: far(WINGS.up, 7, -1), down: far(WINGS.down, 6, -2, 0.9), level: far(WINGS.level, 7, -2) };
+const wingPart = (id, surface, f, extra = {}) => ({ id, surface, bind: 'body', d: f(WINGS.folded), shapes: { up: f(WINGS.up), level: f(WINGS.level) }, ...extra });
+// the far wing is held the other way: back and up
+const FAR_LEVEL = { L: unfly([[14, -48], [1, -62], [-13, -72], [-28, -79], [-42, -83]]), T: unfly([[-18, -44], [-28, -51], [-37, -59], [-45, -67], [-50, -75]]), tip: unfly([[-50.5, -81.5]])[0] };
+const FARW = { folded: far(WINGS.folded, 2, 2, 0.7), up: far(WINGS.up, 7, -1), level: FAR_LEVEL };
 
 const LEG = { hip: [1, -24], knee: [-4.5, -13], ankle: [0.5, -2.5], toe: [7, 0] };
-const legTube = (dx, dy) => shift(tube([[2, -28], [0, -20], [-4.5, -13], [-1.8, -8], [0.2, -5]], [10, 8, 4.6, 3.8, 3.8], { startCap: 0.3 }), dx, dy);
+// two rigid pieces that overlap in a round joint, so a deep crouch or a tucked leg never folds an outline
+const thigh = (dx, dy) => shift(tube([[2, -28], [0, -20], [-4.5, -13]], [10, 8, 5.4], { startCap: 0.3 }), dx, dy);
+const shank = (dx, dy) => shift(tube([[-4.5, -13], [-1.8, -8], [0.2, -5]], [5, 3.9, 3.8], { startCap: 0.5 }), dx, dy);
 const foot = (dx, dy) => shift([[-0.4, -4.8], [4, -3.6], [9, -2.4], [12.6, -1.8], [13.6, 0, 'c'], [6, 0], [0, 0], [-5, 0, 'c'], [-5, -1.4], [-2, -2.8]], dx, dy);
-const TUCK = unfly([[-36, -24]])[0];
+const TUCK = unfly([[-27, -29]])[0];
 const leg = (id, dx, dy) => ({
   id, parent: 'body',
   joints: { hip: [LEG.hip[0] + dx, LEG.hip[1] + dy], knee: [LEG.knee[0] + dx, LEG.knee[1] + dy], ankle: [LEG.ankle[0] + dx, LEG.ankle[1] + dy], toe: [LEG.toe[0] + dx, dy] },
-  bend: -1, blend: [3, 0.4], limit: { flex: [0, 150] }, lift: 5.5, fold: 30, heel: 0, tuck: [TUCK[0] + dx, TUCK[1] + dy], tuckRot: 168,
+  bend: -1, blend: [3, 0.4], limit: { flex: [0, 150] }, lift: 5.5, fold: 30, heel: 0, tuck: [TUCK[0] + dx, TUCK[1] + dy], tuckRot: 115,
 });
 const FAR = [3.2, -1.2];
 
 // ------------------------------------------------------------------ palette
 const day = {
   black: '#38373e', blackHi: '#4a4952', blackShade: '#27262c', blackLight: '#8a8d9c', blackFar: '#2a292f',
-  neck: '#ead7a0', neckHi: '#f3e6ba', neckShade: '#cdb67c', neckLight: '#fff7dc',
+  neck: '#efe5c6', neckHi: '#f7f0da', neckShade: '#d0c095', neckLight: '#fffaea', washSoft: '#eeda98', wash: '#e9c95e',
   white: '#f0ebdf', whiteShade: '#cfc7b6', bar: '#eddc9c',
-  bill: '#f0c64c', billHi: '#f7d976', billShade: '#d9a640', billLow: '#e3b85a', billTip: '#e8923a', casque: '#f2bd3c', casqueTop: '#f7d262',
+  bill: '#f0c64c', billHi: '#f7d976', billShade: '#d9a640', billLow: '#e3b85a', billTip: '#e8983c', billTipSoft: '#ecb044', casque: '#f2bd3c', casqueTop: '#f7d262',
   leg: '#625d55', legFar: '#4c4842', iris: '#b2382c', eye: '#17110f', glint: '#ffffff', lid: '#2a292f',
 };
-const dusk = { ...tintPalette(day, '#cdbcd0', 0.76), blackLight: '#d9a892', neckLight: '#f3c4a4', glint: '#ffe9d6', neck: '#cdb693', neckHi: '#d9c4a0', neckShade: '#a8937a', bill: '#dba94c', billHi: '#e4b85e', casque: '#dba545', casqueTop: '#e2b458', billLow: '#c99b50', white: '#cfc5c4', bar: '#cdb98f', black: '#2d2a33', blackHi: '#393640', blackFar: '#211f26' };
+const dusk = { ...tintPalette(day, '#cdbcd0', 0.76), blackLight: '#d9a892', neckLight: '#f3c4a4', glint: '#ffe9d6', neck: '#cfbfa6', neckHi: '#dccdb3', neckShade: '#a8977e', washSoft: '#cfb27c', wash: '#cfa550', bill: '#dba94c', billHi: '#e4b85e', casque: '#dba545', casqueTop: '#e2b458', billLow: '#c99b50', white: '#cfc5c4', bar: '#cdb98f', black: '#2d2a33', blackHi: '#393640', blackFar: '#211f26' };
 
 const data = {
   schema: 1,
   id: 'hornbill',
   name: 'Great hornbill',
-  about: 'Local units: origin on the ground under the feet, +x forward, +y down. Angles in degrees, positive = clockwise on screen. Body plan: hopper on two feet (gait.hop) that can also fly (glide, state "glide"). The wing has three outlines: folded, and the two ends of a wing beat with the level wing between them.',
+  about: 'Local units: origin on the ground under the feet, +x forward, +y down. Angles in degrees, positive = clockwise on screen. Body plan: hopper on two feet (gait.hop) that can also fly (glide, state "glide"). The wing has three outlines: folded, and raised, and held out level.',
   height: 94,
   sizes: { map: 48, ui: 160 },
   palette: { day, dusk },
@@ -95,8 +102,11 @@ const data = {
     neck: { base: 'neck', hi: 'neckHi', shade: 'neckShade', rim: 'neckLight', hiScale: 0.4, shadeScale: 0.9 },
     face: { base: 'black' },
     billLow: { base: 'billLow', shade: 'billShade', shadeScale: 0.4 },
-    bill: { base: 'bill', hi: 'billHi', shade: 'billShade', hiScale: 0.25, shadeScale: 0.5 },
+    bill: { base: 'bill', hi: 'billHi', shade: 'billShade', rim: 'neckLight', hiScale: 0.2, shadeScale: 0.5 },
     billTip: { base: 'billTip' },
+    billTipSoft: { base: 'billTipSoft' },
+    washSoft: { base: 'washSoft' },
+    wash: { base: 'wash' },
     casque: { base: 'casque', shade: 'billShade', rim: 'neckLight', shadeScale: 0.4 },
     casqueTop: { base: 'casqueTop' },
     mark: { base: 'black' },
@@ -117,25 +127,28 @@ const data = {
   legs: [leg('legN', 0, 0), leg('legF', FAR[0], FAR[1])],
   chains: [],
   parts: [
-    wingPart('wingF', 'farWing', (w) => wingOutline(far(w, 0, 0)), { d: wingOutline(FARW.folded), shapes: { up: wingOutline(FARW.up), down: wingOutline(FARW.down), level: wingOutline(FARW.level) }, follows: 'wing' }),
-    { id: 'legF', surface: 'far', bind: { chain: 'legF' }, d: blob(legTube(...FAR)) },
+    wingPart('wingF', 'farWing', (w) => wingOutline(far(w, 0, 0)), { d: wingOutline(FARW.folded), shapes: { up: wingOutline(FARW.up), level: wingOutline(FARW.level) }, follows: 'wing' }),
+    { id: 'shankF', surface: 'far', bind: 'legF.lower', d: blob(shank(...FAR)) },
+    { id: 'thighF', surface: 'far', bind: 'legF.upper', d: blob(thigh(...FAR)) },
     { id: 'footF', surface: 'far', bind: 'legF.foot', d: blob(foot(...FAR)) },
     { id: 'tail', surface: 'tail', bind: 'tail', d: blob(TAIL) },
     { id: 'tailBand', surface: 'band', over: 'tail', bind: 'tail', d: blob(TAIL_BAND) },
-    { id: 'legN', surface: 'leg', bind: { chain: 'legN' }, d: blob(legTube(0, 0)) },
+    { id: 'shankN', surface: 'leg', bind: 'legN.lower', d: blob(shank(0, 0)) },
+    { id: 'thighN', surface: 'leg', bind: 'legN.upper', d: blob(thigh(0, 0)) },
     { id: 'footN', surface: 'leg', bind: 'legN.foot', d: blob(foot(0, 0)) },
     { id: 'body', surface: 'black', bind: 'body', d: blob(BODY) },
     { id: 'belly', surface: 'belly', over: 'black', bind: 'body', d: blob(BELLY) },
-    { id: 'billLow', surface: 'billLow', bind: 'head', d: blob(BILL_LOW) },
-    { id: 'billUp', surface: 'bill', bind: 'head', d: blob(BILL_UP) },
-    { id: 'billTip', surface: 'billTip', over: 'bill', bind: 'head', d: blob(BILL_TIP) },
     { id: 'neck', surface: 'neck', bind: { blend: ['body', 'head'], from: [7, -54], to: [15.5, -70] }, d: blob(tube(NECK_C, NECK_W, { startCap: 0.25 })) },
     { id: 'head', surface: 'neck', bind: 'head', d: blob(HEAD) },
+    { id: 'washSoft', surface: 'washSoft', over: 'neck', bind: { blend: ['body', 'head'], from: [7, -54], to: [15.5, -70] }, d: blob(WASH_SOFT) },
+    { id: 'wash', surface: 'wash', over: 'neck', bind: { blend: ['body', 'head'], from: [7, -54], to: [15.5, -70] }, d: blob(WASH) },
     { id: 'face', surface: 'face', bind: 'head', d: blob(FACE) },
-    { id: 'casque', surface: 'casque', bind: 'head', d: blob(CASQUE) },
-    { id: 'casqueTop', surface: 'casqueTop', over: 'casque', bind: 'head', d: blob(CASQUE_TOP) },
-    { id: 'casqueFront', surface: 'mark', over: 'casque', bind: 'head', d: blob(CASQUE_FRONT) },
-    { id: 'casqueBack', surface: 'mark', over: 'casque', bind: 'head', d: blob(CASQUE_BACK) },
+    { id: 'billLow', surface: 'billLow', bind: 'head', d: blob(BILL_LOW) },
+    { id: 'casque', surface: 'bill', bind: 'head', d: blob(CASQUE) },
+    { id: 'billUp', surface: 'bill', bind: 'head', d: blob(BILL_UP) },
+    { id: 'billTipSoft', surface: 'billTipSoft', over: 'bill', bind: 'head', d: blob(BILL_TIP_SOFT) },
+    { id: 'billTip', surface: 'billTip', over: 'bill', bind: 'head', d: blob(BILL_TIP) },
+    { id: 'casqueBack', surface: 'mark', over: 'bill', bind: 'head', d: blob(CASQUE_BACK) },
     wingPart('wing', 'wing', wingOutline),
     wingPart('wingEdge', 'wingWhite', (w) => wingBand(w, -0.1, 0.16), { over: 'wing', follows: 'wing' }),
     wingPart('wingBar', 'wingBar', (w) => wingBand(w, 0.44, 0.6), { over: 'wing', follows: 'wing' }),
@@ -153,7 +166,7 @@ const data = {
     hopAir: { bones: { body: { rot: -1 }, head: { rot: 1 }, tail: { rot: -6 } }, morph: { 'wing:up': 0.07 } },
     hopLand: { bones: { root: { y: 3.2 }, body: { rot: 7, sy: -0.04 }, head: { rot: 4, y: 0.6 }, tail: { rot: 3 } } },
     hopSettle: { bones: { root: { y: 0.7 }, body: { rot: 1.5 }, head: { rot: -1 }, tail: { rot: 5 } } },
-    fly: { bones: { body: { rot: FLY }, head: { rot: -29, x: 1.5, y: 1 }, tail: { rot: 3 } } },
+    fly: { bones: { body: { rot: FLY }, head: { rot: -33, x: 5, y: 4 }, tail: { rot: 4 } } },
     flare: { bones: { body: { rot: 6 }, head: { rot: -4 }, tail: { rot: 14 } } },
     casqueUp: { bones: { head: { rot: -20, x: -1.6, y: -0.6 }, body: { rot: -2.5 }, tail: { rot: 3 } } },
     casqueHold: { bones: { head: { rot: -18, x: -1.4, y: -0.5 }, body: { rot: -2.2 }, tail: { rot: 2.5 } } },
@@ -177,8 +190,9 @@ const data = {
   },
   glide: {
     about: 'State "glide": pass glide = share of the flight done (0..1). height: how far it climbs. pose: the level flying pose. flare: the pose just before landing. wing: the morph channels of a wing beat (raised, lowered, level). flap.rate in beats per second; it flaps until `until`, soars, and flaps again from `again`.',
-    height: 44, speed: 55, pose: 'fly', flare: 'flare', wing: ['wing:up', 'wing:down', 'wing:level'],
-    flap: { rate: 1.7, until: 0.42, again: 0.84, bob: 1.6 }, soar: 0.5, rise: 0.32, fall: 0.3, flareAt: 0.74, tuckAt: 12, ease: 1.4,
+    height: 44, speed: 55, pose: 'fly', flare: 'flare', wing: ['wing:up', 'wing:level', 'wing:level'],
+    flap: { rate: 1.45, until: 0.4, again: 2, bob: 1.6, range: [0.04, 1] }, soar: 0, flareWing: 0.8,
+    keys: [{ at: 0.05, w: 0.05, pose: 'hopCrouch' }, { at: 0.965, w: 0.035, pose: 'hopLand' }], rise: 0.32, fall: 0.3, flareAt: 0.74, tuckAt: 12, ease: 1.4,
   },
   springs: {
     tail: { channel: 'tail.rot', k: 110, d: 8, drive: [['bodyVy', 0.12, 9], ['accel', -0.04, 4]] },

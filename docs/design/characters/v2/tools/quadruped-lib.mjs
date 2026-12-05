@@ -132,7 +132,7 @@ export function scaleSpecies(data, K) {
   }
   for (const C of data.chains) C.joints = C.joints.map(pt);
   for (const s of Object.values(data.surfaces)) if (s.rimAbove != null) s.rimAbove = n(s.rimAbove);
-  const pose = (P) => { for (const o of Object.values(P.bones || {})) { if (o.x != null) o.x = n(o.x); if (o.y != null) o.y = n(o.y); } };
+  const pose = (P) => { for (const o of [...Object.values(P.bones || {}), ...Object.values(P.legs || {})]) { if (o.x != null) o.x = n(o.x); if (o.y != null) o.y = n(o.y); } };
   for (const P of Object.values(data.poses)) { if (Array.isArray(P)) P.forEach((k) => pose(k.pose)); else pose(P); }
   const g = data.gait; g.stride = n(g.stride); g.speed = n(g.speed); g.bob.hips = n(g.bob.hips); g.bob.chest = n(g.bob.chest);
   for (const [k, v] of Object.entries(data.breath.channels)) if (k.endsWith('.y') || k.endsWith('.x')) data.breath.channels[k] = n(v);
@@ -168,7 +168,8 @@ export function furTube(c, w, { n = 13, tuft = 0.08, startCap = 0.3 } = {}) {
     const u = i / (n - 1) * m, k = Math.min(m - 1, Math.floor(u)), t = u - k;
     const P = (j) => c[Math.max(0, Math.min(m, j))], Q = (j) => w[Math.max(0, Math.min(m, j))];
     C.push([0, 1].map((a) => cr(P(k - 1)[a], P(k)[a], P(k + 1)[a], P(k + 2)[a], t)));
-    W.push(cr(Q(k - 1), Q(k), Q(k + 1), Q(k + 2), t) * (i === 0 ? 1 : 1 + tuft * (i % 2 ? 1 : -1)));
+    // the last two samples close the end into a round brush
+    W.push(cr(Q(k - 1), Q(k), Q(k + 1), Q(k + 2), t) * (i === 0 ? 1 : 1 + tuft * (i % 2 ? 1 : -1)) * (i === n - 1 ? 0.42 : i === n - 2 ? 0.86 : 1));
   }
   return tube(C, W, { startCap });
 }

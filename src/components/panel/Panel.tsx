@@ -53,6 +53,7 @@ export default function Panel() {
   const [current, setCurrent] = useState<SectionId>('overview');
   const [copied, setCopied] = useState<null | 'ok' | 'failed'>(null);
   const copyTimer = useRef<number | undefined>(undefined);
+  const jumpLock = useRef(0);
   // Slide in only when opened in the browser, not on a page that arrives with the panel open.
   const enter = useRef(false);
   if (!slug) enter.current = hydrated;
@@ -81,6 +82,7 @@ export default function Panel() {
     if (!hydrated) {
       hydrated = true;
       if (slug) jumpToHash(false);
+      else enter.current = true;
       return;
     }
     if (slug && slug !== prev) {
@@ -108,6 +110,7 @@ export default function Panel() {
     if (!el || !animal) return;
     let frame = 0;
     const onScroll = () => {
+      if (performance.now() < jumpLock.current) return; // a jump set the section; let its scroll finish
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => setCurrent(sectionAtTop(el)));
     };
@@ -145,11 +148,12 @@ export default function Panel() {
     const el = root.current;
     const target = el?.querySelector<HTMLElement>(`#${id}`);
     if (!el || !target) return;
-    const top = id === 'overview' ? 0 : el.scrollTop + target.getBoundingClientRect().top - el.getBoundingClientRect().top - barHeight() - 8;
+    const top = id === 'overview' ? 0 : el.scrollTop + target.getBoundingClientRect().top - el.getBoundingClientRect().top - barHeight() - 16;
     el.scrollTo({ top: Math.max(0, top), behavior: reducedMotion() ? 'auto' : 'smooth' });
     const hash = id === 'overview' ? '' : `#${id}`;
     history.replaceState(history.state, '', location.pathname + location.search + hash);
     setCurrent(id);
+    jumpLock.current = performance.now() + 1000;
     if (focus) {
       const h = id === 'overview' ? heading.current : target.querySelector<HTMLElement>('h3, h4');
       h?.focus({ preventScroll: true });

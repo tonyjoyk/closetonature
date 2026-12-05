@@ -5,6 +5,7 @@
 // jump, Enter chooses. Esc closes the results, and a second Esc empties the box. Esc is marked as
 // handled, so the panel below stays open (plan 2.8). Choosing an animal opens it. Choosing a park
 // selects it, as a pin does, and empties the box so the list shows the whole park.
+import type { HTMLAttributes } from 'preact';
 import { useEffect, useId, useMemo, useRef, useState } from 'preact/hooks';
 import { search as copy } from '../../copy/list';
 import { highlightParts, searchIndex } from '../../lib/search';
@@ -116,10 +117,10 @@ export default function SearchBox() {
   const controls =
     [results.animals.length ? `${uid}-la` : '', results.parks.length ? `${uid}-lp` : ''].filter(Boolean).join(' ') || listId;
   const activeId = showing && active >= 0 ? options[active]?.id : undefined;
-  const optionProps = (o: Option) => ({
+  const optionProps = (o: Option): HTMLAttributes<HTMLDivElement> & Record<`data-${string}`, string> => ({
     id: o.id,
     role: 'option',
-    'aria-selected': o.id === activeId ? 'true' : 'false',
+    'aria-selected': o.id === activeId,
     class: 'search-option',
     'data-kind': o.kind,
     'data-slug': o.slug,
@@ -138,7 +139,8 @@ export default function SearchBox() {
         id={`${uid}-input`}
         class="ui-input header-search-input"
         type="search"
-        role="combobox"
+        // Preact's input types only allow role="combobox" with a datalist; this box drives its own list.
+        {...({ role: 'combobox' } as Record<string, string>)}
         autocomplete="off"
         spellcheck={false}
         placeholder={copy.placeholder}

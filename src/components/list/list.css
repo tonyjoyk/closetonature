@@ -133,7 +133,9 @@
   margin-left: 0;
 }
 .list-pane[data-compact='true'] .list-sub {
-  margin-bottom: var(--space-2);
+  justify-content: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
 }
 .list-pane[data-compact='true'] .tiles {
   grid-template-columns: 1fr;

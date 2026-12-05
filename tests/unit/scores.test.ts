@@ -1,0 +1,121 @@
+// T10: the risk table (LR-S6), the score words (CH-20, CH-27, LR-S7) and the panel's pure helpers.
+import { describe, expect, it } from 'vitest';
+import { RISK_NUMBER } from '../../scripts/data/schema.mjs';
+import { scoreWords } from '../../src/copy/panel';
+import { RISK_TABLE, outOfTen, riskNumber, riskWord, spotBand, spotWord, trendScopeWord, trendWord } from '../../src/lib/scores';
+import { monthsText, orderParks, orderWays, splitRow } from '../../src/components/panel/format';
+
+describe('risk table (LR-S6)', () => {
+  it('gives one number per Red List category', () => {
+    expect(riskNumber('LC')).toBe(1);
+    expect(riskNumber('NT')).toBe(3);
+    expect(riskNumber('VU')).toBe(5);
+    expect(riskNumber('EN')).toBe(7);
+    expect(riskNumber('CR')).toBe(9);
+    expect(riskNumber('EW')).toBe(10);
+  });
+
+  it('gives no number for data deficient, not evaluated or no category', () => {
+    expect(riskNumber('DD')).toBeNull();
+    expect(riskNumber('NE')).toBeNull();
+    expect(riskNumber(null)).toBeNull();
+    expect(riskNumber(undefined)).toBeNull();
+  });
+
+  it('matches the table the data build uses', () => {
+    expect(RISK_TABLE).toEqual(RISK_NUMBER);
+  });
+});
+
+describe('score words', () => {
+  it('names each risk category in words', () => {
+    expect(riskWord('LC')).toBe('Low risk');
+    expect(riskWord('NT')).toBe('Near threatened');
+    expect(riskWord('VU')).toBe('Vulnerable');
+    expect(riskWord('EN')).toBe('Endangered');
+    expect(riskWord('CR')).toBe('Critically endangered');
+    expect(riskWord('EW')).toBe('Extinct in the wild');
+  });
+
+  it('says "Not assessed yet" when there is no assessment (CH-37)', () => {
+    for (const c of ['DD', 'NE', null, undefined] as const) expect(riskWord(c)).toBe('Not assessed yet');
+  });
+
+  it('puts spotting scores in four bands (CH-20)', () => {
+    const words = Array.from({ length: 10 }, (_, i) => spotWord(i + 1));
+    expect(words).toEqual([
+      'Very hard to spot',
+      'Very hard to spot',
+      'Hard to spot',
+      'Hard to spot',
+      'Good chance',
+      'Good chance',
+      'Good chance',
+      'Easy to spot',
+      'Easy to spot',
+      'Easy to spot',
+    ]);
+    expect(spotBand(4)).toBe('hard');
+    expect(spotBand(null)).toBeNull();
+    expect(spotBand(0)).toBeNull();
+    expect(spotWord(null)).toBe(scoreWords.spot.none);
+  });
+
+  it('gives the trend as a word and whose trend it is, never a number (LR-S7)', () => {
+    expect(trendWord('falling')).toBe('Falling');
+    expect(trendWord('rising')).toBe('Rising');
+    expect(trendWord('stable')).toBe('Stable');
+    expect(trendWord(null)).toBe('No trend yet');
+    expect(trendScopeWord('worldwide')).toBe('Worldwide');
+    expect(trendScopeWord('india')).toBe('Across India');
+    expect(trendScopeWord(null)).toBeNull();
+    for (const d of ['falling', 'rising', 'stable', null] as const) expect(trendWord(d)).not.toMatch(/\d/);
+  });
+
+  it('writes every number with words next to it', () => {
+    expect(outOfTen(4)).toBe('4 out of 10');
+  });
+});
+
+describe('panel helpers', () => {
+  it('writes months as ranges, across the new year too', () => {
+    expect(monthsText([2, 3, 4, 5], 'all year')).toBe('February to May');
+    expect(monthsText([11, 12, 1, 2, 3, 4], 'all year')).toBe('November to April');
+    expect(monthsText([6], 'all year')).toBe('June');
+    expect(monthsText([6, 7], 'all year')).toBe('June and July');
+    expect(monthsText([1, 3, 5], 'all year')).toBe('January, March and May');
+    expect(monthsText([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'all year')).toBe('all year');
+    expect(monthsText([], 'all year')).toBe('');
+  });
+
+  it('splits a How to spot row on its first colon', () => {
+    expect(splitRow('Best time: 6 to 9 am, when hornbills fly: often in pairs.')).toEqual({
+      label: 'Best time',
+      text: '6 to 9 am, when hornbills fly: often in pairs.',
+    });
+    expect(splitRow('Go early and stay quiet.')).toEqual({ label: null, text: 'Go early and stay quiet.' });
+    expect(splitRow(': no label')).toEqual({ label: null, text: ': no label' });
+  });
+
+  it('lists parks best first: best chance, then evidence, then name', () => {
+    const names: Record<string, string> = { a: 'Aralam', p: 'Periyar', t: 'Thattekad', w: 'Wayanad' };
+    const rows = [
+      { park: 'w', evidence: 'listed' as const },
+      { park: 'a', evidence: 'listed' as const },
+      { park: 'p', evidence: 'seen-sometimes' as const },
+      { park: 't', evidence: 'seen-often' as const },
+    ];
+    expect(orderParks(rows, 'w', (s) => names[s]).map((r) => r.park)).toEqual(['w', 't', 'p', 'a']);
+    expect(orderParks(rows, null, (s) => names[s]).map((r) => r.park)).toEqual(['t', 'p', 'a', 'w']);
+  });
+
+  it('puts official ways first and riskier ways last', () => {
+    const ways = [
+      { id: 1, risky: false, link: null },
+      { id: 2, risky: true, link: null },
+      { id: 3, risky: false, link: { value: 'x' } },
+      { id: 4, risky: false, link: null },
+    ];
+    expect(orderWays(ways).map((w) => w.id)).toEqual([3, 1, 4, 2]);
+  });
+});

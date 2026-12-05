@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { GbifEvidence, PARK_SLUGS } from '../../scripts/data/schema.mjs';
-import { EXCLUDE, baseParams, combosToAsk, countRecords, keptCount, parkPositions, readSpeciesMatch } from '../../scripts/fetch/gbif.mjs';
+import { baseParams, countRecords, parkPositions, preciseLimitM, precisionParams, readSpeciesMatch, splitPrecision } from '../../scripts/fetch/gbif.mjs';
 
 const fixture = (name: string) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
 
@@ -35,38 +35,63 @@ describe('counting', () => {
       occurrenceStatus: 'PRESENT',
       limit: '0',
     });
-    expect(EXCLUDE.uncertain).toEqual([['coordinateUncertaintyInMeters', '10000.001,*']]);
   });
 
-  it('leaves out captive, managed and imprecise records once each', () => {
-    expect(keptCount(73, { captive: 0, managed: 0, uncertain: 70 })).toBe(3);
-    const counts = { captive: 10, managed: 5, uncertain: 20, 'captive+managed': 5, 'captive+uncertain': 2, 'managed+uncertain': 1, 'captive+managed+uncertain': 1 };
-    expect(keptCount(100, counts)).toBe(72);
-    expect(keptCount(0, {})).toBe(0);
+  it('counts a record as evidence only when its precision is known and finer than the park radius and 5 km', () => {
+    expect(preciseLimitM(15)).toBe(5000);
+    expect(preciseLimitM(3)).toBe(3000);
+    expect(precisionParams(5000)).toEqual({
+      precise: [['coordinateUncertaintyInMeters', '0,4999.999']],
+      obscured: [['coordinateUncertaintyInMeters', '5000,*']],
+    });
   });
 
-  it('only asks for overlaps between sets that are not empty', () => {
-    expect(combosToAsk({ captive: 0, managed: 0, uncertain: 70 })).toEqual([]);
-    expect(combosToAsk({ captive: 2, managed: 0, uncertain: 70 })).toEqual([['captive', 'uncertain']]);
+  it('splits records into precise, obscured and unknown precision', () => {
+    // Elephants at Periyar: 65 records, 62 with hidden coordinates (about 31 km), none captive.
+    expect(splitPrecision({ all: 65, precise: 1, obscured: 62 })).toEqual({ precise: 1, obscured: 62, unknown_precision: 2 });
+    expect(splitPrecision({ all: 69, precise: 0, obscured: 69 })).toEqual({ precise: 0, obscured: 69, unknown_precision: 0 });
+    expect(splitPrecision({ all: 10, precise: 0, obscured: 0 })).toEqual({ precise: 0, obscured: 0, unknown_precision: 10 });
   });
 
-  it('counts with a stub client and skips the rest when there are no records', async () => {
+  it('never lets obscured or unknown-precision records confirm a link', async () => {
     const asked: string[] = [];
     const client = {
       json: async (url: string) => {
         asked.push(url);
         const q = new URL(url).searchParams;
         if (q.get('taxonKey') === '1') return { count: 0 };
-        if (q.has('coordinateUncertaintyInMeters')) return { count: 70 };
         if (q.has('degreeOfEstablishment') || q.has('establishmentMeans')) return { count: 0 };
-        return fixture('gbif-occurrence-count.json');
+        const u = q.get('coordinateUncertaintyInMeters');
+        if (u === '0,4999.999') return { count: 1 };
+        if (u === '5000,*') return { count: 62 };
+        return fixture('gbif-occurrence-count.json'); // 73
       },
     };
     const park = { lon: 77.16, lat: 9.47, radius_km: 15 };
-    expect(await countRecords(client, 5219461, park)).toEqual({ total: 73, captive: 0, managed: 0, uncertain: 70, kept: 3 });
-    expect(asked).toHaveLength(4);
-    expect(await countRecords(client, 1, park)).toEqual({ total: 0, kept: 0 });
+    const c = await countRecords(client, 5219461, park);
+    expect(c).toEqual({ total: 73, captive: 0, managed: 0, precise: 1, obscured: 62, unknown_precision: 10, precise_limit_m: 5000, kept: 1 });
     expect(asked).toHaveLength(5);
+    expect(await countRecords(client, 1, park)).toMatchObject({ total: 0, kept: 0 });
+  });
+
+  it('subtracts captive records inside each band', async () => {
+    const client = {
+      json: async (url: string) => {
+        const q = new URL(url).searchParams;
+        const captive = q.has('degreeOfEstablishment');
+        const managed = q.has('establishmentMeans');
+        const band = q.get('coordinateUncertaintyInMeters');
+        const table: Record<string, number> = { all: 40, precise: 30, obscured: 5 };
+        const n = table[band === '0,2999.999' ? 'precise' : band === '3000,*' ? 'obscured' : 'all'];
+        if (captive && managed) return { count: band ? 1 : 2 };
+        if (captive) return { count: band === '0,2999.999' ? 4 : band ? 0 : 6 };
+        if (managed) return { count: band === '0,2999.999' ? 2 : band ? 0 : 3 };
+        return { count: n };
+      },
+    };
+    const c = await countRecords(client, 9, { lon: 76.7, lat: 10.13, radius_km: 3 });
+    // all 40-6-3+2 = 33; precise 30-4-2+1 = 25; obscured 5-0-0+1 = 6; unknown 33-25-6 = 2
+    expect(c).toMatchObject({ precise: 25, obscured: 6, unknown_precision: 2, kept: 25, precise_limit_m: 3000 });
   });
 
   it('uses the sourced park position when there is one', () => {

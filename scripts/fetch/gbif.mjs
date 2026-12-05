@@ -1,7 +1,10 @@
 // Fetch step 3 of 4 (build plan T06): GBIF evidence that an animal is seen in a park.
-// For each animal and each of the 16 parks: the number of GBIF occurrence records since 2015 within
-// the park's radius, leaving out records marked captive (degree of establishment captive or cultivated,
-// or establishment means managed) and records with a coordinate uncertainty above 10 km.
+// For each animal and each of the 16 parks: GBIF occurrence records since 2015 within the park's radius,
+// leaving out records marked captive (degree of establishment captive or cultivated, or establishment
+// means managed). Only records whose coordinate uncertainty is known and smaller than the park radius,
+// and under 5 km, count as evidence: many records (iNaturalist's hidden coordinates for sensitive species)
+// are uncertain by 30 km or more and cannot place an animal inside a park. Those are reported as
+// "obscured", and records with no uncertainty value as "unknown precision"; neither confirms a link.
 // Counts only are stored, in data/sources/gbif-evidence.json. Taxon matches and the parts of each count
 // go to data/sources/gbif-report.json.
 //
@@ -30,7 +33,6 @@ import {
 import { NetworkError, createClient, ensureProxySupport } from './lib/http.mjs';
 
 export const GBIF_API = 'https://api.gbif.org/v1';
-export const MAX_UNCERTAINTY_M = 10_000;
 const ACCEPTED_RANKS = ['SPECIES', 'SUBSPECIES'];
 
 // ---------------------------------------------------------------- parsing
@@ -60,37 +62,32 @@ export function baseParams(taxonKey, park, { since = GBIF_SINCE, until = new Dat
   ];
 }
 
-/** The three sets of records to leave out. GBIF joins repeated values of one parameter with OR. */
-export const EXCLUDE = Object.freeze({
-  captive: [['degreeOfEstablishment', 'CAPTIVE'], ['degreeOfEstablishment', 'CULTIVATED']],
-  managed: [['establishmentMeans', 'MANAGED']],
-  uncertain: [['coordinateUncertaintyInMeters', `${MAX_UNCERTAINTY_M + 0.001},*`]],
-});
+/** Above this, a record cannot place an animal inside even a large park (coordinator, 5 Dec 2026). */
+export const MAX_PRECISE_M = 5_000;
 
-/**
- * Kept = total minus the union of the left-out sets, by inclusion and exclusion.
- * `counts` maps a "+"-joined, sorted list of set names to the count of records in all of them.
- */
-export function keptCount(total, counts) {
-  const names = Object.keys(EXCLUDE);
-  let excluded = 0;
-  for (let mask = 1; mask < 1 << names.length; mask++) {
-    const combo = names.filter((_, i) => mask & (1 << i));
-    const c = counts[combo.join('+')] ?? 0;
-    excluded += combo.length % 2 === 1 ? c : -c;
-  }
-  return Math.max(0, total - excluded);
+/** A record is park evidence only if its uncertainty is known and smaller than this. */
+export const preciseLimitM = (radiusKm) => Math.min(MAX_PRECISE_M, Math.round(radiusKm * 1000));
+
+/** Captive records are left out of every count. GBIF joins repeated values of one parameter with OR. */
+export const CAPTIVE = Object.freeze([['degreeOfEstablishment', 'CAPTIVE'], ['degreeOfEstablishment', 'CULTIVATED']]);
+export const MANAGED = Object.freeze([['establishmentMeans', 'MANAGED']]);
+
+/** Parameters for the two precision bands. Records with no uncertainty value fall in neither. */
+export function precisionParams(limitM) {
+  return {
+    precise: [['coordinateUncertaintyInMeters', `0,${limitM - 0.001}`]],
+    obscured: [['coordinateUncertaintyInMeters', `${limitM},*`]],
+  };
 }
 
-/** Which combinations need a request, given the single-set counts (any set with 0 makes its combos 0). */
-export function combosToAsk(singles) {
-  const names = Object.keys(EXCLUDE).filter((n) => (singles[n] ?? 0) > 0);
-  const out = [];
-  for (let mask = 1; mask < 1 << names.length; mask++) {
-    const combo = names.filter((_, i) => mask & (1 << i));
-    if (combo.length > 1) out.push(combo);
-  }
-  return out;
+/**
+ * Splits the records that are not captive into three counts:
+ * precise (uncertainty known and under the limit: the only park evidence),
+ * obscured (uncertainty known and at or over the limit, such as iNaturalist's hidden coordinates),
+ * unknown_precision (no uncertainty value: everything else).
+ */
+export function splitPrecision({ all, precise, obscured }) {
+  return { precise, obscured, unknown_precision: Math.max(0, all - precise - obscured) };
 }
 
 // ---------------------------------------------------------------- fetching
@@ -103,16 +100,29 @@ async function count(client, params) {
   return res.count;
 }
 
-/** Counts for one taxon and park: the total, each left-out set, and what is kept. */
+/**
+ * Counts for one taxon and park. Captive records are subtracted by inclusion and exclusion; the captive
+ * sets are asked for again inside a band only when they are not empty overall.
+ */
 export async function countRecords(client, taxonKey, park, opts) {
   const base = baseParams(taxonKey, park, opts);
   const total = await count(client, base);
-  const parts = {};
-  if (total > 0) {
-    for (const [name, extra] of Object.entries(EXCLUDE)) parts[name] = await count(client, [...base, ...extra]);
-    for (const combo of combosToAsk(parts)) parts[combo.join('+')] = await count(client, [...base, ...combo.flatMap((n) => EXCLUDE[n])]);
-  }
-  return { total, ...parts, kept: keptCount(total, parts) };
+  const limitM = preciseLimitM(park.radius_km);
+  if (total === 0) return { total: 0, captive: 0, managed: 0, precise: 0, obscured: 0, unknown_precision: 0, precise_limit_m: limitM, kept: 0 };
+  const captive = await count(client, [...base, ...CAPTIVE]);
+  const managed = await count(client, [...base, ...MANAGED]);
+  const notCaptive = async (extra) => {
+    const p = [...base, ...extra];
+    let n = extra.length ? await count(client, p) : total;
+    if (captive > 0) n -= await count(client, [...p, ...CAPTIVE]);
+    if (managed > 0) n -= await count(client, [...p, ...MANAGED]);
+    if (captive > 0 && managed > 0) n += await count(client, [...p, ...CAPTIVE, ...MANAGED]);
+    return Math.max(0, n);
+  };
+  const bands = precisionParams(limitM);
+  const all = await notCaptive([]);
+  const split = splitPrecision({ all, precise: await notCaptive(bands.precise), obscured: await notCaptive(bands.obscured) });
+  return { total, captive, managed, ...split, precise_limit_m: limitM, kept: split.precise };
 }
 
 /** Park positions as the build will publish them: a sourced Wikidata position if there is one, else curated. */
@@ -137,7 +147,7 @@ export async function run({ root, only, client, log = console.log }) {
   const retrieved = today();
 
   const records = {};
-  const report = { retrieved, since: GBIF_SINCE, max_uncertainty_m: MAX_UNCERTAINTY_M, taxa: {}, counts: {}, gbif_only: {}, errors: [] };
+  const report = { retrieved, since: GBIF_SINCE, max_precise_m: MAX_PRECISE_M, taxa: {}, counts: {}, gbif_only: {}, errors: [] };
   for (const a of curated.animals) {
     const match = readSpeciesMatch(await client.json(url('/species/match', { name: a.scientific_name, strict: 'true' })), a.scientific_name);
     report.taxa[a.slug] = { scientific_name: a.scientific_name, ...match };
