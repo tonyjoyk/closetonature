@@ -1,0 +1,100 @@
+import { describe, expect, it } from 'vitest';
+import { buildData, decideLinks, loadInputs, mergeFields } from '../../scripts/data/build-data.mjs';
+import { CuratedAnimal, RISK_NUMBER, fact, linkFact } from '../../scripts/data/schema.mjs';
+import { z } from 'zod';
+
+const draft = (value: unknown) => ({ value, status: 'draft', basis: 'From general knowledge.' });
+const sourced = (value: unknown) => ({ value, status: 'sourced', basis: 'Fetched.', source: { name: 'Wikidata', retrieved: '2026-12-05', licence: 'CC0' } });
+
+describe('risk number (LR-S6)', () => {
+  it('has one number per category and none for data deficient or not evaluated', () => {
+    expect(RISK_NUMBER).toEqual({ LC: 1, NT: 3, VU: 5, EN: 7, CR: 9, EW: 10, DD: null, NE: null });
+  });
+});
+
+describe('fact schema', () => {
+  it('rejects a source URL on a draft fact (rule C-6)', () => {
+    const r = fact(z.string()).safeParse({ ...draft('x'), source: { name: 'Somewhere', url: 'https://example.org/' } });
+    expect(r.success).toBe(false);
+  });
+
+  it('rejects a draft link', () => {
+    expect(linkFact().safeParse(draft('https://en.wikipedia.org/wiki/Elephant')).success).toBe(false);
+    expect(linkFact().safeParse(sourced('https://en.wikipedia.org/wiki/Elephant')).success).toBe(true);
+  });
+
+  it('needs a source and date on a sourced fact, and a name and date on a checked fact', () => {
+    expect(fact(z.string()).safeParse({ value: 'x', status: 'sourced', basis: 'b' }).success).toBe(false);
+    expect(fact(z.string()).safeParse({ value: 'x', status: 'checked', basis: 'b' }).success).toBe(false);
+    expect(fact(z.string()).safeParse({ value: 'x', status: 'checked', basis: 'b', checked_by: 'A. Person', checked_on: '2026-12-05' }).success).toBe(true);
+  });
+
+  it('limits relatives to five and puts risky ways last', () => {
+    const base = { slug: 'x', group: 'birds', scientific_name: 'X y', common_name: draft('X'), parks: draft(['periyar']) };
+    expect(CuratedAnimal.safeParse({ ...base, relatives: draft(['a', 'b', 'c', 'd', 'e', 'f']) }).success).toBe(false);
+    const ways = [
+      { kind: 'road-drive', text: 'Drive', risky: true, risk_note: 'Careful.' },
+      { kind: 'boat', text: 'Boat', risky: false },
+    ];
+    expect(CuratedAnimal.safeParse({ ...base, ways_to_see: draft(ways) }).success).toBe(false);
+    expect(CuratedAnimal.safeParse({ ...base, ways_to_see: draft([...ways].reverse()) }).success).toBe(true);
+  });
+});
+
+describe('merge rules (plan 2.4)', () => {
+  it('lets a source beat a draft, and a checked value beat both', () => {
+    const warnings: string[] = [];
+    const curated = { risk_category: draft('VU'), common_name: { ...draft('Hornbill'), status: 'checked', checked_by: 'A', checked_on: '2026-12-05' } };
+    const out = mergeFields(curated, { risk_category: sourced('EN'), common_name: sourced('Great hornbill') }, ['risk_category', 'common_name'], warnings, 't');
+    expect(out.risk_category.value).toBe('EN');
+    expect(out.risk_category.status).toBe('sourced');
+    expect(out.common_name.value).toBe('Hornbill');
+  });
+
+  it('ignores fields a source may not set', () => {
+    const warnings: string[] = [];
+    const out = mergeFields({ spotting: draft(5) }, { spotting: sourced(9) }, ['risk_category'], warnings, 't');
+    expect(out.spotting.value).toBe(5);
+    expect(warnings).toHaveLength(1);
+  });
+
+  it('publishes links by audit agreement or GBIF records', () => {
+    const links = decideLinks({
+      author: ['periyar', 'thattekad', 'wayanad'],
+      authorStatus: 'draft',
+      blindParks: ['periyar'],
+      gbifRecords: { thattekad: 25, wayanad: 2, chinnar: 4 },
+      disputedParks: new Set<string>(),
+    });
+    expect(links.map((l) => [l.park, l.evidence])).toEqual([
+      ['chinnar', 'seen-sometimes'],
+      ['periyar', 'listed'],
+      ['thattekad', 'seen-often'],
+    ]);
+  });
+
+  it('drops disputed links, and publishes author links before the blind audit exists', () => {
+    const links = decideLinks({ author: ['periyar', 'wayanad'], authorStatus: 'draft', blindParks: null, gbifRecords: null, disputedParks: new Set(['wayanad']) });
+    expect(links.map((l) => l.park)).toEqual(['periyar']);
+  });
+});
+
+describe('build on the repo data', () => {
+  it('builds without errors, with pin counts equal to linked animals and no scientific names published', () => {
+    const r = buildData(loadInputs());
+    expect(r.errors).toEqual([]);
+    for (const p of r.index.parks) {
+      expect(p.count).toBe(r.index.animals.filter((a: { parks: string[] }) => a.parks.includes(p.slug)).length);
+    }
+    const published = JSON.stringify([r.index, r.animals]).toLowerCase();
+    for (const n of r.scientificNames) expect(published).not.toContain(n.toLowerCase());
+  });
+
+  it('fails on an animal with no published park', () => {
+    const inputs = loadInputs();
+    inputs.animals = [{ file: 'data/curated/animals/x.json', data: { slug: 'x', group: 'birds', scientific_name: 'X y', common_name: draft('X'), parks: draft(['kumarakom']) } }];
+    const r = buildData(inputs);
+    expect(r.errors.join('\n')).toMatch(/unknown park "kumarakom"/);
+    expect(r.errors.join('\n')).toMatch(/no published park/);
+  });
+});

@@ -1,0 +1,11 @@
+---
+// How we score (S16). T11 owns the final page.
+import BaseLayout from '../components/app/BaseLayout.astro';
+import { howWeScorePage, titles } from '../copy/site';
+---
+<BaseLayout title={titles.howWeScore} canonicalPath="how-we-score/">
+  <main id="main" class="page">
+    <h1>{howWeScorePage.heading}</h1>
+    <p id="animal-list">{howWeScorePage.intro}</p>
+  </main>
+</BaseLayout>

@@ -1,0 +1,10 @@
+---
+// Kerala home, canonical.
+import BaseLayout from '../../../components/app/BaseLayout.astro';
+import KeralaApp from '../../../components/app/KeralaApp.astro';
+import { titles } from '../../../copy/site';
+import { REGION_PATH } from '../../../lib/url';
+---
+<BaseLayout title={titles.home} canonicalPath={REGION_PATH}>
+  <KeralaApp />
+</BaseLayout>

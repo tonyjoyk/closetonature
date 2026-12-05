@@ -1,0 +1,10 @@
+---
+// The Kerala app: published index in, island out. Used by the home pages and every animal page.
+import App from './App';
+import { loadIndex } from '../../lib/published';
+
+const index = loadIndex();
+---
+<main id="main">
+  <App client:load index={index} path={Astro.url.pathname} />
+</main>

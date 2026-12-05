@@ -1,0 +1,14 @@
+---
+// Sources and licences (S17). T11 owns the final page. It shows how many facts are draft, sourced and checked.
+import BaseLayout from '../components/app/BaseLayout.astro';
+import { sourcesPage, titles } from '../copy/site';
+import { loadVersion } from '../lib/published';
+
+const { facts } = loadVersion();
+---
+<BaseLayout title={titles.sources} canonicalPath="sources/">
+  <main id="main" class="page">
+    <h1>{sourcesPage.heading}</h1>
+    <p id="animal-list">{sourcesPage.factCounts(facts.draft, facts.sourced, facts.checked)}</p>
+  </main>
+</BaseLayout>

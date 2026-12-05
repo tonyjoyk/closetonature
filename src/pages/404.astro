@@ -1,0 +1,12 @@
+---
+// Unknown links (S15). T11 owns the final page: search and "See all animals".
+import BaseLayout from '../components/app/BaseLayout.astro';
+import { notFound, titles } from '../copy/site';
+import { url } from '../lib/url';
+---
+<BaseLayout title={titles.notFound}>
+  <main id="main" class="page">
+    <h1>{notFound.heading}</h1>
+    <p><a href={url('in/kerala/')} id="animal-list">{notFound.seeAll}</a></p>
+  </main>
+</BaseLayout>
