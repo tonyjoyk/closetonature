@@ -9,6 +9,6 @@ const { facts } = loadVersion();
 <BaseLayout title={titles.sources} canonicalPath="sources/">
   <main id="main" class="page">
     <h1>{sourcesPage.heading}</h1>
-    <p id="animal-list">{sourcesPage.factCounts(facts.draft, facts.sourced, facts.checked)}</p>
+    <p>{sourcesPage.factCounts(facts.draft, facts.sourced, facts.checked)}</p>
   </main>
 </BaseLayout>

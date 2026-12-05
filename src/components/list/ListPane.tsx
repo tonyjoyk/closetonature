@@ -31,8 +31,7 @@ export default function ListPane() {
               </span>
               <span class="tile-name">{a.name}</span>
               <span class="tile-meta">
-                {placeholders.groups[a.group]} · {placeholders.livesIn(a.parks.length)}
-                {a.draft ? ` · ${placeholders.draftTag}` : ''}
+                {placeholders.tileMeta(placeholders.groups[a.group], a.parks.length, a.draft)}
               </span>
             </a>
           </li>

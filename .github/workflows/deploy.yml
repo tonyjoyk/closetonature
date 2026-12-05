@@ -1,0 +1,66 @@
+# Builds, checks and deploys the demo to GitHub Pages (build plan 6.1).
+# Action major versions checked against github.com tags on 5 Dec 2026:
+# checkout v7, setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5.
+name: Deploy demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+  SITE_BASE: /closetonature/
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Data, copy, base paths, types and unit tests. The size budget needs dist/, so it runs after the build.
+      - run: npm run check
+
+      - run: npm run build
+        env:
+          PUBLIC_FLAG_ENDPOINT: ${{ vars.FLAG_ENDPOINT }}
+          PUBLIC_ROAMERS: ${{ vars.ROAMERS || 'query' }}
+
+      # Size budget and the base path check on the built files.
+      - run: npm run check:size
+      - run: npm run check:external
+
+      # Playwright is pinned to 1.63.0 in package.json; this installs its matching Chromium.
+      - run: npx playwright install --with-deps chromium && npm run test:smoke
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v5

@@ -28,8 +28,9 @@ const HISTORY_MARK = 'ctn-animal';
 /** Published index for the region. Set once by initStore. */
 export const data = signal<KeralaIndex | null>(null);
 
-const animalsBySlug = computed(() => new Map((data.value?.animals ?? []).map((a) => [a.slug, a] as const)));
-const parksBySlug = computed(() => new Map((data.value?.parks ?? []).map((p) => [p.slug, p] as const)));
+const animalsBySlug = computed(() => new Map<string, IndexAnimal>((data.value?.animals ?? []).map((a) => [a.slug, a])));
+const parksBySlug = computed(() => new Map<string, IndexPark>((data.value?.parks ?? []).map((p) => [p.slug, p])));
+const livesIn = (a: IndexAnimal, park: string) => (a.parks as readonly string[]).includes(park);
 
 // ---------------------------------------------------------------- state (contract)
 
@@ -50,7 +51,7 @@ const locationKnown = (loc: UserLocation): loc is { lon: number; lat: number } =
 const scoped = computed(() => {
   const park = selectedPark.value;
   const q = query.value;
-  return (data.value?.animals ?? []).filter((a) => (!park || a.parks.includes(park)) && matchesQuery(a.name, q));
+  return (data.value?.animals ?? []).filter((a) => (!park || livesIn(a, park)) && matchesQuery(a.name, q));
 });
 
 const byName = (x: IndexAnimal, y: IndexAnimal) => x.name.localeCompare(y.name, 'en');
@@ -103,7 +104,7 @@ export const parkRank = computed<string[]>(() => {
     for (const p of a.parks) inFilter.set(p, (inFilter.get(p) ?? 0) + 1);
   }
   const open = openAnimal.value ? (animalsBySlug.value.get(openAnimal.value)?.parks ?? []) : [];
-  const tier = (p: IndexPark) => (open.includes(p.slug) ? 0 : p.slug === selectedPark.value ? 1 : 2);
+  const tier = (p: IndexPark) => ((open as readonly string[]).includes(p.slug) ? 0 : p.slug === selectedPark.value ? 1 : 2);
   return [...parks]
     .sort((x, y) => tier(x) - tier(y) || inFilter.get(y.slug)! - inFilter.get(x.slug)! || x.name.localeCompare(y.name, 'en'))
     .map((p) => p.slug);

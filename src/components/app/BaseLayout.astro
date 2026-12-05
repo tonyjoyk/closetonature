@@ -3,7 +3,7 @@
 // noindex on every page until facts are checked (plan 2.3, review decision 4).
 import '../../styles/tokens.css';
 import '../../styles/base.css';
-import { site } from '../../copy/site';
+import { site, titles } from '../../copy/site';
 import { url } from '../../lib/url';
 
 interface Props {
@@ -21,13 +21,13 @@ const canonical = canonicalPath !== undefined ? new URL(url(canonicalPath), Astr
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>{`${title} · ${site.titleSuffix}`}</title>
+    <title>{titles.page(title)}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="data:," />
   </head>
   <body>
-    <a class="skip-link" href="#animal-list">{site.skipToList}</a>
+    <a class="skip-link" href="#main">{site.skipToMain}</a>
     <header class="site-header">
       <a class="wordmark" href={url('in/kerala/')}>{site.name}</a>
       <span class="region">{site.region}</span>

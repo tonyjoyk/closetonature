@@ -5,9 +5,8 @@
 export const site = {
   name: 'close to nature',
   region: 'Kerala',
-  titleSuffix: 'Close to Nature',
   description: 'Find the animals that live in Kerala, and learn how to spot them.',
-  skipToList: 'Skip to the animal list',
+  skipToMain: 'Skip to the main content',
   howWeScore: 'How we score',
   sources: 'Sources and licences',
   demoLine: 'This is a demo. Facts marked Draft are not checked yet.',
@@ -15,6 +14,7 @@ export const site = {
 };
 
 export const titles = {
+  page: (title: string) => `${title} · Close to Nature`,
   home: 'Animals in Kerala',
   animal: (name: string) => `${name} in Kerala`,
   howWeScore: 'How we score',
@@ -30,9 +30,9 @@ export const placeholders = {
   flag: 'Flag for review',
   close: 'Close',
   listHeading: (n: number) => `${plural(n, 'animal', 'animals')} in Kerala`,
-  livesIn: (n: number) => `Lives in ${plural(n, 'park', 'parks')}`,
   noPhoto: 'No photo yet',
-  draftTag: 'Draft',
+  tileMeta: (group: string, parks: number, draft: boolean) =>
+    [group, `Lives in ${plural(parks, 'park', 'parks')}`, draft ? 'Draft' : ''].filter(Boolean).join(' · '),
   groups: { mammals: 'Mammal', birds: 'Bird', reptiles: 'Reptile', amphibians: 'Amphibian' },
 };
 
