@@ -25,11 +25,15 @@ export const list = {
     const match = query.trim() ? `match ${quoted(query)}` : '';
     return [count(n, g), where, match].filter(Boolean).join(' ');
   },
-  /** the scope chip that clears the park; its visible text is the park's short name */
-  clearPark: 'Show all of Kerala',
-  /** the scope chip that clears the search; its visible text is the search */
-  clearSearch: 'Clear the search',
-  clearGroup: 'Show all groups',
+  /**
+   * Names of the scope chips. Each starts with the chip's visible text (WCAG 2.5.3), then says what
+   * pressing it does.
+   */
+  clearPark: (shortName: string) => `${shortName}. Show all of Kerala`,
+  clearSearch: (q: string) => `${quoted(q)}. Clear the search`,
+  /** visible text of the search chip */
+  searchChip: (q: string) => quoted(q),
+  clearGroup: (groupName: string) => `${groupName}. Show all groups`,
 
   groupsLabel: 'Show a group',
   groups: { all: 'All', mammals: 'Mammals', birds: 'Birds', reptiles: 'Reptiles', amphibians: 'Amphibians' } satisfies Record<Group, string>,

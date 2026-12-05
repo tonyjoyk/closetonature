@@ -140,13 +140,13 @@ export default function ListPane() {
         {(park || q.trim()) && (
           <span class="list-scope">
             {park && (
-              <Chip kind="remove" removeLabel={copy.clearPark} onClick={thenFocusHeading(clearPark)} data-scope="park">
+              <Chip kind="remove" removeLabel={copy.clearPark(park.shortName)} onClick={thenFocusHeading(clearPark)} data-scope="park">
                 {park.shortName}
               </Chip>
             )}
             {q.trim() && (
-              <Chip kind="remove" removeLabel={copy.clearSearch} onClick={thenFocusHeading(() => setQuery(''))} data-scope="search">
-                {`"${q.trim()}"`}
+              <Chip kind="remove" removeLabel={copy.clearSearch(q)} onClick={thenFocusHeading(() => setQuery(''))} data-scope="search">
+                {copy.searchChip(q)}
               </Chip>
             )}
           </span>
@@ -171,7 +171,7 @@ export default function ListPane() {
       {compact ? (
         g !== 'all' && (
           <div class="list-controls">
-            <Chip kind="remove" removeLabel={copy.clearGroup} onClick={thenFocusHeading(() => setGroup('all'))} data-scope="group">
+            <Chip kind="remove" removeLabel={copy.clearGroup(copy.groups[g])} onClick={thenFocusHeading(() => setGroup('all'))} data-scope="group">
               {copy.groups[g]}
             </Chip>
           </div>

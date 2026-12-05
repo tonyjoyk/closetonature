@@ -130,7 +130,7 @@ test.describe('list', () => {
 
     await search(page).fill('xyzzy');
     await search(page).press('Escape');
-    await page.getByRole('button', { name: 'Show all of Kerala' }).click();
+    await page.locator('.list-empty').getByRole('button', { name: 'Show all of Kerala' }).click();
     await expect(tiles(page)).toHaveCount(ANIMALS.length);
     await expect(heading(page)).toBeFocused();
   });
@@ -139,7 +139,7 @@ test.describe('list', () => {
     await ready(page, `in/kerala/?park=${PARK.slug}`);
     await expect(heading(page)).toHaveText(`${IN_PARK.length} animals at ${PARK.name}`);
     await expect(tiles(page)).toHaveCount(IN_PARK.length);
-    const chip = page.getByRole('button', { name: 'Show all of Kerala' });
+    const chip = page.getByRole('button', { name: `${PARK.shortName}. Show all of Kerala` });
     await expect(chip).toHaveText(new RegExp(PARK.shortName));
     // Group counts follow the scope.
     const birdsHere = IN_PARK.filter((a) => a.group === 'birds').length;
@@ -188,9 +188,9 @@ test.describe('list', () => {
     await expect(page.locator('[data-area="list"]')).toHaveAttribute('data-compact', 'true');
     await expect(tiles(page)).toHaveCount(BIRDS.length);
     await expect(page.locator(`a.tile[data-slug="${bird.slug}"]`)).toHaveAttribute('aria-current', 'page');
-    await expect(page.getByRole('button', { name: 'Show all groups' })).toHaveText(/Birds/);
+    await expect(page.getByRole('button', { name: 'Birds. Show all groups' })).toHaveText(/Birds/);
     await expect(page.getByRole('button', { name: /Sort by/ })).toHaveText(/A to Z/);
-    await page.getByRole('button', { name: 'Show all groups' }).click();
+    await page.getByRole('button', { name: 'Birds. Show all groups' }).click();
     await expect(tiles(page)).toHaveCount(ANIMALS.length);
   });
 
