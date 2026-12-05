@@ -27,7 +27,7 @@ export const flag = {
   privacy:
     'Your note goes into a spreadsheet that only the project owner can open. Your email is optional and is deleted once the flag is closed.',
   githubNote: 'This opens GitHub. You need a GitHub account.',
-  githubPrivacy: 'Your note will be public on GitHub. We leave your email out.',
+  githubPrivacy: 'Your note will be public on GitHub. Leave out anything personal.',
   failed: "We couldn't send your flag. Please try again.",
   limit: "You've already sent 5 flags in the last hour. Please try again later.",
   sentTitle: 'Thanks. We got your flag.',

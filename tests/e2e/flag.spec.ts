@@ -194,18 +194,20 @@ test.describe('flag for review', () => {
     expect(mock.posts).toHaveLength(6);
   });
 
-  test('with no endpoint the button opens a pre-filled GitHub issue, without the email, and says no thanks', async ({ page, context }) => {
+  test('with no endpoint the button opens a pre-filled GitHub issue, asks for no email, and says no thanks', async ({ page, context }) => {
     // No mock and no override: this is the build without PUBLIC_FLAG_ENDPOINT.
     await context.route('https://github.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<title>GitHub</title>' }));
     await openForm(page);
     await expect(dialog(page).getByRole('button', { name: 'Continue on GitHub' })).toBeVisible();
     await expect(dialog(page).getByRole('button', { name: 'Send', exact: true })).toHaveCount(0);
     await expect(dialog(page)).toContainText('This opens GitHub. You need a GitHub account.');
-    await expect(dialog(page)).toContainText('Your note will be public on GitHub. We leave your email out.');
+    await expect(dialog(page)).toContainText('Your note will be public on GitHub. Leave out anything personal.');
     await expect(dialog(page)).not.toContainText('spreadsheet');
+    // Review F13: the GitHub version does not ask for an email it would leave out.
+    await expect(dialog(page).getByLabel('Your email')).toHaveCount(0);
+    await expect(dialog(page)).not.toContainText('email');
 
     await page.getByLabel('Add a note').fill('The trend looks wrong.');
-    await page.getByLabel('Your email').fill('reader@example.org');
     const popup = page.waitForEvent('popup');
     await dialog(page).getByRole('button', { name: 'Continue on GitHub' }).click();
     const gh = await popup;
@@ -217,7 +219,6 @@ test.describe('flag for review', () => {
     expect(body).toContain('Animal: Great hornbill');
     expect(body).toContain('The trend looks wrong.');
     expect(body).toMatch(/Page: .*\/in\/kerala\/great-hornbill\//);
-    expect(body).not.toContain('reader@example.org');
     expect(gh.url()).not.toContain('example.org');
 
     await expect(page.getByText(THANKS)).toHaveCount(0);
@@ -260,12 +261,20 @@ test.describe('flag for review', () => {
     expect(await axeBad(page)).toEqual([]);
   });
 
-  test('the form (GitHub version) with both errors showing has no serious or critical axe violations', async ({ page }) => {
+  test('the form (spreadsheet version) with both errors showing has no serious or critical axe violations', async ({ page }) => {
+    await mockEndpoint(page);
     await openForm(page);
     await page.getByLabel('Your email').fill('nope');
-    await dialog(page).getByRole('button', { name: 'Continue on GitHub' }).click();
+    await dialog(page).getByRole('button', { name: 'Send', exact: true }).click();
     await expect(page.getByText('Please add a note so we know what to check.')).toBeVisible();
     await expect(page.getByText('That email address does not look right.')).toBeVisible();
+    expect(await axeBad(page)).toEqual([]);
+  });
+
+  test('the form (GitHub version) with its error showing has no serious or critical axe violations', async ({ page }) => {
+    await openForm(page);
+    await dialog(page).getByRole('button', { name: 'Continue on GitHub' }).click();
+    await expect(page.getByText('Please add a note so we know what to check.')).toBeVisible();
     expect(await axeBad(page)).toEqual([]);
   });
 

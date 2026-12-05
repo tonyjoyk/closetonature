@@ -94,7 +94,7 @@ export default function FlagDialog() {
       section: sectionFor(reason, flagSection.value),
       reason: reasonLabel(reason),
       note: note.trim(),
-      email: email.trim(),
+      email: useGithub ? '' : email.trim(),
       page: window.location.href,
       dataVersion: data.value?.dataVersion ?? '',
       sentAt: new Date().toISOString(),
@@ -104,7 +104,8 @@ export default function FlagDialog() {
 
   /** Marks bad fields and puts focus on the first one. */
   function validate(): boolean {
-    const bad = { note: note.trim() === '', email: !validEmail(email.trim()) };
+    // GitHub mode asks for no email (review F13), so there is nothing to check.
+    const bad = { note: note.trim() === '', email: !useGithub && !validEmail(email.trim()) };
     setErrors(bad);
     if (bad.note) noteBox.current?.focus();
     else if (bad.email) emailBox.current?.focus();
@@ -204,6 +205,7 @@ export default function FlagDialog() {
             )}
           </div>
 
+          {!useGithub && (
           <div class="ui-field">
             <label class="ui-field-label" for="flag-email">
               {flag.emailLabel} <span class="ui-field-hint">{flag.emailHint}</span>
@@ -225,6 +227,7 @@ export default function FlagDialog() {
               </p>
             )}
           </div>
+          )}
 
           {/* Honeypot: off screen, out of the tab order, hidden from screen readers. Bots fill it. */}
           <div class="flag-hp" aria-hidden="true">
