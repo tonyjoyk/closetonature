@@ -249,7 +249,7 @@
 /* If WebGL fails, the message takes a row above the list and the list takes the full width (plan 2.5). */
 .app:has(> [data-area='map'][data-state='failed']) {
   grid-template-columns: 1fr;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
 }
 .app[data-open='true']:has(> [data-area='map'][data-state='failed']) {
   grid-template-columns: 240px 1fr;

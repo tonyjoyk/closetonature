@@ -1,0 +1,1658 @@
+{
+ "about": "Evidence that an animal lives in a park, gathered on 5 December 2026 for the species-locations research. Park level only. Every URL was opened on that date. Verdicts follow the evidence ladder in docs/research/2026-12-05-species-locations/README.md.",
+ "checked_on": "2026-12-05",
+ "checked_by": "Research agent (model). Not a person; nothing here is 'checked' in the sense of build plan 2.4.",
+ "tiers": {
+  "1": "Official report or peer-reviewed paper naming the animal in the park, 15 years old or less. Confirms alone.",
+  "2": "Community records: 5 or more research-grade records with true coordinates inside the park, from 3 or more observers, in the last 10 years. Confirms alone.",
+  "3": "Supporting: tier 1 kinds older than 15 years, landscape-level official statements, secondary citations, survey datasets. Two independent ones confirm; one gives 'likely'.",
+  "4": "Never confirms: blurred records, fewer community records than tier 2 needs, Wikipedia, Wikidata, range maps, model knowledge."
+ },
+ "link_types": {
+  "blocked": "one of the 24 links blocked in data/audit/disputes.json",
+  "threatened": "a curated link for an animal in category VU, EN or CR",
+  "other-park": "the evidence names one of our 16 parks that is not on the curated list",
+  "extra": "a non-threatened curated link settled in passing"
+ },
+ "links": [
+  {
+   "animal": "purple-frog",
+   "park": "parambikulam",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "points_to_park": "none of our 16 (Idukki Wildlife Sanctuary)",
+   "other_sources": [
+    {
+     "source_title": "Thomas et al. (2014). Vocal behavior of the elusive purple frog of India (Nasikabatrachus sahyadrensis). PLoS ONE 9(2): e84809. CC BY 4.0, full text via Europe PMC",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3917828/fullTextXML",
+     "year": 2014,
+     "quote": "Calling males were recorded between 20 and 29 April 2012 in ... a tribal settlement area on the outskirts of the Idukki Wildlife Sanctuary, Kerala.",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "Amphibian Species of the World 6.2: Nasikabatrachus sahyadrensis (AMNH)",
+     "url": "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Nasikabatrachidae/Nasikabatrachus/Nasikabatrachus-sahyadrensis",
+     "year": 2026,
+     "quote": "Distribution Western Ghats of Kerala and Tamil Nadu, India.",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=25307&place_id=210505&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the iNaturalist place for this park",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "No source I could open places the purple frog in any of our 16 parks. The only park named near a study site is Idukki Wildlife Sanctuary (PLoS ONE 2014), which is not one of our 16. iNaturalist hides the coordinates and the place text of every Kerala record of this frog (45 research-grade records, all shown only as 'Kerala' or 'Idukki')."
+  },
+  {
+   "animal": "purple-frog",
+   "park": "thattekad",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "points_to_park": "none of our 16 (Idukki Wildlife Sanctuary)",
+   "other_sources": [
+    {
+     "source_title": "Thomas et al. (2014). Vocal behavior of the elusive purple frog of India (Nasikabatrachus sahyadrensis). PLoS ONE 9(2): e84809. CC BY 4.0, full text via Europe PMC",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3917828/fullTextXML",
+     "year": 2014,
+     "quote": "Calling males were recorded between 20 and 29 April 2012 in ... a tribal settlement area on the outskirts of the Idukki Wildlife Sanctuary, Kerala.",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "Amphibian Species of the World 6.2: Nasikabatrachus sahyadrensis (AMNH)",
+     "url": "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Nasikabatrachidae/Nasikabatrachus/Nasikabatrachus-sahyadrensis",
+     "year": 2026,
+     "quote": "Distribution Western Ghats of Kerala and Tamil Nadu, India.",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=25307&place_id=210454&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the iNaturalist place for this park",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "No source I could open places the purple frog in any of our 16 parks. The only park named near a study site is Idukki Wildlife Sanctuary (PLoS ONE 2014), which is not one of our 16. iNaturalist hides the coordinates and the place text of every Kerala record of this frog (45 research-grade records, all shown only as 'Kerala' or 'Idukki')."
+  },
+  {
+   "animal": "bengal-monitor",
+   "park": "mangalavanam",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=39415&place_id=199126&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "black-crowned-night-heron",
+   "park": "chulannur",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=4981&place_id=210437&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "bonnet-macaque",
+   "park": "kadalundi",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=43448&place_id=201777&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "bonnet-macaque",
+   "park": "mangalavanam",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=43448&place_id=199126&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "crested-serpent-eagle",
+   "park": "kadalundi",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=5158&place_id=201777&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "crested-serpent-eagle",
+   "park": "kumarakom",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=5158&place_id=190406&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "crested-serpent-eagle",
+   "park": "mangalavanam",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=5158&place_id=199126&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "indian-peafowl",
+   "park": "kadalundi",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=1204&place_id=201777&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "indian-peafowl",
+   "park": "kumarakom",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=1204&place_id=190406&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "indian-peafowl",
+   "park": "mangalavanam",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=1204&place_id=199126&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "malabar-grey-hornbill",
+   "park": "chulannur",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=5538&place_id=210437&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "malabar-parakeet",
+   "park": "chulannur",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=18912&place_id=210437&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "malabar-whistling-thrush",
+   "park": "chulannur",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=59848&place_id=210437&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "malabar-whistling-thrush",
+   "park": "kumarakom",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=59848&place_id=190406&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "oriental-darter",
+   "park": "chulannur",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=5062&place_id=210437&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "purple-heron",
+   "park": "chulannur",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=4951&place_id=210437&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "whimbrel",
+   "park": "mangalavanam",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=3901&place_id=199126&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "whimbrel",
+   "park": "thattekad",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=3901&place_id=210454&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "king-cobra",
+   "park": "vazhachal-athirappilly",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=30472&place_id=210449&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "No park-level source found. The Western Ghats king cobra is now Ophiophagus kaalinga (2024 revision); searches used both names. Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "lion-tailed-macaque",
+   "park": "eravikulam",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=43446&place_id=68903&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "No source found for this macaque in Eravikulam. Searched: JoTT, Zenodo, OpenAlex, Europe PMC, iNaturalist place for the sanctuary. eBird hotspot pages refused automated access."
+  },
+  {
+   "animal": "grizzled-giant-squirrel",
+   "park": "thattekad",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "points_to_park": "chinnar",
+   "other_sources": [
+    {
+     "source_title": "Characterisation of breeding habitat of Grizzled Giant Squirrel Ratufa macroura in Chinnar Wildlife Sanctuary (Journal of Threatened Taxa 13(8), 2021). CC BY 4.0",
+     "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/7371/7786",
+     "year": 2021,
+     "quote": "Characterisation of breeding habitat of Grizzled Giant Squirrel Ratufa macroura (Mammalia: Sciuridae) in Chinnar Wildlife Sanctuary, Western Ghats, India",
+     "checked_on": "2026-12-05"
+    },
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=46031&place_id=210454&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the iNaturalist place for Thattekad",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "No source places this squirrel at Thattekad. Every park-level paper found is about Chinnar, which is already on the curated list."
+  },
+  {
+   "animal": "indian-bullfrog",
+   "park": "peechi-vazhani",
+   "verdict": "not found",
+   "tier": "4",
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "blocked",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=26258&place_id=199129&quality_grade=research&per_page=200&d1=2016-01-01",
+     "year": 2026,
+     "quote": "1 research-grade records since 2016; 1 with true coordinates, from 1 observers",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "One research-grade iNaturalist record with true coordinates inside the sanctuary place (2019). One record is below the community threshold, so it supports nothing on its own."
+  },
+  {
+   "animal": "bengal-tiger",
+   "park": "periyar",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "PERIYAR TIGER RESERVE ... Total of 1220 tiger images were obtained from which 30 tiger individuals were identified",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "bengal-tiger",
+   "park": "parambikulam",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "PARAMBIKULAM TIGER RESERVE ... Total of 841 tiger images were obtained from which 31 tiger individuals were identified",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "bengal-tiger",
+   "park": "wayanad",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "WAYANAD LANDSCAPE ... Total of 1445 tiger images were obtained from which 80 tiger individuals were identified",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=41967&place_id=199302&quality_grade=research&per_page=200&d1=2016-01-01",
+     "year": 2026,
+     "quote": "1 research-grade records since 2016; 0 with true coordinates, from 0 observers; all blurred",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Counted for the Wayanad landscape, of which the sanctuary is part, not for the sanctuary alone. iNaturalist records in the sanctuary place are all blurred."
+  },
+  {
+   "animal": "bengal-tiger",
+   "park": "eravikulam",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "ERAVIKULAM NATIONAL PARK ... Total of 41 tiger images were obtained from which 4 tiger individuals were identified",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list."
+  },
+  {
+   "animal": "bengal-tiger",
+   "park": "vazhachal-athirappilly",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "VAZHACHAL FOREST DIVISION ... Total of 7 tiger images were obtained from which 1 tiger individual was identified",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. One tiger only."
+  },
+  {
+   "animal": "bengal-tiger",
+   "park": "silent-valley",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "SILENT VALLEY LANDSCAPE ... Total of 99 tiger images were obtained from which 10 tiger individuals were identified",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. Landscape, not the national park alone."
+  },
+  {
+   "animal": "bengal-tiger",
+   "park": "thattekad",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "THATTEKAD BIRD SANCTUARY ... no tiger photographs were obtained with an effort of 314 trap-nights",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list, and the 2022 survey found none here. Recorded so nobody adds it from GBIF."
+  },
+  {
+   "animal": "leopard",
+   "park": "periyar",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Leopards in India, 2022 (NTCA and Wildlife Institute of India, 2024)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/Leopard_status_2022_ISBN_corrected_1.pdf",
+   "year": 2024,
+   "quote": "Kerala | Periyar | Leopards within Tiger Reserve 89 (9) | Leopards utilising Tiger Reserve 147 (19)",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "leopard",
+   "park": "parambikulam",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Leopards in India, 2022 (NTCA and Wildlife Institute of India, 2024)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/Leopard_status_2022_ISBN_corrected_1.pdf",
+   "year": 2024,
+   "quote": "Kerala | Parambikulam | Leopards within Tiger Reserve 137 (3) | Leopards utilising Tiger Reserve 209 (12)",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "Management Effectiveness Evaluation of Tiger Reserves in India, 5th cycle (NTCA, 2023)",
+     "url": "https://ntca.gov.in/assets/uploads/Reports/MEE/MEE_TR_Report_2023.pdf",
+     "year": 2023,
+     "quote": "this area is home to large carnivores including the leopard, wild dog and sloth bear",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "leopard",
+   "park": "wayanad",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Status of Leopards in India, 2022 (NTCA and Wildlife Institute of India, 2024)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/Leopard_status_2022_ISBN_corrected_1.pdf",
+   "year": 2024,
+   "quote": "Table IV.1: Kerala | Wayanad Landscape | 281 camera points | 43 leopards (Mt+1)",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Landscape, not the sanctuary alone. iNaturalist place for the sanctuary has 0 leopard records."
+  },
+  {
+   "animal": "leopard",
+   "park": "eravikulam",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Leopards in India, 2022 (NTCA and Wildlife Institute of India, 2024)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/Leopard_status_2022_ISBN_corrected_1.pdf",
+   "year": 2024,
+   "quote": "Table IV.1: Kerala | Eravikulam NP | 28 camera points | 1 leopard (Mt+1)",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list."
+  },
+  {
+   "animal": "leopard",
+   "park": "vazhachal-athirappilly",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Leopards in India, 2022 (NTCA and Wildlife Institute of India, 2024)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/Leopard_status_2022_ISBN_corrected_1.pdf",
+   "year": 2024,
+   "quote": "Table IV.1: Kerala | Vazhachal | 19 camera points | 2 leopards (Mt+1)",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list."
+  },
+  {
+   "animal": "leopard",
+   "park": "silent-valley",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Status of Leopards in India, 2022 (NTCA and Wildlife Institute of India, 2024)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/Leopard_status_2022_ISBN_corrected_1.pdf",
+   "year": 2024,
+   "quote": "Table IV.1: Kerala | Silent Valley Landscape | 86 camera points | 12 leopards (Mt+1)",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. Landscape, not the park alone."
+  },
+  {
+   "animal": "dhole",
+   "park": "parambikulam",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Management Effectiveness Evaluation of Tiger Reserves in India, 5th cycle (NTCA, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/MEE/MEE_TR_Report_2023.pdf",
+   "year": 2023,
+   "quote": "PARAMBIKULAM TIGER RESERVE ... this area is home to large carnivores including the leopard, wild dog and sloth bear",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "dhole",
+   "park": "periyar",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "Dhole signs were observed in most areas of the landscape ... The only gaps in their distribution were observed between ... Anamalai-Parambikulam and Periyar cluster.",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=42101&place_id=190814&quality_grade=research&per_page=200&d1=2016-01-01",
+     "year": 2026,
+     "quote": "1 research-grade records since 2016; 0 with true coordinates, from 0 observers; all blurred",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Landscape statement; the Periyar cluster is treated as occupied but not named on its own. iNaturalist records in the Periyar place are all blurred."
+  },
+  {
+   "animal": "dhole",
+   "park": "wayanad",
+   "verdict": "not found",
+   "tier": "4",
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=42101&place_id=199302&quality_grade=research&per_page=200&d1=2016-01-01",
+     "year": 2026,
+     "quote": "2 research-grade records since 2016; 0 with true coordinates, from 0 observers; all blurred",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Only blurred iNaturalist records. No report I opened names dholes in Wayanad."
+  },
+  {
+   "animal": "sloth-bear",
+   "park": "parambikulam",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Management Effectiveness Evaluation of Tiger Reserves in India, 5th cycle (NTCA, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/MEE/MEE_TR_Report_2023.pdf",
+   "year": 2023,
+   "quote": "PARAMBIKULAM TIGER RESERVE ... this area is home to large carnivores including the leopard, wild dog and sloth bear",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "sloth-bear",
+   "park": "periyar",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "The distribution of sloth bears was found in five main population blocks, including ... Nagarhole-Mudumalai-Wayanad-BRT Hills-Cauvery Wildlife Sanctuary, Peechi-Vazhani-Perambikulam-Indira Gandhi WLS, and Periyar-Kalakad Mundanthurai.",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Population block, not the reserve alone."
+  },
+  {
+   "animal": "sloth-bear",
+   "park": "wayanad",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "The distribution of sloth bears was found in five main population blocks, including ... Nagarhole-Mudumalai-Wayanad-BRT Hills-Cauvery Wildlife Sanctuary, Peechi-Vazhani-Perambikulam-Indira Gandhi WLS, and Periyar-Kalakad Mundanthurai.",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Population block, not the sanctuary alone."
+  },
+  {
+   "animal": "sloth-bear",
+   "park": "peechi-vazhani",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "The distribution of sloth bears was found in five main population blocks, including ... Nagarhole-Mudumalai-Wayanad-BRT Hills-Cauvery Wildlife Sanctuary, Peechi-Vazhani-Perambikulam-Indira Gandhi WLS, and Periyar-Kalakad Mundanthurai.",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. Population block, not the sanctuary alone."
+  },
+  {
+   "animal": "asian-elephant",
+   "park": "periyar",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "Konni Forest Division acts as a vital sink habitat for the movement and dispersal of tigers and elephants from Periyar Tiger Reserve.",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=43697&place_id=190814&quality_grade=research&per_page=200&d1=2016-01-01",
+     "year": 2026,
+     "quote": "24 research-grade records since 2016; 0 with true coordinates, from 0 observers; all blurred",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "asian-elephant",
+   "park": "parambikulam",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Management Effectiveness Evaluation of Tiger Reserves in India, 5th cycle (NTCA, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/MEE/MEE_TR_Report_2023.pdf",
+   "year": 2023,
+   "quote": "PARAMBIKULAM TIGER RESERVE ... It is also home to elephants and other herbivores, such as the spotted deer and sambar.",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "asian-elephant",
+   "park": "vazhachal-athirappilly",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "VAZHACHAL FOREST DIVISION ... It acts as a vital habitat for the movement and dispersal of tigers and elephants from the adjoining tiger reserves.",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; survey 2006), Zenodo, CC0",
+     "url": "https://zenodo.org/records/3965815",
+     "year": 2006,
+     "quote": "hbs_mammal_data.csv: \"KE\",\"VAZHACHAL\",09/02/2006,1,\"ELEPHANT\",100",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "asian-elephant",
+   "park": "wayanad",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Management Effectiveness Evaluation of Tiger Reserves in India, 5th cycle (NTCA, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/MEE/MEE_TR_Report_2023.pdf",
+   "year": 2023,
+   "quote": "Kerala's Wyanad Wildlife Sanctuary ... constitute the Nilgiri Biosphere Reserve, which is the best remaining stretch of habitat for the Asian elephant.",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=43697&place_id=199302&quality_grade=research&per_page=200&d1=2016-01-01",
+     "year": 2026,
+     "quote": "20 research-grade records since 2016; 0 with true coordinates, from 0 observers; all blurred",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Landscape statement in the Nagarhole profile. iNaturalist records in the sanctuary place are all blurred."
+  },
+  {
+   "animal": "asian-elephant",
+   "park": "aralam",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=43697&place_id=210435&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the iNaturalist place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "No source opened names elephants in Aralam."
+  },
+  {
+   "animal": "asian-elephant",
+   "park": "chinnar",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "No source opened names elephants in Chinnar. iNaturalist has no place for Chinnar."
+  },
+  {
+   "animal": "sambar",
+   "park": "parambikulam",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Management Effectiveness Evaluation of Tiger Reserves in India, 5th cycle (NTCA, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/MEE/MEE_TR_Report_2023.pdf",
+   "year": 2023,
+   "quote": "PARAMBIKULAM TIGER RESERVE ... It is also home to elephants and other herbivores, such as the spotted deer and sambar.",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "sambar",
+   "park": "wayanad",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; survey 2006), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2006,
+   "quote": "hbs_mammal_data.csv: \"KE\",\"WAYANAD\",23/05/2006,15,\"SAMBAR\",100",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=75053&place_id=199302&quality_grade=research&per_page=200&d1=2016-01-01",
+     "year": 2026,
+     "quote": "4 research-grade records since 2016; 0 with true coordinates, from 0 observers; all blurred",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "2006 transect data, older than 15 years. iNaturalist records in the sanctuary place are all blurred."
+  },
+  {
+   "animal": "sambar",
+   "park": "periyar",
+   "verdict": "not found",
+   "tier": "4",
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=75053&place_id=190814&quality_grade=research&per_page=200&d1=2016-01-01",
+     "year": 2026,
+     "quote": "6 research-grade records since 2016; 0 with true coordinates, from 0 observers; all blurred",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "Only blurred iNaturalist records."
+  },
+  {
+   "animal": "gaur",
+   "park": "periyar",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; survey 2006), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2006,
+   "quote": "hbs_mammal_data.csv: \"KE\",\"PERIYAR\",28/03/2006,11,\"GAUR\",5",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=74111&place_id=190814&quality_grade=research&per_page=200&d1=2016-01-01",
+     "year": 2026,
+     "quote": "14 research-grade records since 2016; 0 with true coordinates, from 0 observers; all blurred",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "2006 transect data. iNaturalist records in the Periyar place are all blurred."
+  },
+  {
+   "animal": "gaur",
+   "park": "parambikulam",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=74111&place_id=210505&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "No report or paper opened names gaur here."
+  },
+  {
+   "animal": "gaur",
+   "park": "wayanad",
+   "verdict": "not found",
+   "tier": "4",
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=74111&place_id=199302&quality_grade=research&per_page=200&d1=2016-01-01",
+     "year": 2026,
+     "quote": "3 research-grade records since 2016; 0 with true coordinates, from 0 observers",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "No report or paper opened names gaur here. Only blurred iNaturalist records."
+  },
+  {
+   "animal": "gaur",
+   "park": "eravikulam",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=74111&place_id=68903&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "No report or paper opened names gaur here."
+  },
+  {
+   "animal": "gaur",
+   "park": "chinnar",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "No report or paper opened names gaur here."
+  },
+  {
+   "animal": "nilgiri-tahr",
+   "park": "eravikulam",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Status of Tigers, Co-predators and Prey in India, 2022 (NTCA and Wildlife Institute of India, 2023)",
+   "url": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+   "year": 2023,
+   "quote": "ERAVIKULAM NATIONAL PARK ... The park is stronghold for Nilgiri tahrs.",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=74772&place_id=68903&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the Eravikulam place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "iNaturalist has 375 Kerala records, all blurred, and none fall in the Eravikulam place, which shows why blurred records cannot be used."
+  },
+  {
+   "animal": "lion-tailed-macaque",
+   "park": "silent-valley",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "Park studies exist (Indian Forester 1998; Biological Conservation 1984) but no open copy could be opened. All Kerala iNaturalist records are blurred."
+  },
+  {
+   "animal": "lion-tailed-macaque",
+   "park": "parambikulam",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "No source opened names this macaque in Parambikulam."
+  },
+  {
+   "animal": "lion-tailed-macaque",
+   "park": "periyar",
+   "verdict": "not found",
+   "tier": "4",
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=43446&place_id=190814&quality_grade=research&per_page=200&d1=2016-01-01",
+     "year": 2026,
+     "quote": "1 research-grade records since 2016; 0 with true coordinates, from 0 observers; blurred",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "One blurred iNaturalist record only."
+  },
+  {
+   "animal": "nilgiri-langur",
+   "park": "periyar",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; survey 2006), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2006,
+   "quote": "hbs_mammal_data.csv: \"KE\",\"PERIYAR\",26/03/2006,10,\"NL LANGUR\",20",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "2006 transect data, older than 15 years."
+  },
+  {
+   "animal": "nilgiri-langur",
+   "park": "parambikulam",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; survey 2006), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2006,
+   "quote": "hbs_mammal_data.csv: \"KE\",\"PARAMBIKULAM\",31/03/2006,12,\"NL LANGUR\",100",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "2006 transect data, older than 15 years."
+  },
+  {
+   "animal": "nilgiri-langur",
+   "park": "silent-valley",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; survey 2006), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2006,
+   "quote": "hbs_mammal_data.csv: \"KE\",\"SILENT VALLEY\",21/05/2006,14,\"NL LANGUR\",30",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "2006 transect data, older than 15 years."
+  },
+  {
+   "animal": "nilgiri-langur",
+   "park": "vazhachal-athirappilly",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; survey 2006), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2006,
+   "quote": "hbs_mammal_data.csv: \"KE\",\"VAZHACHAL\",09/02/2006,1,\"NL LANGUR\",50",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "2006 transect data, older than 15 years."
+  },
+  {
+   "animal": "nilgiri-langur",
+   "park": "eravikulam",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "No source opened names this langur in Eravikulam."
+  },
+  {
+   "animal": "bonnet-macaque",
+   "park": "periyar",
+   "verdict": "confirmed",
+   "tier": "2",
+   "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=43448&place_id=190814&quality_grade=research&per_page=200&d1=2016-01-01",
+   "year": 2026,
+   "quote": "52 research-grade records since 2016; 52 with true coordinates, from 36 observers",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "bonnet-macaque",
+   "park": "thattekad",
+   "verdict": "confirmed",
+   "tier": "2",
+   "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=43448&place_id=210454&quality_grade=research&per_page=200&d1=2016-01-01",
+   "year": 2026,
+   "quote": "73 research-grade records since 2016; 73 with true coordinates, from 44 observers",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "bonnet-macaque",
+   "park": "vazhachal-athirappilly",
+   "verdict": "confirmed",
+   "tier": "2",
+   "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=43448&place_id=210449&quality_grade=research&per_page=200&d1=2016-01-01",
+   "year": 2026,
+   "quote": "119 research-grade records since 2016; 119 with true coordinates, from 62 observers",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "bonnet-macaque",
+   "park": "parambikulam",
+   "verdict": "confirmed",
+   "tier": "2",
+   "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=43448&place_id=210505&quality_grade=research&per_page=200&d1=2016-01-01",
+   "year": 2026,
+   "quote": "16 research-grade records since 2016; 16 with true coordinates, from 13 observers",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "bonnet-macaque",
+   "park": "wayanad",
+   "verdict": "confirmed",
+   "tier": "2",
+   "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=43448&place_id=199302&quality_grade=research&per_page=200&d1=2016-01-01",
+   "year": 2026,
+   "quote": "5 research-grade records since 2016; 5 with true coordinates, from 5 observers",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "bonnet-macaque",
+   "park": "chinnar",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "iNaturalist has no place for Chinnar. No report opened names it here."
+  },
+  {
+   "animal": "great-hornbill",
+   "park": "vazhachal-athirappilly",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Bird Survey of the Vazhachal Forest Division-2026 (Kerala Forest Department and Western Ghats Hornbill Foundation), Zenodo, CC BY 4.0",
+   "url": "https://zenodo.org/records/18820983",
+   "year": 2026,
+   "quote": "The data confirms the region as a vital \"Hornbill Stronghold,\" with over 33 individual Great Hornbill observations across 23 transects.",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "great-hornbill",
+   "park": "parambikulam",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; survey 2006), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2006,
+   "quote": "hbs_bird_adlib.csv: \"KE\",\"PARAMBIKULAM\",2006-02-20,0,\"GPH\" (GPH = Great Hornbill)",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "2006 survey data, older than 15 years."
+  },
+  {
+   "animal": "great-hornbill",
+   "park": "periyar",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; survey 2006), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2006,
+   "quote": "hbs_bird_data.csv: \"KE\",\"PERIYAR\",26/03/2006,10,\"GPH\",100",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=5536&place_id=190814&quality_grade=research&per_page=200&d1=2016-01-01",
+     "year": 2026,
+     "quote": "7 research-grade records since 2016; 0 with true coordinates, from 0 observers; all blurred",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "2006 survey data. iNaturalist records in the Periyar place are all blurred."
+  },
+  {
+   "animal": "great-hornbill",
+   "park": "thattekad",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=5536&place_id=210454&per_page=200&order_by=observed_on",
+     "year": 2026,
+     "quote": "0 records in the Thattekad place",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "No source opened names it at Thattekad."
+  },
+  {
+   "animal": "malabar-grey-hornbill",
+   "park": "vazhachal-athirappilly",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Bird Survey of the Vazhachal Forest Division-2026 (Kerala Forest Department and Western Ghats Hornbill Foundation), Zenodo, CC BY 4.0",
+   "url": "https://zenodo.org/records/18820983",
+   "year": 2026,
+   "quote": "Most significantly, the teams recorded active nesting for the Great Hornbill, Malabar Pied Hornbill, and Malabar Grey Hornbill.",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "malabar-grey-hornbill",
+   "park": "thattekad",
+   "verdict": "confirmed",
+   "tier": "2",
+   "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=5538&place_id=210454&quality_grade=research&per_page=200&d1=2016-01-01",
+   "year": 2026,
+   "quote": "95 research-grade records since 2016; 95 with true coordinates, from 46 observers",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened"
+  },
+  {
+   "animal": "malabar-grey-hornbill",
+   "park": "periyar",
+   "verdict": "confirmed",
+   "tier": "2",
+   "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=5538&place_id=190814&quality_grade=research&per_page=200&d1=2016-01-01",
+   "year": 2026,
+   "quote": "10 research-grade records since 2016; 10 with true coordinates, from 10 observers",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; survey 2006), Zenodo, CC0",
+     "url": "https://zenodo.org/records/3965815",
+     "year": 2006,
+     "quote": "hbs_bird_data.csv: \"KE\",\"PERIYAR\",26/03/2006,10,\"MGH\",20",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "malabar-grey-hornbill",
+   "park": "parambikulam",
+   "verdict": "confirmed",
+   "tier": "2",
+   "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=5538&place_id=210505&quality_grade=research&per_page=200&d1=2016-01-01",
+   "year": 2026,
+   "quote": "10 research-grade records since 2016; 10 with true coordinates, from 9 observers",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; survey 2006), Zenodo, CC0",
+     "url": "https://zenodo.org/records/3965815",
+     "year": 2006,
+     "quote": "hbs_bird_data.csv: \"KE\",\"PARAMBIKULAM\",31/03/2006,12,\"MGH\",30",
+     "checked_on": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "animal": "malabar-grey-hornbill",
+   "park": "aralam",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Data from: A conservation status survey of hornbills (Bucerotidae) in the Western Ghats, India (Mudappa and Raman, NCF; survey 2006), Zenodo, CC0",
+   "url": "https://zenodo.org/records/3965815",
+   "year": 2006,
+   "quote": "hbs_bird_data.csv: \"KE\",\"ARALAM\",24/05/2006,16,\"MGH\",50",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=5538&place_id=210435&quality_grade=research&per_page=200&d1=2016-01-01",
+     "year": 2026,
+     "quote": "2 research-grade records since 2016; 2 with true coordinates, from 2 observers",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "2006 survey data. Two recent iNaturalist records, below the community threshold."
+  },
+  {
+   "animal": "malabar-grey-hornbill",
+   "park": "silent-valley",
+   "verdict": "not found",
+   "tier": "4",
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "other_sources": [
+    {
+     "source_title": "iNaturalist API, observations in the iNaturalist place for this park (research grade, since 2016 where stated)",
+     "url": "https://api.inaturalist.org/v1/observations?taxon_id=5538&place_id=199131&quality_grade=research&per_page=200&d1=2016-01-01",
+     "year": 2026,
+     "quote": "1 research-grade records since 2016; 1 with true coordinates, from 1 observers",
+     "checked_on": "2026-12-05"
+    }
+   ],
+   "note": "One iNaturalist record only."
+  },
+  {
+   "animal": "king-cobra",
+   "park": "parambikulam",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "No park-level source found under either name (Ophiophagus hannah or O. kaalinga)."
+  },
+  {
+   "animal": "king-cobra",
+   "park": "silent-valley",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "No park-level source found under either name (Ophiophagus hannah or O. kaalinga)."
+  },
+  {
+   "animal": "mugger-crocodile",
+   "park": "parambikulam",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "No source opened."
+  },
+  {
+   "animal": "mugger-crocodile",
+   "park": "chinnar",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "No source opened. iNaturalist has no place for Chinnar."
+  },
+  {
+   "animal": "indian-star-tortoise",
+   "park": "chinnar",
+   "verdict": "not found",
+   "tier": null,
+   "source_title": null,
+   "url": null,
+   "year": null,
+   "quote": null,
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "A 2017 paper on star tortoise feeding in Chinnar exists (rroij.com), but that host is blocked here, so it was not opened."
+  },
+  {
+   "animal": "smooth-coated-otter",
+   "park": "periyar",
+   "verdict": "likely",
+   "tier": "3",
+   "source_title": "Sreehari and Nameer (2016). Small carnivores of Parambikulam Tiger Reserve, southern Western Ghats, India. Journal of Threatened Taxa 8(11). CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/2311/3769",
+   "year": 2016,
+   "quote": "Anoop & Hussain (2004, 2005) studied the ecology of the Smooth-coated Otter in Periyar Tiger Reserve",
+   "checked_on": "2026-12-05",
+   "link_type": "threatened",
+   "note": "A peer-reviewed paper citing earlier Periyar studies; the 2004 and 2005 papers themselves are not open access."
+  },
+  {
+   "animal": "smooth-coated-otter",
+   "park": "parambikulam",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Sreehari and Nameer (2016). Small carnivores of Parambikulam Tiger Reserve, southern Western Ghats, India. Journal of Threatened Taxa 8(11). CC BY 4.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/2311/3769",
+   "year": 2016,
+   "quote": "Parambikulam Tiger Reserve ... The small carnivores reported were ... Smooth-coated Otter Lutrogale perspicillata",
+   "checked_on": "2026-12-05",
+   "link_type": "other-park",
+   "note": "Not on the curated list. Table 1 gives 6 camera-trap and transect records."
+  },
+  {
+   "animal": "malabar-pied-hornbill",
+   "park": "vazhachal-athirappilly",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Bird Survey of the Vazhachal Forest Division-2026 (Kerala Forest Department and Western Ghats Hornbill Foundation), Zenodo, CC BY 4.0",
+   "url": "https://zenodo.org/records/18820983",
+   "year": 2026,
+   "quote": "Most significantly, the teams recorded active nesting for the Great Hornbill, Malabar Pied Hornbill, and Malabar Grey Hornbill.",
+   "checked_on": "2026-12-05",
+   "link_type": "extra"
+  },
+  {
+   "animal": "oriental-darter",
+   "park": "kumarakom",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Narayanan, Thomas and Sreekumar (2011). Ornithofauna and its conservation in the Kuttanad wetlands. Journal of Threatened Taxa 3(4). CC BY 3.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/675/1188",
+   "year": 2011,
+   "quote": "Kumarakom heronry holds 8% of the biogeographical population of the Near Threatened Oriental Darter.",
+   "checked_on": "2026-12-05",
+   "link_type": "extra",
+   "note": "The darter has since moved to Least Concern; the presence fact still stands."
+  },
+  {
+   "animal": "black-crowned-night-heron",
+   "park": "kumarakom",
+   "verdict": "confirmed",
+   "tier": "1",
+   "source_title": "Narayanan, Thomas and Sreekumar (2011). Ornithofauna and its conservation in the Kuttanad wetlands. Journal of Threatened Taxa 3(4). CC BY 3.0",
+   "url": "https://threatenedtaxa.org/index.php/JoTT/article/download/675/1188",
+   "year": 2011,
+   "quote": "the Kumarakom heronry clear pure stands of Phragmites karka, where Black-crowned Night-Heron Nycticorax nycticorax ... nests",
+   "checked_on": "2026-12-05",
+   "link_type": "extra"
+  }
+ ]
+}

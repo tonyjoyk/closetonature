@@ -155,6 +155,8 @@ a:hover {
 .app {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  /* One row exactly the app's height, so the list and the panel scroll inside, not the page. */
+  grid-template-rows: minmax(0, 1fr);
   height: calc(100vh - var(--header-h));
 }
 .app[data-open='true'] {
@@ -169,6 +171,8 @@ a:hover {
   min-width: 0;
 }
 .list-pane {
+  /* positioned, so absolutely placed children (screen-reader lines) scroll inside and do not stretch the page */
+  position: relative;
   overflow: auto;
   padding: var(--space-5) var(--space-6);
   min-width: 0;
