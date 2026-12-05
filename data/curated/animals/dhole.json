@@ -1,0 +1,19 @@
+{
+  "slug": "dhole",
+  "group": "mammals",
+  "scientific_name": "Cuon alpinus",
+  "wikidata_id": "Q132585",
+  "common_name": {"value": "Dhole", "status": "sourced", "basis": "Matches the English label of Wikidata item Q132585, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q132585.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "risk_category": {"value": "EN", "status": "sourced", "basis": "IUCN Red List status (P141) on Wikidata item Q132585, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q132585.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."},
+  "spotting": {"value": {"score": 3, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: packs roam widely, so sightings are a matter of luck."},
+  "how_to_spot": {"value": ["Best time: Early morning, when packs hunt.", "Season: The dry months.", "Look for: A rusty red wild dog with a bushy black-tipped tail, usually in a pack.", "Listen for: Whistling calls that pack members use to keep in touch.", "Bring: Binoculars. Wear dull colours and talk quietly."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "ways_to_see": { "value": [
+    {"kind": "boat", "text": "Boat ride on Periyar lake", "park": "periyar", "risky": false},
+    {"kind": "jeep-safari", "text": "Jeep safari in Wayanad", "park": "wayanad", "risky": false}
+  ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
+  "parks": {"value": ["periyar", "wayanad", "parambikulam"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},
+  "favourite_food": {"value": "Deer, especially spotted deer and sambar.", "status": "draft", "basis": "General knowledge of its diet."},
+  "relatives": {"value": ["Grey wolf", "Golden jackal", "African wild dog", "Ethiopian wolf"], "status": "draft", "basis": "Other wild dogs in the dog family, from general knowledge."},
+  "also_found_in": {"value": ["Karnataka", "Tamil Nadu", "Madhya Pradesh", "Thailand", "Bhutan"], "status": "draft", "basis": "Places within its wild range, from general knowledge."}
+}

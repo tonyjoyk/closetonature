@@ -28,11 +28,11 @@ const CONFIG = {
   hornbill: {
     title: 'Great hornbill', moving: 'hopping', gait: 'two-footed ground hop: crouch, spring, land and settle; the dots are fixed to the ground',
     big: { size: 380, x: 400, moveX: 380 }, bigPoses: [{ stand: 2 }, { move: 0.3 }],
-    ui: [['day, standing', 'day', { stand: 2 }, 'PAPER'], ['day, mid-hop', 'day', { move: 0.3 }, 'PAPER'], ['day, casque turn', 'day', { clip: 'casqueTurn', t: 1.5 }, 'LOW'], ['dusk, standing', 'dusk', { stand: 2 }, 'LOW'], ['dusk, gliding', 'dusk', { glide: 0.55 }, 'FOREST', 150]],
+    ui: [['day, standing', 'day', { stand: 2 }, 'PAPER'], ['day, mid-hop', 'day', { move: 0.3 }, 'PAPER'], ['day, casque turn', 'day', { clip: 'casqueTurn', t: 1.5 }, 'LOW'], ['dusk, standing', 'dusk', { stand: 2 }, 'LOW'], ['dusk, gliding (110 px)', 'dusk', { glide: 0.55, size: 110, dx: -10 }, 'FOREST']],
     uiX: 128, uiSize: 160, v1: [[1390, 806, 150], [1515, 806, 48]],
     map: [{ move: 0.2 }, { glide: 0.5, left: true, dy: -6 }, { move: 0.85 }, { clip: 'casqueTurn', t: 1.5 }, { stand: 2 }],
-    strip: { W: 250, H: 240, x: 130, size: 160, dot: 0, y: 200 },
-    idle: { W: 400, H: 330, x: 210, size: 200, head: 'Signature idle: the casque turn (one slow look up and over, one hold)', cells: [['Stand (breathes, blinks)', { stand: 2 }], ['Casque turn: rising', { clip: 'casqueTurn', t: 0.9 }], ['Casque turn: held', { clip: 'casqueTurn', t: 2.2 }], ['Tail dip', { clip: 'tailDip', t: 1.1 }], ['Preen reach', { clip: 'preen', t: 1.6 }], ['Glide (state "glide")', { glide: 0.55, dy: 60 }]] },
+    strip: { W: 250, H: 240, x: 130, size: 160, dot: 0, y: 200, span: 0.6 },
+    idle: { W: 400, H: 330, x: 210, size: 200, head: 'Signature idle: the casque turn (one slow look up and over, one hold)', cells: [['Stand (breathes, blinks)', { stand: 2 }], ['Casque turn: rising', { clip: 'casqueTurn', t: 0.9 }], ['Casque turn: held', { clip: 'casqueTurn', t: 2.2 }], ['Tail dip', { clip: 'tailDip', t: 1.1 }], ['Preen reach', { clip: 'preen', t: 1.6 }], ['Glide (state "glide", 120 px)', { glide: 0.55, size: 120 }]] },
     glide: { W: 250, H: 300, x: 135, size: 130, y: 262 },
     walkGif: { size: 190, x: 170, y: 236, w: 340, h: 270 },
     idleGif: { secs: 16.8, size: 180, x: 215, y: 316, w: 420, h: 360, plays: [[1, 'casqueTurn'], [6.5, 'tailDip'], [10.5, 'preen']] },
@@ -43,7 +43,7 @@ const CONFIG = {
     ui: [['day, sitting', 'day', { stand: 2 }, 'PAPER'], ['day, mid-hop', 'day', { move: 0.33 }, 'PAPER'], ['day, puffed up', 'day', { clip: 'puff', t: 2.2 }, 'LOW'], ['dusk, sitting', 'dusk', { stand: 2 }, 'LOW'], ['dusk, landing', 'dusk', { move: 0.52 }, 'FOREST']],
     uiX: 118, uiSize: 130, v1: [[1385, 806, 110], [1510, 806, 40]],
     map: [{ move: 0.3 }, { move: 0.5, left: true }, { stand: 2.6 }, { clip: 'puff', t: 2.2 }, { stand: 2 }],
-    strip: { W: 250, H: 200, x: 125, size: 120, dot: 0, y: 160 },
+    strip: { W: 250, H: 200, x: 125, size: 120, dot: 0, y: 160, span: 0.6 },
     idle: { W: 400, H: 300, x: 200, size: 170, head: 'Idle: it breathes through its throat. Signature idle: the slow puff-up (one swell, one hold)', cells: [['Sit: throat out', { stand: 2.05 }], ['Sit: throat in', { stand: 2.85 }], ['Blink', { clip: 'slowBlink', t: 0.7 }], ['Puff: swelling', { clip: 'puff', t: 1.1 }], ['Puff: held', { clip: 'puff', t: 2.6 }], ['Shuffle', { clip: 'shuffle', t: 0.9 }]] },
     walkGif: { size: 130, x: 170, y: 226, w: 340, h: 270 },
     idleGif: { secs: 16, size: 150, x: 210, y: 300, w: 420, h: 360, plays: [[2.4, 'puff'], [9.6, 'slowBlink'], [12, 'shuffle']] },
@@ -107,11 +107,11 @@ await page.evaluate(async ({ id, cfg }) => {
   // a pose described as data (see the top of render/species.mjs)
   const pose = (p, o = {}) => {
     const ch = mk(o);
+    if (p.left) { ch.faceWant = -1; ch.faceT = -1; ch.update(0, {}); }
     if (p.move != null) moveTo(ch, p.move);
     else if (p.clip) run(ch, [{ t: 1 }, { t: p.t, play: p.clip }]);
     else if (p.glide != null) glideTo(ch, p.glide);
     else run(ch, [{ t: p.stand ?? 2 }]);
-    if (p.left) run(ch, [{ t: 1.2, speed: 0, heading: Math.PI }]);
     return ch;
   };
   window.R = { E, data, map, mk, canvas, label, dusk, mapPatch, flat, pose, glideTo, INK, PAPER, LOW, FOREST, cfg, id };
@@ -139,7 +139,7 @@ if (want('sheet')) {
       const x = 40 + i * 248;
       flat(ctx, x, 620, 236, 220, BG[bg], light);
       ctx.save(); ctx.beginPath(); ctx.rect(x, 620, 236, 220); ctx.clip();
-      paint(ctx, pose(p), { x: x + cfg.uiX, y: 806 - (p.glide != null ? 0 : 0), size: cfg.uiSize, light });
+      paint(ctx, pose(p), { x: x + cfg.uiX + (p.dx || 0), y: 806 + (p.dy || 0), size: p.size || cfg.uiSize, light });
       ctx.restore();
       label(ctx, text, x + 10, 640, { size: 12, color: bg === 'FOREST' || (light === 'dusk' && bg !== 'PAPER') ? '#f3ece6' : '#3d443e' });
     });
@@ -192,11 +192,11 @@ if (want('strip')) {
     const { paint } = window.V2;
     const { W, H, x: cx, size, dot } = cfg.strip, gy = cfg.strip.y ?? 172;
     const [c, ctx] = canvas(40 + W * 6, 80 + H * 2);
-    label(ctx, `${cfg.title}: one cycle, 12 frames, ${size} px (${cfg.gait})`, 24, 34, { size: 15, weight: 600 });
+    label(ctx, `${cfg.title}: ${cfg.strip.span ? 'one hop' : 'one cycle'}, 12 frames, ${size} px (${cfg.gait})`, 24, 34, { size: 15, weight: 600 });
     const g = data.gait, sc = size / data.height;
     for (let i = 0; i < 12; i++) {
       const x = 20 + (i % 6) * W, y = 56 + Math.floor(i / 6) * H;
-      const psi = i / 12;
+      const psi = i / 12 * (cfg.strip.span ?? 1); // hoppers: only the hop itself, not the rest before the next
       ctx.save(); ctx.beginPath(); ctx.rect(x, y, W, H); ctx.clip();
       // ground marks half a stride apart; they move back as the animal moves on
       ctx.fillStyle = '#cfcabb';
@@ -248,7 +248,7 @@ if (want('idle')) {
       const x = 20 + (i % 3) * W, y = 50 + Math.floor(i / 3) * (H + 12);
       flat(ctx, x + 6, y, W - 12, H, i % 2 ? LOW : '#efece3', 'day');
       ctx.save(); ctx.beginPath(); ctx.rect(x + 6, y, W - 12, H); ctx.clip();
-      paint(ctx, pose(p, { phase: 0.3 }), { x: x + cx, y: y + H - 36 - (p.dy || 0) * 0, size, light: 'day' });
+      paint(ctx, pose(p, { phase: 0.3 }), { x: x + cx, y: y + H - 36, size: p.size || size, light: 'day' });
       ctx.restore();
       label(ctx, text, x + 18, y + 24, { size: 13, color: '#3d443e' });
     });

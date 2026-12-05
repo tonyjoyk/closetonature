@@ -12,14 +12,12 @@
 import type { Ref } from 'preact';
 
 export interface PinProps {
-  /** the full accessible name, for example "Periyar Tiger Reserve, 22 animals" */
+  /** the full accessible name. It must contain the count as shown: "Periyar Tiger Reserve, 22 animals". */
   name: string;
   /** the park's number of animals in the current filter */
   count?: number;
-  /** photo of the easiest animal to see there; a small square crop */
+  /** photo of the easiest animal to see there; a small square crop. Without it the pin shows the no-photo mark. */
   photo?: string;
-  /** two letters shown when there is no photo */
-  initials?: string;
   state?: 'normal' | 'selected' | 'faded';
   ring?: boolean;
   focused?: boolean;
@@ -33,7 +31,7 @@ export interface PinProps {
 // Circle centre (24, 24), radius 18.75, pointer tip at (24, 54).
 const BODY = 'M17 41.39A18.75 18.75 0 1 1 31 41.39L24 54Z';
 
-export function Pin({ name, count, photo, initials, state = 'normal', ring = false, focused = false, tabIndex, onClick, buttonRef, ...rest }: PinProps) {
+export function Pin({ name, count, photo, state = 'normal', ring = false, focused = false, tabIndex, onClick, buttonRef, ...rest }: PinProps) {
   const faded = state === 'faded';
   return (
     <button
@@ -58,7 +56,15 @@ export function Pin({ name, count, photo, initials, state = 'normal', ring = fal
         <path class="ui-pin-body" d={BODY} />
       </svg>
       <span class="ui-pin-face" aria-hidden="true">
-        {faded ? (count ?? '') : photo ? <img src={photo} alt="" width={36} height={36} /> : (initials ?? '')}
+        {faded ? (
+          (count ?? '')
+        ) : photo ? (
+          <img src={photo} alt="" width={36} height={36} />
+        ) : (
+          <svg class="ui-pin-nophoto" viewBox="0 0 52 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 27C6 14 18 3 33 3c7 0 12 3 17 8-6 9-17 15-32 15H2Z" />
+          </svg>
+        )}
       </span>
       {count !== undefined && !faded && (
         <span class="ui-pin-badge" aria-hidden="true">

@@ -59,7 +59,7 @@ const pairs: Pair[] = [
   { kind: 'text', use: 'Primary button and chosen chip text', fg: '--on-accent', bg: '--accent', min: 4.5 },
   { kind: 'text', use: 'Primary button text under the pointer', fg: '--on-accent', bg: '--accent-strong', min: 4.5 },
   { kind: 'text', use: 'Tooltip, pressed button, solid badge', fg: '--surface', bg: '--ink', min: 4.5 },
-  { kind: 'text', use: 'Missing-photo label and pin initials', fg: '--photo-ink', bg: '--photo-bg', min: 4.5 },
+  { kind: 'text', use: 'Missing-photo label and mark', fg: '--photo-ink', bg: '--photo-bg', min: 4.5 },
   { kind: 'text', use: 'Draft tag', fg: '--ink', bg: '--paper', min: 4.5 },
   { kind: 'text', use: 'Map label and count badge on white', fg: '--ink', bg: '--halo', min: 4.5 },
   { kind: 'text', use: 'Neighbour and sea names on their halo', fg: '--ink-soft', bg: '--halo', min: 4.5 },
@@ -263,7 +263,7 @@ const themes = [
         <h3 class="ui-label">Menu: actions open, choices closed</h3>
         <div class="kit-row">
           <Menu client:load label="More actions" trigger="⋯" items={menuItems} align="start" defaultOpen />
-          <Menu client:load label="Sort animals" trigger="Easiest to spot" triggerKind="text" items={sortItems} selectedId="spot" align="start" />
+          <Menu client:load label="Sort by" trigger="Easiest to spot" triggerKind="text" items={sortItems} selectedId="spot" align="start" />
         </div>
         <div class="kit-spacer-menu"></div>
         <h3 class="ui-label">Score bar on its own</h3>
@@ -303,7 +303,7 @@ const themes = [
                 <span data-mark="pin-focused"><Pin name={`Wayanad Wildlife Sanctuary, 27 animals. Sample on ${c.title}, ${t.name}`} count={27} photo={photoB} focused /></span>
                 <span data-mark="pin-ring"><Pin name={`Parambikulam Tiger Reserve, 33 animals. Sample on ${c.title}, ${t.name}`} count={33} photo={photoA} ring /></span>
                 <span data-mark="pin-faded"><Pin name={`Chinnar Wildlife Sanctuary, 18 animals. Sample on ${c.title}, ${t.name}`} count={18} state="faded" /></span>
-                <span data-mark="pin-initials"><Pin name={`Aralam Wildlife Sanctuary, 7 animals. Sample on ${c.title}, ${t.name}`} count={7} initials="AE" /></span>
+                <span data-mark="pin-nophoto"><Pin name={`Aralam Wildlife Sanctuary, 7 animals. Sample on ${c.title}, ${t.name}`} count={7} /></span>
               </div>
               <div class="kit-marks kit-marks--dots">
                 <span data-mark="dot-normal"><Dot name={`Peppara, dot. Sample on ${c.title}, ${t.name}`} /></span>
@@ -426,15 +426,17 @@ const themes = [
   .kit-hover { background: var(--hover); }
   .kit-hover-primary { background: var(--accent-strong); border-color: var(--accent-strong); }
   .kit-focus-wrap { display: block; height: 100%; }
-  .kit-tiles-layout { display: grid; grid-template-columns: 1fr 240px 200px; gap: var(--space-6); align-items: start; }
-  .kit-tiles { grid-template-columns: repeat(5, 1fr); gap: var(--space-3); }
+  .kit-tiles-layout { display: grid; grid-template-columns: 240px 300px; gap: var(--space-4) var(--space-8); align-items: start; }
+  .kit-tiles-layout > .kit-tiles { grid-column: 1 / -1; }
+  .kit-tiles { grid-template-columns: repeat(5, 185px); gap: var(--space-4); }
   .kit-tiles > li { display: flex; flex-direction: column; }
   .kit-tiles > li > :first-child { flex: 1; }
   .kit-nophoto-box { height: 150px; border-radius: var(--radius-photo); overflow: hidden; }
   .kit-panel-width { width: 556px; }
   #kit-panel { display: grid; grid-template-columns: 556px 1fr; gap: 0 var(--space-8); }
   #kit-panel > h2 { grid-column: 1 / -1; }
-  .kit-scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: var(--space-3); align-items: start; }
+  .kit-scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: var(--space-3); }
+  .kit-side { min-width: 0; }
   .kit-spacer-pop { height: 150px; }
   .kit-spacer-menu { height: 130px; }
   .kit-crops { display: grid; grid-template-columns: repeat(3, 392px); gap: var(--space-4); }

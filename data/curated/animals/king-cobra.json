@@ -1,0 +1,19 @@
+{
+  "slug": "king-cobra",
+  "group": "reptiles",
+  "scientific_name": "Ophiophagus hannah",
+  "wikidata_id": "Q48186",
+  "common_name": {"value": "King cobra", "status": "sourced", "basis": "Matches the English label of Wikidata item Q48186, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q48186.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "risk_category": {"value": "VU", "status": "sourced", "basis": "IUCN Red List status (P141) on Wikidata item Q48186, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023. A 2024 study split the king cobra; Western Ghats animals are now named Ophiophagus kaalinga (Wikidata Q130581069, no Red List status yet). The category here is for the species as the Red List still assesses it.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q48186.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."},
+  "spotting": {"value": {"score": 1, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: a shy forest snake that visitors seldom see."},
+  "how_to_spot": {"value": ["Best time: Warm mornings, when snakes move to bask.", "Season: The months before the monsoon, March to May.", "Look for: A very long olive or brown snake with pale bands, in forest near streams.", "Listen for: Rustling in dry leaves on the forest floor.", "Bring: Binoculars. Wear dull colours and talk quietly."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "ways_to_see": { "value": [
+    {"kind": "guided-walk", "text": "Guided trek in Parambikulam", "park": "parambikulam", "risky": false},
+    {"kind": "guided-walk", "text": "Guided visit to Sairandhri in Silent Valley", "park": "silent-valley", "risky": false}
+  ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
+  "parks": {"value": ["parambikulam", "vazhachal-athirappilly", "silent-valley"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},
+  "favourite_food": {"value": "Other snakes.", "status": "draft", "basis": "General knowledge of its diet."},
+  "relatives": {"value": ["Indian cobra", "Common krait", "Black mamba"], "status": "draft", "basis": "Other snakes in the cobra family, from general knowledge."},
+  "also_found_in": {"value": ["Karnataka", "Goa", "Odisha", "Thailand", "Malaysia"], "status": "draft", "basis": "Places within its wild range, from general knowledge."}
+}

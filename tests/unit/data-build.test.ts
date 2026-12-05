@@ -92,6 +92,8 @@ describe('build on the repo data', () => {
 
   it('fails on an animal with no published park', () => {
     const inputs = loadInputs();
+    // Remove one park file so the animal points at a park that is not published.
+    inputs.parks = inputs.parks.filter((p: { data: { slug: string } }) => p.data.slug !== 'kumarakom');
     inputs.animals = [{ file: 'data/curated/animals/x.json', data: { slug: 'x', group: 'birds', scientific_name: 'X y', common_name: draft('X'), parks: draft(['kumarakom']) } }];
     const r = buildData(inputs);
     expect(r.errors.join('\n')).toMatch(/unknown park "kumarakom"/);

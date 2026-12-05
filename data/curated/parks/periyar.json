@@ -1,8 +1,9 @@
 {
   "slug": "periyar",
-  "name": { "value": "Periyar Tiger Reserve", "status": "draft", "basis": "Name as used in the design screens; to be matched with the Wikidata label." },
-  "short_name": { "value": "Periyar", "status": "draft", "basis": "Short name used on map pins in the design screens." },
-  "kind": { "value": "tiger-reserve", "status": "draft", "basis": "Periyar is a tiger reserve under Project Tiger, from general knowledge." },
-  "position": { "value": { "lon": 77.16, "lat": 9.47 }, "status": "draft", "basis": "Approximate centre from the design example data; Wikidata coordinates replace it on the first refresh." },
-  "radius_km": { "value": 15, "status": "draft", "basis": "Rough radius for a reserve of about 900 square kilometres, from general knowledge." }
+  "wikidata_id": "Q548153",
+  "name": {"value": "Periyar Tiger Reserve", "status": "draft", "basis": "Official name of the reserve, from general knowledge; Wikidata item Q548153 is labelled Periyar National Park, the reserve's core, so the label does not match."},
+  "short_name": {"value": "Periyar", "status": "draft", "basis": "Short name used on map pins in the design screens."},
+  "kind": {"value": "tiger-reserve", "status": "draft", "basis": "Periyar is a tiger reserve under Project Tiger, from general knowledge."},
+  "position": {"value": {"lon": 77.18, "lat": 9.5775}, "status": "sourced", "basis": "Coordinates (P625) of Wikidata item Q548153, fetched on 5 Dec 2026; they agree with the draft position.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q548153.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "radius_km": {"value": 17, "status": "draft", "basis": "Rough radius for the GBIF evidence step, for a protected area of about 925 square kilometres, from general knowledge; kept within the plan's range of 10 to 25 km."}
 }

@@ -1,0 +1,18 @@
+{
+  "slug": "indian-star-tortoise",
+  "group": "reptiles",
+  "scientific_name": "Geochelone elegans",
+  "wikidata_id": "Q846461",
+  "common_name": {"value": "Indian star tortoise", "status": "sourced", "basis": "Matches the English label of Wikidata item Q846461, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q846461.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "risk_category": {"value": "VU", "status": "sourced", "basis": "IUCN Red List status (P141) on Wikidata item Q846461, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q846461.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, mainly because of the pet trade, from general knowledge."},
+  "spotting": {"value": {"score": 1, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: Chinnar is the only place in Kerala where it lives wild, and it hides well in dry scrub."},
+  "how_to_spot": {"value": ["Best time: Early morning and after rain, when tortoises come out to feed.", "Season: After the rains in October and November, when Chinnar turns green.", "Look for: A small domed shell with yellow star patterns, in dry scrub and grass.", "Bring: Binoculars. Wear dull colours and talk quietly."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "ways_to_see": { "value": [
+    {"kind": "guided-walk", "text": "Guided trek in Chinnar", "park": "chinnar", "risky": false}
+  ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
+  "parks": {"value": ["chinnar"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},
+  "favourite_food": {"value": "Grasses, fallen fruit and flowers.", "status": "draft", "basis": "General knowledge of its diet."},
+  "relatives": {"value": ["Burmese star tortoise", "Leopard tortoise", "Radiated tortoise"], "status": "draft", "basis": "Other land tortoises; the Burmese star tortoise is its closest relative, from general knowledge."},
+  "also_found_in": {"value": ["Tamil Nadu", "Karnataka", "Gujarat", "Rajasthan", "Sri Lanka"], "status": "draft", "basis": "Places within its wild range, from general knowledge."}
+}

@@ -32,7 +32,7 @@ const FAR = { fx: 5, hx: 6, y: -2 };
 
 // ------------------------------------------------------------------ palette
 const day = {
-  fur: '#4b4644', furHi: '#5f5957', furMid: '#3e3a39', furShade: '#302d2c', furLight: '#c3bcb2', furFar: '#2c2928',
+  fur: '#433f3d', furHi: '#55504d', furMid: '#373332', furShade: '#2a2726', furLight: '#c3bcb2', furFar: '#272423',
   mane: '#bdb8ab', maneHi: '#d4cfc3', maneShade: '#9a9487', maneLight: '#eeeae0', maneFar: '#8f897d',
   face: '#35302e', faceHi: '#4a433f', tuft: '#2e2a29',
   eye: '#8a5524', pupil: '#17120f', glint: '#ffffff', lid: '#35302e',

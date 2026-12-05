@@ -6,8 +6,8 @@
   "height": 84.4,
   "sizes": {"map":48,"ui":160},
   "palette": {
-    "day": {"fur":"#4b4644","furHi":"#5f5957","furMid":"#3e3a39","furShade":"#302d2c","furLight":"#c3bcb2","furFar":"#2c2928","mane":"#bdb8ab","maneHi":"#d4cfc3","maneShade":"#9a9487","maneLight":"#eeeae0","maneFar":"#8f897d","face":"#35302e","faceHi":"#4a433f","tuft":"#2e2a29","eye":"#8a5524","pupil":"#17120f","glint":"#ffffff","lid":"#35302e"},
-    "dusk": {"fur":"#2b2528","furHi":"#372f33","furMid":"#241f21","furShade":"#1c181a","furLight":"#e2b79c","furFar":"#191617","mane":"#a3989c","maneHi":"#b5a9ab","maneShade":"#83787d","maneLight":"#e8c4ae","maneFar":"#6d6368","face":"#1f191b","faceHi":"#2b2425","tuft":"#1b1618","eye":"#7a4a2a","pupil":"#0d0a09","glint":"#ffe9d6","lid":"#1f191b"}
+    "day": {"fur":"#433f3d","furHi":"#55504d","furMid":"#373332","furShade":"#2a2726","furLight":"#c3bcb2","furFar":"#272423","mane":"#bdb8ab","maneHi":"#d4cfc3","maneShade":"#9a9487","maneLight":"#eeeae0","maneFar":"#8f897d","face":"#35302e","faceHi":"#4a433f","tuft":"#2e2a29","eye":"#8a5524","pupil":"#17120f","glint":"#ffffff","lid":"#35302e"},
+    "dusk": {"fur":"#272124","furHi":"#312a2d","furMid":"#201b1d","furShade":"#181516","furLight":"#e2b79c","furFar":"#171315","mane":"#a3989c","maneHi":"#b5a9ab","maneShade":"#83787d","maneLight":"#e8c4ae","maneFar":"#6d6368","face":"#1f191b","faceHi":"#2b2425","tuft":"#1b1618","eye":"#7a4a2a","pupil":"#0d0a09","glint":"#ffe9d6","lid":"#1f191b"}
   },
   "surfaces": {
     "far": {"base":"furFar"},

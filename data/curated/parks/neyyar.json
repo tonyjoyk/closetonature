@@ -1,0 +1,9 @@
+{
+  "slug": "neyyar",
+  "wikidata_id": "Q6807544",
+  "name": {"value": "Neyyar Wildlife Sanctuary", "status": "sourced", "basis": "Matches the English label of Wikidata item Q6807544, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6807544.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "short_name": {"value": "Neyyar", "status": "draft", "basis": "Short name used on map pins in the design screens."},
+  "kind": {"value": "wildlife-sanctuary", "status": "draft", "basis": "Neyyar is a wildlife sanctuary, from general knowledge."},
+  "position": {"value": {"lon": 77.21, "lat": 8.55}, "status": "sourced", "basis": "Central location 8 degrees 33 minutes north, 77 degrees 12.5 minutes east, from the English Wikipedia article text fetched on 5 Dec 2026. Wikidata item Q6807544 gives latitude 8.40, outside the range the article states.", "source": {"name": "English Wikipedia", "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&format=json&titles=Neyyar_Wildlife_Sanctuary", "licence": "CC BY-SA 4.0", "retrieved": "2026-12-05"}},
+  "radius_km": {"value": 10, "status": "draft", "basis": "Rough radius for the GBIF evidence step, for a protected area of about 128 square kilometres, from general knowledge; kept within the plan's range of 10 to 25 km."}
+}

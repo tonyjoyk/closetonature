@@ -1,0 +1,9 @@
+{
+  "slug": "kadalundi",
+  "wikidata_id": "Q37564",
+  "name": {"value": "Kadalundi Bird Sanctuary", "status": "sourced", "basis": "Matches the English label of Wikidata item Q37564, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q37564.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "short_name": {"value": "Kadalundi", "status": "draft", "basis": "Short name used on map pins in the design screens."},
+  "kind": {"value": "bird-sanctuary", "status": "draft", "basis": "Known as a bird sanctuary, from general knowledge. It is also part of the Kadalundi-Vallikkunnu Community Reserve (Wikidata Q112136896)."},
+  "position": {"value": {"lon": 75.829, "lat": 11.131}, "status": "sourced", "basis": "Coordinates (P625) of Wikidata item Q37564, fetched on 5 Dec 2026; they agree with the draft position.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q37564.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "radius_km": {"value": 10, "status": "draft", "basis": "Rough radius for the GBIF evidence step, for a protected area of a cluster of small islands at a river mouth, from general knowledge; kept within the plan's range of 10 to 25 km."}
+}

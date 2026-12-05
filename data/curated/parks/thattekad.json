@@ -1,8 +1,9 @@
 {
   "slug": "thattekad",
-  "name": { "value": "Thattekad Bird Sanctuary", "status": "draft", "basis": "Name as used in the design screens; to be matched with the Wikidata label." },
-  "short_name": { "value": "Thattekad", "status": "draft", "basis": "Short name used on map pins in the design screens." },
-  "kind": { "value": "bird-sanctuary", "status": "draft", "basis": "Thattekad is a bird sanctuary, from general knowledge." },
-  "position": { "value": { "lon": 76.70, "lat": 10.13 }, "status": "draft", "basis": "Approximate centre from the design example data; Wikidata coordinates replace it on the first refresh." },
-  "radius_km": { "value": 3, "status": "draft", "basis": "Rough radius for a sanctuary of about 25 square kilometres, from general knowledge." }
+  "wikidata_id": "Q6772512",
+  "name": {"value": "Thattekad Bird Sanctuary", "status": "sourced", "basis": "Matches the English label of Wikidata item Q6772512, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6772512.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "short_name": {"value": "Thattekad", "status": "draft", "basis": "Short name used on map pins in the design screens."},
+  "kind": {"value": "bird-sanctuary", "status": "draft", "basis": "Thattekad is a bird sanctuary, from general knowledge."},
+  "position": {"value": {"lon": 76.68, "lat": 10.13}, "status": "sourced", "basis": "Article coordinates on English Wikipedia, fetched on 5 Dec 2026. Wikidata item Q6772512 gives latitude 10.57, about 49 km further north, which looks wrong.", "source": {"name": "English Wikipedia", "url": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&format=json&titles=Thattekad_Bird_Sanctuary", "licence": "CC BY-SA 4.0", "retrieved": "2026-12-05"}},
+  "radius_km": {"value": 10, "status": "draft", "basis": "Rough radius for the GBIF evidence step, for a protected area of about 25 square kilometres, from general knowledge; kept within the plan's range of 10 to 25 km."}
 }

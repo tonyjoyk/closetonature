@@ -35,7 +35,7 @@ export function moveTo(char, phase, cycles = 5) {
   const g = char.rig.data.gait, T = g.stride / g.speed, n = 120, dt = T / n;
   const step = () => char.update(dt, { speed: g.speed * char.scale });
   for (let i = 0; i < n * cycles; i++) step();
-  for (let i = 0; i < n * 3 && char.hop.t !== 0; i++) step(); // to the start of a hop
+  for (let i = 0, was = char.hop.t; i < n * 3; i++) { step(); if (was < 0 && char.hop.t >= 0) break; was = char.hop.t; } // to the start of a hop
   for (let i = 0; i < Math.round(((phase % 1) + 1) % 1 * n); i++) step();
   return char;
 }

@@ -1,0 +1,21 @@
+{
+  "slug": "bonnet-macaque",
+  "group": "mammals",
+  "scientific_name": "Macaca radiata",
+  "wikidata_id": "Q520949",
+  "common_name": {"value": "Bonnet macaque", "status": "sourced", "basis": "Matches the English label of Wikidata item Q520949, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q520949.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "risk_category": {"value": "VU", "status": "sourced", "basis": "IUCN Red List status (P141) on Wikidata item Q520949, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q520949.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."},
+  "spotting": {"value": {"score": 8, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: troops are common at forest edges, picnic spots and roadsides."},
+  "best_chance": {"value": {"park": "vazhachal-athirappilly", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "time_of_day": "daytime"}, "status": "draft", "basis": "Troops live near the waterfalls all year, from general knowledge."},
+  "how_to_spot": {"value": ["Best time: Any time of day.", "Season: All year.", "Look for: A brown monkey with a cap of hair parted in the middle.", "Listen for: Chattering and squeals from the troop.", "Bring: Bags you can close. Do not feed the monkeys."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "ways_to_see": { "value": [
+    {"kind": "viewpoint", "text": "Viewpoints at Athirappilly and Vazhachal falls", "park": "vazhachal-athirappilly", "risky": false},
+    {"kind": "guided-walk", "text": "Guided bird walk at Thattekad", "park": "thattekad", "risky": false},
+    {"kind": "boat", "text": "Boat ride on Periyar lake", "park": "periyar", "risky": false}
+  ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
+  "parks": {"value": ["periyar", "thattekad", "vazhachal-athirappilly", "chinnar", "parambikulam", "wayanad"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},
+  "favourite_food": {"value": "Fruit, seeds, insects and flowers.", "status": "draft", "basis": "General knowledge of its diet."},
+  "relatives": {"value": ["Toque macaque", "Rhesus macaque", "Lion-tailed macaque", "Assam macaque"], "status": "draft", "basis": "Animals in the same genus or family, from general knowledge."},
+  "also_found_in": {"value": ["Karnataka", "Tamil Nadu", "Andhra Pradesh", "Goa", "Maharashtra"], "status": "draft", "basis": "Places within its wild range, from general knowledge."}
+}

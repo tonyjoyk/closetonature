@@ -1,0 +1,9 @@
+{
+  "slug": "shendurney",
+  "wikidata_id": "Q7494223",
+  "name": {"value": "Shendurney Wildlife Sanctuary", "status": "sourced", "basis": "Matches the English label of Wikidata item Q7494223, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q7494223.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "short_name": {"value": "Shendurney", "status": "draft", "basis": "Short name used on map pins in the design screens."},
+  "kind": {"value": "wildlife-sanctuary", "status": "draft", "basis": "Shendurney is a wildlife sanctuary, from general knowledge."},
+  "position": {"value": {"lon": 77.15, "lat": 8.812}, "status": "sourced", "basis": "Coordinates (P625) of Wikidata item Q7494223, fetched on 5 Dec 2026; they agree with the draft position.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q7494223.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "radius_km": {"value": 10, "status": "draft", "basis": "Rough radius for the GBIF evidence step, for a protected area of about 170 square kilometres, from general knowledge; kept within the plan's range of 10 to 25 km."}
+}

@@ -561,6 +561,7 @@ a.ui-chip:hover {
   margin-top: var(--space-4);
 }
 .ui-dialog-actions {
+  margin-top: var(--space-5);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -616,7 +617,7 @@ a.ui-chip:hover {
   cursor: pointer;
   outline: none;
 }
-.ui-pin svg {
+.ui-pin > svg {
   position: absolute;
   inset: 0;
   width: 48px;
@@ -689,6 +690,12 @@ a.ui-chip:hover {
   font-size: var(--text-label);
   font-weight: 700;
   line-height: 1;
+}
+.ui-pin .ui-pin-nophoto {
+  position: static;
+  width: 22px;
+  height: auto;
+  overflow: visible;
 }
 .ui-pin-face img {
   width: 100%;
@@ -840,11 +847,8 @@ a.ui-chip:hover {
 .ui-maplabel--town,
 .ui-maplabel--region,
 .ui-maplabel--sea {
-  -webkit-text-stroke: 4px var(--halo);
+  -webkit-text-stroke: 3px var(--halo);
   paint-order: stroke fill;
-  text-shadow:
-    0 0 2px var(--halo),
-    0 0 3px var(--halo);
 }
 .ui-maplabel--town {
   font-weight: 600;

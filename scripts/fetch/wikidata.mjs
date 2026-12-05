@@ -276,9 +276,13 @@ export function buildWikidataSnapshot({ curated, taxonMatches, parkMatches, town
       if (sameName(pl.label, p.name)) entry.name = sourced(p.name, `The English label of Wikidata item ${r.id} matches this name.`, r.id, retrieved);
       let positionNote = pl.positionError;
       if (pl.position) {
-        if (inKerala(polygons, pl.position.lon, pl.position.lat)) {
-          entry.position = sourced(pl.position, `Coordinate location (P625) of Wikidata item ${r.id}.`, r.id, retrieved);
-        } else positionNote = `coordinates ${pl.position.lon}, ${pl.position.lat} are outside Kerala's outline`;
+        const limit = conflictLimitKm(p.radius_km);
+        const apart = p.position ? distanceKm(p.position, pl.position) : 0;
+        if (!inKerala(polygons, pl.position.lon, pl.position.lat)) positionNote = `coordinates ${pl.position.lon}, ${pl.position.lat} are outside Kerala's outline`;
+        else if (apart > limit) {
+          // Two sources disagree by more than the place's size: keep the curated value and ask a person.
+          positionNote = `Wikidata puts it ${apart.toFixed(1)} km from the curated position (limit ${limit} km); kept the curated position for a person to check`;
+        } else entry.position = sourced(pl.position, `Coordinate location (P625) of Wikidata item ${r.id}.`, r.id, retrieved);
       }
       if (withWebsite && pl.website) entry.official_url = sourced(pl.website, `Official website (P856) of Wikidata item ${r.id}.`, r.id, retrieved);
       snapshot[kind][p.slug] = entry;
@@ -289,13 +293,17 @@ export function buildWikidataSnapshot({ curated, taxonMatches, parkMatches, town
         position: entry.position?.value ?? null,
         ...(positionNote ? { position_note: positionNote } : {}),
         curated_position: p.position ?? null,
-        moved_km: entry.position && p.position ? Math.round(distanceKm(p.position, entry.position.value) * 10) / 10 : null,
+        wikidata_position: pl.position,
+        moved_km: pl.position && p.position ? Math.round(distanceKm(p.position, pl.position) * 10) / 10 : null,
         ...(withWebsite ? { official_url: pl.website, ...(pl.websiteError ? { website_note: pl.websiteError } : {}) } : {}),
       });
     }
   }
   return { snapshot, report };
 }
+
+/** Wikidata and curated positions further apart than this are a conflict for a person, not a correction. */
+export const conflictLimitKm = (radiusKm) => Math.max(15, 2 * (typeof radiusKm === 'number' ? radiusKm : 0));
 
 export function distanceKm(a, b) {
   const rad = Math.PI / 180;
@@ -438,6 +446,8 @@ if (isMain(import.meta.url)) {
     for (const [slug, r] of Object.entries(result.report[kind])) {
       if (r.status !== 'resolved') console.log(`  unresolved ${kind.slice(0, -1)} ${slug}: ${r.reason}`);
       if (r.risk_mismatch) console.log(`  category mismatch ${slug}: draft ${r.draft_risk}, Wikidata ${r.risk}`);
+      if (r.position_note) console.log(`  position not used for ${slug}: ${r.position_note}`);
+      if (r.status === 'resolved' && r.name_matches === false) console.log(`  name differs for ${slug}: curated "${r.curated_name ?? (r.names ?? [])[0]}", Wikidata "${r.label}"`);
     }
   }
   console.log('Wrote data/sources/wikidata.json and wikidata-report.json.');

@@ -98,7 +98,8 @@ export function inKerala(polygons, lon, lat) {
  * Runs the data build with a candidate snapshot in place of the current one and returns the
  * errors the candidate adds. An empty list means the snapshot is safe to write.
  * @param {string} root
- * @param {{ snapshots?: Record<string, unknown>, gbif?: unknown }} candidate file name in data/sources -> data
+ * @param {{ snapshots?: Record<string, unknown>, gbif?: unknown, photoExists?: (slug: string, size: number) => boolean }} candidate
+ *   snapshots: file name in data/sources -> data; photoExists: where staged photos count as present
  */
 export function newBuildErrors(root, candidate) {
   const before = buildData(loadInputs(root)).errors;
@@ -108,6 +109,7 @@ export function newBuildErrors(root, candidate) {
     inputs.snapshots = [...inputs.snapshots.filter((s) => s.file !== file), { file, data }];
   }
   if ('gbif' in candidate) inputs.gbif = candidate.gbif;
+  if (candidate.photoExists) inputs.photoExists = candidate.photoExists;
   const after = buildData(inputs).errors;
   const old = new Set(before);
   return after.filter((e) => !old.has(e));

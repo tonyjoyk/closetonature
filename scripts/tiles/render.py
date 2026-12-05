@@ -25,7 +25,7 @@ SMOOTH = {'coarse': 0.7, 'fine': 0.9}          # land-cover edge softening, in c
 SS = {6: 8, 7: 4}                                 # supersampling per zoom (default 2)
 # rivers: (smallest upstream area in km2, width factor) per zoom
 RIVERS = {6: (2000, 0.7), 7: (700, 0.9), 8: (400, 1.0), 9: (250, 1.15), 10: (150, 1.35), 11: (100, 1.6)}
-WEBP_QUALITY = {6: 82, 7: 82, 8: 80, 9: 78, 10: 74, 11: 70}
+WEBP = {z: dict(quality=q, method=6) for z, q in {6: 82, 7: 82, 8: 80, 9: 78, 10: 74, 11: 70}.items()}
 OVERLAP = 4                                       # output px rendered above and below each strip
 
 
@@ -83,38 +83,42 @@ def river_lines(z):
     return out
 
 
-def render_zoom(z, L, g):
-    x0, x1, y0, y1 = tile_range(z)
+def render_strip(z, ty, L, g, lines=None):
+    """One row of tiles at zoom z as a (tiles x 256) x 256 picture."""
+    x0, x1, _, _ = tile_range(z)
     ss = SS.get(z, 2)
     W = (x1 - x0 + 1) * TILE
-    gx = x0 * TILE + (np.arange(W * ss) + 0.5) / ss
-    cc = g.col(x2lon(gx / TILE, z))
+    cc = g.col(x2lon((x0 * TILE + (np.arange(W * ss) + 0.5) / ss) / TILE, z))
+    lines = river_lines(z) if lines is None else lines
+    top = ty * TILE - OVERLAP; h = TILE + 2 * OVERLAP
+    rr = g.row(y2lat((top + (np.arange(h * ss) + 0.5) / ss) / TILE, z))
+    C, R = np.meshgrid(cc, rr)
+    S = {k: map_coordinates(v, [R, C], order=1, mode='nearest') for k, v in L.items()}
+    # river coverage, drawn in supersampled pixels
+    im = Image.new('L', (W * ss, h * ss), 0); dr = ImageDraw.Draw(im)
+    for px, py, wdt in lines:
+        X = (px - x0 * TILE) * ss; Y = (py - top) * ss
+        if Y.max() < -20 or Y.min() > h * ss + 20: continue
+        wpx = max(1, int(round(wdt * ss)))
+        a = int(220 * min(1.0, wdt * ss / wpx))            # thinner than one sub-pixel: lighter instead
+        dr.line(list(zip(X.tolist(), Y.tolist())), fill=a, width=wpx, joint='curve')
+    rgb = compose(S, np.asarray(im, np.float32) / 255)
+    strip = Image.fromarray((rgb * 255 + 0.5).astype(np.uint8)).resize((W, h), Image.LANCZOS)
+    return strip.crop((0, OVERLAP, W, OVERLAP + TILE))
+
+
+def render_zoom(z, L, g):
+    x0, x1, y0, y1 = tile_range(z)
     lines = river_lines(z)
     zdir = os.path.join(OUT_TILES, str(z))
     if os.path.exists(zdir): shutil.rmtree(zdir)
     n = 0
     for ty in range(y0, y1 + 1):
-        top = ty * TILE - OVERLAP; h = TILE + 2 * OVERLAP
-        gy = top + (np.arange(h * ss) + 0.5) / ss
-        rr = g.row(y2lat(gy / TILE, z))
-        C, R = np.meshgrid(cc, rr)
-        S = {k: map_coordinates(v, [R, C], order=1, mode='nearest') for k, v in L.items()}
-        # river coverage, drawn in supersampled pixels
-        im = Image.new('L', (W * ss, h * ss), 0); dr = ImageDraw.Draw(im)
-        for px, py, wdt in lines:
-            X = (px - x0 * TILE) * ss; Y = (py - top) * ss
-            if Y.max() < -20 or Y.min() > h * ss + 20: continue
-            wpx = max(1, int(round(wdt * ss)))
-            a = int(220 * min(1.0, wdt * ss / wpx))            # thinner than one sub-pixel: lighter instead
-            dr.line(list(zip(X.tolist(), Y.tolist())), fill=a, width=wpx, joint='curve')
-        ra = np.asarray(im, np.float32) / 255
-        rgb = compose(S, ra)
-        strip = Image.fromarray((rgb * 255 + 0.5).astype(np.uint8)).resize((W, h), Image.LANCZOS)
-        strip = strip.crop((0, OVERLAP, W, OVERLAP + TILE))
+        strip = render_strip(z, ty, L, g, lines)
         for tx in range(x0, x1 + 1):
             d = os.path.join(zdir, str(tx)); os.makedirs(d, exist_ok=True)
             strip.crop(((tx - x0) * TILE, 0, (tx - x0 + 1) * TILE, TILE)).save(
-                os.path.join(d, f'{ty}.webp'), 'WEBP', quality=WEBP_QUALITY[z], method=6)
+                os.path.join(d, f'{ty}.webp'), 'WEBP', **WEBP[z])
             n += 1
     return n
 

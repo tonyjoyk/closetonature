@@ -1,0 +1,18 @@
+{
+  "slug": "malabar-pit-viper",
+  "group": "reptiles",
+  "scientific_name": "Craspedocephalus malabaricus",
+  "wikidata_id": "Q109232820",
+  "common_name": {"value": "Malabar pit viper", "status": "sourced", "basis": "Matches the English label of Wikidata item Q109232820, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q109232820.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "risk_category": {"value": "LC", "status": "sourced", "basis": "IUCN Red List status (P141) on Wikidata item Q2477212, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023. Read from Q2477212, the item under its older name Trimeresurus malabaricus; the current item Q109232820 has no Red List status.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q2477212.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "spotting": {"value": {"score": 3, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: this pit viper sits still on low branches by forest streams, and guides on trails sometimes point one out."},
+  "how_to_spot": {"value": ["Best time: Evening and after rain, when it waits for prey.", "Season: The monsoon and the months after it, June to November.", "Look for: A short, stout snake in green, brown or orange, coiled on a low branch near a stream.", "Bring: A torch for the forest shade, and binoculars."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "ways_to_see": { "value": [
+    {"kind": "guided-walk", "text": "Guided visit to Sairandhri in Silent Valley", "park": "silent-valley", "risky": false},
+    {"kind": "guided-walk", "text": "Guided trek in Aralam", "park": "aralam", "risky": false}
+  ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
+  "parks": {"value": ["silent-valley", "aralam", "periyar"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},
+  "favourite_food": {"value": "Frogs, lizards and small rodents.", "status": "draft", "basis": "General knowledge of its diet."},
+  "relatives": {"value": ["Bamboo pit viper", "Hump-nosed pit viper", "Large-scaled pit viper", "Horseshoe pit viper"], "status": "draft", "basis": "Other pit vipers of South India and Sri Lanka, from general knowledge."},
+  "also_found_in": {"value": ["Karnataka", "Tamil Nadu", "Goa", "Maharashtra"], "status": "draft", "basis": "Places within its wild range, from general knowledge."}
+}

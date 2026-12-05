@@ -1,0 +1,19 @@
+{
+  "slug": "smooth-coated-otter",
+  "group": "mammals",
+  "scientific_name": "Lutrogale perspicillata",
+  "wikidata_id": "Q754737",
+  "common_name": {"value": "Smooth-coated otter", "status": "sourced", "basis": "Matches the English label of Wikidata item Q754737, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q754737.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "risk_category": {"value": "VU", "status": "sourced", "basis": "IUCN Red List status (P141) on Wikidata item Q754737, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q754737.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."},
+  "spotting": {"value": {"score": 3, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: otters are sometimes seen from the boats on Periyar lake."},
+  "best_chance": {"value": {"park": "periyar", "months": [2, 3, 4, 5], "time_of_day": "early morning"}, "status": "draft", "basis": "Otters hunt along the lake edges, and the dry months are the busiest boating season, from general knowledge."},
+  "how_to_spot": {"value": ["Best time: Early morning.", "Season: February to May.", "Look for: A family group swimming with heads up, or sleek brown bodies on rocks at the water's edge.", "Listen for: High chirps and whistles between family members.", "Bring: Binoculars. Wear dull colours and talk quietly."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "ways_to_see": { "value": [
+    {"kind": "boat", "text": "Boat ride on Periyar lake", "park": "periyar", "risky": false}
+  ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
+  "parks": {"value": ["periyar"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs). Only one park is listed because the others are less certain."},
+  "favourite_food": {"value": "Fish.", "status": "draft", "basis": "General knowledge of its diet."},
+  "relatives": {"value": ["Eurasian otter", "Asian small-clawed otter", "Hairy-nosed otter"], "status": "draft", "basis": "Animals in the same genus or family, from general knowledge."},
+  "also_found_in": {"value": ["Karnataka", "Madhya Pradesh", "Malaysia", "Iraq"], "status": "draft", "basis": "Places within its wild range, from general knowledge."}
+}

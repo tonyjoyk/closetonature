@@ -46,8 +46,9 @@ async function shoot(page: Page, clip: { x: number; y: number; width: number; he
   return { data, width: info.width, height: info.height };
 }
 function px(shot: Shot, x: number, y: number): RGB {
-  const xi = Math.min(shot.width - 1, Math.max(0, Math.round(x)));
-  const yi = Math.min(shot.height - 1, Math.max(0, Math.round(y)));
+  // The pixel that contains the point (x, y).
+  const xi = Math.min(shot.width - 1, Math.max(0, Math.floor(x)));
+  const yi = Math.min(shot.height - 1, Math.max(0, Math.floor(y)));
   const i = (yi * shot.width + xi) * 3;
   return [shot.data[i], shot.data[i + 1], shot.data[i + 2]];
 }
@@ -154,18 +155,18 @@ test.describe('kit page', () => {
     const results: Record<string, unknown>[] = [];
     for (const theme of THEMES) {
       const tokens = await page.locator(`section[data-theme="${theme}"]`).evaluate((el) => {
-        const cs = getComputedStyle(el);
-        const probe = document.createElement('span');
-        el.appendChild(probe);
+        // A fresh probe for each token, read from inside the themed section.
         const read = (name: string) => {
-          probe.style.color = `var(${name})`;
-          return getComputedStyle(probe).color;
+          const probe = document.createElement('span');
+          probe.style.backgroundColor = `var(${name})`;
+          el.appendChild(probe);
+          const value = getComputedStyle(probe).backgroundColor;
+          probe.remove();
+          return value;
         };
-        const t = { halo: read('--halo'), ink: read('--ink'), fadedFill: read('--map-faded-fill'), fadedLine: read('--map-faded-line'), focus: read('--focus') };
-        probe.remove();
-        void cs;
-        return t;
+        return { halo: read('--halo'), ink: read('--ink'), fadedFill: read('--map-faded-fill'), fadedLine: read('--map-faded-line'), focus: read('--focus') };
       });
+      expect(new Set(Object.values(tokens)).size, JSON.stringify(tokens)).toBeGreaterThanOrEqual(3);
       const halo = parseRgb(tokens.halo).rgb;
       const ink = parseRgb(tokens.ink).rgb;
       const fadedFill = parseRgb(tokens.fadedFill).rgb;
@@ -245,26 +246,28 @@ test.describe('kit page', () => {
         };
         results.push(row);
 
-        const label = `${theme} on ${crop}`;
-        expect(row.pinRingVsHalo, `${label}: pin ring against halo`).toBeGreaterThanOrEqual(3);
-        expect(row.selectedRingVsHalo, `${label}: selected ring against halo`).toBeGreaterThanOrEqual(3);
-        expect(row.pinVsMapWeakestPixel, `${label}: pin against the weakest map pixel`).toBeGreaterThanOrEqual(3);
-        expect(row.fadedLineVsDisc, `${label}: faded outline against its disc`).toBeGreaterThanOrEqual(3);
-        expect(row.fadedLineVsEdge, `${label}: faded outline against its paper edge`).toBeGreaterThanOrEqual(3);
-        expect(row.fadedVsMapWeakestPixel, `${label}: faded pin against the weakest map pixel`).toBeGreaterThanOrEqual(3);
-        expect(row.pinFocusVsInnerWhite, `${label}: pin focus ring, inner edge`).toBeGreaterThanOrEqual(3);
-        expect(row.pinFocusVsOuterWhite, `${label}: pin focus ring, outer edge`).toBeGreaterThanOrEqual(3);
-        expect(row.dashedRingVsWhite, `${label}: dashed ring`).toBeGreaterThanOrEqual(3);
-        expect(row.dotVsHalo, `${label}: dot against halo`).toBeGreaterThanOrEqual(3);
-        expect(row.selectedDotVsHalo, `${label}: selected dot against halo`).toBeGreaterThanOrEqual(3);
-        expect(row.fadedDotLineVsFill, `${label}: faded dot outline against its fill`).toBeGreaterThanOrEqual(3);
-        expect(row.dotFocusVsInnerWhite, `${label}: dot focus ring, inner edge`).toBeGreaterThanOrEqual(3);
-        expect(row.dotFocusVsOuterWhite, `${label}: dot focus ring, outer edge`).toBeGreaterThanOrEqual(3);
-        expect(row.controlFocusVsOuterWhite, `${label}: map control focus ring`).toBeGreaterThanOrEqual(3);
-        expect(row.controlOutlineVsFill, `${label}: map control outline`).toBeGreaterThanOrEqual(3);
       }
     }
     writeFileSync(join(OUT, 'contrast-map.json'), JSON.stringify(results, null, 2));
+    for (const row of results as Record<string, number | string>[]) {
+      const label = `${row.theme} on ${row.crop}`;
+      expect(row.pinRingVsHalo, `${label}: pin ring against halo`).toBeGreaterThanOrEqual(3);
+      expect(row.selectedRingVsHalo, `${label}: selected ring against halo`).toBeGreaterThanOrEqual(3);
+      expect(row.pinVsMapWeakestPixel, `${label}: pin against the weakest map pixel`).toBeGreaterThanOrEqual(3);
+      expect(row.fadedLineVsDisc, `${label}: faded outline against its disc`).toBeGreaterThanOrEqual(3);
+      expect(row.fadedLineVsEdge, `${label}: faded outline against its paper edge`).toBeGreaterThanOrEqual(3);
+      expect(row.fadedVsMapWeakestPixel, `${label}: faded pin against the weakest map pixel`).toBeGreaterThanOrEqual(3);
+      expect(row.pinFocusVsInnerWhite, `${label}: pin focus ring, inner edge`).toBeGreaterThanOrEqual(3);
+      expect(row.pinFocusVsOuterWhite, `${label}: pin focus ring, outer edge`).toBeGreaterThanOrEqual(3);
+      expect(row.dashedRingVsWhite, `${label}: dashed ring`).toBeGreaterThanOrEqual(3);
+      expect(row.dotVsHalo, `${label}: dot against halo`).toBeGreaterThanOrEqual(3);
+      expect(row.selectedDotVsHalo, `${label}: selected dot against halo`).toBeGreaterThanOrEqual(3);
+      expect(row.fadedDotLineVsFill, `${label}: faded dot outline against its fill`).toBeGreaterThanOrEqual(3);
+      expect(row.dotFocusVsInnerWhite, `${label}: dot focus ring, inner edge`).toBeGreaterThanOrEqual(3);
+      expect(row.dotFocusVsOuterWhite, `${label}: dot focus ring, outer edge`).toBeGreaterThanOrEqual(3);
+      expect(row.controlFocusVsOuterWhite, `${label}: map control focus ring`).toBeGreaterThanOrEqual(3);
+      expect(row.controlOutlineVsFill, `${label}: map control outline`).toBeGreaterThanOrEqual(3);
+    }
   });
 
   test('faded pins and dots are opaque, and the halo is 4 px or less (LR-S14)', async ({ page }) => {
@@ -319,8 +322,8 @@ test.describe('kit page', () => {
       expect(h).toBeGreaterThanOrEqual(40);
     }
     for (const [, h] of await sizes('button.ui-chip, a.ui-chip')) expect(h).toBeGreaterThanOrEqual(32);
-    for (const [, h] of await sizes('button.ui-btn:not(.ui-btn--sm)')) expect(h).toBeGreaterThanOrEqual(40);
-    for (const [w, h] of await sizes('button.ui-btn--sm')) {
+    for (const [, h] of await sizes('button.ui-btn:not(.ui-btn--sm):visible')) expect(h).toBeGreaterThanOrEqual(40);
+    for (const [w, h] of await sizes('button.ui-btn--sm:visible')) {
       expect(w).toBeGreaterThanOrEqual(32);
       expect(h).toBeGreaterThanOrEqual(32);
     }
@@ -367,7 +370,7 @@ test.describe('kit page', () => {
     await expect(info).toHaveAttribute('aria-expanded', 'false');
 
     // Menu: Down opens on the ticked item, arrows move, Esc closes and returns focus.
-    const sort = page.getByRole('button', { name: 'Sort animals' });
+    const sort = page.getByRole('button', { name: 'Sort by: Easiest to spot' });
     await sort.focus();
     await page.keyboard.press('ArrowDown');
     await expect(page.getByRole('menuitemradio', { name: 'Easiest to spot' })).toBeFocused();

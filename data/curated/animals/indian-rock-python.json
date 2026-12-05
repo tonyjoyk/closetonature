@@ -1,0 +1,18 @@
+{
+  "slug": "indian-rock-python",
+  "group": "reptiles",
+  "scientific_name": "Python molurus",
+  "wikidata_id": "Q245183",
+  "common_name": {"value": "Indian rock python", "status": "draft", "basis": "Common English name used in Kerala, from general knowledge. The English label of Wikidata item Q245183 is \"Python molurus\", so it is not sourced."},
+  "risk_category": {"value": "NT", "status": "sourced", "basis": "IUCN Red List status (P141) on Wikidata item Q245183, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q245183.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."},
+  "spotting": {"value": {"score": 1, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: a well hidden snake that visitors seldom see."},
+  "how_to_spot": {"value": ["Best time: Warm mornings, when it basks near water.", "Season: The dry months.", "Look for: A thick, heavy snake with a pattern of brown blotches, coiled near water or in a tree hollow.", "Bring: Binoculars. Wear dull colours and talk quietly."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "ways_to_see": { "value": [
+    {"kind": "guided-walk", "text": "Guided trek in Parambikulam", "park": "parambikulam", "risky": false}
+  ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
+  "parks": {"value": ["vazhachal-athirappilly", "parambikulam", "wayanad"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},
+  "favourite_food": {"value": "Rodents, birds and other small mammals.", "status": "draft", "basis": "General knowledge of its diet."},
+  "relatives": {"value": ["Burmese python", "Reticulated python", "African rock python", "Ball python"], "status": "draft", "basis": "Other pythons; the Burmese python is its closest relative, from general knowledge."},
+  "also_found_in": {"value": ["Karnataka", "Tamil Nadu", "Madhya Pradesh", "Sri Lanka", "Pakistan"], "status": "draft", "basis": "Places within its wild range, from general knowledge."}
+}

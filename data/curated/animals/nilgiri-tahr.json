@@ -1,0 +1,18 @@
+{
+  "slug": "nilgiri-tahr",
+  "group": "mammals",
+  "scientific_name": "Nilgiritragus hylocrius",
+  "wikidata_id": "Q22111959",
+  "common_name": {"value": "Nilgiri tahr", "status": "sourced", "basis": "Matches the English label of Wikidata item Q22111959, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q22111959.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "risk_category": {"value": "EN", "status": "sourced", "basis": "IUCN Red List status (P141) on Wikidata item Q22111959, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q22111959.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "spotting": {"value": {"score": 9, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: tahr graze close to the visitor path in the Rajamala part of Eravikulam."},
+  "best_chance": {"value": {"park": "eravikulam", "months": [4, 5, 10, 11, 12], "time_of_day": "morning"}, "status": "draft", "basis": "The park closes for calving in February and March and the monsoon brings heavy mist, from general knowledge."},
+  "how_to_spot": {"value": ["Best time: Morning, before mist rolls over the hills.", "Season: April and May, when young calves are out, or October to December after the monsoon.", "Look for: Sure-footed wild goats on steep grassy slopes and rock faces.", "Listen for: A sharp whistle when the herd is alarmed.", "Bring: A warm layer and a rain jacket. Talk quietly."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "ways_to_see": { "value": [
+    {"kind": "other", "text": "Park bus to the Rajamala visitor area, then a walk along the path", "park": "eravikulam", "risky": false}
+  ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
+  "parks": {"value": ["eravikulam"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},
+  "favourite_food": {"value": "Grasses and herbs of the high hill meadows.", "status": "draft", "basis": "General knowledge of its diet."},
+  "relatives": {"value": ["Mouflon", "Argali", "Himalayan tahr", "Wild goat"], "status": "draft", "basis": "Wild sheep and goats; genetic studies place it nearer to sheep than to the other tahrs, from general knowledge."},
+  "also_found_in": {"value": ["Tamil Nadu"], "status": "draft", "basis": "Places within its wild range, from general knowledge."}
+}

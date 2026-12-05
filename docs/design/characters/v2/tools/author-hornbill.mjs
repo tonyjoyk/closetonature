@@ -16,15 +16,15 @@ const C = [-3, -40];   // middle of the body; it turns about this point
 const FLY = 36;        // degrees the body tips forward to fly level
 const BODY = turn(ellipsePts(C[0], C[1], 29, 17.5), C, -38);
 const TAIL_P = [-18, -31];
-const TAIL = [[-13, -39], [-26, -34.5], [-42, -27], [-59, -18.5, 'c'], [-53.5, -6, 'c'], [-38, -12], [-24, -18.5], [-11, -24]];
+const TAIL = [[-13, -39], [-26, -34.5], [-42, -27.5], [-55, -21], [-60.5, -14], [-58, -6.5], [-50, -5.5], [-38, -11.5], [-24, -18.5], [-11, -24]];
 const TAIL_BAND = [[-44.8, -31.6, 'c'], [-54.2, -27, 'c'], [-42.7, -3.8, 'c'], [-33.3, -8.4, 'c']];
 const BELLY = [[6, -24], [-4, -24], [-16, -20], [-26, -22], [-20, -12], [-4, -12], [8, -17]];
 
 // the head group is drawn where it was first sketched and then set down on a shorter neck
 const HD = [0.5, 5];
 const hd = (pts) => shift(pts, ...HD);
-const NECK_C = [[4, -49], [11, -59], [15.5, -68], [18, -75]];
-const NECK_W = [31, 24, 19.5, 18.5];
+const NECK_C = [[1, -45], [8.5, -56], [14.5, -67], [18, -75]];
+const NECK_W = [26, 26, 20.5, 18.5];
 const HEAD = hd(ellipsePts(19, -83, 11, 10.6));
 const FACE = hd([[21.5, -93.6], [27.5, -91.5], [30.5, -85.5], [29.5, -78], [24.5, -73], [18, -73.2], [15.2, -78.5], [16.4, -86.5]]);
 const BILL_UP = hd([[25.5, -91.5], [36, -91], [46.5, -86.5], [54, -79], [58, -69.5, 'c'], [50.5, -74.5], [42, -78.4], [33, -80], [26, -80]]);
@@ -55,13 +55,13 @@ const wingPart = (id, surface, f, extra = {}) => ({ id, surface, bind: 'body', d
 const FARW = { folded: far(WINGS.folded, 2, 2, 0.7), up: far(WINGS.up, 7, -1), down: far(WINGS.down, 6, -2, 0.9), level: far(WINGS.level, 7, -2) };
 
 const LEG = { hip: [1, -24], knee: [-4.5, -13], ankle: [0.5, -2.5], toe: [7, 0] };
-const legTube = (dx, dy) => shift(tube([[2, -28], [0, -20], [-4.5, -13], [-1.6, -7.5], [0.5, -3]], [10, 8, 4.6, 3.8, 3.8], { startCap: 0.3 }), dx, dy);
+const legTube = (dx, dy) => shift(tube([[2, -28], [0, -20], [-4.5, -13], [-1.8, -8], [0.2, -5]], [10, 8, 4.6, 3.8, 3.8], { startCap: 0.3 }), dx, dy);
 const foot = (dx, dy) => shift([[-0.4, -4.8], [4, -3.6], [9, -2.4], [12.6, -1.8], [13.6, 0, 'c'], [6, 0], [0, 0], [-5, 0, 'c'], [-5, -1.4], [-2, -2.8]], dx, dy);
-const TUCK = unfly([[-29, -19]])[0];
+const TUCK = unfly([[-36, -24]])[0];
 const leg = (id, dx, dy) => ({
   id, parent: 'body',
   joints: { hip: [LEG.hip[0] + dx, LEG.hip[1] + dy], knee: [LEG.knee[0] + dx, LEG.knee[1] + dy], ankle: [LEG.ankle[0] + dx, LEG.ankle[1] + dy], toe: [LEG.toe[0] + dx, dy] },
-  bend: -1, blend: [3, 1.6], limit: { flex: [0, 150] }, lift: 5.5, fold: 30, heel: 0, tuck: [TUCK[0] + dx, TUCK[1] + dy], tuckRot: 100,
+  bend: -1, blend: [3, 0.4], limit: { flex: [0, 150] }, lift: 5.5, fold: 30, heel: 0, tuck: [TUCK[0] + dx, TUCK[1] + dy], tuckRot: 168,
 });
 const FAR = [3.2, -1.2];
 
@@ -86,10 +86,10 @@ const data = {
   surfaces: {
     far: { base: 'legFar' },
     farWing: { base: 'blackFar' },
-    tail: { base: 'white', shade: 'whiteShade', shadeScale: 0.6 },
+    tail: { base: 'white', shade: 'whiteShade', shadeScale: 0.35 },
     band: { base: 'black' },
     leg: { base: 'leg' },
-    black: { base: 'black', hi: 'blackHi', shade: 'blackShade', rim: 'blackLight', hiScale: 0.45, rimAbove: -40 },
+    black: { base: 'black', shade: 'blackShade', rim: 'blackLight', rimAbove: -40 },
     belly: { base: 'white' },
     bellyShade: { base: 'whiteShade' },
     neck: { base: 'neck', hi: 'neckHi', shade: 'neckShade', rim: 'neckLight', hiScale: 0.4, shadeScale: 0.9 },
@@ -129,7 +129,7 @@ const data = {
     { id: 'billLow', surface: 'billLow', bind: 'head', d: blob(BILL_LOW) },
     { id: 'billUp', surface: 'bill', bind: 'head', d: blob(BILL_UP) },
     { id: 'billTip', surface: 'billTip', over: 'bill', bind: 'head', d: blob(BILL_TIP) },
-    { id: 'neck', surface: 'neck', bind: { blend: ['body', 'head'], from: [7, -54], to: [15.5, -70] }, d: blob(tube(NECK_C, NECK_W, { startCap: 0.3 })) },
+    { id: 'neck', surface: 'neck', bind: { blend: ['body', 'head'], from: [7, -54], to: [15.5, -70] }, d: blob(tube(NECK_C, NECK_W, { startCap: 0.25 })) },
     { id: 'head', surface: 'neck', bind: 'head', d: blob(HEAD) },
     { id: 'face', surface: 'face', bind: 'head', d: blob(FACE) },
     { id: 'casque', surface: 'casque', bind: 'head', d: blob(CASQUE) },
@@ -173,7 +173,7 @@ const data = {
     about: 'Hopper. The animal sits on a spot fixed to the ground; when the roaming point is `trigger` of a stride ahead it makes one hop of `stride` units to catch up. hop.clip is played once per hop; between takeoff and land (seconds into the clip) the body travels the hop along an arc `height` high. legs: when each foot leaves and lands. speed: usual roaming speed, so a hop every stride / speed seconds.',
     offsets: { legN: 0, legF: 0 },
     duty: 0.6, stride: 22, speed: 15, reach: 0.1,
-    hop: { clip: 'hop', takeoff: 0.19, land: 0.45, height: 7.5, trigger: 0.5, legs: { legN: [0.2, 0.45], legF: [0.19, 0.44] } },
+    hop: { clip: 'hop', takeoff: 0.19, land: 0.45, height: 9, trigger: 0.5, legs: { legN: [0.2, 0.45], legF: [0.19, 0.44] } },
   },
   glide: {
     about: 'State "glide": pass glide = share of the flight done (0..1). height: how far it climbs. pose: the level flying pose. flare: the pose just before landing. wing: the morph channels of a wing beat (raised, lowered, level). flap.rate in beats per second; it flaps until `until`, soars, and flaps again from `again`.',

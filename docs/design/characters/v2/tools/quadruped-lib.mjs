@@ -114,3 +114,28 @@ export function writeSpecies(data) {
 }
 
 export const ABOUT = 'Local units: origin on the ground under the body, +x forward, +y down. Angles in degrees, positive = clockwise on screen. Outlines are SVG path strings with absolute M L Q C Z.';
+
+// Enlarge a whole species in local units (outlines, joints, gait, poses), so
+// a small animal gets the same rim and shade widths at 48 px as a large one.
+export function scaleSpecies(data, K) {
+  const n = (v) => r1(v * K), pt = (p) => p.map(n);
+  const path = (d) => d.replace(/-?\d+(\.\d+)?/g, (m) => String(n(+m)));
+  for (const p of data.parts) {
+    p.d = path(p.d);
+    if (p.shapes) for (const k of Object.keys(p.shapes)) p.shapes[k] = path(p.shapes[k]);
+    if (p.bind && p.bind.from) { p.bind = { ...p.bind, from: pt(p.bind.from), to: pt(p.bind.to) }; }
+  }
+  for (const b of data.bones) b.pivot = pt(b.pivot);
+  for (const L of data.legs) {
+    for (const k of Object.keys(L.joints)) L.joints[k] = pt(L.joints[k]);
+    L.blend = L.blend.map(n); if (L.lift != null) L.lift = n(L.lift);
+  }
+  for (const C of data.chains) C.joints = C.joints.map(pt);
+  for (const s of Object.values(data.surfaces)) if (s.rimAbove != null) s.rimAbove = n(s.rimAbove);
+  const pose = (P) => { for (const o of Object.values(P.bones || {})) { if (o.x != null) o.x = n(o.x); if (o.y != null) o.y = n(o.y); } };
+  for (const P of Object.values(data.poses)) { if (Array.isArray(P)) P.forEach((k) => pose(k.pose)); else pose(P); }
+  const g = data.gait; g.stride = n(g.stride); g.speed = n(g.speed); g.bob.hips = n(g.bob.hips); g.bob.chest = n(g.bob.chest);
+  for (const [k, v] of Object.entries(data.breath.channels)) if (k.endsWith('.y') || k.endsWith('.x')) data.breath.channels[k] = n(v);
+  const sh = data.shadow; Object.assign(sh, { x: n(sh.x), y: n(sh.y), rx: n(sh.rx), ry: n(sh.ry) }); Object.assign(sh.foot, { rx: n(sh.foot.rx), ry: n(sh.foot.ry), dx: n(sh.foot.dx), dy: n(sh.foot.dy) });
+  return data;
+}

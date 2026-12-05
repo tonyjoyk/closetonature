@@ -1,0 +1,21 @@
+{
+  "slug": "sambar",
+  "group": "mammals",
+  "scientific_name": "Rusa unicolor",
+  "wikidata_id": "Q229337",
+  "common_name": {"value": "Sambar", "status": "sourced", "basis": "Matches the English label of Wikidata item Q229337, fetched on 5 Dec 2026.", "source": {"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q229337.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "risk_category": {"value": "VU", "status": "sourced", "basis": "IUCN Red List status (P141) on Wikidata item Q229337, fetched on 5 Dec 2026. Wikidata's reference dates from early 2023.", "source": {"name": "IUCN Red List category, read from Wikidata", "url": "https://www.wikidata.org/wiki/Special:EntityData/Q229337.json", "licence": "CC0 1.0", "retrieved": "2026-12-05"}},
+  "trend": {"value": {"direction": "falling", "scope": "worldwide"}, "status": "draft", "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."},
+  "spotting": {"value": {"score": 7, "method_version": "demo-1"}, "status": "draft", "basis": "Editor's estimate: sambar often graze on the shores of Periyar lake."},
+  "best_chance": {"value": {"park": "periyar", "months": [2, 3, 4, 5], "time_of_day": "early morning or dusk"}, "status": "draft", "basis": "Deer come to the lake shore in the dry months, from general knowledge."},
+  "how_to_spot": {"value": ["Best time: Early morning and dusk.", "Season: February to May, when deer stay close to water.", "Look for: A large dark brown deer; stags have big branched antlers.", "Listen for: A loud, honking bell call when it senses danger.", "Bring: Binoculars. Wear dull colours and talk quietly."], "status": "draft", "basis": "General knowledge of watching this animal in Kerala; not checked against a field guide."},
+  "ways_to_see": { "value": [
+    {"kind": "boat", "text": "Boat ride on Periyar lake", "park": "periyar", "risky": false},
+    {"kind": "jeep-safari", "text": "Jeep safari in Wayanad", "park": "wayanad", "risky": false},
+    {"kind": "jeep-safari", "text": "Jeep safari in Parambikulam", "park": "parambikulam", "risky": false}
+  ], "status": "draft", "basis": "General knowledge of how visitors see this animal in these parks; no operator, price or timing is stated." },
+  "parks": {"value": ["periyar", "wayanad", "parambikulam"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},
+  "favourite_food": {"value": "Grass, leaves, fruit and bark.", "status": "draft", "basis": "General knowledge of its diet."},
+  "relatives": {"value": ["Javan rusa", "Philippine sambar", "Visayan spotted deer"], "status": "draft", "basis": "Animals in the same genus or family, from general knowledge."},
+  "also_found_in": {"value": ["Karnataka", "Madhya Pradesh", "Sri Lanka", "Thailand", "Borneo"], "status": "draft", "basis": "Places within its wild range, from general knowledge."}
+}

@@ -13,7 +13,7 @@ export interface MenuItem {
 }
 
 export interface MenuProps {
-  /** accessible name of the button, for example "More actions" */
+  /** accessible name of an icon button ("More actions"), or the unseen lead-in of a text button ("Sort by") */
   label: string;
   /** what the button shows, for example "⋯" or "Easiest to spot" */
   trigger: ComponentChildren;
@@ -89,15 +89,22 @@ export function Menu({ label, trigger, triggerKind = 'icon', items, selectedId, 
         ref={button}
         type="button"
         class={triggerKind === 'icon' ? 'ui-btn ui-btn--icon' : 'ui-btn ui-btn--sm'}
-        aria-label={label}
+        aria-label={triggerKind === 'icon' ? label : undefined}
         aria-haspopup="menu"
         aria-expanded={open ? 'true' : 'false'}
         aria-controls={id}
         onClick={() => (open ? setOpen(false) : openAndFocus())}
         onKeyDown={onButtonKey}
       >
-        <span aria-hidden="true">{trigger}</span>
-        {triggerKind === 'text' && <span aria-hidden="true">▾</span>}
+        {triggerKind === 'icon' ? (
+          <span aria-hidden="true">{trigger}</span>
+        ) : (
+          <>
+            <span class="sr-only">{label}: </span>
+            <span>{trigger}</span>
+            <span aria-hidden="true">▾</span>
+          </>
+        )}
       </button>
       <ul class="ui-menu-list" id={id} role="menu" aria-label={label} hidden={!open} ref={list} onKeyDown={onListKey}>
         {items.map((item) => {

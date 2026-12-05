@@ -1,0 +1,706 @@
+{
+  "retrieved": "2026-12-05",
+  "iucn_formatter": "https://www.iucnredlist.org/details/$1/0",
+  "animals": {
+    "asian-elephant": {
+      "scientific_name": "Elephas maximus",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q133006",
+      "label": "Asian elephant",
+      "name_matches": true,
+      "curated_name": "Asian elephant",
+      "enwiki": {
+        "title": "Asian elephant",
+        "url": "https://en.wikipedia.org/wiki/Asian_elephant"
+      },
+      "risk": "EN",
+      "draft_risk": "EN",
+      "risk_mismatch": false,
+      "iucn_id": "7140",
+      "iucn_url": "https://www.iucnredlist.org/details/7140/0",
+      "images": [
+        "Elephas maximus (Bandipur).jpg",
+        "Female elephas maximus at hamburg.JPG"
+      ]
+    },
+    "bicoloured-frog": {
+      "scientific_name": "Clinotarsus curtipes",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q2275896",
+      "label": "Bicolored frog",
+      "name_matches": false,
+      "curated_name": "Bicoloured frog",
+      "enwiki": {
+        "title": "Bicolored frog",
+        "url": "https://en.wikipedia.org/wiki/Bicolored_frog"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "58583",
+      "iucn_url": "https://www.iucnredlist.org/details/58583/0",
+      "images": [
+        "Rana curtipes.jpg",
+        "Bicolored Frog ( Clinotarsus curtipes ).jpg"
+      ]
+    },
+    "black-crowned-night-heron": {
+      "scientific_name": "Nycticorax nycticorax",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q126216",
+      "label": "black-crowned night heron",
+      "name_matches": true,
+      "curated_name": "Black-crowned night heron",
+      "enwiki": {
+        "title": "Black-crowned night heron",
+        "url": "https://en.wikipedia.org/wiki/Black-crowned_night_heron"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22697211",
+      "iucn_url": "https://www.iucnredlist.org/details/22697211/0",
+      "images": [
+        "Nycticorax nycticorax nycticorax, Camargue (33620984464).jpg",
+        "Black-crowned night heron in PP (36399).jpg",
+        "Nycticorax nycticorax, West Point Island, Falkland Islands 2.jpg",
+        "Nycticorax nycticorax Tome Chile.JPG",
+        "Nycticorax-nycticorax-004.jpg"
+      ]
+    },
+    "crested-serpent-eagle": {
+      "scientific_name": "Spilornis cheela",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q431212",
+      "label": "Crested Serpent Eagle",
+      "name_matches": true,
+      "curated_name": "Crested serpent eagle",
+      "enwiki": {
+        "title": "Crested serpent eagle",
+        "url": "https://en.wikipedia.org/wiki/Crested_serpent_eagle"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22695293",
+      "iucn_url": "https://www.iucnredlist.org/details/22695293/0",
+      "images": [
+        "Spilornis cheela (Bandipur, 2008).jpg",
+        "Crested Sperpent Eagle 1.jpg"
+      ]
+    },
+    "great-hornbill": {
+      "scientific_name": "Buceros bicornis",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q232768",
+      "label": "Great Hornbill",
+      "name_matches": true,
+      "curated_name": "Great hornbill",
+      "enwiki": {
+        "title": "Great hornbill",
+        "url": "https://en.wikipedia.org/wiki/Great_hornbill"
+      },
+      "risk": "VU",
+      "draft_risk": "VU",
+      "risk_mismatch": false,
+      "iucn_id": "22682453",
+      "iucn_url": "https://www.iucnredlist.org/details/22682453/0",
+      "images": [
+        "Great hornbill Photograph by Shantanu Kuveskar.jpg",
+        "Great Hornbill Goa.jpg"
+      ]
+    },
+    "grey-junglefowl": {
+      "scientific_name": "Gallus sonneratii",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q304434",
+      "label": "Grey Junglefowl",
+      "name_matches": true,
+      "curated_name": "Grey junglefowl",
+      "enwiki": {
+        "title": "Grey junglefowl",
+        "url": "https://en.wikipedia.org/wiki/Grey_junglefowl"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22679203",
+      "iucn_url": "https://www.iucnredlist.org/details/22679203/0",
+      "images": [
+        "Gallus sonneratii (Bandipur).jpg",
+        "Gallus sonneratii - female (Thattekad).jpg"
+      ]
+    },
+    "indian-bullfrog": {
+      "scientific_name": "Hoplobatrachus tigerinus",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q221745",
+      "label": "Hoplobatrachus tigerinus",
+      "name_matches": false,
+      "curated_name": "Indian bullfrog",
+      "enwiki": {
+        "title": "Hoplobatrachus tigerinus",
+        "url": "https://en.wikipedia.org/wiki/Hoplobatrachus_tigerinus"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "58301",
+      "iucn_url": "https://www.iucnredlist.org/details/58301/0",
+      "images": [
+        "HoplobatrachusTigerinus.jpg"
+      ]
+    },
+    "indian-peafowl": {
+      "scientific_name": "Pavo cristatus",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q61865",
+      "label": "Indian Peafowl",
+      "name_matches": true,
+      "curated_name": "Indian peafowl",
+      "enwiki": {
+        "title": "Indian peafowl",
+        "url": "https://en.wikipedia.org/wiki/Indian_peafowl"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22679435",
+      "iucn_url": "https://www.iucnredlist.org/details/22679435/0",
+      "images": [
+        "Indian Peacock in Tholpetty Wildlife Sanctuary 01.JPG",
+        "Indian peafowls 1.jpg"
+      ]
+    },
+    "malabar-gliding-frog": {
+      "scientific_name": "Rhacophorus malabaricus",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q2715883",
+      "label": "Rhacophorus malabaricus",
+      "name_matches": false,
+      "curated_name": "Malabar gliding frog",
+      "enwiki": {
+        "title": "Malabar gliding frog",
+        "url": "https://en.wikipedia.org/wiki/Malabar_gliding_frog"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "59001",
+      "iucn_url": "https://www.iucnredlist.org/details/59001/0",
+      "images": [
+        "Rhacophorus malabaricus.jpg",
+        "Rhacophorus amplexus.jpg"
+      ]
+    },
+    "malabar-grey-hornbill": {
+      "scientific_name": "Ocyceros griseus",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q1094387",
+      "label": "Malabar Grey Hornbill",
+      "name_matches": true,
+      "curated_name": "Malabar grey hornbill",
+      "enwiki": {
+        "title": "Malabar grey hornbill",
+        "url": "https://en.wikipedia.org/wiki/Malabar_grey_hornbill"
+      },
+      "risk": "VU",
+      "draft_risk": "VU",
+      "risk_mismatch": false,
+      "iucn_id": "22682421",
+      "iucn_url": "https://www.iucnredlist.org/details/22682421/0",
+      "images": [
+        "Ocyceros griseus -India-6-4c.jpg",
+        "Ocyceros griseus -Kerala, India -male-8a.jpg"
+      ]
+    },
+    "malabar-parakeet": {
+      "scientific_name": "Psittacula columboides",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q1007526",
+      "label": "Blue-winged Parakeet",
+      "name_matches": false,
+      "curated_name": "Malabar parakeet",
+      "enwiki": {
+        "title": "Blue-winged parakeet",
+        "url": "https://en.wikipedia.org/wiki/Blue-winged_parakeet"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22685489",
+      "iucn_url": "https://www.iucnredlist.org/details/22685489/0",
+      "images": [
+        "Psittacula columboides (male) -Kerala -India-8-4c.jpg"
+      ]
+    },
+    "malabar-pied-hornbill": {
+      "scientific_name": "Anthracoceros coronatus",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q908959",
+      "label": "Indian Pied Hornbill",
+      "name_matches": false,
+      "curated_name": "Malabar pied hornbill",
+      "enwiki": {
+        "title": "Malabar pied hornbill",
+        "url": "https://en.wikipedia.org/wiki/Malabar_pied_hornbill"
+      },
+      "risk": "NT",
+      "draft_risk": "NT",
+      "risk_mismatch": false,
+      "iucn_id": "22682433",
+      "iucn_url": "https://www.iucnredlist.org/details/22682433/0",
+      "images": [
+        "Malabar pied hornbill (Anthracoceros coronatus) male.jpg",
+        "Malabar pied hornbill (Anthracoceros coronatus) female in flight.jpg",
+        "Malabar pied hornbill (Anthracoceros coronatus) Photograph by Shantanu Kuveskar.jpg"
+      ]
+    },
+    "malabar-trogon": {
+      "scientific_name": "Harpactes fasciatus",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q1274580",
+      "label": "Malabar Trogon",
+      "name_matches": true,
+      "curated_name": "Malabar trogon",
+      "enwiki": {
+        "title": "Malabar trogon",
+        "url": "https://en.wikipedia.org/wiki/Malabar_trogon"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22682830",
+      "iucn_url": "https://www.iucnredlist.org/details/22682830/0",
+      "images": [
+        "Male Malabar Trogon (crop).jpg"
+      ]
+    },
+    "malabar-whistling-thrush": {
+      "scientific_name": "Myophonus horsfieldii",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q1063234",
+      "label": "Malabar Whistling Thrush",
+      "name_matches": true,
+      "curated_name": "Malabar whistling thrush",
+      "enwiki": {
+        "title": "Malabar whistling thrush",
+        "url": "https://en.wikipedia.org/wiki/Malabar_whistling_thrush"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22708324",
+      "iucn_url": "https://www.iucnredlist.org/details/22708324/0",
+      "images": [
+        "Back Whistling Thrush Sheikalmudi Feb26 A7CR 10052.jpg"
+      ]
+    },
+    "oriental-darter": {
+      "scientific_name": "Anhinga melanogaster",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q282242",
+      "label": "Oriental Darter",
+      "name_matches": true,
+      "curated_name": "Oriental darter",
+      "enwiki": {
+        "title": "Oriental darter",
+        "url": "https://en.wikipedia.org/wiki/Oriental_darter"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22696712",
+      "iucn_url": "https://www.iucnredlist.org/details/22696712/0",
+      "images": [
+        "Darter I IMG 8195.jpg",
+        "Darter I2m IMG 8574.jpg"
+      ]
+    },
+    "purple-frog": {
+      "scientific_name": "Nasikabatrachus sahyadrensis",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q311152",
+      "label": "Purple Frog",
+      "name_matches": true,
+      "curated_name": "Purple frog",
+      "enwiki": {
+        "title": "Purple frog",
+        "url": "https://en.wikipedia.org/wiki/Purple_frog"
+      },
+      "risk": "NT",
+      "draft_risk": "NT",
+      "risk_mismatch": false,
+      "iucn_id": "58051",
+      "iucn_url": "https://www.iucnredlist.org/details/58051/0",
+      "images": [
+        "Nasikabatrachus sahyadrensis.jpg"
+      ]
+    },
+    "purple-heron": {
+      "scientific_name": "Ardea purpurea",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q160488",
+      "label": "Purple Heron",
+      "name_matches": true,
+      "curated_name": "Purple heron",
+      "enwiki": {
+        "title": "Purple heron",
+        "url": "https://en.wikipedia.org/wiki/Purple_heron"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22697031",
+      "iucn_url": "https://www.iucnredlist.org/details/22697031/0",
+      "images": [
+        "Ardea purpurea (Domaine des oiseaux).jpg",
+        "2010-kabini-purple-heron.jpg"
+      ]
+    },
+    "sri-lanka-frogmouth": {
+      "scientific_name": "Batrachostomus moniliger",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q1267780",
+      "label": "Sri Lanka Frogmouth",
+      "name_matches": true,
+      "curated_name": "Sri Lanka frogmouth",
+      "enwiki": {
+        "title": "Sri Lanka frogmouth",
+        "url": "https://en.wikipedia.org/wiki/Sri_Lanka_frogmouth"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22689603",
+      "iucn_url": "https://www.iucnredlist.org/details/22689603/0",
+      "images": [
+        "Srilankan Frogmouth RJM 8824.jpg",
+        "Srilankan frogmouth.jpg"
+      ]
+    },
+    "whimbrel": {
+      "scientific_name": "Numenius phaeopus",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q18858",
+      "label": "Eurasian Whimbrel",
+      "name_matches": false,
+      "curated_name": "Whimbrel",
+      "enwiki": {
+        "title": "Eurasian whimbrel",
+        "url": "https://en.wikipedia.org/wiki/Eurasian_whimbrel"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22693178",
+      "iucn_url": "https://www.iucnredlist.org/details/22693178/0",
+      "images": [
+        "Whimbrel Numenius phaeopus.jpg"
+      ]
+    },
+    "white-bellied-treepie": {
+      "scientific_name": "Dendrocitta leucogastra",
+      "status": "resolved",
+      "via": "taxon name",
+      "wikidata_id": "Q1591852",
+      "label": "White-bellied Treepie",
+      "name_matches": true,
+      "curated_name": "White-bellied treepie",
+      "enwiki": {
+        "title": "White-bellied treepie",
+        "url": "https://en.wikipedia.org/wiki/White-bellied_treepie"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22705846",
+      "iucn_url": "https://www.iucnredlist.org/details/22705846/0",
+      "images": [
+        "White-bellied Treepie 2.jpg"
+      ]
+    }
+  },
+  "parks": {
+    "periyar": {
+      "names": [
+        "Periyar Tiger Reserve",
+        "Periyar"
+      ],
+      "status": "unresolved",
+      "reason": "no item of the right kind inside Kerala has this English name or alias; set wikidata_id in the curated file",
+      "candidates": [],
+      "suggestions": [
+        {
+          "id": "Q548153",
+          "label": "Periyar National Park",
+          "description": "National park and wildlife sanctuary in Kerala, India"
+        },
+        {
+          "id": "Q101191919",
+          "label": "Periyar Nagar",
+          "description": "electoral ward in Vengola Grama panchayat, Kerala, India"
+        },
+        {
+          "id": "Q2723522",
+          "label": "Mullaperiyar Dam",
+          "description": "dam in Idukki District, Kerala, India"
+        }
+      ]
+    },
+    "thattekad": {
+      "names": [
+        "Thattekad Bird Sanctuary",
+        "Thattekad"
+      ],
+      "status": "resolved",
+      "via": "name \"Thattekad Bird Sanctuary\"",
+      "wikidata_id": "Q6772512",
+      "label": "Thattekad Bird Sanctuary",
+      "name_matches": true,
+      "position": {
+        "lon": 76.71,
+        "lat": 10.57
+      },
+      "curated_position": {
+        "lon": 76.7,
+        "lat": 10.13
+      },
+      "moved_km": 48.9,
+      "official_url": null,
+      "website_note": "official website is not https (http://www.forest.kerala.gov.in/index.php/ernakulam/thattekkad-bird-sanctuary)"
+    },
+    "wayanad": {
+      "names": [
+        "Wayanad Wildlife Sanctuary",
+        "Wayanad"
+      ],
+      "status": "resolved",
+      "via": "name \"Wayanad Wildlife Sanctuary\"",
+      "wikidata_id": "Q3595858",
+      "label": "Wayanad Wildlife Sanctuary",
+      "name_matches": true,
+      "position": {
+        "lon": 76.364,
+        "lat": 11.646
+      },
+      "curated_position": {
+        "lon": 76.25,
+        "lat": 11.7
+      },
+      "moved_km": 13.8,
+      "official_url": null
+    }
+  },
+  "towns": {
+    "thiruvananthapuram": {
+      "names": [
+        "Thiruvananthapuram"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q167715",
+      "label": "Thiruvananthapuram",
+      "name_matches": true,
+      "position": {
+        "lon": 76.9525,
+        "lat": 8.4875
+      },
+      "curated_position": {
+        "lon": 76.95,
+        "lat": 8.49
+      },
+      "moved_km": 0.4
+    },
+    "kollam": {
+      "names": [
+        "Kollam"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q321475",
+      "label": "Kollam",
+      "name_matches": true,
+      "position": {
+        "lon": 76.5864,
+        "lat": 8.8853
+      },
+      "curated_position": {
+        "lon": 76.59,
+        "lat": 8.89
+      },
+      "moved_km": 0.7
+    },
+    "alappuzha": {
+      "names": [
+        "Alappuzha"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q585026",
+      "label": "Alappuzha",
+      "name_matches": true,
+      "position": {
+        "lon": 76.3388,
+        "lat": 9.4981
+      },
+      "curated_position": {
+        "lon": 76.34,
+        "lat": 9.5
+      },
+      "moved_km": 0.2
+    },
+    "kottayam": {
+      "names": [
+        "Kottayam"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q659887",
+      "label": "Kottayam",
+      "name_matches": true,
+      "position": {
+        "lon": 76.5222,
+        "lat": 9.5917
+      },
+      "curated_position": {
+        "lon": 76.52,
+        "lat": 9.59
+      },
+      "moved_km": 0.3
+    },
+    "kochi": {
+      "names": [
+        "Kochi"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q1800",
+      "label": "Kochi",
+      "name_matches": true,
+      "position": {
+        "lon": 76.2833,
+        "lat": 9.9667
+      },
+      "curated_position": {
+        "lon": 76.28,
+        "lat": 9.97
+      },
+      "moved_km": 0.5
+    },
+    "thrissur": {
+      "names": [
+        "Thrissur"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q163798",
+      "label": "Thrissur",
+      "name_matches": true,
+      "position": {
+        "lon": 76.21,
+        "lat": 10.52
+      },
+      "curated_position": {
+        "lon": 76.21,
+        "lat": 10.52
+      },
+      "moved_km": 0
+    },
+    "palakkad": {
+      "names": [
+        "Palakkad"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q1006240",
+      "label": "Palakkad",
+      "name_matches": true,
+      "position": {
+        "lon": 76.6547,
+        "lat": 10.7792
+      },
+      "curated_position": {
+        "lon": 76.65,
+        "lat": 10.78
+      },
+      "moved_km": 0.5
+    },
+    "kozhikode": {
+      "names": [
+        "Kozhikode"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q28729",
+      "label": "Kozhikode",
+      "name_matches": true,
+      "position": {
+        "lon": 75.7803,
+        "lat": 11.2478
+      },
+      "curated_position": {
+        "lon": 75.78,
+        "lat": 11.25
+      },
+      "moved_km": 0.2
+    },
+    "kannur": {
+      "names": [
+        "Kannur"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q4789666",
+      "label": "Kannur",
+      "name_matches": true,
+      "position": {
+        "lon": 75.3556,
+        "lat": 11.8689
+      },
+      "curated_position": {
+        "lon": 75.36,
+        "lat": 11.87
+      },
+      "moved_km": 0.5
+    },
+    "munnar": {
+      "names": [
+        "Munnar"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q1025124",
+      "label": "Munnar",
+      "name_matches": true,
+      "position": {
+        "lon": 77.0597,
+        "lat": 10.0892
+      },
+      "curated_position": {
+        "lon": 77.06,
+        "lat": 10.09
+      },
+      "moved_km": 0.1
+    }
+  }
+}

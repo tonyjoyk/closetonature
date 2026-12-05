@@ -19,7 +19,7 @@ const url = await page.evaluate(async (id) => {
   ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = '#1b1830'; ctx.fillRect(750, 0, 750, 520); ctx.restore();
   ctx.fillStyle = '#F6F4EE'; ctx.fillRect(0, 520, 1500, 720);
   const mk = () => E.createCharacter(data, { seed: 2, blink: false });
-  const big = Math.min(400, 560 * data.height / (data.width || data.height));
+  const big = id === 'squirrel' ? 300 : id === 'macaque' ? 340 : 400;
   paint(ctx, run(mk(), [{ t: 2 }]), { x: 350, y: 470, size: big, light: 'day' });
   paint(ctx, walkTo(mk(), 0.4), { x: 1100, y: 470, size: big, light: 'dusk' });
   [0, 0.25, 0.5, 0.75].forEach((p, i) => paint(ctx, walkTo(mk(), p + 0.12), { x: 130 + i * 250, y: 740, size: 160, light: 'day' }));
