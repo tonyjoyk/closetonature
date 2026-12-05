@@ -1,0 +1,163 @@
+// Light and shading for filled, outline-free characters.
+// Ideas from Walking for Nothing (same owner):
+//   rim light as "shape minus the shape shifted away from the sun",
+//     src/scene/character.js:345-360 (rimLight)
+//   colours tinted by the scene light, src/scene/character.js:184-200
+//   radial contact shadow, src/scene/Scene.js:398-412
+// New here: one silhouette per surface (several parts filled together), a
+// shade band on the side away from the light made the same way as the rim,
+// and baking of rigid surfaces to bitmaps per light (ADR: character engine).
+import { trace } from './path.js';
+import { hexToRgb, rgbToHex, tint, css } from './util.js';
+
+// dir points from the character towards the light, in screen space (y down).
+// rim and shade are widths in local units; rimMinPx keeps the rim visible at map size.
+export const LIGHTS = {
+  day: {
+    name: 'day', dir: [-0.5, -0.87], rim: 2.1, shade: 8.5, rimMinPx: 1,
+    shadow: { color: '#1f2e22', alpha: 0.34, foot: 0.26 },
+    grain: 0.06,
+  },
+  dusk: {
+    name: 'dusk', dir: [-0.86, -0.5], rim: 2.6, shade: 10, rimMinPx: 1.1,
+    shadow: { color: '#2a1b33', alpha: 0.3, foot: 0.22 },
+    grain: 0.07,
+  },
+};
+export function getLight(l) { return typeof l === 'string' ? (LIGHTS[l] || LIGHTS.day) : (l || LIGHTS.day); }
+
+// Make a dusk palette from a day palette (used by the authoring tool; the
+// result is stored in the species file so a designer can still edit it).
+export function tintPalette(pal, tintHex, k) {
+  const t = hexToRgb(tintHex);
+  return Object.fromEntries(Object.entries(pal).map(([name, hex]) => [name, rgbToHex(tint(hexToRgb(hex), t, k))]));
+}
+
+const HAS_PATH2D = typeof Path2D !== 'undefined';
+
+// Fill one surface. build(target) traces every outline of the surface onto a
+// context or Path2D. tones: { base, shade, rim } as CSS colours; shade and
+// rim are optional. lx, ly: unit vector towards the light in local space.
+export function fillSurface(ctx, build, tones, lx, ly, rimW, shadeW) {
+  let P = null;
+  if (HAS_PATH2D) { P = new Path2D(); build(P); }
+  const fill = () => { if (P) ctx.fill(P); else { ctx.beginPath(); build(ctx); ctx.fill(); } };
+  const clip = () => { if (P) ctx.clip(P); else { ctx.beginPath(); build(ctx); ctx.clip(); } };
+  ctx.fillStyle = tones.base;
+  fill();
+  if (!tones.shade && !tones.rim) return;
+  ctx.save();
+  clip();
+  if (tones.rim) {
+    // everything in the rim tone, then cover all but a thin band facing the light
+    ctx.fillStyle = tones.rim; fill();
+    ctx.translate(-lx * rimW, -ly * rimW);
+    clip();
+    ctx.translate(lx * rimW, ly * rimW);
+  }
+  if (tones.shade) {
+    ctx.fillStyle = tones.shade; fill();
+    ctx.translate(lx * shadeW, ly * shadeW);
+  }
+  ctx.fillStyle = tones.base;
+  fill();
+  ctx.restore();
+}
+
+// ---- baking ---------------------------------------------------------------
+let makeCanvas = (w, h) => {
+  if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(w, h);
+  if (typeof document !== 'undefined') { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  return null;
+};
+export function setCanvasFactory(fn) { makeCanvas = fn; }
+
+const MAX_BAKES = 96;
+
+// A rigid surface (all its parts follow one bone, no morphs) drawn once in
+// its rest pose. Returns { canvas, x, y, w, h } in local units, or null when
+// no canvas can be made (Node), in which case the caller draws it live.
+export function bakeRun(rig, run, pal, light, ppu, flip) {
+  rig.bakes ||= new Map();
+  const key = `${run.key}|${light.name}|${ppu.toFixed(3)}|${flip}`;
+  let b = rig.bakes.get(key);
+  if (b !== undefined) return b;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const i of run.parts) {
+    const r = rig.parts[i].rest;
+    for (let k = 0; k < r.length; k += 2) {
+      if (r[k] < x0) x0 = r[k]; if (r[k] > x1) x1 = r[k];
+      if (r[k + 1] < y0) y0 = r[k + 1]; if (r[k + 1] > y1) y1 = r[k + 1];
+    }
+  }
+  const pad = 1.5 / ppu;
+  x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+  const W = Math.ceil((x1 - x0) * ppu), H = Math.ceil((y1 - y0) * ppu);
+  const canvas = makeCanvas(W, H);
+  b = null;
+  if (canvas) {
+    const c = canvas.getContext('2d');
+    c.setTransform(ppu, 0, 0, ppu, -x0 * ppu, -y0 * ppu);
+    const t = run.tones;
+    fillSurface(c, (target) => { for (const i of run.parts) trace(target, rig.parts[i].ops, rig.parts[i].rest); },
+      { base: pal[t.base], shade: pal[t.shade], rim: pal[t.rim] }, light.dir[0] * flip, light.dir[1],
+      Math.max(light.rim, light.rimMinPx / ppu), light.shade * (t.shadeScale ?? 1));
+    b = { canvas, x: x0, y: y0, w: W / ppu, h: H / ppu };
+  }
+  if (rig.bakes.size >= MAX_BAKES) rig.bakes.clear();
+  rig.bakes.set(key, b);
+  return b;
+}
+
+// Soft round shadow, baked once per light: white-to-clear alpha in the shadow colour.
+const shadowCache = new Map();
+export function shadowSprite(light) {
+  let s = shadowCache.get(light.name);
+  if (s !== undefined) return s;
+  const N = 64;
+  const canvas = makeCanvas(N, N);
+  s = null;
+  if (canvas) {
+    const c = canvas.getContext('2d');
+    const col = hexToRgb(light.shadow.color);
+    const g = c.createRadialGradient(N / 2, N / 2, 0, N / 2, N / 2, N / 2);
+    g.addColorStop(0, css(col, 1)); g.addColorStop(0.45, css(col, 0.72)); g.addColorStop(1, css(col, 0));
+    c.fillStyle = g; c.fillRect(0, 0, N, N);
+    s = canvas;
+  }
+  shadowCache.set(light.name, s);
+  return s;
+}
+
+// ---- grain ------------------------------------------------------------------
+// A subtle paper grain over whatever is already drawn (source-atop, so it
+// only touches painted pixels). Meant to run once per frame over the whole
+// overlay, or once over a finished sprite. Does nothing without a canvas.
+let grainTile = null;
+export function applyGrain(ctx, w, h, amount = 0.06, seed = 1) {
+  if (!grainTile) {
+    const N = 96;
+    const c = makeCanvas(N, N);
+    if (!c) return;
+    const g = c.getContext('2d');
+    const img = g.createImageData(N, N);
+    let a = seed * 2654435761 >>> 0;
+    for (let i = 0; i < N * N; i++) {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      const r = ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      const v = r < 0.5 ? 0 : 255;
+      img.data[i * 4] = img.data[i * 4 + 1] = img.data[i * 4 + 2] = v;
+      img.data[i * 4 + 3] = Math.abs(r - 0.5) * 2 * 255;
+    }
+    g.putImageData(img, 0, 0);
+    grainTile = c;
+  }
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = 'source-atop';
+  ctx.globalAlpha = amount;
+  ctx.fillStyle = ctx.createPattern(grainTile, 'repeat');
+  ctx.fillRect(0, 0, w, h);
+  ctx.restore();
+}

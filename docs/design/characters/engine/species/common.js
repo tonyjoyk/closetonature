@@ -59,3 +59,62 @@ export function furBlob(pts, bump = 3, every = 1, seed = 0) {
 }
 
 export const offset = (pts, dx, dy) => pts.map(([x, y]) => [x + dx, y + dy]);
+
+// A soft furry band along a chain (tails): offset points on both sides with a
+// gentle wave in the width, closed into one smooth blob.
+export function fluffyBand(ctx, pts, widths, bump = 2, seed = 0) {
+  const n = pts.length;
+  const L = [], R = [];
+  for (let i = 0; i < n; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)];
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
+    const w = widths[i] / 2;
+    const j1 = 1 + (bump / Math.max(1, w)) * Math.sin(i * 2.7 + seed);
+    const j2 = 1 + (bump / Math.max(1, w)) * Math.sin(i * 2.1 + seed + 1.3);
+    L.push([pts[i].x + nx * w * j1, pts[i].y + ny * w * j1]);
+    R.push([pts[i].x - nx * w * j2, pts[i].y - ny * w * j2]);
+  }
+  const tip = pts[n - 1], pre = pts[n - 2];
+  const tx = tip.x - pre.x, ty = tip.y - pre.y, tl = Math.hypot(tx, ty) || 1;
+  const cap = [tip.x + (tx / tl) * widths[n - 1] * 0.45, tip.y + (ty / tl) * widths[n - 1] * 0.45];
+  const outline = [...L, cap, ...R.reverse()];
+  // blob() is imported lazily to keep this file's imports short
+  const q = outline;
+  const m = q.length;
+  ctx.moveTo(q[0][0], q[0][1]);
+  for (let i = 0; i < m; i++) {
+    const p0 = q[(i - 1 + m) % m], p1 = q[i], p2 = q[(i + 1) % m], p3 = q[(i + 2) % m];
+    ctx.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]);
+  }
+  ctx.closePath();
+}
+
+// A bird's leg: hidden knee (pivot) -> ankle -> foot, then toes. curl 0..1
+// folds the toes while the foot is in the air.
+export function birdLeg(ctx, leg, color, w = [4, 3], toeLen = 7, curl = 0) {
+  const p = leg.paw;
+  ctx.fillStyle = color;
+  ctx.beginPath(); limbPath2(ctx, leg.pivot, leg.knee, w[0], w[1]); ctx.fill();
+  ctx.beginPath(); limbPath2(ctx, leg.knee, p, w[1], w[1] * 0.85); ctx.fill();
+  ctx.strokeStyle = color; ctx.lineCap = 'round';
+  ctx.lineWidth = w[1] * 0.62;
+  const toes = [[-0.05, 1], [0.32, 0.8], [-0.4, 0.75]];
+  for (const [a, l] of toes) {
+    const ang = a + curl * 1.1;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x + Math.cos(ang) * toeLen * l, p.y + Math.sin(ang) * toeLen * l * 0.4 + curl * toeLen * 0.5 * l);
+    ctx.stroke();
+  }
+  ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - toeLen * 0.45 * (1 - curl * 0.4), p.y + 0.3 + curl * 2); ctx.stroke();
+}
+function limbPath2(ctx, a, b, wa, wb) {
+  const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
+  const nx = -dy / L, ny = dx / L;
+  ctx.moveTo(a.x + nx * wa / 2, a.y + ny * wa / 2);
+  ctx.lineTo(b.x + nx * wb / 2, b.y + ny * wb / 2);
+  ctx.arc(b.x, b.y, wb / 2, Math.atan2(ny, nx), Math.atan2(ny, nx) + Math.PI, true);
+  ctx.lineTo(a.x - nx * wa / 2, a.y - ny * wa / 2);
+  ctx.arc(a.x, a.y, wa / 2, Math.atan2(-ny, -nx), Math.atan2(-ny, -nx) + Math.PI, true);
+  ctx.closePath();
+}

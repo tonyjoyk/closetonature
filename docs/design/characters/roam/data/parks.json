@@ -1,0 +1,310 @@
+{
+ "note": "Copied from docs/design/tools/final.py by data/build_data.py. Example data.",
+ "parks": [
+  {
+   "key": "Periyar",
+   "name": "Periyar Tiger Reserve",
+   "lon": 77.16,
+   "lat": 9.47,
+   "animals": 38,
+   "top": "GA"
+  },
+  {
+   "key": "Parambikulam",
+   "name": "Parambikulam Tiger Reserve",
+   "lon": 76.78,
+   "lat": 10.42,
+   "animals": 33,
+   "top": "GA"
+  },
+  {
+   "key": "Thattekad",
+   "name": "Thattekad Bird Sanctuary",
+   "lon": 76.7,
+   "lat": 10.13,
+   "animals": 31,
+   "top": "MG"
+  },
+  {
+   "key": "Silent Valley",
+   "name": "Silent Valley National Park",
+   "lon": 76.45,
+   "lat": 11.08,
+   "animals": 29,
+   "top": "NL"
+  },
+  {
+   "key": "Wayanad",
+   "name": "Wayanad Wildlife Sanctuary",
+   "lon": 76.25,
+   "lat": 11.7,
+   "animals": 27,
+   "top": "AE"
+  },
+  {
+   "key": "Athirappilly",
+   "name": "Vazhachal forests, Athirappilly",
+   "lon": 76.6,
+   "lat": 10.29,
+   "animals": 21,
+   "top": "GH"
+  },
+  {
+   "key": "Chinnar",
+   "name": "Chinnar Wildlife Sanctuary",
+   "lon": 77.21,
+   "lat": 10.33,
+   "animals": 18,
+   "top": "GS"
+  },
+  {
+   "key": "Aralam",
+   "name": "Aralam Wildlife Sanctuary",
+   "lon": 75.86,
+   "lat": 11.98,
+   "animals": 15,
+   "top": "MS"
+  },
+  {
+   "key": "Eravikulam",
+   "name": "Eravikulam National Park",
+   "lon": 77.06,
+   "lat": 10.19,
+   "animals": 14,
+   "top": "NT"
+  },
+  {
+   "key": "Shendurney",
+   "name": "Shendurney Wildlife Sanctuary",
+   "lon": 77.12,
+   "lat": 8.88,
+   "animals": 12,
+   "top": "NL"
+  },
+  {
+   "key": "Kumarakom",
+   "name": "Kumarakom Bird Sanctuary",
+   "lon": 76.43,
+   "lat": 9.62,
+   "animals": 11,
+   "top": "DA"
+  },
+  {
+   "key": "Neyyar",
+   "name": "Neyyar Wildlife Sanctuary",
+   "lon": 77.15,
+   "lat": 8.55,
+   "animals": 9,
+   "top": "MC"
+  },
+  {
+   "key": "Peechi",
+   "name": "Peechi-Vazhani Wildlife Sanctuary",
+   "lon": 76.36,
+   "lat": 10.55,
+   "animals": 8,
+   "top": "IP"
+  },
+  {
+   "key": "Kadalundi",
+   "name": "Kadalundi Bird Sanctuary",
+   "lon": 75.83,
+   "lat": 11.13,
+   "animals": 7,
+   "top": "WH"
+  },
+  {
+   "key": "Chulannur",
+   "name": "Chulannur Peafowl Sanctuary",
+   "lon": 76.53,
+   "lat": 10.73,
+   "animals": 6,
+   "top": "IP"
+  },
+  {
+   "key": "Mangalavanam",
+   "name": "Mangalavanam Bird Sanctuary",
+   "lon": 76.27,
+   "lat": 9.99,
+   "animals": 5,
+   "top": "NH"
+  }
+ ],
+ "animals": [
+  {
+   "name": "Nilgiri tahr",
+   "group": "Mammals",
+   "risk": 7,
+   "spot": 9,
+   "parks": [
+    "Eravikulam"
+   ]
+  },
+  {
+   "name": "Indian peafowl",
+   "group": "Birds",
+   "risk": 1,
+   "spot": 9,
+   "parks": [
+    "Chulannur",
+    "Chinnar",
+    "Peechi"
+   ]
+  },
+  {
+   "name": "Gaur",
+   "group": "Mammals",
+   "risk": 6,
+   "spot": 8,
+   "parks": [
+    "Periyar",
+    "Wayanad",
+    "Parambikulam",
+    "Eravikulam"
+   ]
+  },
+  {
+   "name": "Asian elephant",
+   "group": "Mammals",
+   "risk": 8,
+   "spot": 7,
+   "parks": [
+    "Periyar",
+    "Wayanad",
+    "Parambikulam",
+    "Chinnar",
+    "Aralam"
+   ]
+  },
+  {
+   "name": "Malabar giant squirrel",
+   "group": "Mammals",
+   "risk": 1,
+   "spot": 7,
+   "parks": [
+    "Thattekad",
+    "Periyar",
+    "Wayanad",
+    "Silent Valley"
+   ]
+  },
+  {
+   "name": "Malabar grey hornbill",
+   "group": "Birds",
+   "risk": 1,
+   "spot": 7,
+   "parks": [
+    "Thattekad",
+    "Silent Valley",
+    "Periyar",
+    "Athirappilly"
+   ]
+  },
+  {
+   "name": "Nilgiri langur",
+   "group": "Mammals",
+   "risk": 6,
+   "spot": 6,
+   "parks": [
+    "Eravikulam",
+    "Silent Valley",
+    "Periyar"
+   ]
+  },
+  {
+   "name": "Lion-tailed macaque",
+   "group": "Mammals",
+   "risk": 8,
+   "spot": 5,
+   "parks": [
+    "Silent Valley",
+    "Parambikulam",
+    "Periyar",
+    "Shendurney"
+   ]
+  },
+  {
+   "name": "Mugger crocodile",
+   "group": "Reptiles",
+   "risk": 5,
+   "spot": 5,
+   "parks": [
+    "Neyyar",
+    "Parambikulam",
+    "Chinnar"
+   ]
+  },
+  {
+   "name": "Great hornbill",
+   "group": "Birds",
+   "risk": 6,
+   "spot": 4,
+   "parks": [
+    "Thattekad",
+    "Athirappilly",
+    "Parambikulam",
+    "Periyar"
+   ]
+  },
+  {
+   "name": "Malabar trogon",
+   "group": "Birds",
+   "risk": 2,
+   "spot": 4,
+   "parks": [
+    "Thattekad",
+    "Periyar"
+   ]
+  },
+  {
+   "name": "Malabar gliding frog",
+   "group": "Amphibians",
+   "risk": 1,
+   "spot": 4,
+   "parks": [
+    "Wayanad",
+    "Silent Valley"
+   ]
+  },
+  {
+   "name": "Sri Lanka frogmouth",
+   "group": "Birds",
+   "risk": 1,
+   "spot": 3,
+   "parks": [
+    "Thattekad"
+   ]
+  },
+  {
+   "name": "Bengal tiger",
+   "group": "Mammals",
+   "risk": 7,
+   "spot": 2,
+   "parks": [
+    "Periyar",
+    "Parambikulam",
+    "Wayanad"
+   ]
+  },
+  {
+   "name": "King cobra",
+   "group": "Reptiles",
+   "risk": 6,
+   "spot": 2,
+   "parks": [
+    "Aralam",
+    "Thattekad",
+    "Silent Valley"
+   ]
+  },
+  {
+   "name": "Purple frog",
+   "group": "Amphibians",
+   "risk": 8,
+   "spot": 1,
+   "parks": [
+    "Periyar"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,418 @@
+// One animated character. Everything it knows about its species comes from
+// the compiled rig (rig.js), which comes from a JSON file.
+//
+// Pose interface for the roaming layer:
+//   update(dt, { speed, heading, state })   // advance by dt seconds
+//   draw(ctx, x, y, scale, light)           // feet on (x, y)
+//
+// Gait ideas from Walking for Nothing, src/scene/dog.js:145-202 and
+// src/scene/Scene.js:249 (same owner): the phase advances by distance moved,
+// planted paws move back exactly as fast as the body moves forward, legs are
+// solved with two-bone IK, and the body bobs twice per cycle.
+import { rng, lerp, clamp, frac, smooth, smoother, DEG, TAU, mmul, mapX, mapY, pivotMatrix, IDENT } from './util.js';
+import { Spring, VerletChain, SUBSTEP } from './springs.js';
+import { solveTwoBone } from './ik.js';
+import { trace } from './path.js';
+import { getLight, fillSurface, bakeRun, shadowSprite } from './shading.js';
+
+export const STATES = ['walk', 'pause', 'idle', 'special', 'leave'];
+const EASE = 0.9;        // seconds for walk <-> stand, clip fade-out and the leave fade
+const TURN = 0.8;        // seconds to turn round
+const STOPPED = 0.06;    // below this share of the walking speed a lifted paw finishes its step by time
+const STEP_TIME = 0.55;  // seconds for such a step
+
+// Speed easing from Walking for Nothing, src/scene/dog.js:74: brake faster
+// than you accelerate. The roaming layer can use it to pick `speed`.
+export function easeSpeed(speed, desired, dt) {
+  return lerp(speed, desired, 1 - Math.exp(-dt * (desired < speed ? 4 : 1.6)));
+}
+
+export class Character {
+  // opts: { seed, scale | size, phase, blink, pixelRatio, bake }
+  constructor(rig, opts = {}) {
+    this.rig = rig;
+    const d = rig.data;
+    this.rand = rng(opts.seed ?? 1);
+    this.scale = opts.scale ?? (opts.size ?? d.sizes.map) / rig.height;
+    this.pixelRatio = opts.pixelRatio ?? 1;
+    this.bake = opts.bake ?? true;
+    this.blinkOn = opts.blink ?? true;
+    this.state = 'pause';
+    this.psi = opts.phase ?? 0.1;
+    this.time = 0;
+    this.speed = 0;           // local units per second
+    this.accel = 0;
+    this.walkT = 0; this.walk = 0;
+    this.alphaT = 1; this.alpha = 1;
+    this.faceT = 1; this.face = 1; this.faceWant = 1;
+    this.done = false;        // the special clip has finished
+    this.clip = null; this.clipT = 0; this.clipAmtT = 0; this.pending = null;
+    this.idleWait = 1 + this.rand() * 2; this.lastIdle = null;
+    this.blinkAt = 2 + this.rand() * 3;
+    this.ch = new Float32Array(rig.nCh);
+    this.M = rig.bones.map(() => IDENT);
+    this.pts = rig.parts.map((p) => new Float32Array(p.rest.length));
+    this.chains = rig.chains.map((c) => ({
+      def: c, sim: new VerletChain(c.len, c.opts), tx: new Float64Array(c.n + 1), ty: new Float64Array(c.n + 1),
+    }));
+    this.springs = rig.springs.map((s) => ({ def: s, s: new Spring(s.k, s.d) }));
+    this.src = { chestVy: 0, hipsVy: 0, accel: 0, headVr: 0 };
+    this.last = {};
+    this.acc = 0;
+    this.feet = rig.legs.map((L) => this.initFoot(L));
+    this.legState = rig.legs.map(() => ({ flex: 0, reached: true }));
+    this.update(0, {});
+  }
+
+  scaleFor(heightPx) { return heightPx / this.rig.height; }
+
+  // Start a clip by name now (idle or special). Returns false if unknown.
+  play(name) {
+    const c = this.rig.clips[name];
+    if (!c) return false;
+    this.pending = c;
+    return true;
+  }
+
+  // ------------------------------------------------------------------ update
+  // input: { speed, heading, state, scale, moved, special }
+  //   speed    ground speed in screen px per second (taken as the truth: the
+  //            caller moves the character by speed * dt in the same frame)
+  //   heading  direction of travel in radians, screen space (0 = right)
+  //   state    'walk' | 'pause' | 'idle' | 'special' | 'leave'
+  //            (default: walk when speed > 0, else pause)
+  //   scale    px per local unit, if it differs from the last draw
+  //   moved    px moved this frame, instead of speed * dt
+  //   special  name of the clip for state 'special' (default: data.special)
+  update(dt, input = {}) {
+    const rig = this.rig, d = rig.data, g = d.gait;
+    dt = clamp(dt || 0, 0, 0.1);
+    if (input.scale) this.scale = input.scale;
+    const pxSpeed = Math.max(0, input.speed || 0);
+    const moved = (input.moved != null ? input.moved : pxSpeed * dt) / this.scale;
+    const speed = dt > 0 ? moved / dt : pxSpeed / this.scale;
+    const moving = speed > 0.02 * g.speed;
+    const want = STATES.includes(input.state) ? input.state : (moving ? 'walk' : 'pause');
+    const entered = want !== this.state;
+    this.state = want;
+    if (dt > 0) {
+      const a = (speed - this.speed) / dt;
+      this.accel = lerp(this.accel, a, 1 - Math.exp(-dt * 8));
+    }
+    this.speed = speed;
+    this.time += dt;
+
+    // eased blends: nothing snaps
+    this.walkT = clamp(this.walkT + (moving ? dt : -dt) / EASE, 0, 1);
+    this.walk = smooth(this.walkT);
+    this.alphaT = clamp(this.alphaT + (want === 'leave' ? -dt : dt) / EASE, 0, 1);
+    this.alpha = smooth(this.alphaT);
+    if (input.heading != null) {
+      const c = Math.cos(input.heading);
+      if (Math.abs(c) > 0.2) this.faceWant = c > 0 ? 1 : -1; // hysteresis near straight up or down
+    }
+    this.faceT = clamp(this.faceT + this.faceWant * dt * 2 / TURN, -1, 1);
+    this.face = lerp(-1, 1, smooth((this.faceT + 1) / 2));
+
+    this.psi += moved / g.stride;
+
+    // ---- clips (idles and the special)
+    if (want === 'special' && entered) { this.done = false; this.play(input.special || d.special); }
+    if (want === 'idle' && !this.clip && !this.pending && this.walkT === 0) {
+      this.idleWait -= dt;
+      if (this.idleWait <= 0) this.pending = this.pickIdle();
+    }
+    if (this.pending && !this.clip && this.walkT === 0) {
+      this.clip = this.pending; this.pending = null; this.clipT = 0; this.clipAmtT = 1;
+    }
+    if (moving) this.pending = null;
+    let clipV = null, clipAmt = 0;
+    if (this.clip) {
+      this.clipT += dt;
+      if (moving) this.clipAmtT = Math.max(0, this.clipAmtT - dt / EASE);
+      if (this.clipT >= this.clip.dur || this.clipAmtT === 0) {
+        if (this.clip.kind === 'special') this.done = true;
+        this.lastIdle = this.clip.name;
+        this.clip = null;
+        this.idleWait = 2 + this.rand() * 3.5;
+      } else { clipV = this.evalClip(this.clip, this.clipT); clipAmt = smooth(this.clipAmtT); }
+    }
+
+    // ---- pose channels: stand + walk cycle + clip
+    const ch = this.ch, n = rig.nCh, stand = rig.stand;
+    const wv = this.walk > 0 ? this.evalWalk(frac(this.psi)) : null;
+    for (let i = 0; i < n; i++) {
+      let v = stand[i];
+      if (wv) v += wv[i] * this.walk;
+      if (clipV) v += clipV[i] * clipAmt;
+      ch[i] = v;
+    }
+    const CI = rig.chIndex;
+    const still = 1 - this.walk;
+
+    // breathing (only while standing, so the walk loops exactly)
+    if (d.breath && still > 0) {
+      const b = Math.sin(this.time * TAU / d.breath.period) * still;
+      for (const [name, amp] of Object.entries(d.breath.channels)) ch[CI[name]] += amp * b;
+    }
+    // blink
+    if (d.blink && this.blinkOn) {
+      const t = this.time - this.blinkAt;
+      if (t > d.blink.dur) this.blinkAt = this.time + lerp(d.blink.every[0], d.blink.every[1], this.rand());
+      else if (t > 0) ch[CI[d.blink.channel]] += Math.sin(Math.PI * t / d.blink.dur) ** 0.6;
+    }
+    // body bob: each girdle rises over the middle of its legs' stance, twice per cycle
+    const bob = (leg) => -Math.cos(2 * TAU * (this.psi + g.offsets[leg] - g.duty / 2)) * this.walk;
+    const hipsBob = g.bob.hips * bob(g.bob.hipsLeg), chestBob = g.bob.chest * bob(g.bob.chestLeg);
+    ch[CI['hips.y']] += hipsBob; ch[CI['chest.y']] += chestBob;
+
+    // springs: ears and the like lag the body
+    const headRot = ch[CI['head.rot']] ?? 0;
+    if (dt > 0) {
+      this.src.chestVy = (chestBob - (this.last.chestBob ?? chestBob)) / dt;
+      this.src.hipsVy = (hipsBob - (this.last.hipsBob ?? hipsBob)) / dt;
+      this.src.headVr = (headRot - (this.last.headRot ?? headRot)) / dt;
+      this.src.accel = this.accel;
+    }
+    this.last.chestBob = chestBob; this.last.hipsBob = hipsBob; this.last.headRot = headRot;
+    for (const sp of this.springs) {
+      let target = 0;
+      for (const [src, gain, lim] of sp.def.drive) target += clamp(this.src[src] * gain, -lim, lim);
+      // fixed substeps keep the spring independent of the frame rate
+      for (let t = dt; t > 1e-9; t -= SUBSTEP) sp.s.step(target, Math.min(SUBSTEP, t));
+      ch[sp.def.ch] += sp.s.x;
+    }
+
+    this.solve(dt, moved);
+  }
+
+  pickIdle() {
+    const list = Object.values(this.rig.clips).filter((c) => c.kind === 'idle' && c.weight > 0);
+    if (!list.length) return null;
+    const pool = list.length > 1 ? list.filter((c) => c.name !== this.lastIdle) : list;
+    let r = this.rand() * pool.reduce((s, c) => s + c.weight, 0);
+    for (const c of pool) { r -= c.weight; if (r <= 0) return c; }
+    return pool[0];
+  }
+
+  evalClip(clip, t) {
+    const K = clip.keys;
+    let i = 0;
+    while (i < K.length - 2 && t >= K[i + 1].t) i++;
+    const a = K[i], b = K[i + 1];
+    let f = clamp((t - a.t) / Math.max(1e-6, b.t - a.t), 0, 1);
+    f = b.ease === 'linear' ? f : b.ease === 'in' ? f * f : b.ease === 'out' ? 1 - (1 - f) * (1 - f) : smooth(f);
+    const out = (this.clipV ||= new Float32Array(this.rig.nCh));
+    for (let k = 0; k < out.length; k++) out[k] = a.v[k] + (b.v[k] - a.v[k]) * f;
+    return out;
+  }
+
+  // Walk keyframes, blended smoothly round the cycle (periodic Catmull-Rom).
+  evalWalk(psi) {
+    const K = this.rig.walk, n = K.length;
+    const out = (this.walkV ||= new Float32Array(this.rig.nCh));
+    if (!n) { out.fill(0); return out; }
+    let i = n - 1;
+    for (let k = 0; k < n; k++) if (psi >= K[k].at) i = k;
+    const k1 = K[i], k2 = K[(i + 1) % n], k0 = K[(i - 1 + n) % n], k3 = K[(i + 2) % n];
+    const span = frac(k2.at - k1.at) || 1;
+    const t = frac(psi - k1.at) / span, t2 = t * t, t3 = t2 * t;
+    const c0 = -0.5 * t3 + t2 - 0.5 * t, c1 = 1.5 * t3 - 2.5 * t2 + 1, c2 = -1.5 * t3 + 2 * t2 + 0.5 * t, c3 = 0.5 * t3 - 0.5 * t2;
+    for (let k = 0; k < out.length; k++) out[k] = c0 * k0.v[k] + c1 * k1.v[k] + c2 * k2.v[k] + c3 * k3.v[k];
+    return out;
+  }
+
+  // ------------------------------------------------------------------- feet
+  initFoot(L) {
+    const g = this.rig.data.gait;
+    const half = g.duty * g.stride / 2;
+    const u = frac(this.psi + L.offset);
+    const inSwing = u >= g.duty;
+    const tNom = inSwing ? (u - g.duty) / (1 - g.duty) : 0;
+    // standing start: paws that would be in the air are already down
+    const x = inSwing ? L.toe[0] + half + (1 - tNom) * (1 - g.duty) * g.stride * 0.5 : L.toe[0] + half - u * g.stride;
+    return { planted: true, x, lift: 0, th: 0, early: inSwing, win: Math.floor(this.psi + L.offset - g.duty), s: 0, t0: 0, xLift: x, thLift: 0 };
+  }
+
+  stepFoot(L, f, moved, dt) {
+    const g = this.rig.data.gait;
+    const half = g.duty * g.stride / 2, x0 = L.toe[0];
+    const u = frac(this.psi + L.offset);
+    const inSwing = u >= g.duty;
+    const tNom = inSwing ? (u - g.duty) / (1 - g.duty) : 0;
+    const win = Math.floor(this.psi + L.offset - g.duty);
+    if (f.planted) {
+      f.x -= moved; // pinned to the ground
+      const fresh = inSwing && win !== f.win;
+      const again = inSwing && f.early && tNom < 0.5 && this.speed > 0.3 * g.speed;
+      if (fresh || again) {
+        f.planted = false; f.win = win; f.early = false; f.s = 0; f.t0 = fresh ? 0 : tNom; f.xLift = f.x; f.thLift = f.th;
+      }
+    }
+    if (!f.planted) {
+      const sPhase = inSwing && win === f.win ? (tNom - f.t0) / (1 - f.t0) : 1;
+      let s = Math.max(f.s, sPhase);
+      if (this.speed < STOPPED * g.speed) s = Math.max(s, f.s + dt / STEP_TIME);
+      f.s = Math.min(1, s);
+      // the landing spot is fixed on the ground, so in body space it drifts back as the body advances
+      const ahead = inSwing && win === f.win ? Math.min(1 - tNom, 0.5) * (1 - g.duty) * g.stride : 0;
+      const xLand = x0 + half + ahead;
+      if (f.s >= 1) {
+        f.planted = true; f.x = xLand; f.lift = 0; f.early = sPhase < 1;
+      } else {
+        const e = smoother(f.s);
+        f.x = lerp(f.xLift, xLand, e);
+        const amp = clamp(Math.abs(x0 + half - f.xLift) / (2 * half), 0.3, 1);
+        f.lift = L.lift * Math.sqrt(amp) * Math.sin(Math.PI * f.s) ** 0.85;
+        f.th = f.thLift * (1 - smooth(Math.min(1, f.s / 0.4))) + L.fold * amp * Math.sin(Math.PI * f.s) * (1 - 0.35 * f.s);
+      }
+    }
+    if (f.planted) {
+      // late stance: the heel peels off and the paw rolls onto its toe
+      f.th = L.heel * smooth(clamp((x0 - 0.3 * half - f.x) / (0.7 * half), 0, 1)) * lerp(0.45, 1, this.walk);
+    }
+  }
+
+  // ------------------------------------------------------------------ solve
+  // Bones -> legs (IK) -> chains (Verlet) -> skin.
+  solve(dt, moved) {
+    const rig = this.rig, ch = this.ch, M = this.M, B = rig.bones, g = rig.data.gait;
+    for (let i = 0; i < rig.nPlain; i++) {
+      const b = B[i], c = i * 5;
+      const local = pivotMatrix(b.pivot[0], b.pivot[1], b.pivot[0] + ch[c + 1], b.pivot[1] + ch[c + 2], ch[c] * DEG, 1 + ch[c + 3], 1 + ch[c + 4]);
+      M[i] = b.parent < 0 ? local : mmul(M[b.parent], local);
+    }
+    // legs
+    for (let i = 0; i < rig.legs.length; i++) {
+      const L = rig.legs[i], f = this.feet[i], Mp = M[L.parent];
+      this.stepFoot(L, f, moved, dt);
+      const tox = f.x, toy = L.toe[1] - f.lift;
+      const c = Math.cos(f.th), s = Math.sin(f.th);
+      const rx = L.ankle[0] - L.toe[0], ry = L.ankle[1] - L.toe[1];
+      const ax = tox + rx * c - ry * s, ay = toy + rx * s + ry * c;
+      // the shoulder blade and pelvis give a little towards the paw
+      const hx = mapX(Mp, L.hip[0], L.hip[1]) + (g.reach ?? 0) * (f.x - L.toe[0]), hy = mapY(Mp, L.hip[0], L.hip[1]);
+      const k = solveTwoBone(hx, hy, ax, ay, L.l1, L.l2, L.bend);
+      M[L.first] = pivotMatrix(L.hip[0], L.hip[1], hx, hy, Math.atan2(k.ky - hy, k.kx - hx) - L.a1);
+      M[L.first + 1] = pivotMatrix(L.knee[0], L.knee[1], k.kx, k.ky, Math.atan2(k.ay - k.ky, k.ax - k.kx) - L.a2);
+      M[L.first + 2] = pivotMatrix(L.ankle[0], L.ankle[1], k.ax, k.ay, f.th);
+      this.legState[i].flex = k.flex; this.legState[i].reached = k.reached;
+    }
+    // chains
+    this.acc += dt;
+    let steps = Math.floor(this.acc / SUBSTEP + 1e-6);
+    this.acc -= steps * SUBSTEP;
+    for (const c of this.chains) {
+      const C = c.def, Mp = M[C.parent], sim = c.sim;
+      const pr = Math.atan2(Mp[1], Mp[0]);
+      c.tx[0] = mapX(Mp, C.joints[0][0], C.joints[0][1]); c.ty[0] = mapY(Mp, C.joints[0][0], C.joints[0][1]);
+      let cum = pr;
+      for (let k = 0; k < C.n; k++) {
+        cum += ch[C.ch0 + k] * DEG;
+        c.tx[k + 1] = c.tx[k] + Math.cos(C.ang[k] + cum) * C.len[k];
+        c.ty[k + 1] = c.ty[k] + Math.sin(C.ang[k] + cum) * C.len[k];
+      }
+      const ax = clamp(this.accel, -200, 200) * (C.opts.inertia ?? 0);
+      for (let s = sim.started ? steps : 1; s > 0; s--) sim.substep(c.tx, c.ty, ax);
+      for (let k = 0; k < C.n; k++) {
+        const a = Math.atan2(sim.y[k + 1] - sim.y[k], sim.x[k + 1] - sim.x[k]);
+        M[C.first + k] = pivotMatrix(C.joints[k][0], C.joints[k][1], sim.x[k], sim.y[k], a - C.ang[k]);
+      }
+    }
+    // skin
+    for (let p = 0; p < rig.parts.length; p++) {
+      const P = rig.parts[p], out = this.pts[p], rest = P.rest;
+      for (let k = 0; k < P.n; k++) {
+        let x = rest[2 * k], y = rest[2 * k + 1];
+        for (const sh of P.shapes) { const w = ch[sh.ch]; if (w) { x += sh.delta[2 * k] * w; y += sh.delta[2 * k + 1] * w; } }
+        const A = M[P.i0[k]];
+        let X = A[0] * x + A[2] * y + A[4], Y = A[1] * x + A[3] * y + A[5];
+        const w = P.w1[k];
+        if (w > 0) {
+          const Bm = M[P.i1[k]];
+          X += (Bm[0] * x + Bm[2] * y + Bm[4] - X) * w; Y += (Bm[1] * x + Bm[3] * y + Bm[5] - Y) * w;
+        }
+        out[2 * k] = X; out[2 * k + 1] = Y;
+      }
+    }
+  }
+
+  // Where each paw touches the ground, in local units (for tests and shadows).
+  contacts() {
+    return this.rig.legs.map((L, i) => {
+      const Mf = this.M[L.first + 2];
+      return { id: L.id, planted: this.feet[i].planted, x: mapX(Mf, L.toe[0], L.toe[1]), y: mapY(Mf, L.toe[0], L.toe[1]), lift: this.feet[i].lift, reached: this.legState[i].reached };
+    });
+  }
+
+  // Joint values to compare with the limits in the data (degrees).
+  joints() {
+    const rig = this.rig, out = {};
+    rig.bones.slice(0, rig.nPlain).forEach((b, i) => { out[b.id] = this.ch[i * 5]; });
+    rig.legs.forEach((L, i) => { out[L.id] = this.legState[i].flex / DEG; });
+    for (const c of this.chains) {
+      const s = c.sim; let prev = null; let worst = 0;
+      for (let k = 0; k < c.def.n; k++) {
+        const a = Math.atan2(s.y[k + 1] - s.y[k], s.x[k + 1] - s.x[k]) - c.def.ang[k];
+        if (prev != null) { let dA = (a - prev) / DEG; dA = ((dA + 540) % 360) - 180; if (Math.abs(dA) > Math.abs(worst)) worst = dA; }
+        prev = a;
+      }
+      out[c.def.id] = worst;
+    }
+    return out;
+  }
+
+  // -------------------------------------------------------------------- draw
+  // (x, y): where the feet stand, in the context's own units. scale: px per
+  // local unit (see scaleFor). light: 'day' | 'dusk' or a light object.
+  draw(ctx, x, y, scale, light) {
+    if (scale) this.scale = scale; else scale = this.scale;
+    if (this.alpha <= 0.003) return;
+    const rig = this.rig, d = rig.data, L = getLight(light);
+    const pal = d.palette[L.name] || d.palette.day;
+    const flip = this.face < 0 ? -1 : 1;
+    const sizePx = scale * rig.height;
+    ctx.save();
+    ctx.translate(x, y);
+    if (this.alpha < 1) ctx.globalAlpha *= this.alpha;
+    ctx.scale(scale * this.face, scale);
+
+    // contact shadow first: one soft pool under the body, a darker touch under each planted paw
+    const sh = d.shadow, spr = this.bake ? shadowSprite(L) : null;
+    if (sh && spr) {
+      const a0 = ctx.globalAlpha;
+      ctx.globalAlpha = a0 * L.shadow.alpha;
+      ctx.drawImage(spr, sh.x - sh.rx, sh.y - sh.ry, sh.rx * 2, sh.ry * 2);
+      for (let i = 0; i < rig.legs.length; i++) {
+        const f = this.feet[i], Lg = rig.legs[i];
+        const k = 1 - clamp(f.lift / (Lg.lift * 0.6), 0, 1);
+        if (k <= 0) continue;
+        ctx.globalAlpha = a0 * L.shadow.foot * k;
+        ctx.drawImage(spr, f.x + sh.foot.dx - sh.foot.rx, Lg.toe[1] - sh.foot.ry + sh.foot.dy, sh.foot.rx * 2, sh.foot.ry * 2);
+      }
+      ctx.globalAlpha = a0;
+    }
+
+    const lx = L.dir[0] * flip, ly = L.dir[1];
+    const ppu = scale * this.pixelRatio;
+    const rimW = Math.max(L.rim, L.rimMinPx / ppu);
+    for (const run of rig.runs) {
+      if (run.minPx > sizePx) continue;
+      const t = run.tones;
+      if (run.rigid >= 0 && this.bake) {
+        const b = bakeRun(rig, run, pal, L, ppu, flip);
+        if (b) {
+          const m = this.M[run.rigid];
+          ctx.save();
+          ctx.transform(m[0], m[1], m[2], m[3], m[4], m[5]);
+          ctx.drawImage(b.canvas, b.x, b.y, b.w, b.h);
+          ctx.restore();
+          continue;
+        }
+      }
+      fillSurface(ctx, (target) => { for (const i of run.parts) trace(target, rig.parts[i].ops, this.pts[i]); },
+        { base: pal[t.base], shade: pal[t.shade], rim: pal[t.rim] }, lx, ly, rimW, L.shade * (t.shadeScale ?? 1));
+    }
+    ctx.restore();
+  }
+}

@@ -149,6 +149,11 @@ export function quadPose(spec, s, opts = {}) {
       py = lerp(py, Math.max(py, yS), straight);
     }
     const pivot = { x: px, y: py + by + (L.x0 > 0 ? -pitch : pitch) };
+    // never ask a leg for more than it has: if the paw is out of reach, the
+    // hip or shoulder sinks a little (inside the body) instead of the paw sliding
+    const R = (L.l1 + L.l2) * 0.995, ddx = t.x - pivot.x;
+    const minY = t.y - Math.sqrt(Math.max(0, R * R - ddx * ddx));
+    if (pivot.y < minY) pivot.y = minY;
     const sol = solve(pivot, t, L.l1, L.l2, L.bend ?? 1);
     return { pivot, ...sol, target: t, planted: t.planted, u, swingT: t.t ?? 0 };
   });

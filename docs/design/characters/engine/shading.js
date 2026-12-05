@@ -17,14 +17,14 @@ export const LIGHTS = {
     rim: { color: '#fff3dc', alpha: 0.42, dx: -0.55, dy: 0.95 },
     ambient: '#1d2a33', ambientAlpha: 0.38, // shading colour, multiplied in
     shadow: '#24331f', shadowAlpha: 0.34,
-    grain: 0.07,
+    grain: 0.045,
   },
   dusk: {
     name: 'dusk', tint: '#efc0ae', k: 0.9,
     rim: { color: '#ffb877', alpha: 0.7, dx: -1, dy: 0.3 },
     ambient: '#3a2347', ambientAlpha: 0.46,
     shadow: '#2e1d33', shadowAlpha: 0.36,
-    grain: 0.08,
+    grain: 0.055,
   },
 };
 export function getLight(l) { return typeof l === 'string' ? LIGHTS[l] : (l || LIGHTS.day); }
@@ -154,11 +154,15 @@ export function taperedPath(ctx, pts, widths, capStart = true, capEnd = false) {
 // Rim light: a thin band along the edges of a shape that face the light.
 // Fills shape minus (shape shifted away from the light), clipped to the shape.
 // From WfN character.js:345-360, with the offset direction taken from the light.
+// Rim widths are authored in local units; characters are ~100 units tall
+// (WfN's man is ~260), so they are thinned to keep the rim a hairline.
+const RIM_SCALE = 0.62;
 export function rimLight(ctx, light, build, w = 3, k = 1) {
   const L = getLight(light);
   const rim = L.rim;
   if (!rim || rim.alpha * k < 0.02) return;
   if (Array.isArray(build)) { for (const b of build) rimLight(ctx, L, b, w, k); return; }
+  w *= RIM_SCALE;
   ctx.save();
   ctx.beginPath();
   build();

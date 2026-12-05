@@ -43,7 +43,7 @@ const spec = {
     s.spr.step({
       head: toss * 0.75 - go * 0.12 + Math.sin(s.psi * TAU * 2 + 0.4) * 0.035 * go,
       ear: Math.cos(s.psi * TAU * 2) * 0.1 * go + (ip >= 0 ? Math.sin(ip * TAU * 3) * 0.3 : 0),
-      tail: Math.sin(s.psi * TAU + 1.2) * 0.25 * go + Math.sin(s.t * 1.1) * 0.18,
+      tail: Math.sin(s.psi * TAU + 1.2) * 0.25 * go + Math.sin(s.t * 1.1) * 0.18 * (1 - go),
     }, dt);
   },
   pose(s) { return quadPose(spec, s); },

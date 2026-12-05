@@ -62,7 +62,7 @@ export function makeElephant(over = {}) {
         trunk: stepSwing + idleSwing + Math.sin(s.t * 0.9) * 0.04 * (1 - go),
         trunk2: stepSwing * 0.5 + idleSwing * 0.6,
         ear: Math.cos(s.psi * TAU * 2) * 0.05 * go,
-        tail: Math.sin(s.psi * TAU + 1.2) * 0.22 * go + Math.sin(s.t * 1.4) * 0.12,
+        tail: Math.sin(s.psi * TAU + 1.2) * 0.22 * go + Math.sin(s.t * 1.4) * 0.12 * (1 - go),
       }, dt);
     },
     pose(s) { return quadPose(spec, s); },
@@ -193,12 +193,19 @@ function drawHead(ctx, s, light, pal, C, m) {
   const curlTip = calf ? 0.5 : 0.36;
   const ang = [0.0, -0.1 + sw * 0.6, -0.08 + sw * 0.5 + sw2 * 0.3, -0.04 + sw * 0.4 + sw2 * 0.5, 0.0 + sw2 * 0.6, -0.16 - curlTip * 0.4, -0.3 - curlTip].map((a, i) => a - tLift * (i / 6) * 0.9);
   const base = { x: 46, y: 6 };
-  const tr = s.trunkPts ? s.trunkPts : chain(base, 1.45 - sw * 0.25 - tLift * 0.6, segs, ang);
+  let tr = chain(base, 1.45 - sw * 0.25 - tLift * 0.6, segs, ang);
+  if (s.pose === 'sign') {
+    // trunk raised forward and up, curled round the sign's post
+    const up = Math.sin(s.t * 1.3) * 0.03;
+    tr = chain(base, 0.9, segs.map((v) => v * 0.95), [0, -0.55 + up, -0.5, -0.45 + up, -0.35, -0.6, -1.1]);
+    if (C.drawSign) C.drawSign(ctx, s, light, pal, tr, 'back');
+  }
   const tw = calf ? [17, 15, 13, 11.5, 10, 9, 8.2, 7.6] : [21, 18, 15.5, 13.5, 12, 10.6, 9.6, 8.8];
   const trunkB = () => taperedPath(ctx, tr, tw, true, true);
   // lower lip, behind the trunk
-  fillPath(ctx, pal.lip, () => blob(ctx, [[32, 20], [41, 19], [42, 25], [36, 29], [31, 26]]));
-  shadeGrad(ctx, light, () => blob(ctx, [[32, 20], [41, 19], [42, 25], [36, 29], [31, 26]]), 36, 32, 36, 20, 0.4);
+  const lipPts = calf ? [[33, 19], [40, 19], [40, 23], [36, 25], [32, 23]] : [[32, 20], [41, 19], [42, 25], [36, 29], [31, 26]];
+  fillPath(ctx, pal.lip, () => blob(ctx, lipPts));
+  shadeGrad(ctx, light, () => blob(ctx, lipPts), 36, 29, 36, 19, 0.45);
   fillPath(ctx, pal.skin, trunkB);
   shadeGrad(ctx, light, trunkB, tr[2].x - 10, 0, tr[2].x + 6, 0, 0.32);
   // trunk rings: soft creases across the trunk
@@ -221,6 +228,7 @@ function drawHead(ctx, s, light, pal, C, m) {
     for (const [x, y, r] of [[45, 1, 1.3], [48.5, 4.5, 1], [42.5, 6, 0.9], [47, 9.5, 0.8], [50.5, -0.5, 0.8], [44, 11, 0.7]]) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
   }
   rimLight(ctx, light, trunkB, 1.8);
+  if (s.pose === 'sign' && C.drawSign) C.drawSign(ctx, s, light, pal, tr, 'front');
   // the tip: a small finger on the upper lip
   const tp = tr[tr.length - 1], tq = tr[tr.length - 2];
   const ta = Math.atan2(tp.y - tq.y, tp.x - tq.x);
@@ -235,9 +243,9 @@ function drawHead(ctx, s, light, pal, C, m) {
   }
   // hair tuft on a calf's head
   if (calf) {
-    ctx.strokeStyle = pal.hair; ctx.lineWidth = 1.1; ctx.globalAlpha = 0.75;
-    for (const [x, y, a] of [[14, -36, -0.4], [19, -36, -0.1], [24, -34, 0.2], [30, -37, -0.2], [35, -35, 0.3], [9, -33, -0.6]]) {
-      ctx.beginPath(); ctx.moveTo(x, y + 1); ctx.quadraticCurveTo(x + Math.sin(a) * 3, y - 3, x + Math.sin(a) * 6, y - 6); ctx.stroke();
+    ctx.strokeStyle = pal.hair; ctx.lineWidth = 0.8; ctx.globalAlpha = 0.5;
+    for (const [x, y, a] of [[14, -36, -0.5], [18, -36, -0.2], [22, -34, 0.1], [29, -37, -0.3], [33, -36, 0.2], [10, -34, -0.7], [26, -35, 0.4]]) {
+      ctx.beginPath(); ctx.moveTo(x, y + 1.5); ctx.quadraticCurveTo(x + Math.sin(a) * 2, y - 1.5, x + Math.sin(a) * 4, y - 3.5); ctx.stroke();
     }
     ctx.globalAlpha = 1;
   }

@@ -6,7 +6,7 @@ const [out, ...ids] = process.argv.slice(2);
 const light = process.env.LIGHT || 'day';
 const big = +(process.env.BIG || 300);
 const { page, close } = await open({ width: 1800, height: 1000 });
-const url = await page.evaluate(async ({ ids, light, big }) => {
+const url = await page.evaluate(async ({ ids, light, big, poses }) => {
   const CH = window.CH;
   const map = new Image(); map.src = '/branding/basemaps/kerala-relief-natural-640x668.webp'; await map.decode();
   const list = ids.length ? ids : CH.ALL.map((s) => s.id);
@@ -14,7 +14,7 @@ const url = await page.evaluate(async ({ ids, light, big }) => {
   for (const id of list) {
     const spec = CH.SPECIES[id];
     const cells = [];
-    for (const pose of Object.keys(spec.poses)) {
+    for (const pose of Object.keys(spec.poses).filter((p) => !poses || poses.includes(p))) {
       const s = CH.poseState(id, pose);
       cells.push({ pose, big: CH.sprite(spec, s, big, light), s160: CH.sprite(spec, s, 160, light), s48: CH.sprite(spec, s, 48, light) });
     }
@@ -44,6 +44,6 @@ const url = await page.evaluate(async ({ ids, light, big }) => {
     }
   });
   return c.toDataURL('image/png');
-}, { ids, light, big });
+}, { ids, light, big, poses: process.env.POSES ? process.env.POSES.split(',') : null });
 writeDataURL(out, url);
 await close();

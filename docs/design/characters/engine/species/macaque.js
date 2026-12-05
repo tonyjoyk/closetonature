@@ -41,7 +41,7 @@ const spec = {
     const sit = idleAmt(s, 'groom', 0.14, 0.14);
     s.spr.step({
       sit,
-      tail: Math.sin(s.psi * TAU + 0.6) * 0.12 * go + Math.sin(s.t * 0.8) * 0.06,
+      tail: Math.sin(s.psi * TAU + 0.6) * 0.12 * go + Math.sin(s.t * 0.8) * 0.06 * (1 - go),
       tail2: Math.sin(s.psi * TAU * 2 + 1.4) * 0.1 * go,
       head: Math.sin(s.psi * TAU * 2 + 0.3) * 0.04 * go,
     }, dt);
