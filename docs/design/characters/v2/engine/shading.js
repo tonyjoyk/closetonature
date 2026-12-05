@@ -49,6 +49,11 @@ export function fillSurface(ctx, build, tones, lx, ly, rimW, shadeW, hiW = 0, ov
   if (!tones.shade && !tones.rim && !tones.hi && !overlays) return;
   ctx.save();
   clip();
+  // Markings (overlay.mark): part of the coat, not a shadow on it. They reach
+  // up to the rim and take their own lit top and shade band, made the same way
+  // as the surface's. Cast and form shades (plain overlays) go on top of them.
+  const marks = overlays && overlays.some((o) => o.mark) ? overlays.filter((o) => o.mark) : null;
+  if (marks) { overlays = overlays.filter((o) => !o.mark); ctx.save(); }
   // bands facing the light, widest last: each is "everything in this tone,
   // then keep painting only where the shape shifted away from the light covers"
   // The first fill of a band is pulled a little towards the light so it never
@@ -71,6 +76,22 @@ export function fillSurface(ctx, build, tones, lx, ly, rimW, shadeW, hiW = 0, ov
     fill();
     ctx.restore();
   } else { ctx.fillStyle = tones.base; fill(); }
+  if (marks) {
+    ctx.restore(); // back to the whole surface
+    const below = (dx, dy, w) => { ctx.translate(-dx * w, -dy * w); clip(); ctx.translate(dx * w, dy * w); };
+    for (const o of marks) {
+      ctx.save();
+      if (tones.rim) below(rx, ry, rimW);
+      ctx.beginPath(); o.build(ctx); ctx.clip();
+      if (o.hi && tones.hi && hiW) { ctx.fillStyle = o.hi; fill(); below(0, -1, hiW); }
+      if (o.shade && tones.shade) {
+        ctx.fillStyle = o.shade; fill();
+        ctx.translate(lx * shadeW, ly * shadeW); ctx.fillStyle = o.color; fill();
+      } else { ctx.fillStyle = o.color; fill(); }
+      ctx.restore();
+    }
+    if (overlays.length) { if (tones.rim) below(rx, ry, rimW); if (tones.hi && hiW) below(0, -1, hiW); }
+  }
   // authored shade shapes (cast shadows, form shadows), kept inside the surface
   if (overlays) for (const o of overlays) { ctx.fillStyle = o.color; ctx.beginPath(); o.build(ctx); ctx.fill(); }
   ctx.restore();

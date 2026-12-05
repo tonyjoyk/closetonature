@@ -25,7 +25,10 @@ for d in (CACHE, WORK, CHECK): os.makedirs(d, exist_ok=True)
 MINZOOM, MAXZOOM = 6, 11
 FINE_FROM = 10                      # zoom 10 and 11 read the fine grid
 TILE = 256
-MARGIN = 0.5                        # degrees around Kerala's bounding box
+# Degrees around Kerala's bounding box. The plan asks for 0.5; east and west get 1.2 so that the
+# whole state fits a portrait map pane (640 x 668) with maxBounds set to BOUNDS: Kerala is 4.5
+# degrees tall, so that view is about 4.6 degrees wide, more than the box (2.5) plus 2 x 0.5.
+MARGIN_LAT, MARGIN_LON = 0.5, 1.2
 
 
 def kerala_geometry():
@@ -39,7 +42,7 @@ def kerala_bbox():
 
 
 _b = kerala_bbox()
-BOUNDS = (round(_b[0] - MARGIN, 2), round(_b[1] - MARGIN, 2), round(_b[2] + MARGIN, 2), round(_b[3] + MARGIN, 2))  # W S E N
+BOUNDS = (round(_b[0] - MARGIN_LON, 2), round(_b[1] - MARGIN_LAT, 2), round(_b[2] + MARGIN_LON, 2), round(_b[3] + MARGIN_LAT, 2))  # W S E N
 
 
 # ---------------- Web Mercator ----------------

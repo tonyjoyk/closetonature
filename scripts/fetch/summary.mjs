@@ -7,7 +7,10 @@ import { isMain, parseArgs, readJson, sourcesDir } from './lib/common.mjs';
 
 const esc = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
-/** Pure: the reports in, Markdown out. Missing reports are skipped with a line saying so. */
+/**
+ * Pure: the reports in, Markdown out. Missing reports are skipped with a line saying so.
+ * @param {{ wikidata: any, commons: any, gbif: any, links: any, steps?: { name: string, ok: boolean, code: number }[] | null }} reports
+ */
 export function summarise({ wikidata, commons, gbif, links, steps = null }) {
   const out = ['## Refresh data', ''];
   if (steps) {

@@ -1,0 +1,1019 @@
+{
+  "disputes": [
+    {
+      "animal": "asian-elephant",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/asian-elephant.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "asian-elephant",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/asian-elephant.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "asian-elephant",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/asian-elephant.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "asian-elephant",
+      "field": "parks_missing",
+      "park": "silent-valley",
+      "reason": "data/curated/animals/asian-elephant.json, field parks: Silent Valley is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bengal-monitor",
+      "field": "parks",
+      "park": "mangalavanam",
+      "reason": "data/curated/animals/bengal-monitor.json, field parks: Mangalavanam is on neither list, but GBIF holds 10 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "bengal-monitor",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/bengal-monitor.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bengal-monitor",
+      "field": "parks_missing",
+      "park": "parambikulam",
+      "reason": "data/curated/animals/bengal-monitor.json, field parks: Parambikulam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bengal-monitor",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/bengal-monitor.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bengal-monitor",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/bengal-monitor.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bengal-monitor",
+      "field": "parks_missing",
+      "park": "wayanad",
+      "reason": "data/curated/animals/bengal-monitor.json, field parks: Wayanad is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bengal-tiger",
+      "field": "parks_missing",
+      "park": "chinnar",
+      "reason": "data/curated/animals/bengal-tiger.json, field parks: Chinnar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bengal-tiger",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/bengal-tiger.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bengal-tiger",
+      "field": "parks_missing",
+      "park": "silent-valley",
+      "reason": "data/curated/animals/bengal-tiger.json, field parks: Silent Valley is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bengal-tiger",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/bengal-tiger.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bengal-tiger",
+      "field": "trend",
+      "reason": "data/curated/animals/bengal-tiger.json, field trend: Direction differs. Curated says rising, India-wide. The blind audit says falling, worldwide, and is unsure. Both can be true, because they describe different populations. A person should choose one scope and cite it."
+    },
+    {
+      "animal": "bicoloured-frog",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/bicoloured-frog.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bicoloured-frog",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/bicoloured-frog.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bicoloured-frog",
+      "field": "parks_missing",
+      "park": "thattekad",
+      "reason": "data/curated/animals/bicoloured-frog.json, field parks: Thattekad is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bicoloured-frog",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/bicoloured-frog.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "black-crowned-night-heron",
+      "field": "parks",
+      "park": "chulannur",
+      "reason": "data/curated/animals/black-crowned-night-heron.json, field parks: Chulannur is on neither list, but GBIF holds 20 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "bonnet-macaque",
+      "field": "parks",
+      "park": "kadalundi",
+      "reason": "data/curated/animals/bonnet-macaque.json, field parks: Kadalundi is on neither list, but GBIF holds 3 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "bonnet-macaque",
+      "field": "parks",
+      "park": "mangalavanam",
+      "reason": "data/curated/animals/bonnet-macaque.json, field parks: Mangalavanam is on neither list, but GBIF holds 3 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "bonnet-macaque",
+      "field": "parks_missing",
+      "park": "aralam",
+      "reason": "data/curated/animals/bonnet-macaque.json, field parks: Aralam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bonnet-macaque",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/bonnet-macaque.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 2 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bonnet-macaque",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/bonnet-macaque.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bonnet-macaque",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/bonnet-macaque.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 3 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "bonnet-macaque",
+      "field": "parks_missing",
+      "park": "silent-valley",
+      "reason": "data/curated/animals/bonnet-macaque.json, field parks: Silent Valley is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "crested-serpent-eagle",
+      "field": "parks",
+      "park": "kadalundi",
+      "reason": "data/curated/animals/crested-serpent-eagle.json, field parks: Kadalundi is on neither list, but GBIF holds 34 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "crested-serpent-eagle",
+      "field": "parks",
+      "park": "kumarakom",
+      "reason": "data/curated/animals/crested-serpent-eagle.json, field parks: Kumarakom is on neither list, but GBIF holds 7 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "crested-serpent-eagle",
+      "field": "parks",
+      "park": "mangalavanam",
+      "reason": "data/curated/animals/crested-serpent-eagle.json, field parks: Mangalavanam is on neither list, but GBIF holds 14 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "crested-serpent-eagle",
+      "field": "parks_missing",
+      "park": "aralam",
+      "reason": "data/curated/animals/crested-serpent-eagle.json, field parks: Aralam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 212 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "crested-serpent-eagle",
+      "field": "parks_missing",
+      "park": "chinnar",
+      "reason": "data/curated/animals/crested-serpent-eagle.json, field parks: Chinnar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 286 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "crested-serpent-eagle",
+      "field": "parks_missing",
+      "park": "eravikulam",
+      "reason": "data/curated/animals/crested-serpent-eagle.json, field parks: Eravikulam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 112 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "crested-serpent-eagle",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/crested-serpent-eagle.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 78 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "crested-serpent-eagle",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/crested-serpent-eagle.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 154 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "crested-serpent-eagle",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/crested-serpent-eagle.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 96 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "crested-serpent-eagle",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/crested-serpent-eagle.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 291 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "dhole",
+      "field": "parks_missing",
+      "park": "chinnar",
+      "reason": "data/curated/animals/dhole.json, field parks: Chinnar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "dhole",
+      "field": "parks_missing",
+      "park": "eravikulam",
+      "reason": "data/curated/animals/dhole.json, field parks: Eravikulam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "dhole",
+      "field": "parks_missing",
+      "park": "silent-valley",
+      "reason": "data/curated/animals/dhole.json, field parks: Silent Valley is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "gaur",
+      "field": "parks_missing",
+      "park": "aralam",
+      "reason": "data/curated/animals/gaur.json, field parks: Aralam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "gaur",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/gaur.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "gaur",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/gaur.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "gaur",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/gaur.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "gaur",
+      "field": "parks_missing",
+      "park": "silent-valley",
+      "reason": "data/curated/animals/gaur.json, field parks: Silent Valley is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "gaur",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/gaur.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "great-hornbill",
+      "field": "best_chance",
+      "reason": "data/curated/animals/great-hornbill.json, field best_chance: The park differs and the blind audit is unsure of the curated one. Curated names Thattekad. The blind audit names Vazhachal and Athirappilly, and lists Thattekad only as unsure. GBIF holds 5 records within the Thattekad radius since 2015, against 22 at Periyar and 20 at Parambikulam (read on 2026-12-05). The months overlap."
+    },
+    {
+      "animal": "great-hornbill",
+      "field": "parks_missing",
+      "park": "aralam",
+      "reason": "data/curated/animals/great-hornbill.json, field parks: Aralam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "great-hornbill",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/great-hornbill.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "great-hornbill",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/great-hornbill.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "great-hornbill",
+      "field": "parks_missing",
+      "park": "silent-valley",
+      "reason": "data/curated/animals/great-hornbill.json, field parks: Silent Valley is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "grey-junglefowl",
+      "field": "parks_missing",
+      "park": "aralam",
+      "reason": "data/curated/animals/grey-junglefowl.json, field parks: Aralam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 325 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "grey-junglefowl",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/grey-junglefowl.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 112 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "grey-junglefowl",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/grey-junglefowl.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 169 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "grey-junglefowl",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/grey-junglefowl.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 198 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "grey-junglefowl",
+      "field": "parks_missing",
+      "park": "silent-valley",
+      "reason": "data/curated/animals/grey-junglefowl.json, field parks: Silent Valley is on the blind audit list only. The curated parks list leaves it out. GBIF holds 107 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "grey-junglefowl",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/grey-junglefowl.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 226 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "grizzled-giant-squirrel",
+      "field": "parks",
+      "park": "thattekad",
+      "reason": "data/curated/animals/grizzled-giant-squirrel.json, field parks: Thattekad is on neither list, but GBIF holds 3 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. In Kerala this squirrel is known only from Chinnar. The 3 records are one place on three days in February 2015 and are likely a wrong identification."
+    },
+    {
+      "animal": "indian-bullfrog",
+      "field": "parks",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/indian-bullfrog.json, field parks: Peechi-Vazhani is on the curated list only. The blind audit lists it as unsure. GBIF holds 2 records within the park radius since 2015 (read on 2026-12-05), which is fewer than the 3 needed."
+    },
+    {
+      "animal": "indian-bullfrog",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/indian-bullfrog.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "indian-bullfrog",
+      "field": "parks_missing",
+      "park": "parambikulam",
+      "reason": "data/curated/animals/indian-bullfrog.json, field parks: Parambikulam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "indian-bullfrog",
+      "field": "parks_missing",
+      "park": "periyar",
+      "reason": "data/curated/animals/indian-bullfrog.json, field parks: Periyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "indian-bullfrog",
+      "field": "parks_missing",
+      "park": "wayanad",
+      "reason": "data/curated/animals/indian-bullfrog.json, field parks: Wayanad is on the blind audit list only. The curated parks list leaves it out. GBIF holds 2 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "indian-peafowl",
+      "field": "parks",
+      "park": "kadalundi",
+      "reason": "data/curated/animals/indian-peafowl.json, field parks: Kadalundi is on neither list, but GBIF holds 24 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "indian-peafowl",
+      "field": "parks",
+      "park": "kumarakom",
+      "reason": "data/curated/animals/indian-peafowl.json, field parks: Kumarakom is on neither list, but GBIF holds 8 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "indian-peafowl",
+      "field": "parks",
+      "park": "mangalavanam",
+      "reason": "data/curated/animals/indian-peafowl.json, field parks: Mangalavanam is on neither list, but GBIF holds 76 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "indian-peafowl",
+      "field": "trend",
+      "reason": "data/curated/animals/indian-peafowl.json, field trend: Direction differs. Curated says rising, India-wide. The blind audit says stable, worldwide. Both can be true, because they describe different populations. A person should choose one scope and cite it."
+    },
+    {
+      "animal": "indian-rock-python",
+      "field": "parks_missing",
+      "park": "aralam",
+      "reason": "data/curated/animals/indian-rock-python.json, field parks: Aralam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 2 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "indian-rock-python",
+      "field": "parks_missing",
+      "park": "chinnar",
+      "reason": "data/curated/animals/indian-rock-python.json, field parks: Chinnar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "indian-rock-python",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/indian-rock-python.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "indian-rock-python",
+      "field": "parks_missing",
+      "park": "periyar",
+      "reason": "data/curated/animals/indian-rock-python.json, field parks: Periyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "indian-rock-python",
+      "field": "parks_missing",
+      "park": "silent-valley",
+      "reason": "data/curated/animals/indian-rock-python.json, field parks: Silent Valley is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "indian-rock-python",
+      "field": "parks_missing",
+      "park": "thattekad",
+      "reason": "data/curated/animals/indian-rock-python.json, field parks: Thattekad is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "king-cobra",
+      "field": "parks",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/king-cobra.json, field parks: Vazhachal and Athirappilly is on the curated list only. The blind audit lists it as unsure. GBIF holds 2 records within the park radius since 2015 (read on 2026-12-05), which is fewer than the 3 needed."
+    },
+    {
+      "animal": "king-cobra",
+      "field": "parks_missing",
+      "park": "aralam",
+      "reason": "data/curated/animals/king-cobra.json, field parks: Aralam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "king-cobra",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/king-cobra.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "king-cobra",
+      "field": "parks_missing",
+      "park": "periyar",
+      "reason": "data/curated/animals/king-cobra.json, field parks: Periyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "king-cobra",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/king-cobra.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "king-cobra",
+      "field": "parks_missing",
+      "park": "wayanad",
+      "reason": "data/curated/animals/king-cobra.json, field parks: Wayanad is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "king-cobra",
+      "field": "risk_category",
+      "reason": "data/curated/animals/king-cobra.json, field risk_category: Both sides say Vulnerable, but the blind audit is unsure it applies. In 2024 the king cobra was split into four species. The Western Ghats animal is now Ophiophagus kaalinga, and its Wikidata item (Q130581069) has no Red List status. The Vulnerable category belongs to the old, wider species. Checked on 2026-12-05 against Wikidata and the English Wikipedia articles King cobra and Ophiophagus kaalinga."
+    },
+    {
+      "animal": "leopard",
+      "field": "parks_missing",
+      "park": "aralam",
+      "reason": "data/curated/animals/leopard.json, field parks: Aralam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "leopard",
+      "field": "parks_missing",
+      "park": "chinnar",
+      "reason": "data/curated/animals/leopard.json, field parks: Chinnar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "leopard",
+      "field": "parks_missing",
+      "park": "eravikulam",
+      "reason": "data/curated/animals/leopard.json, field parks: Eravikulam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "leopard",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/leopard.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "leopard",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/leopard.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "leopard",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/leopard.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "leopard",
+      "field": "parks_missing",
+      "park": "silent-valley",
+      "reason": "data/curated/animals/leopard.json, field parks: Silent Valley is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "leopard",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/leopard.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "lion-tailed-macaque",
+      "field": "parks",
+      "park": "eravikulam",
+      "reason": "data/curated/animals/lion-tailed-macaque.json, field parks: Eravikulam is on neither list, but GBIF holds 5 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The blind audit does not know this monkey from Eravikulam, which is mostly high grassland. Most iNaturalist records for this animal have hidden coordinates."
+    },
+    {
+      "animal": "lion-tailed-macaque",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/lion-tailed-macaque.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "lion-tailed-macaque",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/lion-tailed-macaque.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 2 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-giant-squirrel",
+      "field": "parks_missing",
+      "park": "aralam",
+      "reason": "data/curated/animals/malabar-giant-squirrel.json, field parks: Aralam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 6 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-giant-squirrel",
+      "field": "parks_missing",
+      "park": "chinnar",
+      "reason": "data/curated/animals/malabar-giant-squirrel.json, field parks: Chinnar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 10 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-giant-squirrel",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/malabar-giant-squirrel.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-giant-squirrel",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/malabar-giant-squirrel.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-giant-squirrel",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/malabar-giant-squirrel.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 3 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-gliding-frog",
+      "field": "parks_missing",
+      "park": "parambikulam",
+      "reason": "data/curated/animals/malabar-gliding-frog.json, field parks: Parambikulam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-gliding-frog",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/malabar-gliding-frog.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-grey-hornbill",
+      "field": "parks",
+      "park": "chulannur",
+      "reason": "data/curated/animals/malabar-grey-hornbill.json, field parks: Chulannur is on neither list, but GBIF holds 11 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "malabar-grey-hornbill",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/malabar-grey-hornbill.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 126 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-grey-hornbill",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/malabar-grey-hornbill.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 131 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-grey-hornbill",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/malabar-grey-hornbill.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 127 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-grey-hornbill",
+      "field": "parks_missing",
+      "park": "wayanad",
+      "reason": "data/curated/animals/malabar-grey-hornbill.json, field parks: Wayanad is on the blind audit list only. The curated parks list leaves it out. GBIF holds 232 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-parakeet",
+      "field": "parks",
+      "park": "chulannur",
+      "reason": "data/curated/animals/malabar-parakeet.json, field parks: Chulannur is on neither list, but GBIF holds 4 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "malabar-parakeet",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/malabar-parakeet.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 16 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-parakeet",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/malabar-parakeet.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 104 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-parakeet",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/malabar-parakeet.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 129 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-parakeet",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/malabar-parakeet.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 345 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-parakeet",
+      "field": "parks_missing",
+      "park": "wayanad",
+      "reason": "data/curated/animals/malabar-parakeet.json, field parks: Wayanad is on the blind audit list only. The curated parks list leaves it out. GBIF holds 307 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-pit-viper",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/malabar-pit-viper.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-pit-viper",
+      "field": "parks_missing",
+      "park": "parambikulam",
+      "reason": "data/curated/animals/malabar-pit-viper.json, field parks: Parambikulam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-pit-viper",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/malabar-pit-viper.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-pit-viper",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/malabar-pit-viper.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-pit-viper",
+      "field": "parks_missing",
+      "park": "thattekad",
+      "reason": "data/curated/animals/malabar-pit-viper.json, field parks: Thattekad is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-pit-viper",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/malabar-pit-viper.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-pit-viper",
+      "field": "parks_missing",
+      "park": "wayanad",
+      "reason": "data/curated/animals/malabar-pit-viper.json, field parks: Wayanad is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-trogon",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/malabar-trogon.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 50 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-trogon",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/malabar-trogon.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 82 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-trogon",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/malabar-trogon.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 42 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-trogon",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/malabar-trogon.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 68 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-trogon",
+      "field": "parks_missing",
+      "park": "wayanad",
+      "reason": "data/curated/animals/malabar-trogon.json, field parks: Wayanad is on the blind audit list only. The curated parks list leaves it out. GBIF holds 27 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-whistling-thrush",
+      "field": "parks",
+      "park": "chulannur",
+      "reason": "data/curated/animals/malabar-whistling-thrush.json, field parks: Chulannur is on neither list, but GBIF holds 4 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "malabar-whistling-thrush",
+      "field": "parks",
+      "park": "kumarakom",
+      "reason": "data/curated/animals/malabar-whistling-thrush.json, field parks: Kumarakom is on neither list, but GBIF holds 5 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "malabar-whistling-thrush",
+      "field": "parks_missing",
+      "park": "aralam",
+      "reason": "data/curated/animals/malabar-whistling-thrush.json, field parks: Aralam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 490 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-whistling-thrush",
+      "field": "parks_missing",
+      "park": "chinnar",
+      "reason": "data/curated/animals/malabar-whistling-thrush.json, field parks: Chinnar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 144 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-whistling-thrush",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/malabar-whistling-thrush.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 92 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-whistling-thrush",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/malabar-whistling-thrush.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 122 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-whistling-thrush",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/malabar-whistling-thrush.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 292 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-whistling-thrush",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/malabar-whistling-thrush.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 252 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "malabar-whistling-thrush",
+      "field": "parks_missing",
+      "park": "wayanad",
+      "reason": "data/curated/animals/malabar-whistling-thrush.json, field parks: Wayanad is on the blind audit list only. The curated parks list leaves it out. GBIF holds 70 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "mugger-crocodile",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/mugger-crocodile.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "nilgiri-langur",
+      "field": "parks_missing",
+      "park": "aralam",
+      "reason": "data/curated/animals/nilgiri-langur.json, field parks: Aralam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 3 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "nilgiri-langur",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/nilgiri-langur.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 3 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "nilgiri-langur",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/nilgiri-langur.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "nilgiri-tahr",
+      "field": "parks_missing",
+      "park": "chinnar",
+      "reason": "data/curated/animals/nilgiri-tahr.json, field parks: Chinnar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 3 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "nilgiri-tahr",
+      "field": "parks_missing",
+      "park": "parambikulam",
+      "reason": "data/curated/animals/nilgiri-tahr.json, field parks: Parambikulam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 5 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "nilgiri-tahr",
+      "field": "parks_missing",
+      "park": "periyar",
+      "reason": "data/curated/animals/nilgiri-tahr.json, field parks: Periyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "oriental-darter",
+      "field": "parks",
+      "park": "chulannur",
+      "reason": "data/curated/animals/oriental-darter.json, field parks: Chulannur is on neither list, but GBIF holds 41 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "oriental-darter",
+      "field": "parks_missing",
+      "park": "parambikulam",
+      "reason": "data/curated/animals/oriental-darter.json, field parks: Parambikulam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 86 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "purple-frog",
+      "field": "parks",
+      "park": "parambikulam",
+      "reason": "data/curated/animals/purple-frog.json, field parks: Parambikulam is on the curated list only. The blind audit lists it as unsure. GBIF holds 2 records within the park radius since 2015 (read on 2026-12-05), which is fewer than the 3 needed. Both records come from iNaturalist with hidden coordinates, which can be off by about 31 kilometres, so they do not show the frog is inside the park."
+    },
+    {
+      "animal": "purple-frog",
+      "field": "parks",
+      "park": "thattekad",
+      "reason": "data/curated/animals/purple-frog.json, field parks: Thattekad is on neither list, but GBIF holds 4 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. All 4 records come from iNaturalist with hidden coordinates, which can be off by 31 kilometres or more, so they do not show the frog is inside the sanctuary."
+    },
+    {
+      "animal": "purple-heron",
+      "field": "parks",
+      "park": "chulannur",
+      "reason": "data/curated/animals/purple-heron.json, field parks: Chulannur is on neither list, but GBIF holds 80 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. The sanctuary is far smaller than its 10 kilometre radius, so the records may come from the land around it. A person should confirm the animal lives inside the sanctuary."
+    },
+    {
+      "animal": "sambar",
+      "field": "parks_missing",
+      "park": "aralam",
+      "reason": "data/curated/animals/sambar.json, field parks: Aralam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 8 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sambar",
+      "field": "parks_missing",
+      "park": "chinnar",
+      "reason": "data/curated/animals/sambar.json, field parks: Chinnar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sambar",
+      "field": "parks_missing",
+      "park": "eravikulam",
+      "reason": "data/curated/animals/sambar.json, field parks: Eravikulam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sambar",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/sambar.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sambar",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/sambar.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sambar",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/sambar.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 3 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sambar",
+      "field": "parks_missing",
+      "park": "silent-valley",
+      "reason": "data/curated/animals/sambar.json, field parks: Silent Valley is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sambar",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/sambar.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 4 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sloth-bear",
+      "field": "parks_missing",
+      "park": "chinnar",
+      "reason": "data/curated/animals/sloth-bear.json, field parks: Chinnar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sloth-bear",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/sloth-bear.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sloth-bear",
+      "field": "parks_missing",
+      "park": "silent-valley",
+      "reason": "data/curated/animals/sloth-bear.json, field parks: Silent Valley is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "smooth-coated-otter",
+      "field": "parks_missing",
+      "park": "kumarakom",
+      "reason": "data/curated/animals/smooth-coated-otter.json, field parks: Kumarakom is on the blind audit list only. The curated parks list leaves it out. GBIF holds 1 record within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "smooth-coated-otter",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/smooth-coated-otter.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "smooth-coated-otter",
+      "field": "parks_missing",
+      "park": "parambikulam",
+      "reason": "data/curated/animals/smooth-coated-otter.json, field parks: Parambikulam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "smooth-coated-otter",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/smooth-coated-otter.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 0 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sri-lanka-frogmouth",
+      "field": "parks_missing",
+      "park": "aralam",
+      "reason": "data/curated/animals/sri-lanka-frogmouth.json, field parks: Aralam is on the blind audit list only. The curated parks list leaves it out. GBIF holds 42 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sri-lanka-frogmouth",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/sri-lanka-frogmouth.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 4 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sri-lanka-frogmouth",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/sri-lanka-frogmouth.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 14 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sri-lanka-frogmouth",
+      "field": "parks_missing",
+      "park": "silent-valley",
+      "reason": "data/curated/animals/sri-lanka-frogmouth.json, field parks: Silent Valley is on the blind audit list only. The curated parks list leaves it out. GBIF holds 4 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sri-lanka-frogmouth",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/sri-lanka-frogmouth.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 6 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "sri-lanka-frogmouth",
+      "field": "spotting",
+      "reason": "data/curated/animals/sri-lanka-frogmouth.json, field spotting: Estimates differ by 3. Curated says 3 out of 10. The blind audit says 6 out of 10."
+    },
+    {
+      "animal": "whimbrel",
+      "field": "parks",
+      "park": "mangalavanam",
+      "reason": "data/curated/animals/whimbrel.json, field parks: Mangalavanam is not on the curated list, and the blind audit lists it only as unsure, but GBIF holds 188 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. Mangalavanam is a small mangrove of about 3 hectares inside Kochi. The 10 kilometre radius takes in the Kochi coast, where the shorebird records are."
+    },
+    {
+      "animal": "whimbrel",
+      "field": "parks",
+      "park": "thattekad",
+      "reason": "data/curated/animals/whimbrel.json, field parks: Thattekad is on neither list, but GBIF holds 4 records within the park radius since 2015 (read on 2026-12-05), so the GBIF rule alone would publish it. Thattekad is an inland forest. The 4 records are one iNaturalist entry repeated, with a stated position error of about 300 kilometres."
+    },
+    {
+      "animal": "white-bellied-treepie",
+      "field": "parks_missing",
+      "park": "neyyar",
+      "reason": "data/curated/animals/white-bellied-treepie.json, field parks: Neyyar is on the blind audit list only. The curated parks list leaves it out. GBIF holds 29 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "white-bellied-treepie",
+      "field": "parks_missing",
+      "park": "peechi-vazhani",
+      "reason": "data/curated/animals/white-bellied-treepie.json, field parks: Peechi-Vazhani is on the blind audit list only. The curated parks list leaves it out. GBIF holds 62 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "white-bellied-treepie",
+      "field": "parks_missing",
+      "park": "shendurney",
+      "reason": "data/curated/animals/white-bellied-treepie.json, field parks: Shendurney is on the blind audit list only. The curated parks list leaves it out. GBIF holds 58 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "white-bellied-treepie",
+      "field": "parks_missing",
+      "park": "vazhachal-athirappilly",
+      "reason": "data/curated/animals/white-bellied-treepie.json, field parks: Vazhachal and Athirappilly is on the blind audit list only. The curated parks list leaves it out. GBIF holds 211 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    },
+    {
+      "animal": "white-bellied-treepie",
+      "field": "parks_missing",
+      "park": "wayanad",
+      "reason": "data/curated/animals/white-bellied-treepie.json, field parks: Wayanad is on the blind audit list only. The curated parks list leaves it out. GBIF holds 9 records within the park radius since 2015 (read on 2026-12-05). This entry hides nothing. It records a possible gap for a person to review."
+    }
+  ]
+}

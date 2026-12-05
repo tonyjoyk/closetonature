@@ -180,7 +180,7 @@ def shots():
     im.save(os.path.join(CHECK, 'z7-all-raw.png')); draw_outline(im, 7, origin); im.save(os.path.join(CHECK, 'z7-all.png'))
     out.append('z7-all')
     for z, lon, lat, W, H, name in [
-        (9, 76.45, 10.05, 1280, 720, 'z9-central'),
+        (9, 76.28, 10.05, 1280, 720, 'z9-central'),
         (10, 76.60, 10.00, 1280, 720, 'z10-kochi-to-hills'),
         (11, 76.30, 9.95, 1280, 720, 'z11-kochi-coast'),
         (11, 77.06, 10.12, 1280, 720, 'z11-munnar-hills'),

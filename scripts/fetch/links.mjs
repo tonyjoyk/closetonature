@@ -18,6 +18,9 @@ import { loadInputs } from '../data/build-data.mjs';
 import { NetworkError, createClient, ensureProxySupport } from './lib/http.mjs';
 
 const LINK_KEYS = new Set(['url', 'file_page', 'licence_url']);
+const PROBE_URL = 'https://www.wikidata.org/w/api.php?action=query&meta=siteinfo&format=json';
+/** If more than this share of links is dead, something is wrong here, not with the links: remove nothing. */
+export const MAX_DEAD_SHARE = 0.25;
 
 /**
  * Every https link in an object, with its path. Picks values under url, file_page and licence_url,
@@ -113,19 +116,21 @@ export async function run({ root, client, log = console.log }) {
   for (const { file, data } of [...inputs.animals, ...inputs.parks]) add(file, collectLinks(data));
   if (inputs.towns) add('data/curated/towns.json', collectLinks(inputs.towns));
 
+  // Without a working network every link would look dead. Prove the network works first.
+  await client.json(PROBE_URL);
   log(`Links: checking ${found.size} links.`);
   const results = [];
-  let reached = 0;
   for (const [url, where] of [...found.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     const r = await checkLink(client, url);
-    if (r.result !== 'unreachable') reached += 1;
     results.push({ url, ...r, found_in: where.map((w) => `${w.file}: ${w.path.join('.')}`) });
     if (r.result !== 'ok') log(`  ${r.result}: ${url}${r.status ? ` (HTTP ${r.status})` : ''}${r.detail ? ` (${r.detail})` : ''}`);
   }
 
   const removed = [];
   const forPerson = [];
-  for (const r of results.filter((x) => x.result === 'dead')) {
+  const dead = results.filter((x) => x.result === 'dead');
+  const tooMany = results.length >= 8 && dead.length / results.length > MAX_DEAD_SHARE;
+  for (const r of tooMany ? [] : dead) {
     for (const w of found.get(r.url)) {
       if (w.file.startsWith('data/sources/')) {
         const name = w.file.slice('data/sources/'.length);
@@ -137,8 +142,15 @@ export async function run({ root, client, log = console.log }) {
   }
   const counts = {};
   for (const r of results) counts[r.result] = (counts[r.result] ?? 0) + 1;
-  const report = { checked: today(), counts, removed, dead_in_curated_files: forPerson, links: results };
-  return { report, snapshots, removed, reached, total: results.length };
+  const report = {
+    checked: today(),
+    counts,
+    removed,
+    dead_in_curated_files: forPerson,
+    ...(tooMany ? { not_removed_because: [`${dead.length} of ${results.length} links look dead, more than ${MAX_DEAD_SHARE * 100}%; nothing was removed`] } : {}),
+    links: results,
+  };
+  return { report, snapshots, removed };
 }
 
 if (isMain(import.meta.url)) {
@@ -150,13 +162,11 @@ if (isMain(import.meta.url)) {
   try {
     result = await run({ root, client });
   } catch (e) {
+    if (e instanceof NetworkError) exitUnreachable(e, 'Link step stopped');
     console.error(`Link step failed: ${e.message}. Nothing in data/sources/ was changed.`);
     process.exit(1);
   }
-  const { report, snapshots, removed, reached, total } = result;
-  if (total > 0 && reached === 0) {
-    exitUnreachable(new NetworkError('any linked host', 'no link could be reached'), 'Link step stopped');
-  }
+  const { report, snapshots, removed } = result;
   if (removed.length) {
     for (const [name, s] of Object.entries(snapshots)) {
       const parsed = SourceSnapshot.safeParse(s);

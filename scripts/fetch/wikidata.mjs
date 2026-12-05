@@ -104,6 +104,7 @@ export function readFormatter(propertyEntity) {
   return urls[0] ?? null;
 }
 
+/** @param {any} entity @param {string|null} [iucnFormatter] */
 export function readTaxon(entity, iucnFormatter = null) {
   const label = entity?.labels?.en?.value ?? null;
   const site = entity?.sitelinks?.enwiki;
@@ -234,7 +235,9 @@ const sourced = (val, basis, id, retrieved, extra = {}) => ({
  *   enwikiFinal: sitelink title -> final title after Wikipedia redirects
  */
 export function buildWikidataSnapshot({ curated, taxonMatches, parkMatches, townMatches, entities, iucnFormatter, polygons, retrieved, suggestions = {}, enwikiFinal = new Map() }) {
+  /** @type {any} */
   const snapshot = { ...SNAPSHOT_META, retrieved, animals: {}, parks: {}, towns: {} };
+  /** @type {any} */
   const report = { retrieved, iucn_formatter: iucnFormatter, position_conflict_km: POSITION_CONFLICT_KM, position_conflicts: [], animals: {}, parks: {}, towns: {} };
 
   for (const a of curated.animals) {

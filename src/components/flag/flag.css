@@ -1,0 +1,77 @@
+/* Flag for review (S10, S18). Tokens only. */
+.flag-form {
+  display: grid;
+  gap: var(--space-4);
+}
+.flag-reasons {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.flag-reasons legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+.flag-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.flag-error {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--ink);
+  border-left: 3px solid var(--control-line);
+  padding-left: var(--space-2);
+}
+.flag-alert {
+  font-weight: 600;
+}
+.flag-alert:empty {
+  display: none;
+}
+.flag-pagenote {
+  margin-left: auto;
+}
+.ui-input[aria-invalid='true'],
+.ui-textarea[aria-invalid='true'] {
+  border-style: dashed;
+  border-width: 2.5px;
+}
+
+/* S18: the thank-you, bottom centre of the screen */
+.flag-notice-slot {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-6);
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(420px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.flag-notice {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: var(--line-control) solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.flag-notice-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 700;
+}

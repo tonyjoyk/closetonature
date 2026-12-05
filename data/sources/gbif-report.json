@@ -1,0 +1,6073 @@
+{
+  "retrieved": "2026-12-05",
+  "since": 2015,
+  "max_uncertainty_m": 10000,
+  "taxa": {
+    "asian-elephant": {
+      "scientific_name": "Elephas maximus",
+      "status": "resolved",
+      "key": 5219461,
+      "name": "Elephas maximus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "bengal-monitor": {
+      "scientific_name": "Varanus bengalensis",
+      "status": "resolved",
+      "key": 2470669,
+      "name": "Varanus bengalensis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "bengal-tiger": {
+      "scientific_name": "Panthera tigris tigris",
+      "status": "resolved",
+      "key": 7059276,
+      "name": "Panthera tigris tigris",
+      "rank": "SUBSPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "bicoloured-frog": {
+      "scientific_name": "Clinotarsus curtipes",
+      "status": "resolved",
+      "key": 2426695,
+      "name": "Clinotarsus curtipes",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "black-crowned-night-heron": {
+      "scientific_name": "Nycticorax nycticorax",
+      "status": "resolved",
+      "key": 2480863,
+      "name": "Nycticorax nycticorax",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "bonnet-macaque": {
+      "scientific_name": "Macaca radiata",
+      "status": "resolved",
+      "key": 2436612,
+      "name": "Macaca radiata",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "crested-serpent-eagle": {
+      "scientific_name": "Spilornis cheela",
+      "status": "resolved",
+      "key": 2480433,
+      "name": "Spilornis cheela",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "dhole": {
+      "scientific_name": "Cuon alpinus",
+      "status": "resolved",
+      "key": 2434317,
+      "name": "Cuon alpinus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "gaur": {
+      "scientific_name": "Bos gaurus",
+      "status": "resolved",
+      "key": 4262588,
+      "name": "Bos gaurus",
+      "rank": "SPECIES",
+      "matchStatus": "SYNONYM"
+    },
+    "great-hornbill": {
+      "scientific_name": "Buceros bicornis",
+      "status": "resolved",
+      "key": 2476012,
+      "name": "Buceros bicornis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "grey-junglefowl": {
+      "scientific_name": "Gallus sonneratii",
+      "status": "resolved",
+      "key": 5227765,
+      "name": "Gallus sonneratii",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "grizzled-giant-squirrel": {
+      "scientific_name": "Ratufa macroura",
+      "status": "resolved",
+      "key": 2437563,
+      "name": "Ratufa macroura",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "indian-bullfrog": {
+      "scientific_name": "Hoplobatrachus tigerinus",
+      "status": "resolved",
+      "key": 2430380,
+      "name": "Hoplobatrachus tigerinus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "indian-peafowl": {
+      "scientific_name": "Pavo cristatus",
+      "status": "resolved",
+      "key": 9451184,
+      "name": "Pavo cristatus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "indian-rock-python": {
+      "scientific_name": "Python molurus",
+      "status": "resolved",
+      "key": 2465369,
+      "name": "Python molurus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "indian-star-tortoise": {
+      "scientific_name": "Geochelone elegans",
+      "status": "resolved",
+      "key": 2441535,
+      "name": "Geochelone elegans",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "king-cobra": {
+      "scientific_name": "Ophiophagus hannah",
+      "status": "resolved",
+      "key": 2469850,
+      "name": "Ophiophagus hannah",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "leopard": {
+      "scientific_name": "Panthera pardus",
+      "status": "resolved",
+      "key": 5219436,
+      "name": "Panthera pardus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "lion-tailed-macaque": {
+      "scientific_name": "Macaca silenus",
+      "status": "resolved",
+      "key": 2436617,
+      "name": "Macaca silenus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "malabar-giant-squirrel": {
+      "scientific_name": "Ratufa indica",
+      "status": "resolved",
+      "key": 2437565,
+      "name": "Ratufa indica",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "malabar-gliding-frog": {
+      "scientific_name": "Rhacophorus malabaricus",
+      "status": "resolved",
+      "key": 5217302,
+      "name": "Rhacophorus malabaricus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "malabar-grey-hornbill": {
+      "scientific_name": "Ocyceros griseus",
+      "status": "resolved",
+      "key": 2475924,
+      "name": "Ocyceros griseus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "malabar-parakeet": {
+      "scientific_name": "Psittacula columboides",
+      "status": "resolved",
+      "key": 5229054,
+      "name": "Psittacula columboides",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "malabar-pied-hornbill": {
+      "scientific_name": "Anthracoceros coronatus",
+      "status": "resolved",
+      "key": 2475988,
+      "name": "Anthracoceros coronatus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "malabar-pit-viper": {
+      "scientific_name": "Craspedocephalus malabaricus",
+      "status": "resolved",
+      "key": 9370234,
+      "name": "Craspedocephalus malabaricus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "malabar-trogon": {
+      "scientific_name": "Harpactes fasciatus",
+      "status": "resolved",
+      "key": 5232051,
+      "name": "Harpactes fasciatus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "malabar-whistling-thrush": {
+      "scientific_name": "Myophonus horsfieldii",
+      "status": "resolved",
+      "key": 5789039,
+      "name": "Myophonus horsfieldii",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "mugger-crocodile": {
+      "scientific_name": "Crocodylus palustris",
+      "status": "resolved",
+      "key": 2441350,
+      "name": "Crocodylus palustris",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "nilgiri-langur": {
+      "scientific_name": "Semnopithecus johnii",
+      "status": "resolved",
+      "key": 5786340,
+      "name": "Semnopithecus johnii",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "nilgiri-tahr": {
+      "scientific_name": "Nilgiritragus hylocrius",
+      "status": "resolved",
+      "key": 5220175,
+      "name": "Nilgiritragus hylocrius",
+      "rank": "SPECIES",
+      "matchStatus": "SYNONYM"
+    },
+    "oriental-darter": {
+      "scientific_name": "Anhinga melanogaster",
+      "status": "resolved",
+      "key": 2482081,
+      "name": "Anhinga melanogaster",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "purple-frog": {
+      "scientific_name": "Nasikabatrachus sahyadrensis",
+      "status": "resolved",
+      "key": 2421431,
+      "name": "Nasikabatrachus sahyadrensis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "purple-heron": {
+      "scientific_name": "Ardea purpurea",
+      "status": "resolved",
+      "key": 2480934,
+      "name": "Ardea purpurea",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "sambar": {
+      "scientific_name": "Rusa unicolor",
+      "status": "resolved",
+      "key": 7261386,
+      "name": "Rusa unicolor",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "sloth-bear": {
+      "scientific_name": "Melursus ursinus",
+      "status": "resolved",
+      "key": 2433395,
+      "name": "Melursus ursinus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "smooth-coated-otter": {
+      "scientific_name": "Lutrogale perspicillata",
+      "status": "resolved",
+      "key": 2433686,
+      "name": "Lutrogale perspicillata",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "spotted-deer": {
+      "scientific_name": "Axis axis",
+      "status": "resolved",
+      "key": 2440934,
+      "name": "Axis axis",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "sri-lanka-frogmouth": {
+      "scientific_name": "Batrachostomus moniliger",
+      "status": "resolved",
+      "key": 2497135,
+      "name": "Batrachostomus moniliger",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "whimbrel": {
+      "scientific_name": "Numenius phaeopus",
+      "status": "resolved",
+      "key": 2481784,
+      "name": "Numenius phaeopus",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    },
+    "white-bellied-treepie": {
+      "scientific_name": "Dendrocitta leucogastra",
+      "status": "resolved",
+      "key": 2482455,
+      "name": "Dendrocitta leucogastra",
+      "rank": "SPECIES",
+      "matchStatus": "ACCEPTED"
+    }
+  },
+  "counts": {
+    "asian-elephant": {
+      "periyar": {
+        "total": 65,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 62,
+        "kept": 3,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 23,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 13,
+        "kept": 10,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 8,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 6,
+        "kept": 2,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 64,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 61,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 9,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 5,
+        "kept": 4,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 5,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 5,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "bengal-monitor": {
+      "periyar": {
+        "total": 16,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 3,
+        "kept": 13,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 3,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 46,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 46,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 10,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 9,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "bengal-tiger": {
+      "periyar": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 3,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 7,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 7,
+        "kept": 0,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 2,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "bicoloured-frog": {
+      "periyar": {
+        "total": 22,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 20,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 5,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 5,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 4,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 7,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 6,
+        "kept": 1,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 12,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 8,
+        "kept": 4,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "black-crowned-night-heron": {
+      "periyar": {
+        "total": 14,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 14,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 4,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 27,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 27,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 5,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 4,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 737,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 736,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 4,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 66,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 66,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 20,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 20,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 2081,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 2081,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "bonnet-macaque": {
+      "periyar": {
+        "total": 96,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 5,
+        "kept": 91,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 17,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 2,
+        "kept": 15,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 18,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 18,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 15,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 15,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 63,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 62,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 26,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 25,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 2,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 2,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 2,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 3,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 3,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "crested-serpent-eagle": {
+      "periyar": {
+        "total": 871,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 871,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 497,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 497,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 612,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 612,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 48,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 48,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 350,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 2,
+        "kept": 348,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 291,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 291,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 286,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 286,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 212,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 212,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 112,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 111,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 96,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 96,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 7,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 7,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 78,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 78,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 154,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 154,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 34,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 34,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 272,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 272,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 14,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 14,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "dhole": {
+      "periyar": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 5,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 2,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "gaur": {
+      "periyar": {
+        "total": 69,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 69,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 20,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 12,
+        "kept": 8,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 5,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 22,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 22,
+        "kept": 0,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 5,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 6,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 6,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "great-hornbill": {
+      "periyar": {
+        "total": 22,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 16,
+        "kept": 6,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 20,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 20,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 24,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 22,
+        "kept": 2,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 2,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "grey-junglefowl": {
+      "periyar": {
+        "total": 2071,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 2070,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 639,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 639,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 671,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 671,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 107,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 107,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 243,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 243,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 226,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 226,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 311,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 311,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 325,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 324,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 277,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 276,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 198,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 198,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 112,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 112,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 169,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 169,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 10,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 10,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "grizzled-giant-squirrel": {
+      "periyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 6,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 4,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "indian-bullfrog": {
+      "periyar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 2,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 10,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 10,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 9,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 9,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 4,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 32,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 32,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "indian-peafowl": {
+      "periyar": {
+        "total": 103,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 103,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 739,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 738,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 682,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 682,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 21,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 21,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 296,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 295,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 113,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 113,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 538,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 538,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 47,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 47,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 51,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 51,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 45,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 45,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 8,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 8,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 26,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 26,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 139,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 139,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 24,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 24,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 965,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 965,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 76,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 76,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "indian-rock-python": {
+      "periyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 0,
+        "kept": 0,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 2,
+        "kept": 3,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 2,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 2,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 2,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "indian-star-tortoise": {
+      "periyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "king-cobra": {
+      "periyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "leopard": {
+      "periyar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 7,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 7,
+        "kept": 0,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "lion-tailed-macaque": {
+      "periyar": {
+        "total": 8,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 8,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 28,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 25,
+        "kept": 3,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 15,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 15,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 3,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 2,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 5,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "malabar-giant-squirrel": {
+      "periyar": {
+        "total": 87,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 7,
+        "kept": 80,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 29,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 28,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 9,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 8,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 8,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 8,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 12,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 12,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 14,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 13,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 10,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 9,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 6,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 6,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 7,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 7,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 3,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "malabar-gliding-frog": {
+      "periyar": {
+        "total": 10,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 10,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 3,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 35,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 10,
+        "kept": 25,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 3,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 3,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "malabar-grey-hornbill": {
+      "periyar": {
+        "total": 2070,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 4,
+        "kept": 2066,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 618,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 617,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 506,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 506,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 25,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 25,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 232,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 232,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 509,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 508,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 9,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 9,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 566,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 566,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 12,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 12,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 127,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 127,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 126,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 126,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 131,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 131,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 11,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 11,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "malabar-parakeet": {
+      "periyar": {
+        "total": 3560,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 3,
+        "kept": 3557,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 846,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 846,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 646,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 645,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 107,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 107,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 307,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 307,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 345,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 345,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 338,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 338,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 365,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 365,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 58,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 57,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 129,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 129,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 16,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 16,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 104,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 104,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 4,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "malabar-pied-hornbill": {
+      "periyar": {
+        "total": 29,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 29,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 21,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 21,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 8,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 8,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 4,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 189,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 188,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 91,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 91,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 10,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 9,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 46,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 46,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "malabar-pit-viper": {
+      "periyar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 10,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 10,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 23,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 5,
+        "kept": 18,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "malabar-trogon": {
+      "periyar": {
+        "total": 647,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 646,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 215,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 214,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 188,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 188,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 40,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 40,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 27,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 27,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 68,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 68,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 14,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 14,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 248,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 248,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 6,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 6,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 42,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 42,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 50,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 50,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 82,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 82,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "malabar-whistling-thrush": {
+      "periyar": {
+        "total": 2300,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 3,
+        "kept": 2297,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 815,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 815,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 787,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 787,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 244,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 244,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 70,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 70,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 252,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 252,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 144,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 144,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 490,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 490,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 624,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 624,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 292,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 292,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 5,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 92,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 92,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 122,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 122,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 4,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 2,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "mugger-crocodile": {
+      "periyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "nilgiri-langur": {
+      "periyar": {
+        "total": 72,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 69,
+        "kept": 3,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 40,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 22,
+        "kept": 18,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 19,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 19,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 4,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 8,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 5,
+        "kept": 3,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 6,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 6,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 3,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 10,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 10,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 3,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "nilgiri-tahr": {
+      "periyar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 5,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 5,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 3,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 83,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 77,
+        "kept": 6,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "oriental-darter": {
+      "periyar": {
+        "total": 549,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 4,
+        "kept": 545,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 86,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 86,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 42,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 42,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 2,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 7,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 7,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 123,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 123,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 7,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 7,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 3,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 2,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 7,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 7,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 1841,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 2,
+        "kept": 1839,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 24,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 24,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 51,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 51,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 132,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 132,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 41,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 41,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 3167,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 3166,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "purple-frog": {
+      "periyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 2,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "purple-heron": {
+      "periyar": {
+        "total": 72,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 71,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 6,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 6,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 60,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 60,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 8,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 8,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 4,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 3,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 2252,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 2251,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 2,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 7,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 7,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 118,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 118,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 80,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 80,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 2804,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 2804,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "sambar": {
+      "periyar": {
+        "total": 73,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 71,
+        "kept": 2,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 3,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 3,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 12,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 12,
+        "kept": 0,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 3,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 8,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 8,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 3,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "sloth-bear": {
+      "periyar": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 3,
+        "kept": 0,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "smooth-coated-otter": {
+      "periyar": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 1,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "spotted-deer": {
+      "periyar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 16,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 16,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 30,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 3,
+        "kept": 27,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 2,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 3,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 3,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 2,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "sri-lanka-frogmouth": {
+      "periyar": {
+        "total": 91,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 91,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 19,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 19,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 4,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 4,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 6,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 6,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 4,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 42,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 41,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 14,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 14,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 4,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 4,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 4,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "whimbrel": {
+      "periyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 1,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 1,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 101,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 101,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 188,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 188,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    },
+    "white-bellied-treepie": {
+      "periyar": {
+        "total": 2387,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 5,
+        "kept": 2382,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 17
+      },
+      "parambikulam": {
+        "total": 678,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 677,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 14
+      },
+      "thattekad": {
+        "total": 376,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 376,
+        "curated": true,
+        "position_from": "wikidata",
+        "radius_km": 10
+      },
+      "silent-valley": {
+        "total": 91,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 91,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "wayanad": {
+        "total": 9,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 9,
+        "curated": false,
+        "position_from": "wikidata",
+        "radius_km": 15
+      },
+      "vazhachal-athirappilly": {
+        "total": 211,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 211,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chinnar": {
+        "total": 15,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 15,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "aralam": {
+        "total": 173,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 173,
+        "curated": true,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "eravikulam": {
+        "total": 11,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 1,
+        "kept": 10,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "shendurney": {
+        "total": 58,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 58,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kumarakom": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "neyyar": {
+        "total": 29,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 29,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "peechi-vazhani": {
+        "total": 62,
+        "captive": 0,
+        "managed": 0,
+        "uncertain": 0,
+        "kept": 62,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "kadalundi": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "chulannur": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      },
+      "mangalavanam": {
+        "total": 0,
+        "kept": 0,
+        "curated": false,
+        "position_from": "curated",
+        "radius_km": 10
+      }
+    }
+  },
+  "gbif_only": {
+    "bengal-monitor": [
+      "mangalavanam"
+    ],
+    "black-crowned-night-heron": [
+      "periyar",
+      "parambikulam",
+      "thattekad",
+      "wayanad",
+      "chinnar",
+      "peechi-vazhani",
+      "kadalundi",
+      "chulannur"
+    ],
+    "bonnet-macaque": [
+      "kadalundi",
+      "mangalavanam"
+    ],
+    "crested-serpent-eagle": [
+      "vazhachal-athirappilly",
+      "chinnar",
+      "aralam",
+      "eravikulam",
+      "shendurney",
+      "kumarakom",
+      "neyyar",
+      "peechi-vazhani",
+      "kadalundi",
+      "chulannur",
+      "mangalavanam"
+    ],
+    "grey-junglefowl": [
+      "silent-valley",
+      "vazhachal-athirappilly",
+      "aralam",
+      "eravikulam",
+      "shendurney",
+      "neyyar",
+      "peechi-vazhani",
+      "chulannur"
+    ],
+    "indian-bullfrog": [
+      "kadalundi",
+      "chulannur",
+      "mangalavanam"
+    ],
+    "indian-peafowl": [
+      "periyar",
+      "thattekad",
+      "silent-valley",
+      "vazhachal-athirappilly",
+      "aralam",
+      "eravikulam",
+      "shendurney",
+      "kumarakom",
+      "neyyar",
+      "kadalundi",
+      "mangalavanam"
+    ],
+    "malabar-giant-squirrel": [
+      "chinnar",
+      "aralam",
+      "eravikulam",
+      "shendurney"
+    ],
+    "malabar-gliding-frog": [
+      "shendurney",
+      "peechi-vazhani"
+    ],
+    "malabar-grey-hornbill": [
+      "wayanad",
+      "chinnar",
+      "eravikulam",
+      "shendurney",
+      "neyyar",
+      "peechi-vazhani",
+      "chulannur"
+    ],
+    "malabar-parakeet": [
+      "wayanad",
+      "vazhachal-athirappilly",
+      "chinnar",
+      "eravikulam",
+      "shendurney",
+      "neyyar",
+      "peechi-vazhani",
+      "chulannur"
+    ],
+    "malabar-pied-hornbill": [
+      "periyar",
+      "wayanad",
+      "peechi-vazhani",
+      "chulannur"
+    ],
+    "malabar-trogon": [
+      "wayanad",
+      "vazhachal-athirappilly",
+      "chinnar",
+      "eravikulam",
+      "shendurney",
+      "neyyar",
+      "peechi-vazhani"
+    ],
+    "malabar-whistling-thrush": [
+      "wayanad",
+      "vazhachal-athirappilly",
+      "chinnar",
+      "aralam",
+      "shendurney",
+      "kumarakom",
+      "neyyar",
+      "peechi-vazhani",
+      "chulannur"
+    ],
+    "oriental-darter": [
+      "parambikulam",
+      "wayanad",
+      "vazhachal-athirappilly",
+      "chinnar",
+      "aralam",
+      "shendurney",
+      "neyyar",
+      "peechi-vazhani",
+      "kadalundi",
+      "chulannur"
+    ],
+    "purple-heron": [
+      "periyar",
+      "parambikulam",
+      "wayanad",
+      "vazhachal-athirappilly",
+      "chinnar",
+      "peechi-vazhani",
+      "chulannur"
+    ],
+    "sri-lanka-frogmouth": [
+      "silent-valley",
+      "vazhachal-athirappilly",
+      "chinnar",
+      "aralam",
+      "shendurney",
+      "neyyar",
+      "peechi-vazhani"
+    ],
+    "whimbrel": [
+      "mangalavanam"
+    ],
+    "white-bellied-treepie": [
+      "wayanad",
+      "vazhachal-athirappilly",
+      "chinnar",
+      "eravikulam",
+      "shendurney",
+      "neyyar",
+      "peechi-vazhani"
+    ]
+  },
+  "errors": []
+}

@@ -32,7 +32,7 @@ describe('collecting and pruning links', () => {
     const links = collectLinks(snapshot());
     expect(links.map((l: { url: string }) => l.url)).toContain('https://example.org/periyar');
     expect(links.map((l: { url: string }) => l.url)).toContain('https://creativecommons.org/licenses/by/4.0');
-    expect(links.find((l: { url: string }) => l.url === 'https://example.org/periyar').path).toEqual(['parks', 'periyar', 'official_url', 'value']);
+    expect(links.find((l: { url: string }) => l.url === 'https://example.org/periyar')?.path).toEqual(['parks', 'periyar', 'official_url', 'value']);
   });
 
   it('removes a dead official website, Wikipedia link, photo or source link, and nothing else', () => {

@@ -1,0 +1,359 @@
+/* Animal panel (T10, screens S05 to S08). Tokens and parts from DESIGN.md; nothing here sets a colour
+   outside tokens.css. The panel is the scroll container; the section bar and Close stay at its top. */
+
+.panel.animal-panel {
+  position: relative;
+  padding: 0 var(--space-6) var(--space-8);
+  background: var(--paper);
+  scroll-behavior: auto;
+}
+.animal-panel[data-enter='true'] {
+  animation: ap-enter var(--motion-panel) var(--ease);
+}
+@keyframes ap-enter {
+  from {
+    transform: translateX(24px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Close stays at the top right while the panel scrolls (CH-24). The bar below leaves room for it. */
+.ap-closebar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 0;
+}
+.ap-close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-2);
+  gap: var(--space-2);
+}
+
+/* Photo and credit (CH-26) */
+.ap-photo {
+  margin: var(--space-4) 0 0;
+}
+.ap-photo-frame {
+  height: 232px;
+  border-radius: var(--radius-photo);
+  overflow: hidden;
+  background: var(--photo-bg);
+}
+.ap-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ap-credit {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+.ap-credit a {
+  color: inherit;
+}
+.ap-credit .ui-link {
+  color: var(--ink);
+  white-space: nowrap;
+}
+.ap-out {
+  display: inline-block;
+  vertical-align: baseline;
+  margin-left: 3px;
+  width: 0.75em;
+  height: 0.75em;
+}
+
+/* Name, Copy link and the menu */
+.ap-title {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-4);
+}
+.ap-name {
+  font-size: var(--text-h1);
+  outline-offset: 4px;
+}
+.ap-name a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.ap-name .ap-out {
+  margin-left: 6px;
+  width: 0.55em;
+  height: 0.55em;
+}
+.ap-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.ap-copied {
+  grid-column: 1 / -1;
+  min-height: 0;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+.ap-copied:empty {
+  display: none;
+}
+
+/* Sticky section bar (CH-25). Full width when stuck, with room on the right for Close. */
+.ap-bar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin: var(--space-2) calc(-1 * var(--space-6)) 0;
+  padding: var(--space-4) var(--space-6) 0;
+  background: var(--paper);
+}
+.ap-bar .ui-sectionbar ul {
+  gap: var(--space-4);
+  padding-right: 104px;
+}
+.ap-bar .ui-sectionbar a {
+  height: 40px;
+}
+
+/* Sections */
+.ap-overview,
+.ap-section {
+  margin-top: var(--space-5);
+}
+.ap-section {
+  border-radius: var(--radius);
+}
+.ap-section > * + * {
+  margin-top: var(--space-3);
+}
+.ap-section[data-flash='true'] {
+  animation: ap-flash var(--motion-highlight) var(--ease);
+}
+@keyframes ap-flash {
+  from {
+    box-shadow: 0 0 0 var(--space-2) var(--accent-soft);
+    background: var(--accent-soft);
+  }
+  to {
+    box-shadow: 0 0 0 var(--space-2) transparent;
+    background: transparent;
+  }
+}
+.ap-h3 {
+  font-size: var(--text-h2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.ap-h4 {
+  font-size: var(--text-tile);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+.ap-h3:focus,
+.ap-h4:focus {
+  outline: none;
+}
+.ap-h3:focus-visible,
+.ap-h4:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+.ap-source {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+/* Score cards (CH-27): three in a row */
+.ap-scores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.ap-scores .ui-score-label .ui-tag {
+  margin-left: 2px;
+}
+
+/* A button that reads as a link: "Show on map", "Flag it for review" */
+.ap-linkbtn {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ap-linkbtn:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Best chance (CH-28) */
+.ap-best {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+.ap-best .ui-tag {
+  margin-left: var(--space-1);
+}
+
+/* Where in Kerala (CH-30) */
+.ap-places {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ap-places li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+.ap-place-name {
+  font-weight: 600;
+}
+.ap-place-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--text-control);
+  white-space: nowrap;
+}
+.ap-place-word {
+  color: var(--ink-soft);
+}
+
+/* How to spot it (CH-31) */
+.ap-spot {
+  padding: var(--space-4);
+}
+.ap-spot > * + * {
+  margin-top: var(--space-3);
+}
+.ap-rows {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+}
+.ap-row {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  gap: var(--space-4);
+}
+.ap-row[data-label='false'] dd {
+  grid-column: 1 / -1;
+}
+.ap-row dt {
+  font-weight: 700;
+}
+.ap-row dd {
+  margin: 0;
+}
+
+/* Ways to see it: official first, the riskier way last with its note (OD-3) */
+.ap-ways {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.ap-way {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ap-way--risky {
+  grid-column: 1 / -1;
+}
+.ap-way-title {
+  font-weight: 700;
+}
+.ap-way-park,
+.ap-way-note {
+  font-size: var(--text-body);
+}
+.ap-way-park {
+  color: var(--ink-soft);
+}
+.ap-way-link {
+  margin-top: var(--space-1);
+  align-self: flex-start;
+}
+.ap-way-risk {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.ap-way-risk .ui-label {
+  color: var(--ink);
+}
+
+/* Relatives and places (CH-33) */
+.ap-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ap-chip-link {
+  gap: var(--space-2);
+}
+
+/* Footer (plan 2.4, LR-S8) */
+.ap-foot {
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line-strong);
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+.ap-foot > * + * {
+  margin-top: var(--space-1);
+}
+.ap-foot strong {
+  color: var(--ink);
+}
+.ap-foot-links a,
+.ap-foot-links .ap-linkbtn {
+  color: var(--ink);
+}
+
+.ap-state {
+  margin-top: var(--space-6);
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+.ap-best-more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: none;
+}

@@ -1,0 +1,156 @@
+---
+// The frame of the three static pages (S16, S17, and the sources and score pages): back link, a
+// readable column, and the shared page styles. Tokens only.
+import BaseLayout from '../app/BaseLayout.astro';
+import { pageShell } from '../../copy/pages';
+import { url } from '../../lib/url';
+import '../../styles/phone.css';
+
+interface Props {
+  title: string;
+  canonicalPath?: string;
+}
+const { title, canonicalPath } = Astro.props;
+---
+<BaseLayout title={title} canonicalPath={canonicalPath}>
+  <main id="main" class="page doc">
+    <p class="doc-back"><a href={url('in/kerala/')}>{pageShell.back}</a></p>
+    <slot />
+  </main>
+</BaseLayout>
+
+<style is:global>
+  .doc {
+    max-width: 1040px;
+    padding-bottom: var(--space-8);
+  }
+  .doc > * + * {
+    margin-top: var(--space-4);
+  }
+  .doc-back {
+    font-size: var(--text-small);
+    color: var(--ink-soft);
+  }
+  .doc h1 {
+    margin-top: var(--space-2);
+  }
+  .doc-lead {
+    max-width: 62ch;
+  }
+  .doc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    align-items: start;
+  }
+  .doc-grid .ui-card {
+    padding: var(--space-5);
+    display: grid;
+    gap: var(--space-3);
+  }
+  .doc-grid h2 {
+    font-size: var(--text-h2);
+  }
+  .doc-list {
+    margin: 0;
+    padding-left: var(--space-5);
+    display: grid;
+    gap: var(--space-1);
+  }
+  .doc-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+  }
+  .doc-rows li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .doc-rows li span:last-child {
+    font-weight: 700;
+  }
+  .doc-rows li span.doc-plain {
+    font-weight: 400;
+    text-align: right;
+  }
+  .doc-small {
+    font-size: var(--text-small);
+    color: var(--ink-soft);
+  }
+  .doc h2.doc-h2 {
+    margin-top: var(--space-8);
+    font-size: var(--text-h2);
+  }
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .doc-table th {
+    text-align: left;
+    font-size: var(--text-control);
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 2px solid var(--ink);
+  }
+  .doc-table td {
+    padding: var(--space-3);
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  .doc-table th:first-child,
+  .doc-table td:first-child {
+    font-weight: 700;
+    width: 22%;
+  }
+  .doc-credits {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .doc-credits li {
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .doc-credits strong {
+    display: block;
+  }
+  @media (max-width: 719px) {
+    .doc-grid {
+      grid-template-columns: 1fr;
+    }
+    .doc-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .doc-table,
+    .doc-table tbody,
+    .doc-table tr,
+    .doc-table td {
+      display: block;
+    }
+    .doc-table tr {
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .doc-table td {
+      border: 0;
+      padding: var(--space-1) 0;
+      width: auto;
+    }
+    .doc-table td:first-child {
+      width: auto;
+    }
+    .doc-table td[data-label]::before {
+      content: attr(data-label) ': ';
+      font-weight: 700;
+    }
+  }
+</style>

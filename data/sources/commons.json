@@ -1,0 +1,133 @@
+{
+  "source": "Wikimedia Commons",
+  "licence": "Per file: CC0, public domain, CC BY or CC BY-SA",
+  "retrieved": "2026-12-05",
+  "animals": {
+    "asian-elephant": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Elephas_maximus_(Bandipur).jpg",
+          "author": "Yathin S Krishnappa",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q133006; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Elephas_maximus_(Bandipur).jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "bicoloured-frog": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Bicolored_Frog_(_Clinotarsus_curtipes_).jpg",
+          "author": "Anand2202",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q2275896; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Bicolored_Frog_(_Clinotarsus_curtipes_).jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "black-crowned-night-heron": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Nycticorax_nycticorax_nycticorax,_Camargue_(33620984464).jpg",
+          "author": "Jac. Janssen",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q126216; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Nycticorax_nycticorax_nycticorax,_Camargue_(33620984464).jpg",
+          "licence": "CC BY 2.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "great-hornbill": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Great_hornbill_Photograph_by_Shantanu_Kuveskar.jpg",
+          "author": "Shantanu Kuveskar",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q232768; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Great_hornbill_Photograph_by_Shantanu_Kuveskar.jpg",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "grey-junglefowl": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Gallus_sonneratii_(Bandipur).jpg",
+          "author": "Yathin S Krishnappa",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q304434; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Gallus_sonneratii_(Bandipur).jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "indian-peafowl": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Indian_Peacock_in_Tholpetty_Wildlife_Sanctuary_01.JPG",
+          "author": "Praveenp",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q61865; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Indian_Peacock_in_Tholpetty_Wildlife_Sanctuary_01.JPG",
+          "licence": "CC BY-SA 4.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-gliding-frog": {
+      "photo": {
+        "value": {
+          "file_page": "https://commons.wikimedia.org/wiki/File:Rhacophorus_malabaricus.jpg",
+          "author": "L. Shyamal",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        "status": "sourced",
+        "basis": "Image on Wikidata item Q2715883; author and licence read from the Commons file page.",
+        "source": {
+          "name": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Rhacophorus_malabaricus.jpg",
+          "licence": "CC BY-SA 3.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    }
+  }
+}

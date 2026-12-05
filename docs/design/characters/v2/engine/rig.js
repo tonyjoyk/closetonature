@@ -62,6 +62,10 @@ export function compile(data) {
     skinChains[C.id] = { bones: Array.from({ length: n }, (_, k) => first + k), joints: C.joints, blend: C.blend ?? null };
     return { id: C.id, parent: boneIndex[C.parent], first, n, joints: C.joints, len, ang, ch0: chIndex[`${C.id}.0`], opts: C, limit: C.limit || null };
   });
+  // legs can also be posed: `legs: { legNF: { x, y, rot, home } }` in a pose moves that paw from where the gait
+  // put it (local units, degrees), so an idle clip can lift a hand to groom or step a foot forward to sit.
+  // home (0..1) first brings the paw to its rest spot under the body, so the pose is the same wherever the walk stopped.
+  for (const L of rig.legs) { for (const c of ['x', 'y', 'rot', 'home']) addCh(`${L.id}:${c}`); L.cx = chIndex[`${L.id}:x`]; }
   rig.bones = bones; rig.boneIndex = boneIndex;
 
   // ---- parts
@@ -76,7 +80,9 @@ export function compile(data) {
     if (p.over) {
       // an overlay: painted on top of the latest run of that surface, clipped to it
       const host = [...rig.runs].reverse().find((r) => r.surface === p.over) || fail(`part ${p.id}: no surface ${p.over} before it`);
-      (host.overlays ||= []).push({ part: i, tone: (data.surfaces[p.surface] || fail(`part ${p.id}: unknown surface ${p.surface}`)).base });
+      const os = data.surfaces[p.surface] || fail(`part ${p.id}: unknown surface ${p.surface}`);
+      // a surface with `mark: true` is a marking of the coat (saddle, stocking edge): see shading.js
+      (host.overlays ||= []).push({ part: i, tone: os.base, minPx: p.minPx || 0, ...(os.mark ? { mark: true, hi: os.hi, shade: os.shade } : null) });
       continue;
     }
     const last = rig.runs[rig.runs.length - 1];
@@ -115,6 +121,7 @@ function poseVector(spec, rig) {
   for (const [bone, o] of Object.entries(spec.bones || {})) for (const [k, val] of Object.entries(o)) set(`${bone}.${k}`, val);
   for (const [chain, arr] of Object.entries(spec.chains || {})) arr.forEach((a, k) => set(`${chain}.${k}`, a));
   for (const [m, w] of Object.entries(spec.morph || {})) set(m, w);
+  for (const [leg, o] of Object.entries(spec.legs || {})) for (const [k, val] of Object.entries(o)) set(`${leg}:${k}`, val);
   return v;
 }
 

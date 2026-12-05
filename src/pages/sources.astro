@@ -1,14 +1,96 @@
 ---
-// Sources and licences (S17). T11 owns the final page. It shows how many facts are draft, sourced and checked.
-import BaseLayout from '../components/app/BaseLayout.astro';
-import { sourcesPage, titles } from '../copy/site';
-import { loadVersion } from '../lib/published';
+// Sources and licences (S17). Everything on it is read from the published data: the fetch dates,
+// the counts of draft, sourced and checked facts, and a credit for every photo.
+import PageShell from '../components/states/PageShell.astro';
+import { sources as t } from '../copy/pages';
+import { titles } from '../copy/site';
+import { loadAnimals, loadVersion } from '../lib/published';
 
-const { facts } = loadVersion();
+const version = loadVersion();
+const { facts } = version;
+const animals = loadAnimals();
+
+// Date a source was fetched, from version.json. Looks the source up by a word in its name.
+const fetched = (word: string): string | null =>
+  version.sources.find((s) => s.name.toLowerCase().includes(word))?.retrieved ?? null;
+const wikidata = fetched('wikidata');
+const gbif = fetched('gbif');
+const commons = fetched('commons');
+
+const rows = [
+  { ...t.rows.names, licence: version.sources.find((s) => /wikidata/i.test(s.name))?.licence ?? 'CC0 1.0', date: wikidata ?? t.notFetched },
+  { ...t.rows.risk, licence: 'CC0 1.0', date: wikidata ?? t.notFetched },
+  { ...t.rows.places, date: gbif ?? t.notFetched },
+  { ...t.rows.guides, date: t.draftDate },
+  { ...t.rows.photos, date: commons ?? t.notFetched },
+  { ...t.rows.map, date: '' },
+  { ...t.rows.boundary, date: '' },
+];
+
+const withPhoto = animals.filter((a) => a.photo);
+const withoutPhoto = animals.length - withPhoto.length;
 ---
-<BaseLayout title={titles.sources} canonicalPath="sources/">
-  <main id="main" class="page">
-    <h1>{sourcesPage.heading}</h1>
-    <p>{sourcesPage.factCounts(facts.draft, facts.sourced, facts.checked)}</p>
-  </main>
-</BaseLayout>
+<PageShell title={titles.sources} canonicalPath="sources/">
+  <h1>{t.heading}</h1>
+  <p class="doc-lead">{t.intro}</p>
+
+  <h2 class="doc-h2">{t.countsHeading}</h2>
+  <p data-testid="fact-counts"><strong>{t.counts(facts.draft, facts.sourced, facts.checked)}</strong></p>
+  <ul class="doc-credits">
+    {t.countsExplain.map(([word, line]) => <li><strong>{word}</strong>{line}</li>)}
+  </ul>
+
+  <h2 class="doc-h2">{t.tableHeading}</h2>
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th scope="col">{t.columns.what}</th>
+        <th scope="col">{t.columns.source}</th>
+        <th scope="col">{t.columns.licence}</th>
+        <th scope="col">{t.columns.date}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <td>{r.what}</td>
+          <td data-label={t.columns.source}>{r.source}</td>
+          <td data-label={t.columns.licence}>{r.licence}</td>
+          <td data-label={r.date ? t.columns.date : undefined}>{r.date}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 class="doc-h2">{t.mapHeading}</h2>
+  <ul class="doc-credits" data-testid="map-credits">
+    {t.mapCredits.map((line) => <li>{line}</li>)}
+  </ul>
+
+  <h2 class="doc-h2">{t.photoHeading}</h2>
+  <p>{t.photoIntro}</p>
+  {withPhoto.length === 0 ? (
+    <p data-testid="photo-none">{t.photoNone(animals.length)}</p>
+  ) : (
+    <>
+      <ul class="doc-credits" data-testid="photo-credits">
+        {withPhoto.map((a) => {
+          const p = a.photo!.value;
+          return (
+            <li data-animal={a.slug}>
+              <strong>{a.name.value}</strong>
+              {t.photoBy(p.author, p.licence)}.{' '}
+              <a href={p.file_page}>{t.photoFile}</a>
+              {p.licence_url && <>{' · '}<a href={p.licence_url}>{t.photoLicence}</a></>}
+            </li>
+          );
+        })}
+      </ul>
+      {withoutPhoto > 0 && <p class="doc-small">{t.photoMissing(withoutPhoto)}</p>}
+    </>
+  )}
+
+  <h2 class="doc-h2">{t.softwareHeading}</h2>
+  <p>{t.software}</p>
+  <p class="doc-small">{t.contentLicence} {t.footer}</p>
+</PageShell>

@@ -20,7 +20,8 @@ PAPER = '#F6F4EE'
 STYLE = dict(forest='#5E9A57', lowtree='#BACFA2', open='#E9DFC6', built='#D3D1CC', bare='#E8E0CC',
              water='#AFCFDB', mangrove='#3E7A56', sea='#E3ECEE', shade=0.75, neigh=0.80, river='#8CB6C8')
 # hill-shade exaggeration per grid: the fine DEM has steeper local slopes, so it needs less
-EXAGGERATION = {'coarse': 2.5, 'fine': 1.4}
+EXAGGERATION = {'coarse': 2.5, 'fine': 1.15}
+HS_SMOOTH = {'coarse': 0.6, 'fine': 0.85}       # in cells; the fine DEM is grainy on the lowland
 SMOOTH = {'coarse': 0.7, 'fine': 0.9}          # land-cover edge softening, in cells
 SS = {6: 8, 7: 4}                                 # supersampling per zoom (default 2)
 # rivers: (smallest upstream area in km2, width factor) per zoom
@@ -44,13 +45,13 @@ def layers(g):
         ('built', lambda: sm(lc == 50)), ('bare', lambda: sm((lc == 60) | (lc == 70) | (lc == 100))),
         ('water', lambda: sm((((lc == 80) | (lc == 0)) & ~sea) | (lc == 90))), ('mangrove', lambda: sm(lc == 95)),
         ('seawater', lambda: gaussian_filter(sea.astype(np.float32), 0.7)),
-        ('hs', lambda: gaussian_filter(hillshade(g, dem, EXAGGERATION[g.name]), 0.6)),
+        ('hs', lambda: gaussian_filter(hillshade(g, dem, EXAGGERATION[g.name]), HS_SMOOTH[g.name])),
         # where a traced river may show: not on the flat, low coastal plain (the traced lines are
         # guesses there) and not over lakes and reservoirs, which the land cover already draws
         ('rivok', lambda: np.clip((gaussian_filter(dem, g.cells(0.3)) - RIVER_MIN_M) / 10, 0, 1)
                           * (1 - np.clip(gaussian_filter(((lc == 80) | (lc == 0)).astype(np.float32), g.cells(0.15)) * 2, 0, 1))),
     ]:
-        L[name] = cached(g, f'L_{name}_{s}_{EXAGGERATION[g.name]}_{RIVER_MIN_M}', fn)
+        L[name] = cached(g, f'L_{name}_{s}_{EXAGGERATION[g.name]}_{HS_SMOOTH[g.name]}_{RIVER_MIN_M}', fn)
     L['fw'] = forest_weight(g)
     L['k'] = kerala_mask(g, sea)
     return L

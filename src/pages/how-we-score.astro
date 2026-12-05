@@ -1,11 +1,46 @@
 ---
-// How we score (S16). T11 owns the final page.
-import BaseLayout from '../components/app/BaseLayout.astro';
-import { howWeScorePage, titles } from '../copy/site';
+// How we score (S16), in plain words. In this demo the spotting score is an estimate.
+import PageShell from '../components/states/PageShell.astro';
+import { howWeScore as t } from '../copy/pages';
+import { titles } from '../copy/site';
+import { url } from '../lib/url';
 ---
-<BaseLayout title={titles.howWeScore} canonicalPath="how-we-score/">
-  <main id="main" class="page">
-    <h1>{howWeScorePage.heading}</h1>
-    <p>{howWeScorePage.intro}</p>
-  </main>
-</BaseLayout>
+<PageShell title={titles.howWeScore} canonicalPath="how-we-score/">
+  <h1>{t.heading}</h1>
+  <p class="doc-lead">{t.intro}</p>
+  <p class="doc-lead"><strong>{t.demoNote}</strong></p>
+
+  <div class="doc-grid">
+    <section class="ui-card" aria-labelledby="score-spotting">
+      <h2 id="score-spotting">{t.spotting.heading}</h2>
+      <p>{t.spotting.lead}</p>
+      <p>{t.spotting.demo}</p>
+      <p><strong>{t.spotting.laterLead}</strong></p>
+      <ul class="doc-list">
+        {t.spotting.later.map((line) => <li>{line}</li>)}
+      </ul>
+      <p class="doc-small">{t.spotting.bands}</p>
+    </section>
+
+    <section class="ui-card" aria-labelledby="score-risk">
+      <h2 id="score-risk">{t.risk.heading}</h2>
+      <p>{t.risk.lead}</p>
+      <ul class="doc-rows">
+        {t.risk.rows.map(([name, n]) => <li><span>{name}</span><span>{n}</span></li>)}
+      </ul>
+      <p>{t.risk.unknown}</p>
+      <p class="doc-small">{t.risk.note}</p>
+    </section>
+
+    <section class="ui-card" aria-labelledby="score-trend">
+      <h2 id="score-trend">{t.trend.heading}</h2>
+      <p>{t.trend.lead}</p>
+      <ul class="doc-rows">
+        {t.trend.rows.map(([name, line]) => <li><span>{name}</span><span class="doc-plain">{line}</span></li>)}
+      </ul>
+      <p class="doc-small">{t.trend.unknown}</p>
+    </section>
+  </div>
+
+  <p class="doc-small">{t.footer} <a class="ui-link" href={url('sources/')}>{t.sourcesLink}</a></p>
+</PageShell>

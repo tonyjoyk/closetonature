@@ -147,3 +147,28 @@ export function pawFoot([ax, ay], w, { toe = 5, heel = 0.8, ground = 0 } = {}) {
   const front = ax + w / 2 + toe, back = ax - w / 2 - heel, h = ground - ay;
   return [[back, ground - 1.5], [back + 1.5, ground, 'c'], [front - 1.8, ground, 'c'], [front, ground - 1.4], [front - 2.2, ground - h * 0.72], [ax + w / 2 + 0.4, ay - 0.6], [ax, ay - w * 0.42], [ax - w / 2 - 0.2, ay - 0.4]];
 }
+
+// A marking round the lower leg (a stocking), for a surface with `mark: true`
+// painted `over` the leg's surface: wider than the leg (the engine clips it to
+// the leg), with a soft top edge that sits higher behind than in front.
+export function stockMark(c, w, from, { rise = 3, dip = 3, pad = 1.6, ground = 0 } = {}) {
+  const [x0, y0] = c[from], h = w[from] / 2 + pad;
+  const right = [], left = [];
+  for (let i = from + 1; i < c.length - 2; i++) { right.push([c[i][0] + w[i] / 2 + pad, c[i][1]]); left.unshift([c[i][0] - w[i] / 2 - pad, c[i][1]]); }
+  const e = c.length - 1;
+  return [[x0 - h, y0 - rise], [x0 - h * 0.3, y0 - rise * 0.2 + 1.4], [x0 + h * 0.5, y0 + dip * 0.7 + 1], [x0 + h, y0 + dip], ...right,
+    [c[e][0] + w[e] / 2 + pad + 1, ground - 1.5], [c[e][0] - w[e] / 2 - pad, ground - 1.5], ...left];
+}
+// A tube with a fur edge: the centre line is resampled and every second
+// width is a little larger, which gives shallow tufts along both sides.
+export function furTube(c, w, { n = 13, tuft = 0.08, startCap = 0.3 } = {}) {
+  const m = c.length - 1, cr = (a, b, d, e, t) => 0.5 * ((2 * b) + (-a + d) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (-a + 3 * b - 3 * d + e) * t * t * t);
+  const C = [], W = [];
+  for (let i = 0; i < n; i++) {
+    const u = i / (n - 1) * m, k = Math.min(m - 1, Math.floor(u)), t = u - k;
+    const P = (j) => c[Math.max(0, Math.min(m, j))], Q = (j) => w[Math.max(0, Math.min(m, j))];
+    C.push([0, 1].map((a) => cr(P(k - 1)[a], P(k)[a], P(k + 1)[a], P(k + 2)[a], t)));
+    W.push(cr(Q(k - 1), Q(k), Q(k + 1), Q(k + 2), t) * (i === 0 ? 1 : 1 + tuft * (i % 2 ? 1 : -1)));
+  }
+  return tube(C, W, { startCap });
+}

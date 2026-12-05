@@ -1,0 +1,47 @@
+/* Loading, error and not-found states (S15). Tokens only. */
+.state-loading {
+  display: grid;
+  gap: var(--space-4);
+}
+.state-loading-text {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.state-skeletons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: var(--space-4);
+}
+.state-error {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-6);
+}
+.state-error-title {
+  font-size: var(--text-tile);
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+.state-notfound {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+.state-notfound .ui-field {
+  width: 100%;
+  max-width: 420px;
+}
+.state-matches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.state-matches:empty {
+  display: none;
+}
+.state-matches a {
+  font-weight: 600;
+}

@@ -1,0 +1,57 @@
+/* The phone layout, below 720 px wide (S14, review decision 5, option B).
+   A note with Copy link on top, then the animal's page (or the list on the home page). No map.
+   Tokens only (DESIGN.md DS-1). Selectors use data-area so they hold when the areas change inside. */
+
+.phone-note {
+  display: none;
+}
+
+@media (max-width: 719px) {
+  .phone-note {
+    display: grid;
+    gap: var(--space-3);
+    margin: var(--space-4);
+    padding: var(--space-4);
+    border: var(--line-control) solid var(--control-line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .phone-note-title {
+    font-size: var(--text-h2);
+  }
+  .phone-note-copy {
+    width: 100%;
+  }
+
+  .site-header {
+    padding: 0 var(--space-4);
+    gap: var(--space-3);
+  }
+  .site-header .region {
+    display: none;
+  }
+
+  /* One column. The page scrolls as a whole. */
+  body .app {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  body .app > .phone-note {
+    order: -1;
+  }
+  body .app [data-area='map'] {
+    display: none;
+  }
+  /* An animal is open: show its page, not the list behind it. */
+  body .app[data-open='true'] [data-area='list'] {
+    display: none;
+  }
+  body .app [data-area='list'],
+  body .app [data-area='panel'] {
+    overflow: visible;
+    border: 0;
+    padding: var(--space-4);
+    min-width: 0;
+  }
+}

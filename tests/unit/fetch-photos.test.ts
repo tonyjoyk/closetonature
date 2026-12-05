@@ -14,6 +14,7 @@ import {
   parsePageImages,
   photoFact,
   readAuthor,
+  screenAuthors,
   stripHtml,
   writeSizes,
 } from '../../scripts/fetch/photos.mjs';
@@ -87,6 +88,13 @@ describe('Commons answers', () => {
   it('rejects refused licences and missing files with reasons', () => {
     expect(infos.get(requested[2])).toMatchObject({ ok: false, reason: expect.stringMatching(/not CC0, public domain, CC BY or CC BY-SA/) });
     expect(infos.get(requested[3])).toMatchObject({ ok: false, reason: 'file not found on Wikimedia Commons' });
+  });
+
+  it('refuses a credit that would put a scientific name on screen', () => {
+    const m = new Map([['File:A.jpg', { title: 'File:A.jpg', ok: true, author: 'Photo of Elephas maximus by A. Person' }], ['File:B.jpg', { title: 'File:B.jpg', ok: true, author: 'A. Person' }]]);
+    screenAuthors(m, ['Elephas maximus']);
+    expect(m.get('File:A.jpg')).toMatchObject({ ok: false, reason: expect.stringMatching(/scientific name/) });
+    expect(m.get('File:B.jpg')?.ok).toBe(true);
   });
 
   it('takes the first acceptable candidate and lists the rejected ones', () => {

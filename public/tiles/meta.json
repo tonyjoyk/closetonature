@@ -5,12 +5,12 @@
  "minzoom": 6,
  "maxzoom": 11,
  "bounds": [
-  74.37,
+  73.67,
   7.79,
-  77.91,
+  78.61,
   13.3
  ],
- "tiles": 962,
- "bytes": 2799882,
+ "tiles": 1312,
+ "bytes": 2894516,
  "attribution": "ESA WorldCover 2021 (CC BY 4.0) \u00b7 Elevation: Mapzen Terrain Tiles (SRTM, USGS, NOAA) \u00b7 Boundary: geoBoundaries (CC BY 4.0)"
 }

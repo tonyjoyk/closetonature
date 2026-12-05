@@ -449,7 +449,13 @@ export class Character {
         tox = lerp(tox, mapX(Mp, L.tuck[0], L.tuck[1]), k); toy = lerp(Math.min(toy, L.toe[1] - this.alt * 0.2), mapY(Mp, L.tuck[0], L.tuck[1]), k);
         f.th = lerp(f.th, (L.tuckRot ?? 0) * DEG, k); f.lift = this.alt; f.planted = false;
       }
-      const c = Math.cos(f.th), s = Math.sin(f.th);
+      // posed paws (pose key `legs`): an offset from where the gait put the paw
+      const px = ch[L.cx], py = ch[L.cx + 1], th = f.th + ch[L.cx + 2] * DEG;
+      f.up = py < 0 ? -py : 0;
+      const home = ch[L.cx + 3];
+      if (home) tox = lerp(tox, L.toe[0], clamp(home, 0, 1));
+      tox += px; toy += py;
+      const c = Math.cos(th), s = Math.sin(th);
       const rx = L.ankle[0] - L.toe[0], ry = L.ankle[1] - L.toe[1];
       const ax = tox + rx * c - ry * s, ay = toy + rx * s + ry * c;
       // the shoulder blade and pelvis give a little towards the paw
@@ -457,7 +463,7 @@ export class Character {
       const k = solveTwoBone(hx, hy, ax, ay, L.l1, L.l2, L.bend);
       M[L.first] = pivotMatrix(L.hip[0], L.hip[1], k.hx, k.hy, Math.atan2(k.ky - k.hy, k.kx - k.hx) - L.a1);
       M[L.first + 1] = pivotMatrix(L.knee[0], L.knee[1], k.kx, k.ky, Math.atan2(k.ay - k.ky, k.ax - k.kx) - L.a2);
-      M[L.first + 2] = pivotMatrix(L.ankle[0], L.ankle[1], k.ax, k.ay, f.th);
+      M[L.first + 2] = pivotMatrix(L.ankle[0], L.ankle[1], k.ax, k.ay, th);
       this.legState[i].flex = k.flex; this.legState[i].reached = k.reached;
     }
     // chains
@@ -555,7 +561,7 @@ export class Character {
       }
       for (let i = 0; i < rig.legs.length; i++) {
         const f = this.feet[i], Lg = rig.legs[i];
-        const k = 1 - clamp(f.lift / (Lg.lift * 0.6), 0, 1);
+        const k = 1 - clamp((f.lift + (f.up || 0)) / (Lg.lift * 0.6), 0, 1);
         if (k <= 0) continue;
         ctx.globalAlpha = a0 * L.shadow.foot * k;
         ctx.drawImage(spr, f.x + sh.foot.dx - sh.foot.rx, Lg.toe[1] - sh.foot.ry + sh.foot.dy, sh.foot.rx * 2, sh.foot.ry * 2);
@@ -582,7 +588,7 @@ export class Character {
       }
       fillSurface(ctx, (target) => { for (const i of run.parts) trace(target, rig.parts[i].ops, this.pts[i]); },
         { base: pal[t.base], hi: pal[t.hi], shade: pal[t.shade], rim: pal[t.rim], rimAbove: t.rimAbove }, lx, ly, rimW, L.shade * (t.shadeScale ?? 1), L.hi * (t.hiScale ?? 1),
-        run.overlays && run.overlays.map((o) => ({ color: pal[o.tone], build: (target) => trace(target, rig.parts[o.part].ops, this.pts[o.part]) })), L.rimDir[0] * flip, L.rimDir[1]);
+        run.overlays && run.overlays.filter((o) => !(o.mark && o.minPx > sizePx)).map((o) => ({ color: pal[o.tone], mark: o.mark, hi: pal[o.hi], shade: pal[o.shade], build: (target) => trace(target, rig.parts[o.part].ops, this.pts[o.part]) })), L.rimDir[0] * flip, L.rimDir[1]);
     }
     if (this.puffs.length) {
       const a0 = ctx.globalAlpha;

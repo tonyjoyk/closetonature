@@ -170,6 +170,21 @@ export function downloadUrls(info) {
 }
 
 /**
+ * The site never shows scientific names, and the build fails if one appears in a credit. Marks files whose
+ * author text contains one as not usable (mutates and returns the map).
+ * @param {Map<string, any>} infos @param {string[]} scientificNames
+ */
+export function screenAuthors(infos, scientificNames) {
+  const names = scientificNames.map((n) => n.toLowerCase()).filter(Boolean);
+  for (const [title, info] of infos) {
+    if (!info.ok) continue;
+    const hit = names.find((n) => info.author.toLowerCase().includes(n));
+    if (hit) infos.set(title, { title, ok: false, reason: `the author text contains a scientific name ("${hit}"), which the site does not show` });
+  }
+  return infos;
+}
+
+/**
  * Picks the first acceptable candidate. Returns the choice and every rejection with its reason.
  * @param {{ title: string, from: string }[]} candidates
  * @param {Map<string, any>} infos
@@ -253,7 +268,9 @@ async function download(client, info, deadHosts) {
     try {
       return await client.buffer(url);
     } catch (e) {
-      if (e instanceof NetworkError) deadHosts.add(host);
+      // Skip a host for the rest of the run only when it cannot be reached at all (blocked or unknown),
+      // not after a dropped connection.
+      if (e instanceof NetworkError && /proxy refused|did not resolve/.test(e.detail)) deadHosts.add(host);
       last = e;
     }
   }
@@ -284,7 +301,10 @@ export async function run({ root, only, client, log = console.log }) {
     if (l) list.push({ title: l, from: `Lead image of the English Wikipedia article "${r.enwiki.title}"` });
     titlesFor.set(a.slug, list.filter((c, i) => c.title && list.findIndex((d) => d.title === c.title) === i));
   }
-  const infos = await imageInfos(client, [...titlesFor.values()].flat().map((c) => c.title));
+  const infos = screenAuthors(
+    await imageInfos(client, [...titlesFor.values()].flat().map((c) => c.title)),
+    loadCurated(root).animals.map((a) => a.scientific_name),
+  );
 
   const snapshot = { ...SNAPSHOT_META, retrieved, animals: {} };
   const report = { retrieved, animals: {} };
@@ -292,6 +312,7 @@ export async function run({ root, only, client, log = console.log }) {
   const deadHosts = new Set();
   const filesExist = (slug) => PHOTO_SIZES.every((s) => existsSync(join(photosDir, `${slug}-${s}.webp`)));
 
+  const failed = [];
   for (const a of curated.animals) {
     const candidates = titlesFor.get(a.slug) ?? [];
     const prevEntry = previous?.animals?.[a.slug];
@@ -330,30 +351,49 @@ export async function run({ root, only, client, log = console.log }) {
       } catch (e) {
         const why = `download failed: ${e instanceof HttpError || e instanceof NetworkError ? e.message : e?.message ?? e}`;
         if (!keepPrevious(why)) report.animals[a.slug] = { status: 'error', file: chosen.title, reason: why, rejected };
+        failed.push({ a, chosen, rejected });
         continue;
       }
     }
     snapshot.animals[a.slug] = { photo: photoFact(chosen, retrieved) };
-    report.animals[a.slug] = {
-      status: 'accepted',
-      file: chosen.title,
-      from: chosen.from,
-      licence: info.licence,
-      author: info.author,
-      sha1: info.sha1,
-      original: { width: info.width, height: info.height },
-      sizes,
-      ...(rejected.length ? { rejected } : {}),
-    };
+    report.animals[a.slug] = acceptedReport(chosen, sizes, rejected);
+  }
+  // One more pass for downloads that failed (usually rate limits), after the others had time to settle.
+  for (const { a, chosen, rejected } of failed) {
+    try {
+      const { bytes } = await download(client, chosen.info, deadHosts);
+      const sizes = await writeSizes(bytes, staging, a.slug);
+      staged.push(a.slug);
+      log(`  ${a.slug}: ${chosen.title} (${chosen.info.licence}), second try`);
+      snapshot.animals[a.slug] = { photo: photoFact(chosen, retrieved) };
+      report.animals[a.slug] = acceptedReport(chosen, sizes, rejected);
+    } catch {
+      // Keep the first failure in the report.
+    }
   }
   return { snapshot, report, staged, staging, photosDir };
+}
+
+function acceptedReport(chosen, sizes, rejected) {
+  const { info } = chosen;
+  return {
+    status: 'accepted',
+    file: chosen.title,
+    from: chosen.from,
+    licence: info.licence,
+    author: info.author,
+    sha1: info.sha1,
+    original: { width: info.width, height: info.height },
+    sizes,
+    ...(rejected.length ? { rejected } : {}),
+  };
 }
 
 if (isMain(import.meta.url)) {
   ensureProxySupport();
   const { root, only } = parseArgs();
   const dir = sourcesDir(root);
-  const client = createClient({ minIntervalMs: { 'commons.wikimedia.org': 1000, 'en.wikipedia.org': 1000, 'upload.wikimedia.org': 1000, 'thumb.wikimedia.org': 1000, default: 1000 }, log: console.log });
+  const client = createClient({ minIntervalMs: { 'commons.wikimedia.org': 1000, 'en.wikipedia.org': 1000, 'upload.wikimedia.org': 2000, 'thumb.wikimedia.org': 2000, default: 1000 }, log: console.log });
   let result;
   try {
     result = await run({ root, only, client });

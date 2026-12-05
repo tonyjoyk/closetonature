@@ -1,29 +1,307 @@
-// Animal panel placeholder (T02). Shows the open animal's name so a shared link reads before any
-// script runs. T10 replaces it with every section, popovers and the menu.
-import { useEffect, useRef } from 'preact/hooks';
-import { placeholders, site } from '../../copy/site';
-import { closePanel, getAnimal, openAnimal } from '../../state/store';
+// Animal panel (T10, screens S05 to S08). One scrolling panel with a sticky section bar (CH-25), not tabs.
+// Opens from a tile, a pin, a relative or a deep link; the URL is the animal's page (plan 2.3).
+// Focus moves to the name on open and back to the opener on close (plan 2.8). Esc is handled by
+// App.tsx; popovers and the menu stop it first, so Esc closes the top layer only.
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { panelText } from '../../copy/panel';
+import type { PublishedAnimal } from '../../lib/types';
+import { animalUrl, url } from '../../lib/url';
+import { details, EMBED_ID, loadDetail, primeDetail, readEmbedded } from '../../state/panel';
+import { closePanel, data, focusAnimal, getAnimal, getPark, openAnimal, openAnimalBySlug, selectPark, setUi } from '../../state/store';
+import { Button, Menu, NoPhoto, SectionBar } from '../ui';
+import { NewTab, OutArrow, Sections } from './Sections';
+import { serverDetail } from './serverData';
+import './panel.css';
+
+type SectionId = 'overview' | 'places' | 'how-to-spot' | 'trend' | 'relatives';
+const SECTION_IDS: SectionId[] = ['overview', 'places', 'how-to-spot', 'trend', 'relatives'];
+const FLAG_EVENT = 'ctn:open-flag'; // listened to by the flag form (src/components/flag)
+
+let hydrated = false;
+
+const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/** The record for a slug, from the cache, the server, or the page itself (no request on a deep link). */
+function detailFor(slug: string): PublishedAnimal | undefined {
+  const st = details.value[slug];
+  if (st?.status === 'ready') return st.animal;
+  if (import.meta.env.SSR) return serverDetail(slug);
+  return readEmbedded(slug) ?? undefined;
+}
+
+/** The JSON a page carries for its open animal. "<" is escaped so the text cannot end the script. */
+const embedded = new WeakMap<PublishedAnimal, string>();
+function embedJson(a: PublishedAnimal): string {
+  let s = embedded.get(a);
+  if (s === undefined) {
+    s = JSON.stringify(a).replace(/</g, '\\u003c');
+    embedded.set(a, s);
+  }
+  return s;
+}
 
 export default function Panel() {
   const slug = openAnimal.value;
-  const animal = slug ? getAnimal(slug) : undefined;
-  const heading = useRef<HTMLHeadingElement>(null);
+  const index = slug ? getAnimal(slug) : undefined;
+  const animal = slug ? detailFor(slug) : undefined;
+  const failed = !!slug && details.value[slug]?.status === 'error';
 
-  // Opening a panel moves focus to the animal's name (plan 2.8).
+  const root = useRef<HTMLElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const prevSlug = useRef<string | null>(slug);
+  const [current, setCurrent] = useState<SectionId>('overview');
+  const [copied, setCopied] = useState<null | 'ok' | 'failed'>(null);
+  const copyTimer = useRef<number | undefined>(undefined);
+
+  // Data: keep the page's own record, or fetch it.
   useEffect(() => {
-    if (slug && document.activeElement && document.activeElement !== document.body) heading.current?.focus();
+    if (!slug) return;
+    const embedded = readEmbedded(slug);
+    if (embedded) primeDetail(embedded);
+    else void loadDetail(slug);
   }, [slug]);
 
-  if (!animal) return null;
+  // Fetch ahead when a tile or pin is in focus, so the panel opens without a wait.
+  useEffect(
+    () =>
+      focusAnimal.subscribe((s) => {
+        if (s && hydrated) void loadDetail(s);
+      }),
+    [],
+  );
+
+  // Focus: to the name on open, back to the opener on close (plan 2.8, CH-24).
+  useEffect(() => {
+    const prev = prevSlug.current;
+    prevSlug.current = slug;
+    if (!hydrated) {
+      hydrated = true;
+      if (slug) jumpToHash(false);
+      return;
+    }
+    if (slug && slug !== prev) {
+      if (!prev) {
+        const active = document.activeElement as HTMLElement | null;
+        opener.current = active && active !== document.body && !root.current?.contains(active) ? active : null;
+      }
+      if (root.current) root.current.scrollTop = 0;
+      setCurrent('overview');
+      heading.current?.focus({ preventScroll: true });
+    } else if (!slug && prev) {
+      const active = document.activeElement;
+      if (active && active !== document.body) return; // the visitor has moved on; leave focus there
+      const back =
+        (opener.current?.isConnected && opener.current.getClientRects().length ? opener.current : null) ??
+        document.querySelector<HTMLElement>(`a.tile[data-slug="${prev}"]`);
+      back?.focus();
+      opener.current = null;
+    }
+  }, [slug]);
+
+  // The current section follows the scroll (CH-25).
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !animal) return;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setCurrent(sectionAtTop(el)));
+    };
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      el.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [slug, !!animal]);
+
+  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
+
+  if (!slug || !index) return null;
+
+  function barHeight(): number {
+    return root.current?.querySelector<HTMLElement>('.ap-bar')?.getBoundingClientRect().height ?? 0;
+  }
+
+  function sectionAtTop(el: HTMLElement): SectionId {
+    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 2) {
+      const last = [...SECTION_IDS].reverse().find((id) => el.querySelector(`#${id}`));
+      if (last && el.scrollTop > 0) return last;
+    }
+    const line = el.getBoundingClientRect().top + barHeight() + 24;
+    let at: SectionId = 'overview';
+    for (const id of SECTION_IDS) {
+      const s = el.querySelector<HTMLElement>(`#${id}`);
+      if (s && s.getBoundingClientRect().top <= line) at = id;
+    }
+    return at;
+  }
+
+  /** Scrolls the panel to a section, puts it in the URL hash, and moves focus to its heading. */
+  function jump(id: SectionId, focus = true) {
+    const el = root.current;
+    const target = el?.querySelector<HTMLElement>(`#${id}`);
+    if (!el || !target) return;
+    const top = id === 'overview' ? 0 : el.scrollTop + target.getBoundingClientRect().top - el.getBoundingClientRect().top - barHeight() - 8;
+    el.scrollTo({ top: Math.max(0, top), behavior: reducedMotion() ? 'auto' : 'smooth' });
+    const hash = id === 'overview' ? '' : `#${id}`;
+    history.replaceState(history.state, '', location.pathname + location.search + hash);
+    setCurrent(id);
+    if (focus) {
+      const h = id === 'overview' ? heading.current : target.querySelector<HTMLElement>('h3, h4');
+      h?.focus({ preventScroll: true });
+      if (id !== 'overview') {
+        target.setAttribute('data-flash', 'true');
+        window.setTimeout(() => target.removeAttribute('data-flash'), 1000);
+      }
+    }
+  }
+
+  /** On a deep link such as #how-to-spot, show that section. */
+  function jumpToHash(focus: boolean) {
+    const h = location.hash.replace(/^#/, '') as SectionId;
+    if (SECTION_IDS.includes(h) && h !== 'overview') requestAnimationFrame(() => jump(h, focus));
+  }
+
+  const onJump = (id: string, e: MouseEvent) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    jump(id as SectionId);
+  };
+
+  const onOpenAnimal = (s: string, e: MouseEvent) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (openAnimalBySlug(s)) e.preventDefault();
+  };
+
+  const onShowPark = (park: string) => selectPark(park);
+
+  async function copyLink() {
+    const href = new URL(animalUrl(slug!), location.origin).href;
+    try {
+      await navigator.clipboard.writeText(href);
+      setCopied('ok');
+    } catch {
+      setCopied('failed');
+    }
+    window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopied(null), 4000);
+  }
+
+  function openFlag() {
+    const section = current === 'overview' ? '' : current;
+    document.dispatchEvent(new CustomEvent(FLAG_EVENT, { detail: { section } }));
+    setUi({ flagOpen: true });
+  }
+
+  const sections = SECTION_IDS.filter((id) => id !== 'relatives' || (animal && (animal.relatives || animal.also_found_in))).map((id) => ({
+    id,
+    label: panelText.sections[id],
+    href: id === 'overview' ? '#overview' : `#${id}`,
+  }));
+
+  const photo = animal?.photo?.value ?? null;
+  const wiki = animal?.wikipedia?.value ?? null;
+  const name = animal?.name.value ?? index.name;
+
   return (
-    <section class="panel" aria-label={placeholders.panel} data-area="panel">
-      <button type="button" class="panel-close" onClick={() => closePanel()}>
-        {placeholders.close}
-      </button>
-      <h2 id="panel-name" tabIndex={-1} ref={heading}>
-        {animal.name}
-      </h2>
-      {animal.draft && <p>{site.draftLine}</p>}
+    <section ref={root} class="panel animal-panel" id="animal-panel" aria-label={panelText.region} data-area="panel" data-enter={hydrated ? 'true' : undefined}>
+      <div class="ap-closebar">
+        <button type="button" class="ui-btn ap-close" onClick={() => closePanel()}>
+          {panelText.close} <span aria-hidden="true">{panelText.closeGlyph}</span>
+        </button>
+      </div>
+
+      <figure class="ap-photo">
+        <div class="ap-photo-frame">
+          {photo ? (
+            <img
+              src={url(photo.src.s480)}
+              srcset={`${url(photo.src.s480)} 480w, ${url(photo.src.s1200)} 1200w`}
+              sizes="560px"
+              alt={photo.alt ?? panelText.photoAlt(name)}
+              decoding="async"
+            />
+          ) : (
+            <NoPhoto label={panelText.noPhoto} />
+          )}
+        </div>
+        {(photo || wiki) && (
+          <figcaption class="ap-credit">
+            {photo ? (
+              <a href={photo.file_page} target="_blank" rel="noopener noreferrer">
+                {panelText.photoCredit(photo.author, photo.licence)}
+                <OutArrow />
+                <NewTab />
+              </a>
+            ) : (
+              <span />
+            )}
+            {wiki && (
+              <a class="ui-link" href={wiki} target="_blank" rel="noopener noreferrer">
+                {panelText.morePhotos}
+                <OutArrow />
+                <NewTab />
+              </a>
+            )}
+          </figcaption>
+        )}
+      </figure>
+
+      <div class="ap-title">
+        <h2 id="panel-name" class="ap-name" tabIndex={-1} ref={heading}>
+          {wiki ? (
+            <a href={wiki} target="_blank" rel="noopener noreferrer" aria-label={`${panelText.nameOnWikipedia(name)} ${panelText.newTab}`}>
+              {name}
+              <OutArrow />
+            </a>
+          ) : (
+            name
+          )}
+        </h2>
+        <div class="ap-actions">
+          <Button onClick={() => void copyLink()}>{panelText.copyLink}</Button>
+          <Menu
+            label={panelText.moreActions}
+            trigger="⋯"
+            items={[
+              { id: 'copy', label: panelText.menu.copyLink },
+              { id: 'flag', label: panelText.menu.flag },
+              { id: 'sources', label: panelText.menu.sources, href: url('sources/') },
+            ]}
+            onSelect={(id) => {
+              if (id === 'copy') void copyLink();
+              else if (id === 'flag') openFlag();
+            }}
+          />
+        </div>
+        <p class="ap-copied" role="status">
+          {copied === 'ok' ? panelText.linkCopied : copied === 'failed' ? panelText.copyFailed : ''}
+        </p>
+      </div>
+
+      <div class="ap-bar">
+        <SectionBar label={panelText.sectionsLabel} items={sections} current={current} onSelect={onJump} />
+      </div>
+
+      {animal ? (
+        <Sections
+          animal={animal}
+          animals={data.value?.animals ?? []}
+          park={getPark}
+          onJump={onJump}
+          onShowPark={onShowPark}
+          onOpenAnimal={onOpenAnimal}
+          onFlag={openFlag}
+        />
+      ) : (
+        <div class="ap-state" role="status">
+          <p>{failed ? panelText.loadFailed : panelText.loading}</p>
+          {failed && <Button onClick={() => void loadDetail(slug)}>{panelText.tryAgain}</Button>}
+        </div>
+      )}
+
+      {animal && <script type="application/json" id={EMBED_ID} data-slug={animal.slug} dangerouslySetInnerHTML={{ __html: embedJson(animal) }} />}
     </section>
   );
 }

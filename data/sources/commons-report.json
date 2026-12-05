@@ -1,0 +1,398 @@
+{
+  "retrieved": "2026-12-05",
+  "animals": {
+    "asian-elephant": {
+      "status": "accepted",
+      "file": "File:Elephas maximus (Bandipur).jpg",
+      "from": "Image on Wikidata item Q133006",
+      "licence": "CC BY-SA 3.0",
+      "author": "Yathin S Krishnappa",
+      "sha1": "c55357e0796bdf1fd03d4fc54a2866beae3a1571",
+      "original": {
+        "width": 2598,
+        "height": 1732
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 85,
+          "bytes": 2802
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 49254
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 800,
+          "bytes": 273592
+        }
+      ]
+    },
+    "bengal-monitor": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "bengal-tiger": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "bicoloured-frog": {
+      "status": "accepted",
+      "file": "File:Bicolored Frog ( Clinotarsus curtipes ).jpg",
+      "from": "Image on Wikidata item Q2275896",
+      "licence": "CC BY-SA 4.0",
+      "author": "Anand2202",
+      "sha1": "0afc43e4ae7912bb6d4c983838a0cd7261042b23",
+      "original": {
+        "width": 4320,
+        "height": 3240
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 96,
+          "bytes": 3626
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 360,
+          "bytes": 31774
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 900,
+          "bytes": 136590
+        }
+      ],
+      "rejected": [
+        {
+          "file": "File:Rana curtipes.jpg",
+          "from": "Image on Wikidata item Q2275896",
+          "reason": "no author named on the file page"
+        }
+      ]
+    },
+    "black-crowned-night-heron": {
+      "status": "accepted",
+      "file": "File:Nycticorax nycticorax nycticorax, Camargue (33620984464).jpg",
+      "from": "Image on Wikidata item Q126216",
+      "licence": "CC BY 2.0",
+      "author": "Jac. Janssen",
+      "sha1": "850059ad0cf532f972852e878b2063719b433de9",
+      "original": {
+        "width": 6000,
+        "height": 4000
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 85,
+          "bytes": 4010
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 53250
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 800,
+          "bytes": 235428
+        }
+      ]
+    },
+    "bonnet-macaque": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "crested-serpent-eagle": {
+      "status": "error",
+      "file": "File:Spilornis cheela (Bandipur, 2008).jpg",
+      "reason": "download failed: HTTP 429 from https://upload.wikimedia.org/wikipedia/commons/3/37/Spilornis_cheela_%28Bandipur%2C_2008%29.jpg",
+      "rejected": []
+    },
+    "dhole": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "gaur": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "great-hornbill": {
+      "status": "accepted",
+      "file": "File:Great hornbill Photograph by Shantanu Kuveskar.jpg",
+      "from": "Image on Wikidata item Q232768",
+      "licence": "CC BY-SA 4.0",
+      "author": "Shantanu Kuveskar",
+      "sha1": "b28dddcb772b517d75fc49113259bf3569679a5f",
+      "original": {
+        "width": 600,
+        "height": 800
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 171,
+          "bytes": 4306
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 640,
+          "bytes": 47616
+        },
+        {
+          "size": 1200,
+          "width": 600,
+          "height": 800,
+          "bytes": 67020
+        }
+      ]
+    },
+    "grey-junglefowl": {
+      "status": "accepted",
+      "file": "File:Gallus sonneratii (Bandipur).jpg",
+      "from": "Image on Wikidata item Q304434",
+      "licence": "CC BY-SA 3.0",
+      "author": "Yathin S Krishnappa",
+      "sha1": "b9f6d681573f5acf21fc1c740b67a5c3922aa0ae",
+      "original": {
+        "width": 2747,
+        "height": 1832
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 85,
+          "bytes": 3032
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 320,
+          "bytes": 40580
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 801,
+          "bytes": 185294
+        }
+      ]
+    },
+    "grizzled-giant-squirrel": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "indian-bullfrog": {
+      "status": "error",
+      "file": "File:HoplobatrachusTigerinus.jpg",
+      "reason": "download failed: HTTP 429 from https://upload.wikimedia.org/wikipedia/commons/4/45/HoplobatrachusTigerinus.jpg",
+      "rejected": []
+    },
+    "indian-peafowl": {
+      "status": "accepted",
+      "file": "File:Indian Peacock in Tholpetty Wildlife Sanctuary 01.JPG",
+      "from": "Image on Wikidata item Q61865",
+      "licence": "CC BY-SA 4.0",
+      "author": "Praveenp",
+      "sha1": "26ef461430904c482e6be8e8781db1bc38354472",
+      "original": {
+        "width": 3872,
+        "height": 2424
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 80,
+          "bytes": 2472
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 300,
+          "bytes": 34396
+        },
+        {
+          "size": 1200,
+          "width": 1200,
+          "height": 751,
+          "bytes": 142800
+        }
+      ]
+    },
+    "indian-rock-python": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "indian-star-tortoise": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "king-cobra": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "leopard": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "lion-tailed-macaque": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "malabar-giant-squirrel": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "malabar-gliding-frog": {
+      "status": "accepted",
+      "file": "File:Rhacophorus malabaricus.jpg",
+      "from": "Image on Wikidata item Q2715883",
+      "licence": "CC BY-SA 3.0",
+      "author": "L. Shyamal",
+      "sha1": "c6645d03bd9c5e3d9d6ff26fd6eee9cd9803039e",
+      "original": {
+        "width": 800,
+        "height": 476
+      },
+      "sizes": [
+        {
+          "size": 128,
+          "width": 128,
+          "height": 76,
+          "bytes": 1358
+        },
+        {
+          "size": 480,
+          "width": 480,
+          "height": 286,
+          "bytes": 17766
+        },
+        {
+          "size": 1200,
+          "width": 800,
+          "height": 476,
+          "bytes": 49658
+        }
+      ]
+    },
+    "malabar-grey-hornbill": {
+      "status": "error",
+      "file": "File:Ocyceros griseus -India-6-4c.jpg",
+      "reason": "download failed: cannot reach upload.wikimedia.org: UND_ERR_SOCKET other side closed",
+      "rejected": []
+    },
+    "malabar-parakeet": {
+      "status": "error",
+      "file": "File:Psittacula columboides (male) -Kerala -India-8-4c.jpg",
+      "reason": "download failed: no download address",
+      "rejected": []
+    },
+    "malabar-pied-hornbill": {
+      "status": "error",
+      "file": "File:Malabar pied hornbill (Anthracoceros coronatus) male.jpg",
+      "reason": "download failed: no download address",
+      "rejected": []
+    },
+    "malabar-pit-viper": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "malabar-trogon": {
+      "status": "error",
+      "file": "File:Male Malabar Trogon (crop).jpg",
+      "reason": "download failed: no download address",
+      "rejected": []
+    },
+    "malabar-whistling-thrush": {
+      "status": "rejected",
+      "rejected": [
+        {
+          "file": "File:Back Whistling Thrush Sheikalmudi Feb26 A7CR 10052.jpg",
+          "from": "Image on Wikidata item Q1063234",
+          "reason": "author text is 560 characters long; check it by hand"
+        }
+      ]
+    },
+    "mugger-crocodile": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "nilgiri-langur": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "nilgiri-tahr": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "oriental-darter": {
+      "status": "error",
+      "file": "File:Darter I IMG 8195.jpg",
+      "reason": "download failed: no download address",
+      "rejected": []
+    },
+    "purple-frog": {
+      "status": "error",
+      "file": "File:Nasikabatrachus sahyadrensis.jpg",
+      "reason": "download failed: no download address",
+      "rejected": []
+    },
+    "purple-heron": {
+      "status": "error",
+      "file": "File:Ardea purpurea (Domaine des oiseaux).jpg",
+      "reason": "download failed: no download address",
+      "rejected": []
+    },
+    "sambar": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "sloth-bear": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "smooth-coated-otter": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "spotted-deer": {
+      "status": "none",
+      "reason": "animal not resolved on Wikidata"
+    },
+    "sri-lanka-frogmouth": {
+      "status": "error",
+      "file": "File:Srilankan Frogmouth RJM 8824.jpg",
+      "reason": "download failed: no download address",
+      "rejected": []
+    },
+    "whimbrel": {
+      "status": "error",
+      "file": "File:Whimbrel Numenius phaeopus.jpg",
+      "reason": "download failed: no download address",
+      "rejected": []
+    },
+    "white-bellied-treepie": {
+      "status": "error",
+      "file": "File:White-bellied Treepie 2.jpg",
+      "reason": "download failed: no download address",
+      "rejected": []
+    }
+  }
+}

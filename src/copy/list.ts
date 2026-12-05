@@ -1,2 +1,109 @@
-// On-screen text for the list area (rule C-5). Owned by T09. Empty until then.
-export {};
+// On-screen text for the list area and the header search (rule C-5). Owned by T09.
+// Words follow ux-audit CH-2, CH-3, CH-17 to CH-20, CH-23 and CH-38.
+import type { AnimalGroup, IndexAnimal } from '../lib/types';
+import type { Group, Sort } from '../lib/url';
+
+type RiskCategory = IndexAnimal['risk']['category'];
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+/** Singular and plural of each group, in lower case for sentences. */
+const nouns: Record<Group, [string, string]> = {
+  all: ['animal', 'animals'],
+  mammals: ['mammal', 'mammals'],
+  birds: ['bird', 'birds'],
+  reptiles: ['reptile', 'reptiles'],
+  amphibians: ['amphibian', 'amphibians'],
+};
+const count = (n: number, g: Group) => plural(n, nouns[g][0], nouns[g][1]);
+const quoted = (q: string) => `"${q.trim()}"`;
+
+export const list = {
+  /** the list heading, by scope (CH-17); the list follows the park, the group and the search (LR-S17) */
+  heading: (n: number, g: Group, park: string | null, query: string) => {
+    const where = park ? `at ${park}` : query.trim() ? '' : 'in Kerala';
+    const match = query.trim() ? `match ${quoted(query)}` : '';
+    return [count(n, g), where, match].filter(Boolean).join(' ');
+  },
+  /** the scope chip that clears the park; its visible text is the park's short name */
+  clearPark: 'Show all of Kerala',
+  /** the scope chip that clears the search; its visible text is the search */
+  clearSearch: 'Clear the search',
+  clearGroup: 'Show all groups',
+
+  groupsLabel: 'Show a group',
+  groups: { all: 'All', mammals: 'Mammals', birds: 'Birds', reptiles: 'Reptiles', amphibians: 'Amphibians' } satisfies Record<Group, string>,
+
+  sortLabel: 'Sort by',
+  sorts: {
+    spot: 'Easiest to spot',
+    name: 'Name, A to Z',
+    risk: 'Most at risk first',
+    nearest: 'Nearest to you',
+  } satisfies Record<Sort, string>,
+  /** shorter words for the 240 px sidebar */
+  sortsShort: { spot: 'Easiest', name: 'A to Z', risk: 'Most at risk', nearest: 'Nearest' } satisfies Record<Sort, string>,
+
+  tilesLabel: 'Animals',
+  noPhoto: 'No photo yet',
+  draft: 'Draft',
+  livesIn: (parks: number) => `Lives in ${plural(parks, 'park', 'parks')}`,
+  /** CH-20: spotting word for a score from 1 to 10 */
+  spotWord: (spot: number | null) =>
+    spot === null ? null : spot >= 8 ? 'Easy to spot' : spot >= 5 ? 'Good chance' : spot >= 3 ? 'Hard to spot' : 'Very hard to spot',
+  /** CH-20: risk of extinction in words, from the Red List category */
+  riskWord: (category: RiskCategory) => {
+    switch (category) {
+      case 'LC':
+        return 'Low risk';
+      case 'NT':
+        return 'Near threatened';
+      case 'VU':
+        return 'Vulnerable';
+      case 'EN':
+        return 'Endangered';
+      case 'CR':
+        return 'Critically endangered';
+      case 'EW':
+        return 'Extinct in the wild';
+      case 'DD':
+        return 'Not enough data';
+      default:
+        return 'Not assessed yet';
+    }
+  },
+  tileWords: (spot: number | null, category: RiskCategory) =>
+    [list.spotWord(spot), list.riskWord(category)].filter(Boolean).join(' · '),
+
+  /** CH-19: the return-visit row */
+  recentHeading: 'You looked at',
+
+  /** CH-38 and S12: nothing to show */
+  emptySearch: (q: string) => `We couldn't find ${quoted(q)}.`,
+  emptySearchHint: 'Try a shorter word, or browse by group.',
+  emptySearchParks: 'Parks with that name:',
+  emptyGroupAtPark: (g: AnimalGroup, park: string) => `No ${nouns[g][1]} at ${park}.`,
+  emptyGroupAtParkHint: (g: AnimalGroup) => `See every ${nouns[g][0]} in Kerala.`,
+  emptyGroupSearch: (g: AnimalGroup, q: string) => `No ${nouns[g][1]} match ${quoted(q)}.`,
+  emptyGroup: (g: AnimalGroup) => `No ${nouns[g][1]} in Kerala yet.`,
+  emptyAll: 'No animals to show yet.',
+  emptyPark: (park: string) => `No animals at ${park} yet.`,
+  emptyParkHint: 'We have not linked any animals to this park yet.',
+  showAllOfKerala: 'Show all of Kerala',
+  showAllGroups: 'Show all groups',
+};
+
+export const search = {
+  placeholder: 'Search animals or parks',
+  label: 'Search animals or parks',
+  animals: 'Animals',
+  parks: 'Parks',
+  noAnimals: (q: string) => `No animals match ${quoted(q)}`,
+  noParks: (q: string) => `No parks match ${quoted(q)}`,
+  parkCount: (n: number) => plural(n, 'animal', 'animals'),
+  /** read by screen readers as the results change */
+  resultsStatus: (animals: number, parks: number) =>
+    animals + parks === 0
+      ? 'No matches.'
+      : `${plural(animals, 'animal', 'animals')} and ${plural(parks, 'park', 'parks')} match. Use the up and down arrows to choose.`,
+};

@@ -1,12 +1,15 @@
 ---
-// Unknown links (S15). T11 owns the final page: search and "See all animals".
+// Unknown links (S15, fourth card): "We don't have this animal yet." with a search and "See all animals".
 import BaseLayout from '../components/app/BaseLayout.astro';
-import { notFound, titles } from '../copy/site';
-import { url } from '../lib/url';
+import NotFound from '../components/states/NotFound';
+import { titles } from '../copy/site';
+import "../styles/phone.css";
+import { loadIndex } from '../lib/published';
+
+const animals = loadIndex().animals.map((a) => ({ slug: a.slug, name: a.name }));
 ---
 <BaseLayout title={titles.notFound}>
   <main id="main" class="page">
-    <h1>{notFound.heading}</h1>
-    <p><a href={url('in/kerala/')}>{notFound.seeAll}</a></p>
+    <NotFound client:load animals={animals} />
   </main>
 </BaseLayout>
