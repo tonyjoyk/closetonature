@@ -1,0 +1,88 @@
+// Map key (CH-6, CH-7, LR-S4, LR-S5): what pins, numbers, dots and dashed rings mean, and the
+// visitor's location state. Opens by itself once on the first visit; after that from the "Map key" button.
+import type { Ref } from 'preact';
+import { map as copy } from '../../copy/map';
+import { Button } from '../ui';
+
+export interface MapKeyProps {
+  id: string;
+  open: boolean;
+  location: 'unknown' | 'here' | 'denied' | 'outside';
+  locating: boolean;
+  onUseLocation: () => void;
+  onClose: () => void;
+  cardRef?: Ref<HTMLDivElement>;
+}
+
+export function MapKey({ id, open, location, locating, onUseLocation, onClose, cardRef }: MapKeyProps) {
+  return (
+    <div
+      ref={cardRef}
+      id={id}
+      class="map-card map-key"
+      role="group"
+      aria-labelledby={`${id}-title`}
+      hidden={!open}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          onClose();
+        }
+      }}
+    >
+      <h2 class="map-card-title" id={`${id}-title`}>
+        {copy.key.title}
+      </h2>
+      <ul class="map-key-rows">
+        <li>
+          <span class="map-key-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 58" width="24" height="29">
+              <path class="map-key-pin" d="M17 41.39A18.75 18.75 0 1 1 31 41.39L24 54Z" />
+              <circle class="map-key-pin-face" cx="24" cy="24" r="12" />
+            </svg>
+          </span>
+          <span>{copy.key.pin}</span>
+        </li>
+        <li>
+          <span class="map-key-icon" aria-hidden="true">
+            <span class="map-key-badge">38</span>
+          </span>
+          <span>{copy.key.count}</span>
+        </li>
+        <li>
+          <span class="map-key-icon" aria-hidden="true">
+            <span class="map-key-dot" />
+          </span>
+          <span>{copy.key.dot}</span>
+        </li>
+        <li>
+          <span class="map-key-icon" aria-hidden="true">
+            <span class="map-key-ring" />
+          </span>
+          <span>{copy.key.ring}</span>
+        </li>
+        {location === 'here' && (
+          <li>
+            <span class="map-key-icon" aria-hidden="true">
+              <span class="map-you-dot" />
+            </span>
+            <span>{copy.key.you}</span>
+          </li>
+        )}
+      </ul>
+      <div class="map-card-actions">
+        {location === 'denied' && <p class="map-key-status">{copy.key.locationOff}</p>}
+        {location === 'outside' && <p class="map-key-status">{copy.key.outside}</p>}
+        {location === 'unknown' && (
+          <Button size="sm" onClick={onUseLocation} aria-disabled={locating ? 'true' : undefined}>
+            {locating ? copy.location.finding : copy.key.useLocation}
+          </Button>
+        )}
+        <Button variant="primary" size="sm" onClick={onClose}>
+          {copy.key.done}
+        </Button>
+      </div>
+    </div>
+  );
+}
