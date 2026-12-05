@@ -1,0 +1,21 @@
+{
+ "usageKey": 2476003,
+ "scientificName": "Buceros Linnaeus, 1758",
+ "canonicalName": "Buceros",
+ "rank": "GENUS",
+ "status": "ACCEPTED",
+ "confidence": 93,
+ "matchType": "HIGHERRANK",
+ "kingdom": "Animalia",
+ "phylum": "Chordata",
+ "order": "Bucerotiformes",
+ "family": "Bucerotidae",
+ "genus": "Buceros",
+ "kingdomKey": 1,
+ "phylumKey": 44,
+ "classKey": 212,
+ "orderKey": 716,
+ "familyKey": 9720,
+ "genusKey": 2476003,
+ "class": "Aves"
+}

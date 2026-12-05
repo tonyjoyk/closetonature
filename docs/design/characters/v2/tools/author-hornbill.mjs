@@ -100,7 +100,7 @@ const data = {
     casque: { base: 'casque', shade: 'billShade', rim: 'neckLight', shadeScale: 0.4 },
     casqueTop: { base: 'casqueTop' },
     mark: { base: 'black' },
-    wing: { base: 'black', hi: 'blackHi', shade: 'blackShade', rim: 'blackLight', hiScale: 0.3, shadeScale: 0.8 },
+    wing: { base: 'black', hi: 'blackHi', shade: 'blackShade', hiScale: 0.22, shadeScale: 0.8 },
     wingWhite: { base: 'white' },
     wingBar: { base: 'bar' },
     iris: { base: 'iris' },

@@ -1,0 +1,95 @@
+# Refresh data (build plan 6.1 and task T06).
+# Runs the fetch scripts where the network is open, checks that the data still builds, and pushes
+# data/sources/ and public/photos/ to a new branch data/refresh-<date> for a person to review and merge.
+# It never pushes to main. It works while the repository is private (it uses the workflow's own token).
+# Start it from the Actions tab (Run workflow), or change data/refresh-request.json on main.
+# Action major versions as in deploy.yml (checked against github.com tags on 5 Dec 2026).
+name: Refresh data
+
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: 'Steps to run, comma separated: wikidata, photos, gbif, links (empty: all, or the list in data/refresh-request.json)'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths: [data/refresh-request.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Each step keeps its last good snapshot if it fails, so the job goes on to commit what worked
+      # and fails at the end.
+      - name: Fetch
+        id: fetch
+        continue-on-error: true
+        env:
+          STEPS: ${{ inputs.steps }}
+        run: node scripts/fetch/refresh.mjs --steps "$STEPS" --summary-out "$RUNNER_TEMP/refresh-summary.md"
+
+      - name: Check that the data still builds
+        id: check
+        run: npm run check:data
+
+      - name: Push the changes to a review branch
+        if: ${{ !cancelled() && steps.check.outcome == 'success' }}
+        run: |
+          git add -A data/sources public/photos
+          if git diff --cached --quiet; then
+            echo "No data changed. Nothing to push." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="data/refresh-$(date -u +%Y-%m-%d)"
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            branch="$branch-$GITHUB_RUN_NUMBER"
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          {
+            echo "Refresh data from Wikidata, Wikimedia Commons and GBIF"
+            echo
+            echo "Run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            git diff --cached --stat
+            echo
+            if [ -f "$RUNNER_TEMP/refresh-summary.md" ]; then cat "$RUNNER_TEMP/refresh-summary.md"; fi
+          } > "$RUNNER_TEMP/commit-message.txt"
+          git commit -q -F "$RUNNER_TEMP/commit-message.txt"
+          git push -q origin "$branch"
+          {
+            echo
+            echo "### Branch"
+            echo
+            echo "Pushed \`$branch\`. Review it, then merge it into main."
+            echo
+            echo '```'
+            git show --stat --format= HEAD
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail if a fetch step failed
+        if: ${{ steps.fetch.outcome == 'failure' }}
+        run: |
+          echo "At least one fetch step failed. See the log and the summary; the other steps' results were kept."
+          exit 1

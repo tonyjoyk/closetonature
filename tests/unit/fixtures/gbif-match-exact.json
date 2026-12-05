@@ -1,0 +1,23 @@
+{
+ "usageKey": 5219461,
+ "scientificName": "Elephas maximus Linnaeus, 1758",
+ "canonicalName": "Elephas maximus",
+ "rank": "SPECIES",
+ "status": "ACCEPTED",
+ "confidence": 99,
+ "matchType": "EXACT",
+ "kingdom": "Animalia",
+ "phylum": "Chordata",
+ "order": "Proboscidea",
+ "family": "Elephantidae",
+ "genus": "Elephas",
+ "species": "Elephas maximus",
+ "kingdomKey": 1,
+ "phylumKey": 44,
+ "classKey": 359,
+ "orderKey": 799,
+ "familyKey": 9427,
+ "genusKey": 2435351,
+ "speciesKey": 5219461,
+ "class": "Mammalia"
+}

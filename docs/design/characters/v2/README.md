@@ -66,6 +66,45 @@ Needs Playwright with Chromium, and Python with Pillow for the GIFs.
 | Frame time per animal (48 px) | 0.10 ms | < 0.4 |
 | 48 px silhouette difference | 39% against the v1 gaur | ≥ 15% |
 
+## Body plans (added for the hornbill, peafowl and purple frog)
+
+All are optional keys in the species file. A file without them behaves as before (the elephant renders are byte-identical).
+
+| Plan | Key | What it does |
+| --- | --- | --- |
+| Walker | (none) | Gait with pinned paws, as the elephant. `gait.bob` is now optional. |
+| Bird walk | `gait.headBob` `{ bone, per, hold, amp, phase, dip }` | The head holds still over the ground while the body moves on, then thrusts forward, `per` times per cycle. `amp = hold * stride / per` is a full hold. Peafowl. |
+| Hopper | `gait.hop` `{ clip, takeoff, land, height, trigger, legs }` | The caller still moves the point smoothly at `speed`. The animal sits on a spot fixed to the ground; when the point is `trigger` of a stride ahead it makes one hop to catch up. The hop is the clip `hop.clip` (crouch, stretch, landing squash, settle) played once by time, so it always finishes; between `takeoff` and `land` the body travels along an arc. `legs` gives each foot its own lift and land time (frog: forefeet first). A late start is made up with a longer hop, and a stopped animal makes one last short hop home. `character.hop.target` is the predicted landing spot; `character.bodyX` is how far the body is drawn from the caller's point. Hornbill, purple frog. |
+| Glide | `glide` `{ height, speed, pose, flare, wing, flap, soar, rise, fall }` and state `'glide'` | `update(dt, { state: 'glide', glide: p, speed, heading })`, with `p` the share of the flight done (0 to 1). The caller flies the point from A to B; the bird climbs, flaps, soars, flares and is on the ground at 1. `wing` names the morph channels of a wing beat (raised, lowered, level). Legs with a `tuck` point fold up; the shadow stays on the ground and thins. Without `p` it climbs while the state lasts. Hornbill. |
+
+Also new: spring sources `bodyVy` (hops, flight) and `headVx` (head-bob); idle clips wait for a hop or flight to end. The engine's light widths are in local units, so draw a species about 100 units tall (the frog is drawn at 50 and written at twice the size).
+
+## Run per species
+
+```
+node tools/author-peafowl.mjs            # rewrites data/peafowl.json (also: hornbill, purplefrog)
+node render/species.mjs peafowl          # sheet, walk strip, idle poses, GIFs (hornbill: also the glide strip)
+node render/species.mjs hornbill glide   # one output: sheet | strip | idle | glide | gifs
+node render/dev-species.mjs purplefrog   # quick look into .tmp/dev-purplefrog.png
+node tests/run.mjs                       # every gate for every species in data/
+node tests/run.mjs hornbill --no-browser # one species, Node-only gates
+```
+
+What `render/species.mjs` draws for each species is the `CONFIG` table at its top.
+
+Gates by body plan: walkers get the paw-slide gate. Hoppers get "lands where predicted, no slide" instead: the body must come down within 1 px of `hop.target`, and feet on the ground must not move, also after landing. Glide frames are added to the self-intersection and joint gates. The silhouette gate compares each species with every other one in `data/` at its own map size.
+
+| Gate (5 Dec) | Peafowl | Hornbill | Purple frog | Limit |
+| --- | --- | --- | --- | --- |
+| Stance contact | 0 px/frame | 0 px (18 hops) | 0 px (12 hops) | < 1 |
+| Loop seam | 0 px | 0 px | 0 px | < 1 |
+| Self-intersecting outlines | 0 | 0 | 0 | 0 |
+| Joints within limits | all | all | all | all |
+| Frame time per animal | 0.14 ms | 0.12 ms | 0.11 ms | < 0.4 |
+| Silhouette difference (smallest) | 67% | 55% | 55% | ≥ 15% |
+
+Map sizes: peafowl and hornbill 48 px tall; the purple frog 32 px tall (about 58 px long), so a frog is not as big as an elephant.
+
 ## Done
 
 - Engine: skinning, morphs, springs, Verlet chains, gait with pinned paws and IK, state machine, shading (tones, shade band, rim, light, contact shadow, grain), baking of rigid surfaces per light.

@@ -1,0 +1,1505 @@
+{
+  "task": "T15 blind data audit",
+  "written_on": "2026-12-05",
+  "model": "Fable 5.2 (claude-fable-5-2)",
+  "method": "Written from the animal list in plan 4.1 and the park list in 4.2 only, from the model's general knowledge, before opening data/curated/animals/ and before any web lookup. Nothing here is checked. \"parks\" holds only parks the model is confident about; \"parks_unsure\" holds parks it thinks possible but would not stand behind. The build reads only \"parks\".",
+  "animals": {
+    "asian-elephant": {
+      "risk_category": "EN",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "wayanad",
+        "vazhachal-athirappilly",
+        "chinnar",
+        "aralam",
+        "silent-valley",
+        "shendurney",
+        "neyyar",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [
+        "eravikulam",
+        "thattekad"
+      ],
+      "best_park": "wayanad",
+      "best_months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "spotting": 7,
+      "relatives": [
+        "African bush elephant",
+        "African forest elephant"
+      ]
+    },
+    "bengal-monitor": {
+      "risk_category": "NT",
+      "risk_category_confidence": "unsure",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "thattekad",
+        "wayanad",
+        "chinnar",
+        "neyyar",
+        "vazhachal-athirappilly",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [
+        "aralam",
+        "shendurney",
+        "kumarakom",
+        "chulannur"
+      ],
+      "best_park": "chinnar",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spotting": 4,
+      "relatives": [
+        "Asian water monitor",
+        "Yellow monitor",
+        "Komodo dragon",
+        "Desert monitor"
+      ]
+    },
+    "bengal-tiger": {
+      "risk_category": "EN",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "unsure",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "wayanad",
+        "silent-valley",
+        "chinnar",
+        "vazhachal-athirappilly",
+        "shendurney"
+      ],
+      "parks_unsure": [
+        "aralam",
+        "eravikulam",
+        "neyyar",
+        "peechi-vazhani"
+      ],
+      "best_park": "wayanad",
+      "best_months": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "spotting": 2,
+      "relatives": [
+        "Lion",
+        "Leopard",
+        "Jaguar",
+        "Snow leopard"
+      ],
+      "note": "The Red List assesses the tiger as a species, not the Bengal tiger alone. The latest assessment (2022) gave Endangered and a falling trend, although counts in India have risen."
+    },
+    "bicoloured-frog": {
+      "risk_category": "NT",
+      "risk_category_confidence": "unsure",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "thattekad",
+        "silent-valley",
+        "wayanad",
+        "vazhachal-athirappilly",
+        "aralam",
+        "shendurney",
+        "neyyar"
+      ],
+      "parks_unsure": [
+        "peechi-vazhani"
+      ],
+      "best_park": "periyar",
+      "best_months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "spotting": 4,
+      "relatives": [
+        "Golden-backed frogs",
+        "Fungoid frog",
+        "Bronzed frog"
+      ]
+    },
+    "black-crowned-night-heron": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "mangalavanam",
+        "kumarakom"
+      ],
+      "parks_unsure": [
+        "kadalundi",
+        "thattekad"
+      ],
+      "best_park": "mangalavanam",
+      "best_months": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spotting": 8,
+      "relatives": [
+        "Yellow-crowned night heron",
+        "Nankeen night heron",
+        "Malayan night heron"
+      ]
+    },
+    "bonnet-macaque": {
+      "risk_category": "VU",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "thattekad",
+        "silent-valley",
+        "wayanad",
+        "vazhachal-athirappilly",
+        "chinnar",
+        "aralam",
+        "shendurney",
+        "neyyar",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [
+        "chulannur",
+        "eravikulam"
+      ],
+      "best_park": "vazhachal-athirappilly",
+      "best_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "spotting": 9,
+      "relatives": [
+        "Lion-tailed macaque",
+        "Rhesus macaque",
+        "Toque macaque",
+        "Crab-eating macaque"
+      ]
+    },
+    "crested-serpent-eagle": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "stable",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "thattekad",
+        "silent-valley",
+        "wayanad",
+        "vazhachal-athirappilly",
+        "chinnar",
+        "aralam",
+        "eravikulam",
+        "shendurney",
+        "neyyar",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [
+        "chulannur"
+      ],
+      "best_park": "periyar",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "spotting": 7,
+      "relatives": [
+        "Andaman serpent eagle",
+        "Philippine serpent eagle",
+        "Short-toed snake eagle"
+      ]
+    },
+    "dhole": {
+      "risk_category": "EN",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "wayanad",
+        "silent-valley",
+        "chinnar",
+        "eravikulam"
+      ],
+      "parks_unsure": [
+        "aralam",
+        "vazhachal-athirappilly",
+        "shendurney",
+        "neyyar"
+      ],
+      "best_park": "wayanad",
+      "best_months": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spotting": 3,
+      "relatives": [
+        "Grey wolf",
+        "Golden jackal",
+        "African wild dog",
+        "Domestic dog"
+      ]
+    },
+    "gaur": {
+      "risk_category": "VU",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "wayanad",
+        "silent-valley",
+        "chinnar",
+        "aralam",
+        "vazhachal-athirappilly",
+        "shendurney",
+        "neyyar",
+        "peechi-vazhani",
+        "eravikulam"
+      ],
+      "parks_unsure": [
+        "thattekad"
+      ],
+      "best_park": "parambikulam",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "spotting": 7,
+      "relatives": [
+        "Banteng",
+        "Wild water buffalo",
+        "Yak",
+        "Domestic cattle",
+        "Gayal"
+      ]
+    },
+    "great-hornbill": {
+      "risk_category": "VU",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "silent-valley",
+        "vazhachal-athirappilly",
+        "aralam",
+        "shendurney",
+        "neyyar"
+      ],
+      "parks_unsure": [
+        "thattekad",
+        "wayanad",
+        "peechi-vazhani"
+      ],
+      "best_park": "vazhachal-athirappilly",
+      "best_months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spotting": 5,
+      "relatives": [
+        "Rhinoceros hornbill",
+        "Malabar pied hornbill",
+        "Oriental pied hornbill",
+        "Malabar grey hornbill"
+      ]
+    },
+    "grey-junglefowl": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "thattekad",
+        "silent-valley",
+        "wayanad",
+        "vazhachal-athirappilly",
+        "chinnar",
+        "aralam",
+        "shendurney",
+        "neyyar",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [
+        "eravikulam",
+        "chulannur"
+      ],
+      "best_park": "periyar",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spotting": 7,
+      "relatives": [
+        "Red junglefowl",
+        "Sri Lankan junglefowl",
+        "Green junglefowl",
+        "Indian peafowl"
+      ]
+    },
+    "grizzled-giant-squirrel": {
+      "risk_category": "NT",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "chinnar"
+      ],
+      "parks_unsure": [],
+      "best_park": "chinnar",
+      "best_months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "spotting": 5,
+      "relatives": [
+        "Malabar giant squirrel",
+        "Black giant squirrel",
+        "Cream-coloured giant squirrel"
+      ]
+    },
+    "indian-bullfrog": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "stable",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "kumarakom",
+        "thattekad",
+        "periyar",
+        "wayanad",
+        "parambikulam",
+        "neyyar"
+      ],
+      "parks_unsure": [
+        "chinnar",
+        "peechi-vazhani",
+        "chulannur",
+        "mangalavanam",
+        "kadalundi"
+      ],
+      "best_park": "kumarakom",
+      "best_months": [
+        6,
+        7,
+        8
+      ],
+      "spotting": 5,
+      "relatives": [
+        "Jerdon's bullfrog",
+        "Chinese edible frog",
+        "Indus Valley bullfrog"
+      ]
+    },
+    "indian-peafowl": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "stable",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "chulannur",
+        "chinnar",
+        "parambikulam",
+        "wayanad",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [
+        "periyar",
+        "thattekad",
+        "neyyar"
+      ],
+      "best_park": "chulannur",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spotting": 9,
+      "relatives": [
+        "Green peafowl",
+        "Congo peafowl",
+        "Grey junglefowl",
+        "Red junglefowl"
+      ]
+    },
+    "indian-rock-python": {
+      "risk_category": "NT",
+      "risk_category_confidence": "unsure",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "wayanad",
+        "silent-valley",
+        "chinnar",
+        "neyyar",
+        "thattekad",
+        "aralam"
+      ],
+      "parks_unsure": [
+        "vazhachal-athirappilly",
+        "shendurney",
+        "peechi-vazhani"
+      ],
+      "best_park": "parambikulam",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "spotting": 2,
+      "relatives": [
+        "Burmese python",
+        "Reticulated python",
+        "Sri Lankan python"
+      ]
+    },
+    "indian-star-tortoise": {
+      "risk_category": "VU",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "chinnar"
+      ],
+      "parks_unsure": [],
+      "best_park": "chinnar",
+      "best_months": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "spotting": 3,
+      "relatives": [
+        "Burmese star tortoise",
+        "Travancore tortoise",
+        "Elongated tortoise"
+      ]
+    },
+    "king-cobra": {
+      "risk_category": "VU",
+      "risk_category_confidence": "unsure",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "silent-valley",
+        "wayanad",
+        "aralam",
+        "shendurney",
+        "neyyar"
+      ],
+      "parks_unsure": [
+        "thattekad",
+        "vazhachal-athirappilly",
+        "peechi-vazhani"
+      ],
+      "best_park": "wayanad",
+      "best_months": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "spotting": 1,
+      "relatives": [
+        "Indian cobra",
+        "Black mamba",
+        "Coral snakes",
+        "Kraits"
+      ],
+      "note": "In 2024 the king cobra was split into four species. The Western Ghats animals are now Ophiophagus kaalinga, which has no Red List assessment of its own. The Vulnerable category belongs to the old, wider species."
+    },
+    "leopard": {
+      "risk_category": "VU",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "wayanad",
+        "silent-valley",
+        "chinnar",
+        "aralam",
+        "eravikulam",
+        "shendurney",
+        "neyyar",
+        "vazhachal-athirappilly",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [
+        "thattekad"
+      ],
+      "best_park": "wayanad",
+      "best_months": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "spotting": 2,
+      "relatives": [
+        "Lion",
+        "Tiger",
+        "Jaguar",
+        "Snow leopard"
+      ]
+    },
+    "lion-tailed-macaque": {
+      "risk_category": "EN",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "silent-valley",
+        "periyar",
+        "parambikulam",
+        "vazhachal-athirappilly",
+        "shendurney"
+      ],
+      "parks_unsure": [
+        "aralam",
+        "neyyar"
+      ],
+      "best_park": "silent-valley",
+      "best_months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "spotting": 3,
+      "relatives": [
+        "Bonnet macaque",
+        "Rhesus macaque",
+        "Toque macaque",
+        "Southern pig-tailed macaque"
+      ]
+    },
+    "malabar-giant-squirrel": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "thattekad",
+        "silent-valley",
+        "wayanad",
+        "vazhachal-athirappilly",
+        "chinnar",
+        "aralam",
+        "shendurney",
+        "neyyar",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [
+        "eravikulam"
+      ],
+      "best_park": "parambikulam",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "spotting": 7,
+      "relatives": [
+        "Grizzled giant squirrel",
+        "Black giant squirrel",
+        "Cream-coloured giant squirrel"
+      ]
+    },
+    "malabar-gliding-frog": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "unsure",
+      "parks": [
+        "periyar",
+        "thattekad",
+        "silent-valley",
+        "wayanad",
+        "aralam",
+        "parambikulam",
+        "vazhachal-athirappilly"
+      ],
+      "parks_unsure": [
+        "shendurney",
+        "neyyar",
+        "peechi-vazhani"
+      ],
+      "best_park": "thattekad",
+      "best_months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "spotting": 3,
+      "relatives": [
+        "Anamalai flying frog",
+        "False Malabar gliding frog",
+        "Kalakad gliding frog"
+      ]
+    },
+    "malabar-grey-hornbill": {
+      "risk_category": "VU",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "thattekad",
+        "silent-valley",
+        "wayanad",
+        "vazhachal-athirappilly",
+        "aralam",
+        "shendurney",
+        "neyyar",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [
+        "chinnar",
+        "eravikulam"
+      ],
+      "best_park": "thattekad",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "spotting": 7,
+      "relatives": [
+        "Indian grey hornbill",
+        "Sri Lanka grey hornbill",
+        "Malabar pied hornbill",
+        "Great hornbill"
+      ],
+      "note": "I recall this bird was moved from Least Concern to Vulnerable in about 2020. An older source may still say Least Concern."
+    },
+    "malabar-parakeet": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "stable",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "thattekad",
+        "silent-valley",
+        "wayanad",
+        "vazhachal-athirappilly",
+        "aralam",
+        "shendurney",
+        "neyyar",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [
+        "chinnar",
+        "eravikulam"
+      ],
+      "best_park": "thattekad",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "spotting": 6,
+      "relatives": [
+        "Plum-headed parakeet",
+        "Rose-ringed parakeet",
+        "Alexandrine parakeet",
+        "Layard's parakeet"
+      ]
+    },
+    "malabar-pied-hornbill": {
+      "risk_category": "NT",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "vazhachal-athirappilly",
+        "parambikulam",
+        "aralam"
+      ],
+      "parks_unsure": [
+        "wayanad",
+        "thattekad",
+        "peechi-vazhani",
+        "chulannur",
+        "periyar",
+        "neyyar"
+      ],
+      "best_park": "vazhachal-athirappilly",
+      "best_months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spotting": 4,
+      "relatives": [
+        "Oriental pied hornbill",
+        "Great hornbill",
+        "Malabar grey hornbill",
+        "Indian grey hornbill"
+      ]
+    },
+    "malabar-pit-viper": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "stable",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "thattekad",
+        "silent-valley",
+        "wayanad",
+        "vazhachal-athirappilly",
+        "aralam",
+        "shendurney",
+        "neyyar",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [
+        "eravikulam"
+      ],
+      "best_park": "silent-valley",
+      "best_months": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "spotting": 3,
+      "relatives": [
+        "Bamboo pit viper",
+        "Large-scaled pit viper",
+        "Horseshoe pit viper",
+        "Hump-nosed pit viper"
+      ]
+    },
+    "malabar-trogon": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "unsure",
+      "parks": [
+        "thattekad",
+        "periyar",
+        "parambikulam",
+        "silent-valley",
+        "wayanad",
+        "vazhachal-athirappilly",
+        "aralam",
+        "shendurney",
+        "neyyar",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [],
+      "best_park": "thattekad",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "spotting": 4,
+      "relatives": [
+        "Red-headed trogon",
+        "Ward's trogon",
+        "Orange-breasted trogon"
+      ]
+    },
+    "malabar-whistling-thrush": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "stable",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "unsure",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "thattekad",
+        "silent-valley",
+        "wayanad",
+        "vazhachal-athirappilly",
+        "chinnar",
+        "aralam",
+        "eravikulam",
+        "shendurney",
+        "neyyar",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [],
+      "best_park": "vazhachal-athirappilly",
+      "best_months": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "spotting": 7,
+      "relatives": [
+        "Blue whistling thrush",
+        "Sri Lanka whistling thrush"
+      ]
+    },
+    "mugger-crocodile": {
+      "risk_category": "VU",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "stable",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "neyyar",
+        "parambikulam",
+        "chinnar"
+      ],
+      "parks_unsure": [
+        "peechi-vazhani",
+        "wayanad",
+        "vazhachal-athirappilly"
+      ],
+      "best_park": "neyyar",
+      "best_months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "spotting": 5,
+      "relatives": [
+        "Saltwater crocodile",
+        "Siamese crocodile",
+        "Nile crocodile",
+        "Gharial"
+      ]
+    },
+    "nilgiri-langur": {
+      "risk_category": "VU",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "unsure",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "silent-valley",
+        "eravikulam",
+        "vazhachal-athirappilly",
+        "shendurney",
+        "neyyar",
+        "aralam"
+      ],
+      "parks_unsure": [
+        "chinnar",
+        "peechi-vazhani",
+        "wayanad",
+        "thattekad"
+      ],
+      "best_park": "periyar",
+      "best_months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "spotting": 7,
+      "relatives": [
+        "Purple-faced langur",
+        "Tufted grey langur",
+        "Capped langur",
+        "Golden langur"
+      ]
+    },
+    "nilgiri-tahr": {
+      "risk_category": "EN",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "eravikulam",
+        "periyar",
+        "parambikulam",
+        "chinnar"
+      ],
+      "parks_unsure": [
+        "silent-valley",
+        "neyyar",
+        "shendurney"
+      ],
+      "best_park": "eravikulam",
+      "best_months": [
+        4,
+        5,
+        9,
+        10,
+        11,
+        12,
+        1
+      ],
+      "spotting": 9,
+      "relatives": [
+        "Himalayan tahr",
+        "Arabian tahr",
+        "Sheep",
+        "Goat"
+      ],
+      "note": "Eravikulam usually closes for the calving season in about February and March. A person should confirm the dates."
+    },
+    "oriental-darter": {
+      "risk_category": "NT",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "kumarakom",
+        "periyar",
+        "thattekad",
+        "parambikulam"
+      ],
+      "parks_unsure": [
+        "neyyar",
+        "peechi-vazhani",
+        "mangalavanam",
+        "kadalundi"
+      ],
+      "best_park": "kumarakom",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "spotting": 8,
+      "relatives": [
+        "African darter",
+        "Anhinga",
+        "Australasian darter"
+      ]
+    },
+    "purple-frog": {
+      "risk_category": "NT",
+      "risk_category_confidence": "unsure",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [],
+      "parks_unsure": [
+        "periyar",
+        "thattekad",
+        "silent-valley",
+        "parambikulam",
+        "shendurney",
+        "vazhachal-athirappilly"
+      ],
+      "best_park": "unsure",
+      "best_months": [
+        5,
+        6
+      ],
+      "spotting": 1,
+      "relatives": [
+        "Bhupathy's purple frog",
+        "Seychelles frogs"
+      ],
+      "note": "I recall the Red List moved this frog from Endangered to Near Threatened in the 2022 to 2023 reassessment. An older source may still say Endangered. I am not confident it has been recorded inside any one of the 16 parks. It comes above ground for only a few days a year."
+    },
+    "purple-heron": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "kumarakom",
+        "thattekad"
+      ],
+      "parks_unsure": [
+        "mangalavanam",
+        "kadalundi",
+        "periyar"
+      ],
+      "best_park": "kumarakom",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "spotting": 7,
+      "relatives": [
+        "Grey heron",
+        "Goliath heron",
+        "Great egret"
+      ]
+    },
+    "sambar": {
+      "risk_category": "VU",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "wayanad",
+        "silent-valley",
+        "chinnar",
+        "aralam",
+        "eravikulam",
+        "shendurney",
+        "neyyar",
+        "vazhachal-athirappilly",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [
+        "thattekad"
+      ],
+      "best_park": "periyar",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "spotting": 7,
+      "relatives": [
+        "Spotted deer",
+        "Barasingha",
+        "Red deer",
+        "Rusa deer",
+        "Indian muntjac"
+      ]
+    },
+    "sloth-bear": {
+      "risk_category": "VU",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "wayanad",
+        "silent-valley",
+        "chinnar",
+        "shendurney"
+      ],
+      "parks_unsure": [
+        "aralam",
+        "vazhachal-athirappilly",
+        "neyyar",
+        "peechi-vazhani"
+      ],
+      "best_park": "parambikulam",
+      "best_months": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "spotting": 2,
+      "relatives": [
+        "Sun bear",
+        "Asian black bear",
+        "Brown bear",
+        "Giant panda"
+      ]
+    },
+    "smooth-coated-otter": {
+      "risk_category": "VU",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "kumarakom",
+        "vazhachal-athirappilly",
+        "neyyar"
+      ],
+      "parks_unsure": [
+        "thattekad",
+        "chinnar",
+        "kadalundi",
+        "peechi-vazhani",
+        "wayanad",
+        "mangalavanam"
+      ],
+      "best_park": "periyar",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "spotting": 4,
+      "relatives": [
+        "Asian small-clawed otter",
+        "Eurasian otter",
+        "Hairy-nosed otter",
+        "Sea otter"
+      ]
+    },
+    "spotted-deer": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": "unsure",
+      "trend_confidence": "unsure",
+      "parks": [
+        "wayanad",
+        "parambikulam",
+        "chinnar"
+      ],
+      "parks_unsure": [
+        "periyar",
+        "aralam",
+        "neyyar",
+        "peechi-vazhani",
+        "chulannur"
+      ],
+      "best_park": "wayanad",
+      "best_months": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "spotting": 8,
+      "relatives": [
+        "Sambar",
+        "Hog deer",
+        "Barasingha",
+        "Indian muntjac"
+      ],
+      "note": "I recall the Red List trend as unknown, so I give no direction. I am not sure wild spotted deer live in Periyar."
+    },
+    "sri-lanka-frogmouth": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "stable",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "unsure",
+      "parks": [
+        "thattekad",
+        "periyar",
+        "parambikulam",
+        "silent-valley",
+        "aralam",
+        "vazhachal-athirappilly",
+        "shendurney",
+        "neyyar"
+      ],
+      "parks_unsure": [
+        "wayanad",
+        "peechi-vazhani"
+      ],
+      "best_park": "thattekad",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "spotting": 6,
+      "relatives": [
+        "Hodgson's frogmouth",
+        "Large frogmouth",
+        "Javan frogmouth"
+      ]
+    },
+    "whimbrel": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "confident",
+      "parks": [
+        "kadalundi"
+      ],
+      "parks_unsure": [
+        "kumarakom",
+        "mangalavanam"
+      ],
+      "best_park": "kadalundi",
+      "best_months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "spotting": 6,
+      "relatives": [
+        "Eurasian curlew",
+        "Far Eastern curlew",
+        "Long-billed curlew",
+        "Hudsonian whimbrel"
+      ]
+    },
+    "white-bellied-treepie": {
+      "risk_category": "LC",
+      "risk_category_confidence": "confident",
+      "trend": {
+        "direction": "falling",
+        "scope": "worldwide"
+      },
+      "trend_confidence": "unsure",
+      "parks": [
+        "periyar",
+        "parambikulam",
+        "thattekad",
+        "silent-valley",
+        "wayanad",
+        "vazhachal-athirappilly",
+        "aralam",
+        "shendurney",
+        "neyyar",
+        "peechi-vazhani"
+      ],
+      "parks_unsure": [],
+      "best_park": "thattekad",
+      "best_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "spotting": 5,
+      "relatives": [
+        "Rufous treepie",
+        "Grey treepie",
+        "Andaman treepie"
+      ]
+    }
+  }
+}

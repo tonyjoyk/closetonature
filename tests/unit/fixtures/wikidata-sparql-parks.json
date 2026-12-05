@@ -1,0 +1,34 @@
+{
+ "head": {
+  "vars": [
+   "item",
+   "name"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "name": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Thattekad Bird Sanctuary"
+    },
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6772512"
+    }
+   },
+   {
+    "name": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Wayanad Wildlife Sanctuary"
+    },
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3595858"
+    }
+   }
+  ]
+ }
+}

@@ -29,7 +29,7 @@
   /* Colour: map marks. Never used with opacity over the map (LR-S14). */
   --halo: #ffffff; /* around pins, dots and map text */
   --map-faded-fill: #f6f4ee; /* the paper disc of a faded pin */
-  --map-faded-line: #36444a; /* the outline of a faded pin */
+  --map-faded-line: #1e2b2f; /* the thin outline of a faded pin */
 
   /* Colour: placeholders */
   --photo-bg: #e4e2db;
@@ -64,7 +64,7 @@
 
   --halo: #ffffff;
   --map-faded-fill: #ffffff;
-  --map-faded-line: #3a3a3a;
+  --map-faded-line: #111111;
 
   --photo-bg: #e4e4e4;
   --photo-ink: #4d4d4d;

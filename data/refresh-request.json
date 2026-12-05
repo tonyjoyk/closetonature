@@ -1,0 +1,6 @@
+{
+  "about": "Change this file on main (for example the date and the note) to run the Refresh data workflow. It fetches from Wikidata, Wikimedia Commons and GBIF, checks links, and pushes the results to a branch named data/refresh-<date> for review.",
+  "requested_on": "2026-12-05",
+  "steps": ["wikidata", "photos", "gbif", "links"],
+  "note": "First refresh after the fetch scripts were written (task T06)."
+}

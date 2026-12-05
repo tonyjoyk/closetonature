@@ -27,11 +27,11 @@ const FAR = { fx: 3.6, hx: 4, y: -1.4 };
 
 // ------------------------------------------------------------------ palette
 const day = {
-  coat: '#783a2c', coatHi: '#904838', coatMid: '#653025', coatShade: '#52261e', coatLight: '#c98a72', coatFar: '#4c241d',
+  coat: '#73352c', coatHi: '#8b4336', coatMid: '#632c24', coatShade: '#4e231d', coatLight: '#c98a72', coatFar: '#4c241d',
   tail: '#4f2a25', tailHi: '#683730', tailShade: '#3a201c', tailLight: '#96584a',
   cream: '#ecdcb8', creamShade: '#cdb991', creamFar: '#b5a27d',
   ear: '#5f2b23', nose: '#5a3e3a',
-  eye: '#17120f', glint: '#ffffff', lid: '#653025',
+  eye: '#17120f', glint: '#ffffff', lid: '#632c24',
 };
 const dusk = duskOf(day, { coatLight: '#dba58c', tailLight: '#a8776b', cream: '#c2afa6', creamShade: '#9f8d88', creamFar: '#84736f', glint: '#ffe9d6' });
 
@@ -86,7 +86,7 @@ const data = {
     { id: 'legNH', surface: 'near', bind: { chain: 'legNH' }, d: blob(legTube(HIND_C, HIND_W)) },
     { id: 'footNH', surface: 'near', bind: 'legNH.foot', d: foot() },
     { id: 'head', surface: 'near', bind: 'head', d: blob(HEAD) },
-    { id: 'haunchForm', surface: 'form', over: 'near', bind: BODY_BIND, d: blob([[-5, -30], [-1, -22], [-2.4, -14], [-8, -8], [-5.4, -15], [-5, -22], [-7.4, -28]]) },
+    { id: 'haunchForm', surface: 'form', over: 'near', bind: BODY_BIND, d: blob([[-24, -27.5], [-14, -28.5], [-7.5, -22], [-7, -14], [-12, -8.5], [-22, -9], [-27.5, -16]]) },
     { id: 'belly', surface: 'cream', bind: BODY_BIND, d: blob(BELLY) },
     { id: 'legNF', surface: 'cream', bind: { chain: 'legNF' }, d: blob(legTube(FORE_C, FORE_W, 0.3)) },
     { id: 'handNF', surface: 'cream', bind: 'legNF.foot', d: hand() },

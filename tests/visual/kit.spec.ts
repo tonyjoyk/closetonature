@@ -166,7 +166,7 @@ test.describe('kit page', () => {
         };
         return { halo: read('--halo'), ink: read('--ink'), fadedFill: read('--map-faded-fill'), fadedLine: read('--map-faded-line'), focus: read('--focus') };
       });
-      expect(new Set(Object.values(tokens)).size, JSON.stringify(tokens)).toBeGreaterThanOrEqual(3);
+      expect(new Set(Object.values(tokens)).size, JSON.stringify(tokens)).toBeGreaterThanOrEqual(2);
       const halo = parseRgb(tokens.halo).rgb;
       const ink = parseRgb(tokens.ink).rgb;
       const fadedFill = parseRgb(tokens.fadedFill).rgb;
@@ -238,8 +238,8 @@ test.describe('kit page', () => {
           dotVsHalo: floor2(weakest(shot, dotN.x, dotN.y, ALL_RAYS, [0, 1, 2], [6, 6.5])),
           selectedDotVsHalo: floor2(weakest(shot, dotS.x, dotS.y, ALL_RAYS, [0, 1, 2], [7, 7.5])),
           fadedDotLineVsFill: floor2(weakest(shot, dotX.x, dotX.y, ALL_RAYS, [4.5, 5, 5.5], [0, 1])),
-          dotFocusVsInnerWhite: floor2(weakest(shot, dotF.x, dotF.y, ALL_RAYS, [10.5], [8, 8.5])),
-          dotFocusVsOuterWhite: floor2(weakest(shot, dotF.x, dotF.y, ALL_RAYS, [10.5], [13])),
+          dotFocusVsInnerWhite: floor2(weakest(shot, dotF.x, dotF.y, ALL_RAYS, [11.5], [8.5, 9])),
+          dotFocusVsOuterWhite: floor2(weakest(shot, dotF.x, dotF.y, ALL_RAYS, [11.5], [14])),
           // Map control in focus: ring is 2 to 5 px outside the 40 px control, white edge 5 to 7 px outside.
           controlFocusVsOuterWhite: floor2(ratio(px(shot, ctl.x - 23.5, ctl.y), px(shot, ctl.x - 26, ctl.y))),
           controlOutlineVsFill: floor2(ratio(px(shot, ctl.x - 19.5, ctl.y), px(shot, ctl.x - 14, ctl.y))),

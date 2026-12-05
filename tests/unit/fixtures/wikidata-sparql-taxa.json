@@ -1,0 +1,52 @@
+{
+ "head": {
+  "vars": [
+   "item",
+   "name"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "name": {
+     "type": "literal",
+     "value": "Elephas maximus"
+    },
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q133006"
+    }
+   },
+   {
+    "name": {
+     "type": "literal",
+     "value": "Panthera tigris"
+    },
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q19939"
+    }
+   },
+   {
+    "name": {
+     "type": "literal",
+     "value": "Buceros bicornis"
+    },
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q232768"
+    }
+   },
+   {
+    "name": {
+     "type": "literal",
+     "value": "Nasikabatrachus sahyadrensis"
+    },
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q311152"
+    }
+   }
+  ]
+ }
+}

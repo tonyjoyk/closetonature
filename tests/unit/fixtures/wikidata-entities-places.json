@@ -1,0 +1,393 @@
+{
+ "entities": {
+  "Q6772512": {
+   "type": "item",
+   "id": "Q6772512",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Thattekad Bird Sanctuary"
+    }
+   },
+   "aliases": {
+    "en": [
+     {
+      "language": "en",
+      "value": "Dr. Salim Ali Bird Sanctuary"
+     }
+    ]
+   },
+   "sitelinks": {
+    "enwiki": {
+     "site": "enwiki",
+     "title": "Thattekad Bird Sanctuary",
+     "badges": [],
+     "url": "https://en.wikipedia.org/wiki/Thattekad_Bird_Sanctuary"
+    }
+   },
+   "claims": {
+    "P31": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P31",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 473972,
+         "id": "Q473972"
+        },
+        "type": "wikibase-entityid"
+       }
+      },
+      "type": "statement",
+      "id": "q6772512$F86B0989-3EE8-488E-9A3B-4CF78AF7B408",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P31",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 2714144,
+         "id": "Q2714144"
+        },
+        "type": "wikibase-entityid"
+       }
+      },
+      "type": "statement",
+      "id": "Q6772512$e6c89170-4ecb-6418-f0a8-8d4d4bd7f044",
+      "rank": "normal"
+     }
+    ],
+    "P625": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P625",
+       "datavalue": {
+        "value": {
+         "latitude": 10.57,
+         "longitude": 76.71,
+         "altitude": null,
+         "precision": 0.0091382143470677,
+         "globe": "http://www.wikidata.org/entity/Q2"
+        },
+        "type": "globecoordinate"
+       }
+      },
+      "type": "statement",
+      "id": "Q6772512$9723311A-3BDC-4260-A2D3-99C140555310",
+      "rank": "normal"
+     }
+    ],
+    "P856": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P856",
+       "datavalue": {
+        "value": "http://www.forest.kerala.gov.in/index.php/ernakulam/thattekkad-bird-sanctuary",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "Q6772512$F07FA688-DE34-42B4-B9DA-92A4BCC8F8B6",
+      "rank": "normal"
+     }
+    ]
+   }
+  },
+  "Q3595858": {
+   "type": "item",
+   "id": "Q3595858",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Wayanad Wildlife Sanctuary"
+    }
+   },
+   "aliases": {},
+   "sitelinks": {
+    "enwiki": {
+     "site": "enwiki",
+     "title": "Wayanad Wildlife Sanctuary",
+     "badges": [],
+     "url": "https://en.wikipedia.org/wiki/Wayanad_Wildlife_Sanctuary"
+    }
+   },
+   "claims": {
+    "P31": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P31",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 1377575,
+         "id": "Q1377575"
+        },
+        "type": "wikibase-entityid"
+       }
+      },
+      "type": "statement",
+      "id": "Q3595858$A3E22292-55C5-4394-9D7A-379997E0EA87",
+      "rank": "normal"
+     }
+    ],
+    "P625": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P625",
+       "datavalue": {
+        "value": {
+         "latitude": 11.646,
+         "longitude": 76.364,
+         "altitude": null,
+         "precision": 0.0091719716520057,
+         "globe": "http://www.wikidata.org/entity/Q2"
+        },
+        "type": "globecoordinate"
+       }
+      },
+      "type": "statement",
+      "id": "Q3595858$829E4870-B5BC-494D-A68F-BC324D377542",
+      "rank": "normal"
+     }
+    ]
+   }
+  },
+  "Q548153": {
+   "type": "item",
+   "id": "Q548153",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Periyar National Park"
+    }
+   },
+   "aliases": {},
+   "sitelinks": {
+    "enwiki": {
+     "site": "enwiki",
+     "title": "Periyar National Park",
+     "badges": [],
+     "url": "https://en.wikipedia.org/wiki/Periyar_National_Park"
+    }
+   },
+   "claims": {
+    "P31": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P31",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 46169,
+         "id": "Q46169"
+        },
+        "type": "wikibase-entityid"
+       }
+      },
+      "type": "statement",
+      "id": "Q548153$3538ddf4-437f-ed50-a6a1-56a6afd9fd4f",
+      "rank": "normal"
+     }
+    ],
+    "P625": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P625",
+       "datavalue": {
+        "value": {
+         "latitude": 9.5775,
+         "longitude": 77.18,
+         "altitude": null,
+         "precision": 0.0002777777777777778,
+         "globe": "http://www.wikidata.org/entity/Q2"
+        },
+        "type": "globecoordinate"
+       }
+      },
+      "type": "statement",
+      "id": "Q548153$1AA97AEE-82DA-41FE-A45F-5DCB7525AC31",
+      "rank": "normal"
+     }
+    ],
+    "P856": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P856",
+       "datavalue": {
+        "value": "https://www.keralatourism.org/periyar/periyar-tiger-reserve.php",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "Q548153$86360a8f-4a73-10c5-89f2-cb4d742a8057",
+      "rank": "normal"
+     }
+    ]
+   }
+  },
+  "Q1800": {
+   "type": "item",
+   "id": "Q1800",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Kochi"
+    }
+   },
+   "aliases": {
+    "en": [
+     {
+      "language": "en",
+      "value": "Cochin"
+     },
+     {
+      "language": "en",
+      "value": "Kochi, India"
+     }
+    ]
+   },
+   "sitelinks": {
+    "enwiki": {
+     "site": "enwiki",
+     "title": "Kochi",
+     "badges": [],
+     "url": "https://en.wikipedia.org/wiki/Kochi"
+    }
+   },
+   "claims": {
+    "P31": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P31",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 515,
+         "id": "Q515"
+        },
+        "type": "wikibase-entityid"
+       }
+      },
+      "type": "statement",
+      "id": "q1800$902BF9A7-3038-4DFC-9D6D-A50EDB74C94D",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P31",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 1549591,
+         "id": "Q1549591"
+        },
+        "type": "wikibase-entityid"
+       }
+      },
+      "type": "statement",
+      "id": "Q1800$44631891-10DB-4403-9440-2D6184122C0F",
+      "rank": "normal"
+     }
+    ],
+    "P625": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P625",
+       "datavalue": {
+        "value": {
+         "latitude": 9.9666666666667,
+         "longitude": 76.283333333333,
+         "altitude": null,
+         "precision": 0.016666666666667,
+         "globe": "http://www.wikidata.org/entity/Q2"
+        },
+        "type": "globecoordinate"
+       }
+      },
+      "type": "statement",
+      "id": "q1800$4BCF63CB-D090-43F1-AD74-BDD1305513B8",
+      "rank": "normal"
+     }
+    ],
+    "P856": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P856",
+       "datavalue": {
+        "value": "https://cochinmunicipalcorporation.kerala.gov.in/",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "Q1800$63E079A0-F0EF-4CF2-B270-318DED47C3B7",
+      "rank": "normal"
+     }
+    ]
+   }
+  },
+  "Q17372576": {
+   "type": "item",
+   "id": "Q17372576",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Kochi State Assembly constituency"
+    }
+   },
+   "aliases": {
+    "en": [
+     {
+      "language": "en",
+      "value": "Kochi"
+     }
+    ]
+   },
+   "sitelinks": {
+    "enwiki": {
+     "site": "enwiki",
+     "title": "Kochi Assembly constituency",
+     "badges": [],
+     "url": "https://en.wikipedia.org/wiki/Kochi_Assembly_constituency"
+    }
+   },
+   "claims": {
+    "P31": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P31",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 54375461,
+         "id": "Q54375461"
+        },
+        "type": "wikibase-entityid"
+       }
+      },
+      "type": "statement",
+      "id": "Q17372576$BEB3646D-6E05-4F06-A52D-FBF73AA14A9C",
+      "rank": "normal"
+     }
+    ]
+   }
+  }
+ },
+ "success": 1
+}

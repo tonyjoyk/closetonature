@@ -1,0 +1,37 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "redirects": [
+   {
+    "from": "Indian purple frog",
+    "to": "Purple frog"
+   },
+   {
+    "from": "Aralam Wildlife Sanctuary",
+    "to": "Aralam Butterfly Sanctuary"
+   }
+  ],
+  "pages": [
+   {
+    "ns": 0,
+    "title": "Not a real page xyz",
+    "missing": true
+   },
+   {
+    "pageid": 344175,
+    "ns": 0,
+    "title": "Purple frog"
+   },
+   {
+    "pageid": 379035,
+    "ns": 0,
+    "title": "Asian elephant"
+   },
+   {
+    "pageid": 24107679,
+    "ns": 0,
+    "title": "Aralam Butterfly Sanctuary"
+   }
+  ]
+ }
+}

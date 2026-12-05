@@ -1,0 +1,560 @@
+{
+ "entities": {
+  "Q133006": {
+   "type": "item",
+   "id": "Q133006",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Asian elephant"
+    }
+   },
+   "sitelinks": {
+    "enwiki": {
+     "site": "enwiki",
+     "title": "Asian elephant",
+     "badges": [
+      "Q17437798"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Asian_elephant"
+    }
+   },
+   "claims": {
+    "P225": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P225",
+       "datavalue": {
+        "value": "Elephas maximus",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "Q133006$E2002D8F-16F7-4545-BB37-F99D5C670690",
+      "rank": "normal"
+     }
+    ],
+    "P141": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P141",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 96377276,
+         "id": "Q96377276"
+        },
+        "type": "wikibase-entityid"
+       }
+      },
+      "type": "statement",
+      "id": "Q133006$4627CC3A-3622-4E7B-B5E8-41E0894610F4",
+      "rank": "normal",
+      "references": [
+       {
+        "snaks": {
+         "P248": [
+          {
+           "snaktype": "value",
+           "property": "P248",
+           "hash": "4bf80ee227bb9925a1d31430fab2d8be4248a071",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 115962546,
+             "id": "Q115962546"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ],
+         "P627": [
+          {
+           "snaktype": "value",
+           "property": "P627",
+           "hash": "3431f230234e267cc92105ffecd54a673fac0d99",
+           "datavalue": {
+            "value": "7140",
+            "type": "string"
+           },
+           "datatype": "external-id"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "P627": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P627",
+       "datavalue": {
+        "value": "7140",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "Q133006$F87C45A0-4344-4026-8DBF-984465418137",
+      "rank": "normal"
+     }
+    ],
+    "P18": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P18",
+       "datavalue": {
+        "value": "Elephas maximus (Bandipur).jpg",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "Q133006$31BBDF7D-CD8B-4552-B6D1-9EEE669FBAEF",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P18",
+       "datavalue": {
+        "value": "Female elephas maximus at hamburg.JPG",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "Q133006$545d760a-4469-647f-b883-f4299146d79e",
+      "rank": "normal"
+     }
+    ]
+   }
+  },
+  "Q19939": {
+   "type": "item",
+   "id": "Q19939",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "tiger"
+    }
+   },
+   "sitelinks": {
+    "enwiki": {
+     "site": "enwiki",
+     "title": "Tiger",
+     "badges": [
+      "Q17437796"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Tiger"
+    }
+   },
+   "claims": {
+    "P225": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P225",
+       "datavalue": {
+        "value": "Panthera tigris",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "q19939$C41D1B24-DAC1-48F4-8F3E-6F0822017AC2",
+      "rank": "normal"
+     }
+    ],
+    "P141": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P141",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 96377276,
+         "id": "Q96377276"
+        },
+        "type": "wikibase-entityid"
+       }
+      },
+      "type": "statement",
+      "id": "q19939$CDD8BC37-6522-41FB-B186-C424E7E2965D",
+      "rank": "normal",
+      "references": [
+       {
+        "snaks": {
+         "P248": [
+          {
+           "snaktype": "value",
+           "property": "P248",
+           "hash": "4bf80ee227bb9925a1d31430fab2d8be4248a071",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 115962546,
+             "id": "Q115962546"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ],
+         "P627": [
+          {
+           "snaktype": "value",
+           "property": "P627",
+           "hash": "f3af84cba1f00d148392b758c0d714c562e1c56d",
+           "datavalue": {
+            "value": "15955",
+            "type": "string"
+           },
+           "datatype": "external-id"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "P627": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P627",
+       "datavalue": {
+        "value": "15955",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "Q19939$27B8171B-BB68-4237-A2AB-D81B919462D7",
+      "rank": "normal"
+     }
+    ],
+    "P18": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P18",
+       "datavalue": {
+        "value": "Adult male Royal Bengal tiger.jpg",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "q19939$4EDA4AC9-D2D1-40C4-B8B3-556BD7595A7D",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P18",
+       "datavalue": {
+        "value": "Bengal tiger (Panthera tigris tigris) female 3.jpg",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "Q19939$1781bd9a-468c-e141-da25-d62ec2685bf1",
+      "rank": "normal"
+     }
+    ]
+   }
+  },
+  "Q232768": {
+   "type": "item",
+   "id": "Q232768",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Great Hornbill"
+    }
+   },
+   "sitelinks": {
+    "enwiki": {
+     "site": "enwiki",
+     "title": "Great hornbill",
+     "badges": [],
+     "url": "https://en.wikipedia.org/wiki/Great_hornbill"
+    }
+   },
+   "claims": {
+    "P225": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P225",
+       "datavalue": {
+        "value": "Buceros bicornis",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "q232768$C711D131-6F3C-4C6B-B97B-CB104D93EB50",
+      "rank": "normal"
+     }
+    ],
+    "P141": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P141",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 278113,
+         "id": "Q278113"
+        },
+        "type": "wikibase-entityid"
+       }
+      },
+      "type": "statement",
+      "id": "q232768$23E6DD99-9615-4E39-A511-51CADFBED057",
+      "rank": "normal",
+      "references": [
+       {
+        "snaks": {
+         "P248": [
+          {
+           "snaktype": "value",
+           "property": "P248",
+           "hash": "45f8589b7a43ecf41ed07128a310e1786f0a6160",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 110235407,
+             "id": "Q110235407"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ],
+         "P627": [
+          {
+           "snaktype": "value",
+           "property": "P627",
+           "hash": "90e4122cbc392722692276ac02da6fffa2d84686",
+           "datavalue": {
+            "value": "22682453",
+            "type": "string"
+           },
+           "datatype": "external-id"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "P627": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P627",
+       "datavalue": {
+        "value": "22682453",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "Q232768$F6E8D4B0-223D-4ED1-909A-616357E22192",
+      "rank": "normal"
+     }
+    ],
+    "P18": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P18",
+       "datavalue": {
+        "value": "Great hornbill Photograph by Shantanu Kuveskar.jpg",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "q232768$6ABA08E8-A16E-438E-B727-B25144F21954",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P18",
+       "datavalue": {
+        "value": "Great Hornbill Goa.jpg",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "Q232768$BC3C6AE6-23B0-49AC-BDF0-4A8460DA4AE3",
+      "rank": "normal"
+     }
+    ]
+   }
+  },
+  "Q311152": {
+   "type": "item",
+   "id": "Q311152",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Purple Frog"
+    }
+   },
+   "sitelinks": {
+    "enwiki": {
+     "site": "enwiki",
+     "title": "Purple frog",
+     "badges": [],
+     "url": "https://en.wikipedia.org/wiki/Purple_frog"
+    }
+   },
+   "claims": {
+    "P225": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P225",
+       "datavalue": {
+        "value": "Nasikabatrachus sahyadrensis",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "q311152$609334AB-E53F-4D33-861B-6A5B3BE9C508",
+      "rank": "normal"
+     }
+    ],
+    "P141": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P141",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 719675,
+         "id": "Q719675"
+        },
+        "type": "wikibase-entityid"
+       }
+      },
+      "type": "statement",
+      "id": "q311152$28D6022B-05D9-463E-B220-83F2D9EBFEAF",
+      "rank": "normal",
+      "references": [
+       {
+        "snaks": {
+         "P248": [
+          {
+           "snaktype": "value",
+           "property": "P248",
+           "hash": "4bf80ee227bb9925a1d31430fab2d8be4248a071",
+           "datavalue": {
+            "value": {
+             "entity-type": "item",
+             "numeric-id": 115962546,
+             "id": "Q115962546"
+            },
+            "type": "wikibase-entityid"
+           },
+           "datatype": "wikibase-item"
+          }
+         ],
+         "P627": [
+          {
+           "snaktype": "value",
+           "property": "P627",
+           "hash": "bde42d002aee060d6be1d6ad54415990091fe16f",
+           "datavalue": {
+            "value": "58051",
+            "type": "string"
+           },
+           "datatype": "external-id"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "P627": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P627",
+       "datavalue": {
+        "value": "58051",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "Q311152$20449F7A-7301-4EF4-B4AE-D90C3F8EE220",
+      "rank": "normal"
+     }
+    ],
+    "P18": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P18",
+       "datavalue": {
+        "value": "Nasikabatrachus sahyadrensis.jpg",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "q311152$43C86346-80B4-45C3-BABA-7321294624D3",
+      "rank": "normal"
+     }
+    ]
+   }
+  },
+  "P627": {
+   "type": "property",
+   "id": "P627",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "IUCN taxon ID"
+    }
+   },
+   "claims": {
+    "P1630": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P1630",
+       "datavalue": {
+        "value": "https://www.iucnredlist.org/details/$1/0",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "P627$2bfff6c8-41a2-06b1-e0a0-3132d52f47c5",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P1630",
+       "datavalue": {
+        "value": "https://apiv3.iucnredlist.org/api/v3/taxonredirect/$1",
+        "type": "string"
+       }
+      },
+      "type": "statement",
+      "id": "P627$945E0270-E78D-4467-AA7E-85AF1B44556F",
+      "rank": "deprecated"
+     }
+    ]
+   }
+  }
+ },
+ "success": 1
+}

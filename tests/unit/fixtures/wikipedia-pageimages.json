@@ -1,0 +1,31 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 30075,
+    "ns": 0,
+    "title": "Tiger",
+    "pageimage": "Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg"
+   },
+   {
+    "pageid": 344175,
+    "ns": 0,
+    "title": "Purple frog",
+    "pageimage": "Nasikabatrachus_sahyadrensis.jpg"
+   },
+   {
+    "pageid": 379035,
+    "ns": 0,
+    "title": "Asian elephant",
+    "pageimage": "Elephas_maximus_(Bandipur).jpg"
+   },
+   {
+    "pageid": 2755680,
+    "ns": 0,
+    "title": "Great hornbill",
+    "pageimage": "Great_hornbill_Photograph_by_Shantanu_Kuveskar.jpg"
+   }
+  ]
+ }
+}
