@@ -40,7 +40,7 @@ jobs:
       - run: npm run build
         env:
           PUBLIC_FLAG_ENDPOINT: ${{ vars.FLAG_ENDPOINT }}
-          PUBLIC_ROAMERS: ${{ vars.ROAMERS || 'query' }}
+          PUBLIC_ROAMERS: ${{ vars.ROAMERS || 'on' }}
 
       # Size budget and the base path check on the built files.
       - run: npm run check:size
