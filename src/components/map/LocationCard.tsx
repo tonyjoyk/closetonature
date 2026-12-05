@@ -1,0 +1,54 @@
+// Location card (CH-4, CH-5, LR-S4): a card over the sea at the top left of the map, never in front of
+// a park. It asks once per visit. The place is used to sort by the nearest park and to show
+// "About 45 km from you"; it is never stored or sent.
+import { map as copy } from '../../copy/map';
+import { Button } from '../ui';
+
+export interface LocationCardProps {
+  note: null | 'outside' | 'failed';
+  locating: boolean;
+  onUse: () => void;
+  onDismiss: () => void;
+}
+
+export function LocationCard({ note, locating, onUse, onDismiss }: LocationCardProps) {
+  return (
+    <section
+      class="map-card map-location"
+      aria-labelledby="map-location-title"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          onDismiss();
+        }
+      }}
+    >
+      <h2 class="map-card-title" id="map-location-title">
+        {copy.location.title}
+      </h2>
+      {note ? (
+        <>
+          <p role="status">{note === 'outside' ? copy.location.outside : copy.location.failed}</p>
+          <div class="map-card-actions">
+            <Button size="sm" onClick={onDismiss}>
+              {copy.location.close}
+            </Button>
+          </div>
+        </>
+      ) : (
+        <>
+          <p>{copy.location.body}</p>
+          <div class="map-card-actions map-card-actions--start">
+            <Button variant="primary" size="sm" onClick={onUse} aria-disabled={locating ? 'true' : undefined}>
+              {locating ? copy.location.finding : copy.location.use}
+            </Button>
+            <Button size="sm" onClick={onDismiss}>
+              {copy.location.notNow}
+            </Button>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
