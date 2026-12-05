@@ -9,19 +9,18 @@ import { blob, tube, ellipse, ellipsePts, shift, write } from './author-lib.mjs'
 
 // ---------------------------------------------------------------- outlines
 // Local units, origin on the ground under the belly, +x forward, +y down.
-const BODY = [[47, -22.5], [41.5, -28.5], [32, -36.5], [18, -45], [1, -50], [-17, -49], [-33, -41.5], [-43, -28.5], [-42.5, -14.5], [-33, -5.5], [-12, -2.8], [10, -3], [26, -5.5], [37, -11], [44, -16.5], [46.6, -19.6]];
-const SNOUT = [[47, -22.5], [43.6, -26.6], [39.6, -25.6], [39, -21], [41.6, -17.6], [45, -18.2], [46.8, -19.8]];
-const THROAT = [[42, -17.4], [38, -11.2], [30, -6.6], [24, -8.4], [30, -13], [37, -17]];
-const THROAT_OUT = [[43.4, -17.2], [41.6, -8.8], [32, -3.2], [22.6, -7], [30, -13], [37, -17]];
-const BELLY = [[38, -12], [24, -8.5], [6, -7.5], [-14, -8], [-32, -12], [-40, -20], [-36, -4], [-12, 0], [14, 0], [34, -3]];
-const GLOSS = ellipsePts(-5, -41.5, 17, 3, -3);
-const EYE = [31.6, -29.6];
-const lid = (drop) => blob([[EYE[0] - 3.4, EYE[1] - 0.3], [EYE[0] - 2.2, EYE[1] - 2.8], [EYE[0], EYE[1] - 3.6], [EYE[0] + 2.2, EYE[1] - 2.8], [EYE[0] + 3.4, EYE[1] - 0.3], [EYE[0] + 2.1, EYE[1] - 2.5 + drop], [EYE[0], EYE[1] - 3.1 + drop * 1.1], [EYE[0] - 2.1, EYE[1] - 2.5 + drop]]);
+const BODY = [[48, -17.5], [43, -23.5], [36.5, -29.5], [29, -34.5], [19, -43.5], [5, -49.6], [-12, -50], [-28, -44.5], [-38.5, -32], [-40, -17], [-32, -6], [-12, -2.8], [10, -3], [26, -4.4], [38, -7.6], [45, -11.4], [48, -14.6]];
+const SNOUT = [[48.2, -17.4], [44.6, -21.8], [40.8, -20.6], [40.4, -15.6], [43, -12.4], [46.4, -12.8], [48.2, -14.6]];
+const THROAT = [[41, -12], [36, -7.4], [28, -4.6], [22, -6.4], [28, -10.4], [35, -12.6]];
+const THROAT_OUT = [[42.6, -11.6], [39.6, -4.6], [29.6, -1], [20.4, -4.8], [28, -10.4], [35, -12.6]];
+const GLOSS = ellipsePts(-6, -42, 15, 2.6, -2);
+const EYE = [35.6, -24.4];
+const lid = (drop) => blob([[EYE[0] - 2.9, EYE[1] - 0.3], [EYE[0] - 1.9, EYE[1] - 2.4], [EYE[0], EYE[1] - 3.1], [EYE[0] + 1.9, EYE[1] - 2.4], [EYE[0] + 2.9, EYE[1] - 0.3], [EYE[0] + 1.8, EYE[1] - 2.1 + drop], [EYE[0], EYE[1] - 2.7 + drop * 1.1], [EYE[0] - 1.8, EYE[1] - 2.1 + drop]]);
 
-const ARM = { hip: [22, -16], knee: [18.6, -9], ankle: [24, -3], toe: [31, 0] };
-const armTube = [[21.5, -20], [20, -13.5], [18.8, -9], [21.5, -5.6], [23.4, -4.4]];
+const ARM = { hip: [23, -15], knee: [19.6, -8.6], ankle: [25, -3], toe: [32, 0] };
+const armTube = [[22.5, -19], [21, -13], [19.8, -8.6], [22.2, -6], [23.6, -5.4]];
 const ARM_W = [10, 9, 7.4, 6.2, 5.6];
-const HAND = [[21.4, -5.6], [26, -5], [31.4, -2.6], [33.4, 0, 'c'], [27, 0], [21, 0, 'c'], [20, -2.6]];
+const HAND = [[22.4, -6.2], [27, -5.2], [32.4, -2.6], [34.4, 0, 'c'], [28, 0], [22, 0, 'c'], [20.6, -3]];
 const HIND = { hip: [-30, -16], knee: [-14, -10], ankle: [-33, -4], toe: [-18, 0] };
 const THIGH = ellipsePts(-22, -13.4, 13.4, 9, 21);
 const SHANK = ellipsePts(-23.5, -7.2, 12.4, 4.8, -17);
@@ -49,7 +48,7 @@ const day = {
   pale: '#c2adb9', paleShade: '#a08c98', snout: '#cdb6be', throat: '#8e819f', throatShade: '#73668a',
   ring: '#a898b8', eye: '#15101a', glint: '#ffffff', lid: '#665a7b', mouth: '#4c405e',
 };
-const dusk = { ...tintPalette(day, '#cdbcd0', 0.74), skinLight: '#dba794', glint: '#ffe9d6', gloss: '#6b5d76' };
+const dusk = { ...tintPalette(day, '#cdbcd0', 0.74), skinLight: '#dba794', glint: '#ffe9d6', gloss: '#655872' };
 
 const data = {
   schema: 1,
@@ -62,7 +61,7 @@ const data = {
   surfaces: {
     far: { base: 'far' },
     farPale: { base: 'farPale' },
-    skin: { base: 'skin', hi: 'skinHi', shade: 'skinShade', rim: 'skinLight', hiScale: 0.62, shadeScale: 1.1, rimAbove: -26 },
+    skin: { base: 'skin', hi: 'skinHi', shade: 'skinShade', rim: 'skinLight', hiScale: 0.68, shadeScale: 1.25, rimAbove: -30 },
     belly: { base: 'belly' },
     gloss: { base: 'gloss' },
     cast: { base: 'skinShade' },
@@ -86,17 +85,16 @@ const data = {
     ...limbParts(null, 'F', FAR[0], FAR[1], 'far', 'farPale'),
     { id: 'throat', surface: 'throat', bind: 'body', d: blob(THROAT), shapes: { out: blob(THROAT_OUT) } },
     { id: 'body', surface: 'skin', bind: 'body', d: blob(BODY) },
-    { id: 'belly', surface: 'belly', over: 'skin', bind: 'body', d: blob(BELLY) },
     { id: 'gloss', surface: 'gloss', over: 'skin', bind: 'body', minPx: 60, d: blob(GLOSS) },
     { id: 'thighCast', surface: 'cast', over: 'skin', bind: 'legNH.upper', d: blob(THIGH_CAST) },
     { id: 'snout', surface: 'snout', bind: 'body', d: blob(SNOUT) },
-    { id: 'mouth', surface: 'mouth', bind: 'body', minPx: 90, d: blob(tube([[45.4, -19.4], [41, -18.2], [36, -19.2]], [0.7, 1.1, 0.6])) },
+    { id: 'mouth', surface: 'mouth', bind: 'body', minPx: 90, d: blob(tube([[46.6, -13.4], [42, -11.6], [36, -11.6], [31, -13.4]], [0.7, 1.2, 1.1, 0.6])) },
     ...limbParts(null, 'N', 0, 0, 'limb', 'pale'),
     { id: 'thighN', surface: 'limb', bind: 'legNH.upper', d: blob(THIGH) },
-    { id: 'eyeRing', surface: 'ring', bind: 'body', d: ellipse(EYE[0], EYE[1], 3.5, 3.5) },
-    { id: 'eye', surface: 'eye', bind: 'body', d: ellipse(EYE[0], EYE[1], 2.5, 2.6) },
-    { id: 'eyeGlint', surface: 'glint', bind: 'body', minPx: 70, d: ellipse(EYE[0] - 0.8, EYE[1] - 0.9, 0.8, 0.8) },
-    { id: 'eyelid', surface: 'lid', bind: 'body', d: lid(0), shapes: { closed: lid(5.6) } },
+    { id: 'eyeRing', surface: 'ring', bind: 'body', d: ellipse(EYE[0], EYE[1], 2.9, 2.9) },
+    { id: 'eye', surface: 'eye', bind: 'body', d: ellipse(EYE[0], EYE[1], 2, 2.1) },
+    { id: 'eyeGlint', surface: 'glint', bind: 'body', minPx: 70, d: ellipse(EYE[0] - 0.6, EYE[1] - 0.7, 0.65, 0.65) },
+    { id: 'eyelid', surface: 'lid', bind: 'body', d: lid(0), shapes: { closed: lid(4.8) } },
   ],
   poses: {
     stand: { morph: { 'throat:out': 0.5 } },
@@ -135,6 +133,6 @@ const data = {
   },
   breath: { period: 1.5, channels: { 'throat:out': 0.5, 'body.sy': 0.006 } },
   blink: { channel: 'eyelid:closed', every: [4, 8], dur: 0.36 },
-  shadow: { x: 0, y: 0, rx: 54, ry: 6.2, fadeAt: 40, foot: { rx: 9, ry: 2.4, dx: 0, dy: 0.2 } },
+  shadow: { x: 2, y: 0, rx: 52, ry: 6.2, fadeAt: 40, foot: { rx: 9, ry: 2.4, dx: 0, dy: 0.2 } },
 };
 write(data);

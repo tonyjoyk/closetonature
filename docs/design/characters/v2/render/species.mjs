@@ -43,7 +43,7 @@ const CONFIG = {
     ui: [['day, sitting', 'day', { stand: 2 }, 'PAPER'], ['day, mid-hop', 'day', { move: 0.33 }, 'PAPER'], ['day, puffed up', 'day', { clip: 'puff', t: 2.2 }, 'LOW'], ['dusk, sitting', 'dusk', { stand: 2 }, 'LOW'], ['dusk, landing', 'dusk', { move: 0.52 }, 'FOREST']],
     uiX: 118, uiSize: 130, v1: [[1385, 806, 110], [1510, 806, 40]],
     map: [{ move: 0.3 }, { move: 0.5, left: true }, { stand: 2.6 }, { clip: 'puff', t: 2.2 }, { stand: 2 }],
-    strip: { W: 250, H: 200, x: 125, size: 120, dot: 0, y: 160, span: 0.6 },
+    strip: { W: 290, H: 200, x: 140, size: 110, dot: 0, y: 160, span: 0.72 },
     idle: { W: 400, H: 300, x: 200, size: 170, head: 'Idle: it breathes through its throat. Signature idle: the slow puff-up (one swell, one hold)', cells: [['Sit: throat out', { stand: 2.05 }], ['Sit: throat in', { stand: 2.85 }], ['Blink', { clip: 'slowBlink', t: 0.7 }], ['Puff: swelling', { clip: 'puff', t: 1.1 }], ['Puff: held', { clip: 'puff', t: 2.6 }], ['Shuffle', { clip: 'shuffle', t: 0.9 }]] },
     walkGif: { size: 130, x: 170, y: 226, w: 340, h: 270 },
     idleGif: { secs: 16, size: 150, x: 210, y: 300, w: 420, h: 360, plays: [[2.4, 'puff'], [9.6, 'slowBlink'], [12, 'shuffle']] },
