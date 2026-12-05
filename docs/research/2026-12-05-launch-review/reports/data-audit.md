@@ -24,7 +24,7 @@ I could only make it pass by adding Parambikulam to the blind list, which I do n
 2. Remove `purple-frog.json` and ship 39 animals.
 3. Have a person confirm a park from a named source, set the fact to `checked`, and remove the two purple frog entries from `disputes.json`.
 
-Every other animal builds. With the frog file set aside, the only output is one warning: the Bengal monitor's best park, Kumarakom, is not published until the GBIF evidence file exists.
+Every other animal builds. I tested this in a scratch copy with the frog file removed: "Data build ok: 39 animals, 16 parks, 10 towns." One side effect to know about: the Bengal monitor's best park, Kumarakom, is not a published park until the GBIF evidence file exists.
 
 ## How the audit was done
 
