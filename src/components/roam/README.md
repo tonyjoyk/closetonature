@@ -16,7 +16,9 @@ Rules: [character study](../../../docs/research/2026-12-05-character-study/READM
 
 ## For a demo: `?month=`
 
-The purple frog roams only from June to September. `?month=7` makes the map believe it is July, so the frog can be shown in any month: `in/kerala/?month=7&park=idukki`. Any month from 1 to 12 works. It changes nothing else and is not remembered.
+The purple frog roams only from June to September. `?month=7` makes the map believe it is July, so the frog can be shown in any month: `in/kerala/?month=7&park=idukki`. Any month from 1 to 12 works; `?month=now` goes back to today's month. It changes nothing else.
+
+Both `?animals=` and `?month=` are remembered for the browser tab (session storage), because the site rewrites the link when a park or a filter is chosen. A new tab starts fresh.
 
 ## Files
 
