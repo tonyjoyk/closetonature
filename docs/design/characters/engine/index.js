@@ -1,10 +1,12 @@
 // Close to Nature character engine: every species, the lights, and helpers to
 // put a character into a named pose. Plain ES modules over Canvas 2D.
 import elephant from './species/elephant.js';
+import gaur from './species/gaur.js';
+import tahr from './species/tahr.js';
 import { LIGHTS, getLight, applyGrain } from './shading.js';
 import { cycleLen } from './rig.js';
 
-export const ROAMERS = [elephant];
+export const ROAMERS = [elephant, tahr, gaur];
 export const GUIDES = [];
 export const ALL = [...ROAMERS, ...GUIDES];
 export const SPECIES = Object.fromEntries(ALL.map((s) => [s.id, s]));
