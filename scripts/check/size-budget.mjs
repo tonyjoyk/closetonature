@@ -1,5 +1,9 @@
 // Performance budget on the built site (plan section 5). `npm run check:size`.
-// Gzip sizes: first-view script, roam chunk, home HTML and CSS, index JSON, first-view tiles.
+// Gzip sizes: first-view script, map library, roam chunk, home HTML and CSS, index JSON, first-view tiles.
+// The first-view script line counts what the page loads by static import. The map library (MapLibre and
+// its worker) is loaded by a dynamic import after the list and is its own line (final review F14). The plan's
+// 330 KB was meant to include it; the real total is printed after the table and is over that. The gap is
+// recorded in docs/learnings.md for the owner, not hidden by a larger first-view budget.
 // --skip-if-unbuilt: exit 0 with a note when dist/ does not exist (used by `npm run check` before a build).
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -12,6 +16,8 @@ const KB = 1024;
 
 export const BUDGETS = {
   firstViewScript: 330 * KB,
+  /** Its own line so growth is seen (final review F14). Not part of the plan's budget table. */
+  mapLibrary: 500 * KB,
   roamChunk: 40 * KB,
   htmlAndCss: 60 * KB,
   indexJson: 60 * KB,
@@ -86,6 +92,16 @@ export function measure(root = ROOT) {
   const fv = firstViewScripts(dist, home);
   rows.push({ name: 'First-view script', bytes: fv.bytes, budget: BUDGETS.firstViewScript, note: `${fv.files.length} files plus inline scripts` });
 
+  // MapLibre: the engine chunk (dynamic import in MapPane) and its worker. Loaded on every desktop first view.
+  const map = walk(join(dist, '_astro')).filter((f) => /^(engine\.|maplibre-gl-worker\.)/.test(f.split(/[\\/]/).pop()) && /\.m?js$/.test(f));
+  rows.push({
+    name: 'Map library',
+    bytes: map.reduce((n, f) => n + gz(readFileSync(f)), 0),
+    budget: BUDGETS.mapLibrary,
+    note: map.length ? `${map.map((f) => relative(dist, f)).join(', ')}; loaded after the list` : 'not built yet',
+    missing: map.length === 0,
+  });
+
   const roam = walk(join(dist, '_astro')).filter((f) => /roam/i.test(f) && f.endsWith('.js'));
   rows.push({
     name: 'Roam chunk',
@@ -141,6 +157,15 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (over) failed++;
     console.log(`${over ? 'FAIL' : 'ok  '}  ${r.name.padEnd(20)} ${(r.bytes / KB).toFixed(1).padStart(7)} KB gzip  (budget ${(r.budget / KB).toFixed(0)} KB)  ${r.note}`);
   }
+  // The whole script on a desktop first view, against the plan's one budget (build plan section 5).
+  const fv = rows.find((r) => r.name === 'First-view script');
+  const map = rows.find((r) => r.name === 'Map library');
+  const total = fv.bytes + map.bytes;
+  const gap = total - BUDGETS.firstViewScript;
+  console.log(
+    `info  First view, all script ${(total / KB).toFixed(1).padStart(7)} KB gzip  (first-view script plus map library; the plan's ${(BUDGETS.firstViewScript / KB).toFixed(0)} KB ` +
+      (gap > 0 ? `is exceeded by ${(gap / KB).toFixed(1)} KB, see docs/learnings.md)` : 'holds)'),
+  );
   if (failed) {
     console.error(`\nSize budget failed on ${failed} line(s).`);
     process.exit(1);
