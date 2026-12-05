@@ -14,12 +14,12 @@ import { hexToRgb, rgbToHex, tint, css } from './util.js';
 // rim and shade are widths in local units; rimMinPx keeps the rim visible at map size.
 export const LIGHTS = {
   day: {
-    name: 'day', dir: [-0.5, -0.87], rim: 2.1, shade: 8.5, rimMinPx: 1,
+    name: 'day', dir: [-0.3, -0.954], rim: 2.6, hi: 21, shade: 9, rimMinPx: 1.2,
     shadow: { color: '#1f2e22', alpha: 0.34, foot: 0.26 },
     grain: 0.035,
   },
   dusk: {
-    name: 'dusk', dir: [-0.8, -0.6], rim: 2.2, shade: 10, rimMinPx: 1,
+    name: 'dusk', dir: [-0.34, -0.94], rim: 2.8, hi: 17, shade: 10, rimMinPx: 1.2,
     shadow: { color: '#2a1b33', alpha: 0.3, foot: 0.22 },
     grain: 0.04,
   },
@@ -38,29 +38,36 @@ const HAS_PATH2D = typeof Path2D !== 'undefined';
 // Fill one surface. build(target) traces every outline of the surface onto a
 // context or Path2D. tones: { base, shade, rim } as CSS colours; shade and
 // rim are optional. lx, ly: unit vector towards the light in local space.
-export function fillSurface(ctx, build, tones, lx, ly, rimW, shadeW) {
+export function fillSurface(ctx, build, tones, lx, ly, rimW, shadeW, hiW = 0, overlays = null) {
   let P = null;
   if (HAS_PATH2D) { P = new Path2D(); build(P); }
   const fill = () => { if (P) ctx.fill(P); else { ctx.beginPath(); build(ctx); ctx.fill(); } };
   const clip = () => { if (P) ctx.clip(P); else { ctx.beginPath(); build(ctx); ctx.clip(); } };
   ctx.fillStyle = tones.base;
   fill();
-  if (!tones.shade && !tones.rim) return;
+  if (!tones.shade && !tones.rim && !tones.hi && !overlays) return;
   ctx.save();
   clip();
-  if (tones.rim) {
-    // everything in the rim tone, then cover all but a thin band facing the light
-    ctx.fillStyle = tones.rim; fill();
-    ctx.translate(-lx * rimW, -ly * rimW);
+  // bands facing the light, widest last: each is "everything in this tone,
+  // then keep painting only where the shape shifted away from the light covers"
+  const band = (tone, w) => {
+    ctx.fillStyle = tone; fill();
+    ctx.translate(-lx * w, -ly * w);
     clip();
-    ctx.translate(lx * rimW, ly * rimW);
-  }
+    ctx.translate(lx * w, ly * w);
+  };
+  if (tones.rim) band(tones.rim, rimW);
+  if (tones.hi && hiW) band(tones.hi, hiW);
   if (tones.shade) {
     ctx.fillStyle = tones.shade; fill();
+    ctx.save();
     ctx.translate(lx * shadeW, ly * shadeW);
-  }
-  ctx.fillStyle = tones.base;
-  fill();
+    ctx.fillStyle = tones.base;
+    fill();
+    ctx.restore();
+  } else { ctx.fillStyle = tones.base; fill(); }
+  // authored shade shapes (cast shadows, form shadows), kept inside the surface
+  if (overlays) for (const o of overlays) { ctx.fillStyle = o.color; ctx.beginPath(); o.build(ctx); ctx.fill(); }
   ctx.restore();
 }
 
@@ -100,8 +107,8 @@ export function bakeRun(rig, run, pal, light, ppu, flip) {
     c.setTransform(ppu, 0, 0, ppu, -x0 * ppu, -y0 * ppu);
     const t = run.tones;
     fillSurface(c, (target) => { for (const i of run.parts) trace(target, rig.parts[i].ops, rig.parts[i].rest); },
-      { base: pal[t.base], shade: pal[t.shade], rim: pal[t.rim] }, light.dir[0] * flip, light.dir[1],
-      Math.max(light.rim, light.rimMinPx / ppu), light.shade * (t.shadeScale ?? 1));
+      { base: pal[t.base], hi: pal[t.hi], shade: pal[t.shade], rim: pal[t.rim] }, light.dir[0] * flip, light.dir[1],
+      Math.max(light.rim, light.rimMinPx / ppu), light.shade * (t.shadeScale ?? 1), light.hi * (t.hiScale ?? 1));
     b = { canvas, x: x0, y: y0, w: W / ppu, h: H / ppu };
   }
   if (rig.bakes.size >= MAX_BAKES) rig.bakes.clear();

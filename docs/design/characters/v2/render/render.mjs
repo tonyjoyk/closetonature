@@ -235,8 +235,8 @@ if (want('gifs')) {
     return c.toDataURL('image/png');
   });
 
-  // idle: stand, ear fan, stand, dust bath, stand. 13.2 s = three breaths, so it loops.
-  const IFPS = 15, nIdle = Math.round(13.2 * IFPS);
+  // idle: stand, ear fan, stand, dust bath, stand. 17.6 s = four breaths, so it loops.
+  const IFPS = 15, nIdle = Math.round(17.6 * IFPS);
   await gif('elephant-idle', IFPS, nIdle, () => {
     const { mk } = window.R;
     const a = window.V2.run(mk({ phase: 0.3, blink: true, seed: 11 }), [{ t: 8.8 }]);
@@ -244,13 +244,13 @@ if (want('gifs')) {
   }, (i) => {
     const { canvas, flat, LOW } = window.R;
     const G = window.G, dt = 1 / 15;
-    const [c, ctx] = canvas(420, 330);
-    flat(ctx, 8, 8, 404, 314, LOW, 'day');
-    window.V2.paint(ctx, G.a, { x: 180, y: 284, size: 190, light: 'day', grain: false });
+    const [c, ctx] = canvas(420, 360);
+    flat(ctx, 8, 8, 404, 344, LOW, 'day');
+    window.V2.paint(ctx, G.a, { x: 180, y: 318, size: 180, light: 'day', grain: false });
     const t0 = G.t; G.t += dt;
     const hit = (t) => t0 < t && G.t >= t;
     if (hit(1.2)) G.a.play('earFan');
-    if (hit(6.8)) G.a.play('dustBath');
+    if (hit(7.2)) G.a.play('dustBath');
     for (let k = 0; k < 4; k++) G.a.update(dt / 4, {});
     return c.toDataURL('image/png');
   });

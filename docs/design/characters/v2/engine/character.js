@@ -187,7 +187,7 @@ export class Character {
 
     this.solve(dt, moved);
     if (this.puffs.length) {
-      for (const p of this.puffs) { p.age += dt; p.x += p.vx * dt - moved; p.y += p.vy * dt; p.vx *= Math.exp(-2.2 * dt); p.vy = p.vy * Math.exp(-2.2 * dt) + 14 * dt; }
+      for (const p of this.puffs) { p.age += dt; p.x += p.vx * dt - moved; p.y += p.vy * dt; p.vx *= Math.exp(-1.3 * dt); p.vy = p.vy * Math.exp(-1.3 * dt) + 60 * dt; }
       this.puffs = this.puffs.filter((p) => p.age < p.life);
     }
   }
@@ -199,8 +199,8 @@ export class Character {
     const s = c.sim, n = c.def.n;
     const dx = s.x[n] - s.x[n - 1], dy = s.y[n] - s.y[n - 1], len = Math.hypot(dx, dy) || 1;
     for (let i = 0; i < (fx.count || 6); i++) {
-      const a = Math.atan2(dy, dx) + (this.rand() - 0.5) * 1.1, v = 26 + this.rand() * 34;
-      this.puffs.push({ x: s.x[n] + dx / len * 3, y: s.y[n] + dy / len * 3, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 8, age: -this.rand() * 0.12, life: 0.9 + this.rand() * 0.6, r: 1.6 + this.rand() * 1.8, tone: fx.tone });
+      const a = Math.atan2(dy, dx) + (this.rand() - 0.5) * 1.1, v = 34 + this.rand() * 40;
+      this.puffs.push({ x: s.x[n] + dx / len * 3, y: s.y[n] + dy / len * 3, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 14, age: -this.rand() * 0.12, life: 1 + this.rand() * 0.5, r: 1.8 + this.rand() * 2, tone: fx.tone });
     }
   }
 
@@ -429,7 +429,8 @@ export class Character {
         }
       }
       fillSurface(ctx, (target) => { for (const i of run.parts) trace(target, rig.parts[i].ops, this.pts[i]); },
-        { base: pal[t.base], shade: pal[t.shade], rim: pal[t.rim] }, lx, ly, rimW, L.shade * (t.shadeScale ?? 1));
+        { base: pal[t.base], hi: pal[t.hi], shade: pal[t.shade], rim: pal[t.rim] }, lx, ly, rimW, L.shade * (t.shadeScale ?? 1), L.hi * (t.hiScale ?? 1),
+        run.overlays && run.overlays.map((o) => ({ color: pal[o.tone], build: (target) => trace(target, rig.parts[o.part].ops, this.pts[o.part]) })));
     }
     if (this.puffs.length) {
       const a0 = ctx.globalAlpha;

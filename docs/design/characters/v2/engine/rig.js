@@ -73,6 +73,12 @@ export function compile(data) {
   rig.runs = [];
   for (let i = 0; i < rig.parts.length; i++) {
     const p = rig.parts[i];
+    if (p.over) {
+      // an overlay: painted on top of the latest run of that surface, clipped to it
+      const host = [...rig.runs].reverse().find((r) => r.surface === p.over) || fail(`part ${p.id}: no surface ${p.over} before it`);
+      (host.overlays ||= []).push({ part: i, tone: (data.surfaces[p.surface] || fail(`part ${p.id}: unknown surface ${p.surface}`)).base });
+      continue;
+    }
     const last = rig.runs[rig.runs.length - 1];
     if (last && last.surface === p.surface && last.minPx === p.minPx) last.parts.push(i);
     else rig.runs.push({ surface: p.surface, minPx: p.minPx, parts: [i], tones: data.surfaces[p.surface] });
@@ -81,7 +87,7 @@ export function compile(data) {
   for (const r of rig.runs) {
     const ps = r.parts.map((i) => rig.parts[i]);
     const b = ps[0].rigid;
-    r.rigid = b >= 0 && ps.every((p) => p.rigid === b && !p.shapes.length) ? b : -1;
+    r.rigid = b >= 0 && !r.overlays && ps.every((p) => p.rigid === b && !p.shapes.length) ? b : -1;
     r.key = ps.map((p) => p.id).join('+');
   }
 
@@ -155,7 +161,7 @@ function compilePart(p, rig, skinChains, addCh, chIndex) {
     if (!(chName in chIndex)) addCh(chName);
     return { name, delta, ch: chIndex[chName] };
   });
-  return { id: p.id, surface: p.surface, minPx: p.minPx || 0, ops, rest: pts, n, i0, i1, w1, rigid, shapes };
+  return { id: p.id, surface: p.surface, over: p.over || null, minPx: p.minPx || 0, ops, rest: pts, n, i0, i1, w1, rigid, shapes };
 }
 
 // Closest point on the chain's rest polyline gives a distance along it; near
