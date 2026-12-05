@@ -68,17 +68,22 @@ export function summarise({ wikidata, commons, gbif, links, steps = null }) {
   if (!gbif) out.push('', 'No report.', '');
   else {
     const taxa = Object.entries(gbif.taxa ?? {});
-    const pairs = Object.values(gbif.counts ?? {}).flatMap((c) => Object.values(c));
+    const pairs = Object.values(gbif.counts ?? {}).flatMap((c) => Object.values(c)).filter((p) => p.curated !== false);
     out.push(
       '',
       `Records since ${gbif.since} within each park's radius, without captive records or records less precise than ${gbif.max_uncertainty_m / 1000} km.`,
       '',
       `- Species matched: ${taxa.filter(([, t]) => t.status === 'resolved').length} of ${taxa.length}`,
-      `- Animal and park pairs counted: ${pairs.length}`,
+      `- Curated animal and park pairs counted: ${pairs.length}`,
       `- Seen often (20 or more): ${pairs.filter((p) => p.kept >= 20).length}`,
       `- Seen sometimes (3 to 19): ${pairs.filter((p) => p.kept >= 3 && p.kept < 20).length}`,
       `- Under 3: ${pairs.filter((p) => p.kept < 3).length}`,
     );
+    const extra = Object.entries(gbif.gbif_only ?? {});
+    if (extra.length) {
+      out.push('', 'Parks the author did not list, with 3 or more records (the build publishes these as GBIF links):', '');
+      for (const [s, ps] of extra) out.push(`- \`${s}\`: ${ps.join(', ')}`);
+    }
     for (const [s, t] of taxa.filter(([, t]) => t.status !== 'resolved')) out.push(`- Unmatched \`${s}\`: ${esc(t.reason)}`);
     for (const e of gbif.errors ?? []) out.push(`- ${esc(e)}`);
     out.push('');

@@ -1,16 +1,21 @@
 // Fetch step 3 of 4 (build plan T06): GBIF evidence that an animal is seen in a park.
-// For each animal and each of its curated parks: the number of GBIF occurrence records since 2015 within
+// For each animal and each of the 16 parks: the number of GBIF occurrence records since 2015 within
 // the park's radius, leaving out records marked captive (degree of establishment captive or cultivated,
 // or establishment means managed) and records with a coordinate uncertainty above 10 km.
 // Counts only are stored, in data/sources/gbif-evidence.json. Taxon matches and the parts of each count
 // go to data/sources/gbif-report.json.
+//
+// Why every park and not only the curated ones: the GbifEvidence schema keys each animal's counts by the
+// park enum, and in Zod 4 a record keyed by an enum needs every key. Writing 0 for a park we did not count
+// would be false, so every park is counted. The build then also publishes a park the author did not list
+// when GBIF has 3 or more records there (plan 2.4, rule b); the report lists those as "gbif_only".
 //
 // The species is matched by its scientific name, exactly; a fuzzy or higher-rank match is unresolved.
 // An HTTP error on one count keeps the previous count for that animal and park. Losing the network
 // stops the step and keeps the last snapshot.
 // Usage: node scripts/fetch/gbif.mjs [--root <dir>] [--only slug,slug]
 import { join } from 'node:path';
-import { GBIF_SINCE, GbifEvidence } from '../data/schema.mjs';
+import { GBIF_MIN_RECORDS, GBIF_SINCE, GbifEvidence, PARK_SLUGS } from '../data/schema.mjs';
 import {
   exitUnreachable,
   isMain,
@@ -126,30 +131,29 @@ export function parkPositions(curatedParks, wikidataSnapshot) {
 export async function run({ root, only, client, log = console.log }) {
   const dir = sourcesDir(root);
   const curated = loadCurated(root, only);
-  // All parks, even with --only, so animals can be counted in every park they list.
-  const allParks = loadCurated(root).parks;
+  const allParks = loadCurated(root).parks; // every park, even with --only
   const parks = parkPositions(allParks, readJson(join(dir, 'wikidata.json')));
   const previous = readJson(join(dir, 'gbif-evidence.json'));
   const retrieved = today();
 
   const records = {};
-  const report = { retrieved, since: GBIF_SINCE, max_uncertainty_m: MAX_UNCERTAINTY_M, taxa: {}, counts: {}, errors: [] };
+  const report = { retrieved, since: GBIF_SINCE, max_uncertainty_m: MAX_UNCERTAINTY_M, taxa: {}, counts: {}, gbif_only: {}, errors: [] };
   for (const a of curated.animals) {
     const match = readSpeciesMatch(await client.json(url('/species/match', { name: a.scientific_name, strict: 'true' })), a.scientific_name);
     report.taxa[a.slug] = { scientific_name: a.scientific_name, ...match };
     if (match.status !== 'resolved') continue;
     records[a.slug] = {};
     report.counts[a.slug] = {};
-    for (const slug of a.parks) {
+    for (const slug of PARK_SLUGS) {
       const park = parks.get(slug);
       if (!park) {
-        report.errors.push(`${a.slug}: park "${slug}" has no position or radius; not counted.`);
+        report.errors.push(`${a.slug}: park "${slug}" has no curated file with a position and radius; not counted.`);
         continue;
       }
       try {
         const c = await countRecords(client, match.key, park);
         records[a.slug][slug] = c.kept;
-        report.counts[a.slug][slug] = { ...c, position_from: park.from, radius_km: park.radius_km };
+        report.counts[a.slug][slug] = { ...c, curated: a.parks.includes(slug), position_from: park.from, radius_km: park.radius_km };
       } catch (e) {
         if (e instanceof NetworkError) throw e; // the host went away: stop and keep the last snapshot
         const prev = previous?.records?.[a.slug]?.[slug];
@@ -157,7 +161,9 @@ export async function run({ root, only, client, log = console.log }) {
         if (prev !== undefined) records[a.slug][slug] = prev;
       }
     }
-    log(`  ${a.slug}: ${Object.entries(records[a.slug]).map(([p, n]) => `${p} ${n}`).join(', ') || 'no parks counted'}`);
+    const gbifOnly = Object.entries(records[a.slug]).filter(([p, n]) => !a.parks.includes(p) && n >= GBIF_MIN_RECORDS).map(([p]) => p);
+    if (gbifOnly.length) report.gbif_only[a.slug] = gbifOnly;
+    log(`  ${a.slug}: ${a.parks.map((p) => `${p} ${records[a.slug][p] ?? '-'}`).join(', ') || 'no curated parks'}${gbifOnly.length ? `; also ${gbifOnly.join(', ')}` : ''}`);
   }
 
   const snapshot = {
@@ -207,12 +213,13 @@ if (isMain(import.meta.url)) {
   writeJsonAtomic(join(dir, 'gbif-evidence.json'), snapshot);
   writeJsonAtomic(join(dir, 'gbif-report.json'), report);
   const taxa = Object.values(result.report.taxa);
-  const pairs = Object.values(result.snapshot.records).flatMap((r) => Object.values(r));
+  const pairs = Object.values(result.report.counts).flatMap((r) => Object.values(r)).filter((c) => c.curated).map((c) => c.kept);
   console.log(
-    `GBIF: ${taxa.filter((t) => t.status === 'resolved').length} of ${taxa.length} species matched; ${pairs.length} animal-park counts, ` +
+    `GBIF: ${taxa.filter((t) => t.status === 'resolved').length} of ${taxa.length} species matched; ${pairs.length} curated animal-park pairs, ` +
       `${pairs.filter((n) => n >= 20).length} with 20 or more records, ${pairs.filter((n) => n >= 3 && n < 20).length} with 3 to 19. ${client.requests} requests.`,
   );
   for (const [slug, t] of Object.entries(result.report.taxa)) if (t.status !== 'resolved') console.log(`  unresolved ${slug}: ${t.reason}`);
+  for (const [slug, ps] of Object.entries(result.report.gbif_only)) console.log(`  ${slug}: 3 or more records in parks the author did not list: ${ps.join(', ')}`);
   for (const e of result.report.errors) console.log(`  ${e}`);
   console.log('Wrote data/sources/gbif-evidence.json and gbif-report.json.');
 }

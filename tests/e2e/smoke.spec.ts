@@ -1,7 +1,12 @@
 // Smoke set (plan section 5: J1, J5 and J9 in CI). Runs against the built site under the base path.
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 const BASE = process.env.SITE_BASE ?? '/closetonature/';
+
+// The tile count follows the published data, so the test holds as the dataset grows.
+const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8'));
+const ANIMAL_COUNT: number = INDEX.animals.length;
 
 /** Records every request the page makes. */
 function recordRequests(page: Page): URL[] {
@@ -11,17 +16,17 @@ function recordRequests(page: Page): URL[] {
 }
 
 test.describe('smoke @smoke', () => {
-  test('home renders the three seed tiles before and after scripts run', async ({ page, baseURL }) => {
+  test('home renders every published animal tile before and after scripts run', async ({ page, baseURL }) => {
     await page.goto('./');
     const tiles = page.locator('[data-area="list"] a.tile');
-    await expect(tiles).toHaveCount(3);
-    await expect(tiles.first()).toHaveAttribute('href', `${BASE}in/kerala/asian-elephant/`);
+    await expect(tiles).toHaveCount(ANIMAL_COUNT);
+    await expect(tiles.first()).toHaveAttribute('href', new RegExp(`^${BASE}in/kerala/[a-z0-9-]+/$`));
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/closetonature\/in\/kerala\/$/);
 
     // The same tiles are in the HTML itself, with no script.
     const html = await (await page.request.get(baseURL!)).text();
-    expect(html.match(/class="tile"/g)?.length).toBe(3);
+    expect(html.match(/class="tile"/g)?.length).toBe(ANIMAL_COUNT);
   });
 
   test('opening an animal changes the URL, and Back restores it', async ({ page }) => {
