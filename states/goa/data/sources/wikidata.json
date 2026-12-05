@@ -1,0 +1,1634 @@
+{
+  "source": "Wikidata",
+  "licence": "CC0 1.0",
+  "retrieved": "2026-12-05",
+  "animals": {
+    "bengal-monitor": {
+      "wikidata_id": "Q756805",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Bengal_monitor",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q756805.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q756805",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "NT",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q756805 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/164579/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "bengal-tiger": {
+      "wikidata_id": "Q80952",
+      "common_name": {
+        "value": "Bengal tiger",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q80952 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q80952",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Bengal_tiger",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q80952.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q80952",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "EN",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q80952 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/136899/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "bicoloured-frog": {
+      "wikidata_id": "Q2275896",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Bicolored_frog",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q2275896.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2275896",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q2275896 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/58583/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "black-footed-grey-langur": {
+      "wikidata_id": "Q980085",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Black-footed_gray_langur",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q980085.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q980085",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q980085 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/39838/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "bonnet-macaque": {
+      "wikidata_id": "Q520949",
+      "common_name": {
+        "value": "Bonnet macaque",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q520949 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q520949",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Bonnet_macaque",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q520949.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q520949",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "VU",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q520949 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/12558/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "crested-serpent-eagle": {
+      "wikidata_id": "Q431212",
+      "common_name": {
+        "value": "Crested serpent eagle",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q431212 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q431212",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Crested_serpent_eagle",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q431212.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q431212",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q431212 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/22695293/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "dhole": {
+      "wikidata_id": "Q132585",
+      "common_name": {
+        "value": "Dhole",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q132585 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q132585",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Dhole",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q132585.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q132585",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "EN",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q132585 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/5953/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "flame-throated-bulbul": {
+      "wikidata_id": "Q83024430",
+      "common_name": {
+        "value": "Flame-throated bulbul",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q83024430 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q83024430",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Flame-throated_bulbul",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q83024430.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q83024430",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q83024430 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/103826116/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "four-horned-antelope": {
+      "wikidata_id": "Q273580",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Four-horned_antelope",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q273580.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q273580",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "VU",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q273580 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/21661/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "gaur": {
+      "wikidata_id": "Q174296",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Gaur",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q174296.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q174296",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "VU",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q174296 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/2891/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "great-hornbill": {
+      "wikidata_id": "Q232768",
+      "common_name": {
+        "value": "Great hornbill",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q232768 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q232768",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Great_hornbill",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q232768.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q232768",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "VU",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q232768 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/22682453/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "grey-junglefowl": {
+      "wikidata_id": "Q304434",
+      "common_name": {
+        "value": "Grey junglefowl",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q304434 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q304434",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Grey_junglefowl",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q304434.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q304434",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q304434 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/22679203/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "grey-slender-loris": {
+      "wikidata_id": "Q262590",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Gray_slender_loris",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q262590.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q262590",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "NT",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q262590 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/44722/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "hump-nosed-pit-viper": {
+      "wikidata_id": "Q2715959",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Hypnale_hypnale",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q2715959.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2715959",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q2715959 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/172712/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "indian-muntjac": {
+      "wikidata_id": "Q3867231",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Northern_red_muntjac",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q3867231.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q3867231",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q3867231 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/136551/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "indian-ocean-humpback-dolphin": {
+      "wikidata_id": "Q3017051",
+      "common_name": {
+        "value": "Indian Ocean humpback dolphin",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q3017051 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q3017051",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Indian_Ocean_humpback_dolphin",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q3017051.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q3017051",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "EN",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q3017051 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/82031633/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "indian-pangolin": {
+      "wikidata_id": "Q752467",
+      "common_name": {
+        "value": "Indian pangolin",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q752467 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q752467",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Indian_pangolin",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q752467.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q752467",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "EN",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q752467 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/12761/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "indian-rock-python": {
+      "wikidata_id": "Q245183",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Indian_python",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q245183.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q245183",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "NT",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q245183 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/58894358/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "king-cobra": {
+      "wikidata_id": "Q48186",
+      "common_name": {
+        "value": "King cobra",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q48186 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q48186",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/King_cobra",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q48186.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q48186",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "VU",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q48186 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/177540/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "leopard": {
+      "wikidata_id": "Q34706",
+      "common_name": {
+        "value": "Leopard",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q34706 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q34706",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Leopard",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q34706.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q34706",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "VU",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q34706 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/15954/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "lesser-whistling-duck": {
+      "wikidata_id": "Q244284",
+      "common_name": {
+        "value": "Lesser whistling duck",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q244284 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q244284",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Lesser_whistling_duck",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q244284.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q244284",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q244284 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/22679758/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-giant-squirrel": {
+      "wikidata_id": "Q2668978",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Indian_giant_squirrel",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q2668978.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2668978",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q2668978 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/19378/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-gliding-frog": {
+      "wikidata_id": "Q2715883",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Malabar_gliding_frog",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q2715883.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2715883",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q2715883 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/59001/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-grey-hornbill": {
+      "wikidata_id": "Q1094387",
+      "common_name": {
+        "value": "Malabar grey hornbill",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q1094387 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1094387",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Malabar_grey_hornbill",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q1094387.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1094387",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "VU",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q1094387 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/22682421/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-parakeet": {
+      "wikidata_id": "Q1007526",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Blue-winged_parakeet",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q1007526.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1007526",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q1007526 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/22685489/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-pied-hornbill": {
+      "wikidata_id": "Q908959",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Malabar_pied_hornbill",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q908959.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q908959",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "NT",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q908959 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/22682433/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-pit-viper": {
+      "wikidata_id": "Q109232820",
+      "common_name": {
+        "value": "Malabar pit viper",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q109232820 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q109232820",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Craspedocephalus_malabaricus",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q109232820.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q109232820",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-tree-toad": {
+      "wikidata_id": "Q2715878",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Malabar_tree_toad",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q2715878.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2715878",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q2715878 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/16470/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-trogon": {
+      "wikidata_id": "Q1274580",
+      "common_name": {
+        "value": "Malabar trogon",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q1274580 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1274580",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Malabar_trogon",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q1274580.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1274580",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q1274580 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/22682830/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malabar-whistling-thrush": {
+      "wikidata_id": "Q1063234",
+      "common_name": {
+        "value": "Malabar whistling thrush",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q1063234 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1063234",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Malabar_whistling_thrush",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q1063234.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1063234",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q1063234 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/22708324/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "malayan-night-heron": {
+      "wikidata_id": "Q764171",
+      "common_name": {
+        "value": "Malayan night heron",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q764171 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q764171",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Malayan_night_heron",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q764171.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q764171",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q764171 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/22697242/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "mugger-crocodile": {
+      "wikidata_id": "Q81207",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Mugger_crocodile",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q81207.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q81207",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "VU",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q81207 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/5667/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "olive-ridley-turtle": {
+      "wikidata_id": "Q282385",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Olive_ridley_sea_turtle",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q282385.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q282385",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "VU",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q282385 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/11534/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "oriental-darter": {
+      "wikidata_id": "Q282242",
+      "common_name": {
+        "value": "Oriental darter",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q282242 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q282242",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Oriental_darter",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q282242.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q282242",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q282242 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/22696712/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "sambar": {
+      "wikidata_id": "Q229337",
+      "common_name": {
+        "value": "Sambar",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q229337 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q229337",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Sambar_deer",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q229337.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q229337",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "VU",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q229337 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/41790/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "sloth-bear": {
+      "wikidata_id": "Q145016",
+      "common_name": {
+        "value": "Sloth bear",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q145016 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q145016",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Sloth_bear",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q145016.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q145016",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "VU",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q145016 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/13143/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "smooth-coated-otter": {
+      "wikidata_id": "Q754737",
+      "common_name": {
+        "value": "Smooth-coated otter",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q754737 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q754737",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Smooth-coated_otter",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q754737.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q754737",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "VU",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q754737 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/12427/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "spotted-deer": {
+      "wikidata_id": "Q232054",
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Chital",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q232054.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q232054",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q232054 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/41783/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "sri-lanka-frogmouth": {
+      "wikidata_id": "Q1267780",
+      "common_name": {
+        "value": "Sri Lanka frogmouth",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q1267780 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1267780",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/Sri_Lanka_frogmouth",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q1267780.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q1267780",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q1267780 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/22689603/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "white-bellied-sea-eagle": {
+      "wikidata_id": "Q45974",
+      "common_name": {
+        "value": "White-bellied sea eagle",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q45974 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q45974",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "wikipedia": {
+        "value": "https://en.wikipedia.org/wiki/White-bellied_sea_eagle",
+        "status": "sourced",
+        "basis": "English Wikipedia sitelink of Wikidata item Q45974.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q45974",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "risk_category": {
+        "value": "LC",
+        "status": "sourced",
+        "basis": "IUCN Red List category on Wikidata item Q45974 (property P141).",
+        "source": {
+          "name": "IUCN Red List category, read from Wikidata",
+          "url": "https://www.iucnredlist.org/details/22695097/0",
+          "licence": "CC0 1.0 (Wikidata statement)",
+          "retrieved": "2026-12-05"
+        }
+      }
+    }
+  },
+  "parks": {
+    "bhagwan-mahaveer-mollem": {
+      "wikidata_id": "Q2397554",
+      "name": {
+        "value": "Bhagwan Mahaveer Sanctuary and Mollem National Park",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q2397554 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2397554",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 74.2586,
+          "lat": 15.3736
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (P625) of Wikidata item Q2397554.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2397554",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "bondla": {
+      "wikidata_id": "Q4941423",
+      "name": {
+        "value": "Bondla Wildlife Sanctuary",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q4941423 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q4941423",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 74.1136,
+          "lat": 15.4268
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (P625) of Wikidata item Q4941423.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q4941423",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "cotigao": {
+      "wikidata_id": "Q5175367",
+      "name": {
+        "value": "Cotigao Wildlife Sanctuary",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q5175367 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q5175367",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 74.206,
+          "lat": 14.976
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (P625) of Wikidata item Q5175367.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q5175367",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "mhadei": {
+      "wikidata_id": "Q6826847",
+      "name": {
+        "value": "Mhadei Wildlife Sanctuary",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q6826847 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q6826847",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 74.1708,
+          "lat": 15.5717
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (P625) of Wikidata item Q6826847.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q6826847",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "netravali": {
+      "wikidata_id": "Q16887542",
+      "name": {
+        "value": "Netravali Wildlife Sanctuary",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q16887542 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q16887542",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 74.2561,
+          "lat": 15.1085
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (P625) of Wikidata item Q16887542.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q16887542",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "salim-ali": {
+      "wikidata_id": "Q4806672",
+      "position": {
+        "value": {
+          "lon": 73.8575,
+          "lat": 15.5146
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (P625) of Wikidata item Q4806672.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q4806672",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    }
+  },
+  "towns": {
+    "panaji": {
+      "wikidata_id": "Q214681",
+      "name": {
+        "value": "Panaji",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q214681 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q214681",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 73.83,
+          "lat": 15.48
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (P625) of Wikidata item Q214681.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q214681",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "margao": {
+      "wikidata_id": "Q515117",
+      "name": {
+        "value": "Margao",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q515117 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q515117",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 73.9583,
+          "lat": 15.2719
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (P625) of Wikidata item Q515117.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q515117",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "vasco-da-gama": {
+      "wikidata_id": "Q978780",
+      "name": {
+        "value": "Vasco da Gama",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q978780 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q978780",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 73.8111,
+          "lat": 15.3981
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (P625) of Wikidata item Q978780.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q978780",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "mapusa": {
+      "wikidata_id": "Q2087705",
+      "name": {
+        "value": "Mapusa",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q2087705 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2087705",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 73.8089,
+          "lat": 15.592
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (P625) of Wikidata item Q2087705.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2087705",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "ponda": {
+      "wikidata_id": "Q2287007",
+      "name": {
+        "value": "Ponda",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q2287007 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2287007",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 74.02,
+          "lat": 15.4
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (P625) of Wikidata item Q2287007.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2287007",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "valpoi": {
+      "wikidata_id": "Q2734533",
+      "name": {
+        "value": "Valpoi",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q2734533 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2734533",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 74.13,
+          "lat": 15.53
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (P625) of Wikidata item Q2734533.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2734533",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "canacona": {
+      "wikidata_id": "Q5029212",
+      "name": {
+        "value": "Canacona",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q5029212 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q5029212",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 74.0363,
+          "lat": 15.0109
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (P625) of Wikidata item Q5029212.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q5029212",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    "sanguem": {
+      "wikidata_id": "Q614055",
+      "name": {
+        "value": "Sanguem",
+        "status": "sourced",
+        "basis": "The English label of Wikidata item Q614055 matches this name.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q614055",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 74.17,
+          "lat": 15.23
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (P625) of Wikidata item Q614055.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q614055",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    }
+  }
+}

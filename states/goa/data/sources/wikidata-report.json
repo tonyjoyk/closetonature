@@ -1,0 +1,1219 @@
+{
+  "retrieved": "2026-12-05",
+  "iucn_formatter": "https://www.iucnredlist.org/details/$1/0",
+  "position_conflict_km": 5,
+  "position_conflicts": [],
+  "animals": {
+    "bengal-monitor": {
+      "scientific_name": "Varanus bengalensis",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q756805",
+      "label": "Varanus bengalensis",
+      "name_matches": false,
+      "curated_name": "Bengal monitor",
+      "enwiki": {
+        "title": "Bengal monitor",
+        "url": "https://en.wikipedia.org/wiki/Bengal_monitor"
+      },
+      "risk": "NT",
+      "draft_risk": "NT",
+      "risk_mismatch": false,
+      "iucn_id": "164579",
+      "iucn_url": "https://www.iucnredlist.org/details/164579/0",
+      "images": [
+        "SL Bundala NP asv2020-01 img22.jpg"
+      ]
+    },
+    "bengal-tiger": {
+      "scientific_name": "Panthera tigris tigris",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q80952",
+      "label": "Bengal tiger",
+      "name_matches": true,
+      "curated_name": "Bengal tiger",
+      "enwiki": {
+        "title": "Bengal tiger",
+        "url": "https://en.wikipedia.org/wiki/Bengal_tiger"
+      },
+      "risk": "EN",
+      "draft_risk": "EN",
+      "risk_mismatch": false,
+      "iucn_id": "136899",
+      "iucn_url": "https://www.iucnredlist.org/details/136899/0",
+      "images": [
+        "Bengal tiger in Sanjay Dubri Tiger Reserve December 2024 by Tisha Mukherjee 11.jpg",
+        "Bengal tiger in Sanjay Dubri Tiger Reserve December 2024 by Tisha Mukherjee 05.jpg"
+      ]
+    },
+    "bicoloured-frog": {
+      "scientific_name": "Clinotarsus curtipes",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q2275896",
+      "label": "Bicolored frog",
+      "name_matches": false,
+      "curated_name": "Bicoloured frog",
+      "enwiki": {
+        "title": "Bicolored frog",
+        "url": "https://en.wikipedia.org/wiki/Bicolored_frog"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "58583",
+      "iucn_url": "https://www.iucnredlist.org/details/58583/0",
+      "images": [
+        "Rana curtipes.jpg",
+        "Bicolored Frog ( Clinotarsus curtipes ).jpg"
+      ]
+    },
+    "black-footed-grey-langur": {
+      "scientific_name": "Semnopithecus hypoleucos",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q980085",
+      "label": "Semnopithecus hypoleucos",
+      "name_matches": false,
+      "curated_name": "Black-footed grey langur",
+      "enwiki": {
+        "title": "Black-footed gray langur",
+        "url": "https://en.wikipedia.org/wiki/Black-footed_gray_langur"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "39838",
+      "iucn_url": "https://www.iucnredlist.org/details/39838/0",
+      "images": [
+        "Semnopithecus hypoleucos.JPG"
+      ]
+    },
+    "bonnet-macaque": {
+      "scientific_name": "Macaca radiata",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q520949",
+      "label": "bonnet macaque",
+      "name_matches": true,
+      "curated_name": "Bonnet macaque",
+      "enwiki": {
+        "title": "Bonnet macaque",
+        "url": "https://en.wikipedia.org/wiki/Bonnet_macaque"
+      },
+      "risk": "VU",
+      "draft_risk": "VU",
+      "risk_mismatch": false,
+      "iucn_id": "12558",
+      "iucn_url": "https://www.iucnredlist.org/details/12558/0",
+      "images": [
+        "Arun image19.jpg",
+        "തൊപ്പിക്കുരങ്ങ്..JPG"
+      ]
+    },
+    "crested-serpent-eagle": {
+      "scientific_name": "Spilornis cheela",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q431212",
+      "label": "Crested Serpent Eagle",
+      "name_matches": true,
+      "curated_name": "Crested serpent eagle",
+      "enwiki": {
+        "title": "Crested serpent eagle",
+        "url": "https://en.wikipedia.org/wiki/Crested_serpent_eagle"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22695293",
+      "iucn_url": "https://www.iucnredlist.org/details/22695293/0",
+      "images": [
+        "Spilornis cheela (Bandipur, 2008).jpg",
+        "Crested Sperpent Eagle 1.jpg"
+      ]
+    },
+    "dhole": {
+      "scientific_name": "Cuon alpinus",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q132585",
+      "label": "dhole",
+      "name_matches": true,
+      "curated_name": "Dhole",
+      "enwiki": {
+        "title": "Dhole",
+        "url": "https://en.wikipedia.org/wiki/Dhole"
+      },
+      "risk": "EN",
+      "draft_risk": "EN",
+      "risk_mismatch": false,
+      "iucn_id": "5953",
+      "iucn_url": "https://www.iucnredlist.org/details/5953/0",
+      "images": [
+        "Dhole (Asiatic wild dog) cropped.jpg"
+      ]
+    },
+    "flame-throated-bulbul": {
+      "scientific_name": "Rubigula gularis",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q83024430",
+      "label": "Flame-throated Bulbul",
+      "name_matches": true,
+      "curated_name": "Flame-throated bulbul",
+      "enwiki": {
+        "title": "Flame-throated bulbul",
+        "url": "https://en.wikipedia.org/wiki/Flame-throated_bulbul"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "103826116",
+      "iucn_url": "https://www.iucnredlist.org/details/103826116/0",
+      "images": [
+        "Flame-throated bulbul (Rubigula gularis).jpg"
+      ]
+    },
+    "four-horned-antelope": {
+      "scientific_name": "Tetracerus quadricornis",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q273580",
+      "label": "Tetracerus quadricornis",
+      "name_matches": false,
+      "curated_name": "Four-horned antelope",
+      "enwiki": {
+        "title": "Four-horned antelope",
+        "url": "https://en.wikipedia.org/wiki/Four-horned_antelope"
+      },
+      "risk": "VU",
+      "draft_risk": "VU",
+      "risk_mismatch": false,
+      "iucn_id": "21661",
+      "iucn_url": "https://www.iucnredlist.org/details/21661/0",
+      "images": [
+        "Four-horned Antelope.JPG",
+        "Vierhornantilope.jpg",
+        "Haeckel Antilopina Tetracerus quadricornis.jpg"
+      ]
+    },
+    "gaur": {
+      "scientific_name": "Bos gaurus",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q174296",
+      "label": "Bos gaurus",
+      "name_matches": false,
+      "curated_name": "Gaur",
+      "enwiki": {
+        "title": "Gaur",
+        "url": "https://en.wikipedia.org/wiki/Gaur"
+      },
+      "risk": "VU",
+      "draft_risk": "VU",
+      "risk_mismatch": false,
+      "iucn_id": "2891",
+      "iucn_url": "https://www.iucnredlist.org/details/2891/0",
+      "images": [
+        "Indian Gaur from anaimalai hills JEG5290.jpg",
+        "Gaur at the Bronx Zoo.jpg",
+        "Gaur Indian Bison.jpg"
+      ]
+    },
+    "great-hornbill": {
+      "scientific_name": "Buceros bicornis",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q232768",
+      "label": "Great Hornbill",
+      "name_matches": true,
+      "curated_name": "Great hornbill",
+      "enwiki": {
+        "title": "Great hornbill",
+        "url": "https://en.wikipedia.org/wiki/Great_hornbill"
+      },
+      "risk": "VU",
+      "draft_risk": "VU",
+      "risk_mismatch": false,
+      "iucn_id": "22682453",
+      "iucn_url": "https://www.iucnredlist.org/details/22682453/0",
+      "images": [
+        "Great hornbill Photograph by Shantanu Kuveskar.jpg",
+        "Great Hornbill Goa.jpg"
+      ]
+    },
+    "grey-junglefowl": {
+      "scientific_name": "Gallus sonneratii",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q304434",
+      "label": "Grey Junglefowl",
+      "name_matches": true,
+      "curated_name": "Grey junglefowl",
+      "enwiki": {
+        "title": "Grey junglefowl",
+        "url": "https://en.wikipedia.org/wiki/Grey_junglefowl"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22679203",
+      "iucn_url": "https://www.iucnredlist.org/details/22679203/0",
+      "images": [
+        "Gallus sonneratii (Bandipur).jpg",
+        "Gallus sonneratii - female (Thattekad).jpg"
+      ]
+    },
+    "grey-slender-loris": {
+      "scientific_name": "Loris lydekkerianus",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q262590",
+      "label": "Loris lydekkerianus",
+      "name_matches": false,
+      "curated_name": "Grey slender loris",
+      "enwiki": {
+        "title": "Gray slender loris",
+        "url": "https://en.wikipedia.org/wiki/Gray_slender_loris"
+      },
+      "risk": "NT",
+      "draft_risk": "NT",
+      "risk_mismatch": false,
+      "iucn_id": "44722",
+      "iucn_url": "https://www.iucnredlist.org/details/44722/0",
+      "images": [
+        "Slender Loris.jpg"
+      ]
+    },
+    "hump-nosed-pit-viper": {
+      "scientific_name": "Hypnale hypnale",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q2715959",
+      "label": "Hypnale hypnale",
+      "name_matches": false,
+      "curated_name": "Hump-nosed pit viper",
+      "enwiki": {
+        "title": "Hypnale hypnale",
+        "url": "https://en.wikipedia.org/wiki/Hypnale_hypnale"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "172712",
+      "iucn_url": "https://www.iucnredlist.org/details/172712/0",
+      "images": [
+        "Babysnake800pix.jpg"
+      ]
+    },
+    "indian-muntjac": {
+      "scientific_name": "Muntiacus vaginalis",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q3867231",
+      "label": "Muntiacus vaginalis",
+      "name_matches": false,
+      "curated_name": "Indian muntjac",
+      "enwiki": {
+        "title": "Northern red muntjac",
+        "url": "https://en.wikipedia.org/wiki/Northern_red_muntjac"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "136551",
+      "iucn_url": "https://www.iucnredlist.org/details/136551/0",
+      "images": [
+        "MUNTJAC NHOLE.jpg"
+      ]
+    },
+    "indian-ocean-humpback-dolphin": {
+      "scientific_name": "Sousa plumbea",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q3017051",
+      "label": "Indian Ocean humpback dolphin",
+      "name_matches": true,
+      "curated_name": "Indian Ocean humpback dolphin",
+      "enwiki": {
+        "title": "Indian Ocean humpback dolphin",
+        "url": "https://en.wikipedia.org/wiki/Indian_Ocean_humpback_dolphin"
+      },
+      "risk": "EN",
+      "draft_risk": "EN",
+      "risk_mismatch": false,
+      "iucn_id": "82031633",
+      "iucn_url": "https://www.iucnredlist.org/details/82031633/0",
+      "images": [
+        "Dolphin-Musandam 2.jpg"
+      ]
+    },
+    "indian-pangolin": {
+      "scientific_name": "Manis crassicaudata",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q752467",
+      "label": "Indian pangolin",
+      "name_matches": true,
+      "curated_name": "Indian pangolin",
+      "enwiki": {
+        "title": "Indian pangolin",
+        "url": "https://en.wikipedia.org/wiki/Indian_pangolin"
+      },
+      "risk": "EN",
+      "draft_risk": "EN",
+      "risk_mismatch": false,
+      "iucn_id": "12761",
+      "iucn_url": "https://www.iucnredlist.org/details/12761/0",
+      "images": [
+        "Scaly ant eater by Dushy Ranetunge 2.jpg",
+        "IndianPangolin.jpg"
+      ]
+    },
+    "indian-rock-python": {
+      "scientific_name": "Python molurus",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q245183",
+      "label": "Python molurus",
+      "name_matches": false,
+      "curated_name": "Indian rock python",
+      "enwiki": {
+        "title": "Indian python",
+        "url": "https://en.wikipedia.org/wiki/Indian_python"
+      },
+      "risk": "NT",
+      "draft_risk": "NT",
+      "risk_mismatch": false,
+      "iucn_id": "58894358",
+      "iucn_url": "https://www.iucnredlist.org/details/58894358/0",
+      "images": [
+        "Pratik jain dahod python.JPG",
+        "Python molurus molurus 2.jpg"
+      ]
+    },
+    "king-cobra": {
+      "scientific_name": "Ophiophagus hannah",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q48186",
+      "label": "king cobra",
+      "name_matches": true,
+      "curated_name": "King cobra",
+      "enwiki": {
+        "title": "King cobra",
+        "url": "https://en.wikipedia.org/wiki/King_cobra"
+      },
+      "risk": "VU",
+      "draft_risk": "VU",
+      "risk_mismatch": false,
+      "iucn_id": "177540",
+      "iucn_url": "https://www.iucnredlist.org/details/177540/0",
+      "images": [
+        "Ophiophagus hannah 381373252.jpg"
+      ]
+    },
+    "leopard": {
+      "scientific_name": "Panthera pardus",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q34706",
+      "label": "leopard",
+      "name_matches": true,
+      "curated_name": "Leopard",
+      "enwiki": {
+        "title": "Leopard",
+        "url": "https://en.wikipedia.org/wiki/Leopard"
+      },
+      "risk": "VU",
+      "draft_risk": "VU",
+      "risk_mismatch": false,
+      "iucn_id": "15954",
+      "iucn_url": "https://www.iucnredlist.org/details/15954/0",
+      "images": [
+        "Male leopard - Mara.jpg"
+      ]
+    },
+    "lesser-whistling-duck": {
+      "scientific_name": "Dendrocygna javanica",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q244284",
+      "label": "Lesser Whistling Duck",
+      "name_matches": true,
+      "curated_name": "Lesser whistling duck",
+      "enwiki": {
+        "title": "Lesser whistling duck",
+        "url": "https://en.wikipedia.org/wiki/Lesser_whistling_duck"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22679758",
+      "iucn_url": "https://www.iucnredlist.org/details/22679758/0",
+      "images": [
+        "Dendrocygna javanica (Lesser Whistling Duck - Zwergpfeifgans) Weltvogelpark Walsrode 2012-009.jpg",
+        "Lesser Whistling-duck (Dendrocygna javanica)- after bath at Kolkata I IMG 2480.jpg",
+        "Dendrocygna javanica - Chiang Mai.jpg"
+      ]
+    },
+    "malabar-giant-squirrel": {
+      "scientific_name": "Ratufa indica",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q2668978",
+      "label": "Indian giant squirrel",
+      "name_matches": false,
+      "curated_name": "Malabar giant squirrel",
+      "enwiki": {
+        "title": "Indian giant squirrel",
+        "url": "https://en.wikipedia.org/wiki/Indian_giant_squirrel"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "19378",
+      "iucn_url": "https://www.iucnredlist.org/details/19378/0",
+      "images": [
+        "Indian giant squirrel in Kuldiha Wildlife Sanctuary March 2025 by Tisha Mukherjee 01.jpg",
+        "The Indian giant squirrel.jpg"
+      ]
+    },
+    "malabar-gliding-frog": {
+      "scientific_name": "Rhacophorus malabaricus",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q2715883",
+      "label": "Rhacophorus malabaricus",
+      "name_matches": false,
+      "curated_name": "Malabar gliding frog",
+      "enwiki": {
+        "title": "Malabar gliding frog",
+        "url": "https://en.wikipedia.org/wiki/Malabar_gliding_frog"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "59001",
+      "iucn_url": "https://www.iucnredlist.org/details/59001/0",
+      "images": [
+        "Rhacophorus malabaricus.jpg",
+        "Rhacophorus amplexus.jpg"
+      ]
+    },
+    "malabar-grey-hornbill": {
+      "scientific_name": "Ocyceros griseus",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q1094387",
+      "label": "Malabar Grey Hornbill",
+      "name_matches": true,
+      "curated_name": "Malabar grey hornbill",
+      "enwiki": {
+        "title": "Malabar grey hornbill",
+        "url": "https://en.wikipedia.org/wiki/Malabar_grey_hornbill"
+      },
+      "risk": "VU",
+      "draft_risk": "VU",
+      "risk_mismatch": false,
+      "iucn_id": "22682421",
+      "iucn_url": "https://www.iucnredlist.org/details/22682421/0",
+      "images": [
+        "Ocyceros griseus -India-6-4c.jpg",
+        "Ocyceros griseus -Kerala, India -male-8a.jpg"
+      ]
+    },
+    "malabar-parakeet": {
+      "scientific_name": "Psittacula columboides",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q1007526",
+      "label": "Blue-winged Parakeet",
+      "name_matches": false,
+      "curated_name": "Malabar parakeet",
+      "enwiki": {
+        "title": "Blue-winged parakeet",
+        "url": "https://en.wikipedia.org/wiki/Blue-winged_parakeet"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22685489",
+      "iucn_url": "https://www.iucnredlist.org/details/22685489/0",
+      "images": [
+        "Psittacula columboides (male) -Kerala -India-8-4c.jpg"
+      ]
+    },
+    "malabar-pied-hornbill": {
+      "scientific_name": "Anthracoceros coronatus",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q908959",
+      "label": "Indian Pied Hornbill",
+      "name_matches": false,
+      "curated_name": "Malabar pied hornbill",
+      "enwiki": {
+        "title": "Malabar pied hornbill",
+        "url": "https://en.wikipedia.org/wiki/Malabar_pied_hornbill"
+      },
+      "risk": "NT",
+      "draft_risk": "NT",
+      "risk_mismatch": false,
+      "iucn_id": "22682433",
+      "iucn_url": "https://www.iucnredlist.org/details/22682433/0",
+      "images": [
+        "Malabar pied hornbill (Anthracoceros coronatus) male.jpg",
+        "Malabar pied hornbill (Anthracoceros coronatus) female in flight.jpg",
+        "Malabar pied hornbill (Anthracoceros coronatus) Photograph by Shantanu Kuveskar.jpg"
+      ]
+    },
+    "malabar-pit-viper": {
+      "scientific_name": "Craspedocephalus malabaricus",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q109232820",
+      "label": "Malabar pit viper",
+      "name_matches": true,
+      "curated_name": "Malabar pit viper",
+      "enwiki": {
+        "title": "Craspedocephalus malabaricus",
+        "url": "https://en.wikipedia.org/wiki/Craspedocephalus_malabaricus"
+      },
+      "risk": null,
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": null,
+      "iucn_url": null,
+      "images": [
+        "Malabar pit viper silent valley.jpg",
+        "Malabar Pit Viper GM.jpg",
+        "Malabar Pit Viper Goa.jpg"
+      ]
+    },
+    "malabar-tree-toad": {
+      "scientific_name": "Pedostibes tuberculosus",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q2715878",
+      "label": "Pedostibes tuberculosus",
+      "name_matches": false,
+      "curated_name": "Malabar tree toad",
+      "enwiki": {
+        "title": "Malabar tree toad",
+        "url": "https://en.wikipedia.org/wiki/Malabar_tree_toad"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "16470",
+      "iucn_url": "https://www.iucnredlist.org/details/16470/0",
+      "images": [
+        "PedostibesTuberculosus2.jpg",
+        "PedostibesTuberculosus3.jpg"
+      ]
+    },
+    "malabar-trogon": {
+      "scientific_name": "Harpactes fasciatus",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q1274580",
+      "label": "Malabar Trogon",
+      "name_matches": true,
+      "curated_name": "Malabar trogon",
+      "enwiki": {
+        "title": "Malabar trogon",
+        "url": "https://en.wikipedia.org/wiki/Malabar_trogon"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22682830",
+      "iucn_url": "https://www.iucnredlist.org/details/22682830/0",
+      "images": [
+        "Male Malabar Trogon (crop).jpg"
+      ]
+    },
+    "malabar-whistling-thrush": {
+      "scientific_name": "Myophonus horsfieldii",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q1063234",
+      "label": "Malabar Whistling Thrush",
+      "name_matches": true,
+      "curated_name": "Malabar whistling thrush",
+      "enwiki": {
+        "title": "Malabar whistling thrush",
+        "url": "https://en.wikipedia.org/wiki/Malabar_whistling_thrush"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22708324",
+      "iucn_url": "https://www.iucnredlist.org/details/22708324/0",
+      "images": [
+        "Back Whistling Thrush Sheikalmudi Feb26 A7CR 10052.jpg"
+      ]
+    },
+    "malayan-night-heron": {
+      "scientific_name": "Gorsachius melanolophus",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q764171",
+      "label": "Malayan Night Heron",
+      "name_matches": true,
+      "curated_name": "Malayan night heron",
+      "enwiki": {
+        "title": "Malayan night heron",
+        "url": "https://en.wikipedia.org/wiki/Malayan_night_heron"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22697242",
+      "iucn_url": "https://www.iucnredlist.org/details/22697242/0",
+      "images": [
+        "55594021 Yongfu Bridge, Taipei City +ID 2411215+002 0005.jpg",
+        "黑冠麻鷺雛鳥.jpg"
+      ]
+    },
+    "mugger-crocodile": {
+      "scientific_name": "Crocodylus palustris",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q81207",
+      "label": "Indus Crocodile",
+      "name_matches": false,
+      "curated_name": "Mugger crocodile",
+      "enwiki": {
+        "title": "Mugger crocodile",
+        "url": "https://en.wikipedia.org/wiki/Mugger_crocodile"
+      },
+      "risk": "VU",
+      "draft_risk": "VU",
+      "risk_mismatch": false,
+      "iucn_id": "5667",
+      "iucn_url": "https://www.iucnredlist.org/details/5667/0",
+      "images": [
+        "Marsh crocodile - Basking in the sun.jpg"
+      ]
+    },
+    "olive-ridley-turtle": {
+      "scientific_name": "Lepidochelys olivacea",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q282385",
+      "label": "Lepidochelys olivacea",
+      "name_matches": false,
+      "curated_name": "Olive ridley turtle",
+      "enwiki": {
+        "title": "Olive ridley sea turtle",
+        "url": "https://en.wikipedia.org/wiki/Olive_ridley_sea_turtle"
+      },
+      "risk": "VU",
+      "draft_risk": "VU",
+      "risk_mismatch": false,
+      "iucn_id": "11534",
+      "iucn_url": "https://www.iucnredlist.org/details/11534/0",
+      "images": [
+        "Lepidochelys olivacea.jpg"
+      ]
+    },
+    "oriental-darter": {
+      "scientific_name": "Anhinga melanogaster",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q282242",
+      "label": "Oriental Darter",
+      "name_matches": true,
+      "curated_name": "Oriental darter",
+      "enwiki": {
+        "title": "Oriental darter",
+        "url": "https://en.wikipedia.org/wiki/Oriental_darter"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22696712",
+      "iucn_url": "https://www.iucnredlist.org/details/22696712/0",
+      "images": [
+        "Darter I IMG 8195.jpg",
+        "Darter I2m IMG 8574.jpg"
+      ]
+    },
+    "sambar": {
+      "scientific_name": "Rusa unicolor",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q229337",
+      "label": "sambar",
+      "name_matches": true,
+      "curated_name": "Sambar",
+      "enwiki": {
+        "title": "Sambar deer",
+        "url": "https://en.wikipedia.org/wiki/Sambar_deer"
+      },
+      "risk": "VU",
+      "draft_risk": "VU",
+      "risk_mismatch": false,
+      "iucn_id": "41790",
+      "iucn_url": "https://www.iucnredlist.org/details/41790/0",
+      "images": [
+        "A Sambal Deer at Peace.jpg",
+        "Sambar deer.JPG",
+        "Sambar deer skeleton at MAV-USP.jpg"
+      ]
+    },
+    "sloth-bear": {
+      "scientific_name": "Melursus ursinus",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q145016",
+      "label": "sloth bear",
+      "name_matches": true,
+      "curated_name": "Sloth bear",
+      "enwiki": {
+        "title": "Sloth bear",
+        "url": "https://en.wikipedia.org/wiki/Sloth_bear"
+      },
+      "risk": "VU",
+      "draft_risk": "VU",
+      "risk_mismatch": false,
+      "iucn_id": "13143",
+      "iucn_url": "https://www.iucnredlist.org/details/13143/0",
+      "images": [
+        "SlothBear.jpg",
+        "Sri Lankan sloth bear (Melursus ursinus inornatus) male 3.jpg"
+      ]
+    },
+    "smooth-coated-otter": {
+      "scientific_name": "Lutrogale perspicillata",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q754737",
+      "label": "smooth-coated otter",
+      "name_matches": true,
+      "curated_name": "Smooth-coated otter",
+      "enwiki": {
+        "title": "Smooth-coated otter",
+        "url": "https://en.wikipedia.org/wiki/Smooth-coated_otter"
+      },
+      "risk": "VU",
+      "draft_risk": "VU",
+      "risk_mismatch": false,
+      "iucn_id": "12427",
+      "iucn_url": "https://www.iucnredlist.org/details/12427/0",
+      "images": [
+        "2006-kabini-otter.jpg",
+        "Smooth-coated Otter (Lutrogale perspicillata).jpg"
+      ]
+    },
+    "spotted-deer": {
+      "scientific_name": "Axis axis",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q232054",
+      "label": "Chital",
+      "name_matches": false,
+      "curated_name": "Spotted deer",
+      "enwiki": {
+        "title": "Chital",
+        "url": "https://en.wikipedia.org/wiki/Chital"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "41783",
+      "iucn_url": "https://www.iucnredlist.org/details/41783/0",
+      "images": [
+        "Spotted Deer Kanha.jpg",
+        "Spotted deer (Axis axis) female.jpg",
+        "Chital in Sundarbans National Park July 2025 by Tisha Mukherjee 02.jpg"
+      ]
+    },
+    "sri-lanka-frogmouth": {
+      "scientific_name": "Batrachostomus moniliger",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q1267780",
+      "label": "Sri Lanka Frogmouth",
+      "name_matches": true,
+      "curated_name": "Sri Lanka frogmouth",
+      "enwiki": {
+        "title": "Sri Lanka frogmouth",
+        "url": "https://en.wikipedia.org/wiki/Sri_Lanka_frogmouth"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22689603",
+      "iucn_url": "https://www.iucnredlist.org/details/22689603/0",
+      "images": [
+        "Srilankan Frogmouth RJM 8824.jpg",
+        "Srilankan frogmouth.jpg"
+      ]
+    },
+    "white-bellied-sea-eagle": {
+      "scientific_name": "Haliaeetus leucogaster",
+      "status": "resolved",
+      "via": "curated wikidata_id (taxon name matches)",
+      "wikidata_id": "Q45974",
+      "label": "White-bellied Sea Eagle",
+      "name_matches": true,
+      "curated_name": "White-bellied sea eagle",
+      "enwiki": {
+        "title": "White-bellied sea eagle",
+        "url": "https://en.wikipedia.org/wiki/White-bellied_sea_eagle"
+      },
+      "risk": "LC",
+      "draft_risk": "LC",
+      "risk_mismatch": false,
+      "iucn_id": "22695097",
+      "iucn_url": "https://www.iucnredlist.org/details/22695097/0",
+      "images": [
+        "Ceylon Fish Eagle At Yala National Park.jpg",
+        "CorroboreeSeaEagle.jpg"
+      ]
+    }
+  },
+  "parks": {
+    "bhagwan-mahaveer-mollem": {
+      "names": [
+        "Bhagwan Mahaveer Sanctuary and Mollem National Park",
+        "Mollem"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q2397554",
+      "label": "Bhagwan Mahaveer Sanctuary and Mollem National Park",
+      "name_matches": true,
+      "position": {
+        "lon": 74.2586,
+        "lat": 15.3736
+      },
+      "curated_position": {
+        "lon": 74.2586,
+        "lat": 15.3736
+      },
+      "wikidata_position": {
+        "lon": 74.2586,
+        "lat": 15.3736
+      },
+      "moved_km": 0,
+      "official_url": null
+    },
+    "bondla": {
+      "names": [
+        "Bondla Wildlife Sanctuary",
+        "Bondla"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q4941423",
+      "label": "Bondla Wildlife Sanctuary",
+      "name_matches": true,
+      "position": {
+        "lon": 74.1136,
+        "lat": 15.4268
+      },
+      "curated_position": {
+        "lon": 74.1136,
+        "lat": 15.4268
+      },
+      "wikidata_position": {
+        "lon": 74.1136,
+        "lat": 15.4268
+      },
+      "moved_km": 0,
+      "official_url": null
+    },
+    "cotigao": {
+      "names": [
+        "Cotigao Wildlife Sanctuary",
+        "Cotigao"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q5175367",
+      "label": "Cotigao Wildlife Sanctuary",
+      "name_matches": true,
+      "position": {
+        "lon": 74.206,
+        "lat": 14.976
+      },
+      "curated_position": {
+        "lon": 74.206,
+        "lat": 14.976
+      },
+      "wikidata_position": {
+        "lon": 74.206,
+        "lat": 14.976
+      },
+      "moved_km": 0,
+      "official_url": null
+    },
+    "mhadei": {
+      "names": [
+        "Mhadei Wildlife Sanctuary",
+        "Mhadei"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q6826847",
+      "label": "Mhadei Wildlife Sanctuary",
+      "name_matches": true,
+      "position": {
+        "lon": 74.1708,
+        "lat": 15.5717
+      },
+      "curated_position": {
+        "lon": 74.1708,
+        "lat": 15.5717
+      },
+      "wikidata_position": {
+        "lon": 74.1708,
+        "lat": 15.5717
+      },
+      "moved_km": 0,
+      "official_url": null
+    },
+    "netravali": {
+      "names": [
+        "Netravali Wildlife Sanctuary",
+        "Netravali"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q16887542",
+      "label": "Netravali Wildlife Sanctuary",
+      "name_matches": true,
+      "position": {
+        "lon": 74.2561,
+        "lat": 15.1085
+      },
+      "curated_position": {
+        "lon": 74.2561,
+        "lat": 15.1085
+      },
+      "wikidata_position": {
+        "lon": 74.2561,
+        "lat": 15.1085
+      },
+      "moved_km": 0,
+      "official_url": null
+    },
+    "salim-ali": {
+      "names": [
+        "Dr Salim Ali Bird Sanctuary",
+        "Salim Ali"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q4806672",
+      "label": "Salim Ali Bird Sanctuary.",
+      "name_matches": false,
+      "position": {
+        "lon": 73.8575,
+        "lat": 15.5146
+      },
+      "curated_position": {
+        "lon": 73.8575,
+        "lat": 15.5146
+      },
+      "wikidata_position": {
+        "lon": 73.8575,
+        "lat": 15.5146
+      },
+      "moved_km": 0,
+      "official_url": null,
+      "website_note": "official website is not https (http://www.goatourism.gov.in/destinations/sanctuaries/162-dr-salim-ali-bird-sanctuary)"
+    }
+  },
+  "towns": {
+    "panaji": {
+      "names": [
+        "Panaji"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q214681",
+      "label": "Panaji",
+      "name_matches": true,
+      "position": {
+        "lon": 73.83,
+        "lat": 15.48
+      },
+      "curated_position": {
+        "lon": 73.83,
+        "lat": 15.48
+      },
+      "wikidata_position": {
+        "lon": 73.83,
+        "lat": 15.48
+      },
+      "moved_km": 0
+    },
+    "margao": {
+      "names": [
+        "Margao"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q515117",
+      "label": "Margao",
+      "name_matches": true,
+      "position": {
+        "lon": 73.9583,
+        "lat": 15.2719
+      },
+      "curated_position": {
+        "lon": 73.96,
+        "lat": 15.27
+      },
+      "wikidata_position": {
+        "lon": 73.9583,
+        "lat": 15.2719
+      },
+      "moved_km": 0.3
+    },
+    "vasco-da-gama": {
+      "names": [
+        "Vasco da Gama"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q978780",
+      "label": "Vasco da Gama",
+      "name_matches": true,
+      "position": {
+        "lon": 73.8111,
+        "lat": 15.3981
+      },
+      "curated_position": {
+        "lon": 73.81,
+        "lat": 15.4
+      },
+      "wikidata_position": {
+        "lon": 73.8111,
+        "lat": 15.3981
+      },
+      "moved_km": 0.2
+    },
+    "mapusa": {
+      "names": [
+        "Mapusa"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q2087705",
+      "label": "Mapusa",
+      "name_matches": true,
+      "position": {
+        "lon": 73.8089,
+        "lat": 15.592
+      },
+      "curated_position": {
+        "lon": 73.81,
+        "lat": 15.59
+      },
+      "wikidata_position": {
+        "lon": 73.8089,
+        "lat": 15.592
+      },
+      "moved_km": 0.3
+    },
+    "ponda": {
+      "names": [
+        "Ponda"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q2287007",
+      "label": "Ponda",
+      "name_matches": true,
+      "position": {
+        "lon": 74.02,
+        "lat": 15.4
+      },
+      "curated_position": {
+        "lon": 74.02,
+        "lat": 15.4
+      },
+      "wikidata_position": {
+        "lon": 74.02,
+        "lat": 15.4
+      },
+      "moved_km": 0
+    },
+    "valpoi": {
+      "names": [
+        "Valpoi"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q2734533",
+      "label": "Valpoi",
+      "name_matches": true,
+      "position": {
+        "lon": 74.13,
+        "lat": 15.53
+      },
+      "curated_position": {
+        "lon": 74.13,
+        "lat": 15.53
+      },
+      "wikidata_position": {
+        "lon": 74.13,
+        "lat": 15.53
+      },
+      "moved_km": 0
+    },
+    "canacona": {
+      "names": [
+        "Canacona"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q5029212",
+      "label": "Canacona",
+      "name_matches": true,
+      "position": {
+        "lon": 74.0363,
+        "lat": 15.0109
+      },
+      "curated_position": {
+        "lon": 74.04,
+        "lat": 15.01
+      },
+      "wikidata_position": {
+        "lon": 74.0363,
+        "lat": 15.0109
+      },
+      "moved_km": 0.4
+    },
+    "sanguem": {
+      "names": [
+        "Sanguem"
+      ],
+      "status": "resolved",
+      "via": "curated wikidata_id",
+      "wikidata_id": "Q614055",
+      "label": "Sanguem",
+      "name_matches": true,
+      "position": {
+        "lon": 74.17,
+        "lat": 15.23
+      },
+      "curated_position": {
+        "lon": 74.17,
+        "lat": 15.23
+      },
+      "wikidata_position": {
+        "lon": 74.17,
+        "lat": 15.23
+      },
+      "moved_km": 0
+    }
+  }
+}

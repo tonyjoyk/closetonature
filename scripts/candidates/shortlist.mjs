@@ -122,8 +122,8 @@ export const KINDS = [
   { sub: 'snakes', kind: 'Vipers', name: 'Viperidae' },
   { sub: 'snakes', kind: 'Cobras and kraits', name: 'Elapidae' },
   { sub: 'snakes', kind: 'Shieldtails', name: 'Uropeltidae' },
-  { sub: 'snakes', kind: 'Keelbacks', name: 'Natricidae' },
-  { sub: 'snakes', kind: 'Rat snakes', name: ['Ptyas', 'Coelognathus', 'Argyrogena', 'Gonyosoma', 'Elaphe', 'Lycodon'] },
+  { sub: 'snakes', kind: 'Keelbacks', name: ['Natricidae', 'Amphiesma', 'Fowlea', 'Xenochrophis', 'Atretium', 'Rhabdops', 'Hebius', 'Herpetoreas'] },
+  { sub: 'snakes', kind: 'Rat snakes', name: ['Ptyas', 'Coelognathus', 'Argyrogena', 'Gonyosoma', 'Elaphe'] },
   { sub: 'snakes', kind: 'Vine and tree snakes', name: ['Ahaetulla', 'Dendrelaphis', 'Chrysopelea', 'Boiga'] },
   { sub: 'snakes', kind: 'Pythons and boas', name: ['Pythonidae', 'Erycidae'] },
   { sub: 'frogs', kind: 'Bush frogs', name: 'Raorchestes' },
@@ -237,9 +237,10 @@ export async function select(eligible, { photoOk, groups = GROUPS, target = SETT
       let progressed = false;
       for (const kind of [...KIND_ORDER, 'Other snakes', 'Other frogs']) {
         if (n >= min) break;
-        const next = pool.filter((x) => x.kind === kind && !taken.has(x.id) && !notChosen.has(x.id))[0];
-        if (next && (await tryTake(next))) { n += 1; progressed = true; }
-        else if (next) progressed = true; // rejected for its photo: try the next one in this kind on the next round
+        // The best of this kind that has a usable photo (a rejected one is skipped at once).
+        for (const next of pool.filter((x) => x.kind === kind && !taken.has(x.id) && !notChosen.has(x.id))) {
+          if (await tryTake(next)) { n += 1; progressed = true; break; }
+        }
       }
       if (!progressed) break;
     }
@@ -329,8 +330,8 @@ export function threatenedStatus(iucn, hint) {
 export function whyInteresting(c) {
   const bits = [];
   if (c.western_ghats_endemic) bits.push('Western Ghats endemic');
-  if (c.threatened) bits.push(`Threatened (${{ VU: 'vulnerable', EN: 'endangered', CR: 'critically endangered' }[c.threatened]})`);
-  bits.push(`seen in ${c.parks_with_records.length} park${c.parks_with_records.length === 1 ? '' : 's'}`);
+  if (c.threatened) bits.push(`Threatened (${{ VU: 'vulnerable', EN: 'endangered', CR: 'critically endangered' }[c.threatened_category]})`);
+  bits.push(c.parks_with_records.length ? `seen in ${c.parks_with_records.length} park${c.parks_with_records.length === 1 ? '' : 's'}` : 'no exact park records');
   bits.push(`${c.kerala_observers} people have photographed it in Kerala`);
   const s = bits.join('; ');
   return s[0].toUpperCase() + s.slice(1);
@@ -622,6 +623,7 @@ export function renderMarkdown(out, parkName) {
   L.push('How to read it: "Seen in N parks" means 3 or more exact-location records in each of those parks since 2015. "Photographed by" counts people with research-grade records anywhere in Kerala. Threatened means vulnerable, endangered or critically endangered on the IUCN Red List as iNaturalist shows it. Western Ghats endemic is shown only where iNaturalist\'s Western Ghats checklist says so; a blank means no source said so, not that it is not endemic.');
   L.push('');
   const table = (title, rows, kind) => {
+    if (!rows.length) return;
     L.push(`### ${title} (${rows.length})`);
     L.push('');
     L.push(`| # | Common name | ${kind ? 'Kind | ' : ''}Why it is interesting | Parks | Photo found |`);
