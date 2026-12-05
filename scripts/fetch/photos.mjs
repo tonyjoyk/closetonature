@@ -4,10 +4,11 @@
 // file page from the Commons API. Accept only CC0, public domain, CC BY and CC BY-SA. Download once,
 // write 128, 480 and 1200 px wide WebP files to public/photos/, and data/sources/commons.json.
 //
-// A failed download keeps the previous photo and credit. New files are staged and moved into place only
+// A failed download keeps the previous photo and credit. New files are staged and copied into place only
 // after the data build accepts the new snapshot, so a photo and its credit never get out of step.
 // Usage: node scripts/fetch/photos.mjs [--root <dir>] [--only slug,slug]
-import { existsSync, mkdirSync, renameSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { PHOTO_LICENCE_PATTERN, PHOTO_SIZES, SourceSnapshot } from '../data/schema.mjs';
@@ -268,7 +269,8 @@ export async function run({ root, only, client, log = console.log }) {
   const prevReport = readJson(join(dir, 'commons-report.json'));
   const retrieved = today();
   const photosDir = join(root, 'public', 'photos');
-  const staging = join(photosDir, `.staging-${process.pid}`);
+  // Staged outside the repo, so a half-finished run never shows up in public/ or in Git.
+  const staging = mkdtempSync(join(tmpdir(), 'ctn-photos-'));
 
   // Candidates per animal.
   const titlesFor = new Map();
@@ -387,7 +389,8 @@ if (isMain(import.meta.url)) {
     for (const e of added) console.error(`  ${e}`);
     process.exit(1);
   }
-  for (const slug of staged) for (const s of PHOTO_SIZES) renameSync(join(staging, `${slug}-${s}.webp`), join(photosDir, `${slug}-${s}.webp`));
+  mkdirSync(photosDir, { recursive: true });
+  for (const slug of staged) for (const s of PHOTO_SIZES) copyFileSync(join(staging, `${slug}-${s}.webp`), join(photosDir, `${slug}-${s}.webp`));
   cleanup();
   writeJsonAtomic(join(dir, 'commons.json'), snapshot);
   writeJsonAtomic(join(dir, 'commons-report.json'), fullReport);
