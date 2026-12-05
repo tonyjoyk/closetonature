@@ -5,17 +5,18 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parkLinkStatus } from './evidence-ladder.mjs';
 import {
   BlindAudit,
   CuratedAnimal,
   CuratedPark,
   CuratedTowns,
   Disputes,
-  GBIF_MIN_RECORDS,
-  GBIF_SEEN_OFTEN,
+  EvidenceSources,
   GbifEvidence,
   KeralaIndex,
   PHOTO_SIZES,
+  ParkEvidenceFile,
   PublishedAnimal,
   REGION,
   RISK_NUMBER,
@@ -41,6 +42,7 @@ export function loadInputs(root = DEFAULT_ROOT) {
   const cur = join(root, 'data', 'curated');
   const src = join(root, 'data', 'sources');
   const aud = join(root, 'data', 'audit');
+  const evi = join(root, 'data', 'evidence');
   const opt = (file) => (existsSync(file) ? readJson(file) : null);
   return {
     root,
@@ -51,6 +53,10 @@ export function loadInputs(root = DEFAULT_ROOT) {
     gbif: opt(join(src, 'gbif-evidence.json')),
     blind: opt(join(aud, 'blind.json')),
     disputes: opt(join(aud, 'disputes.json')),
+    evidence: opt(join(evi, 'park-evidence.json')),
+    evidenceSources: opt(join(evi, 'sources.json')),
+    // The ladder measures the age of evidence from this year.
+    year: new Date().getUTCFullYear(),
     photoExists: (slug, size) => existsSync(join(root, 'public', 'photos', `${slug}-${size}.webp`)),
   };
 }
@@ -96,45 +102,37 @@ export function mergeFields(curated, fromSources, allowed, warnings, label) {
 }
 
 /**
- * Link rule (plan 2.4). For a park in the author's list, a link is published if (a) the blind audit
- * lists it too, or (b) GBIF found GBIF_MIN_RECORDS or more precise records within the park's radius
- * (the snapshot counts precise records only; obscured records never confirm a link).
- * Before the blind audit exists (blind === null) the author's links are published as "listed",
- * with a warning, so the walking skeleton and the datasets can be built and viewed.
- * @returns {{ park: string, evidence: 'seen-often'|'seen-sometimes'|'listed', status: string, records: number|null, viaGbif: boolean }[]}
+ * Animal-to-park links by the evidence ladder (owner's decision, 5 Dec 2026; scripts/data/evidence-ladder.mjs).
+ * Every park on the author's list is a candidate. Each gets a status: confirmed (with its source), likely
+ * (with its source) or unconfirmed (no evidence yet, shown as "Park not confirmed yet"). A link the evidence
+ * contradicts is left out. Parks the author did not list are never added, whatever the evidence: a person
+ * adds them to the curated file.
+ * @param {{ slug: string, author: string[], notes: Record<string, string>, evidenceByPair: Map<string, any>,
+ *   gbif: any | null, catalogue: any[], year: number, warnings: string[] }} p
  */
-export function decideLinks({ author, authorStatus, blindParks, gbifRecords, disputedParks }) {
-  // Only the author's parks are candidates. GBIF records at a park the author never listed do not make a
-  // link (coordinator, 5 Dec 2026): they are suggestions for a person in gbif-report.json.
-  const candidates = [...new Set(author)].sort();
+export function ladderLinks({ slug, author, notes, evidenceByPair, gbif, catalogue, year, warnings }) {
   const out = [];
-  for (const park of candidates) {
-    if (disputedParks.has(park)) continue;
-    const records = gbifRecords?.[park] ?? null;
-    if (records !== null && records >= GBIF_MIN_RECORDS) {
-      out.push({ park, evidence: records >= GBIF_SEEN_OFTEN ? 'seen-often' : 'seen-sometimes', status: 'sourced', records, viaGbif: true });
-    } else if (author.includes(park) && (blindParks === null || blindParks.includes(park))) {
-      out.push({ park, evidence: 'listed', status: authorStatus, records, viaGbif: false });
+  const gbifCite = gbif ? /https:\/\/\S+/.exec(gbif.citation ?? '')?.[0] ?? null : null;
+  for (const park of [...new Set(author)].sort()) {
+    const entry = evidenceByPair.get(`${slug}|${park}`) ?? null;
+    const precise = gbif?.records[slug]?.[park];
+    const g =
+      gbif && gbifCite && typeof precise === 'number'
+        ? { precise, since: gbif.since, title: gbif.citation ?? gbif.source, url: gbifCite, year: Number(gbif.retrieved.slice(0, 4)), checked_on: gbif.retrieved, licence: gbif.licence }
+        : null;
+    const r = parkLinkStatus({ entry, gbif: g, catalogue, year });
+    for (const u of r.unrated) warnings.push(`${slug} at ${park}: evidence source ${u} is not in data/evidence/sources.json, so it was not counted.`);
+    if (r.status === 'contradicted') {
+      warnings.push(`${slug} at ${park}: the evidence contradicts this link; it is not published.`);
+      continue;
     }
+    const rank = { confirmed: 0, likely: 1, unconfirmed: 2, 'not found': 2 };
+    if (entry && rank[r.status] > rank[entry.verdict]) {
+      warnings.push(`${slug} at ${park}: the research file says "${entry.verdict}", the ladder now gives "${r.status}" (a source may have aged).`);
+    }
+    out.push({ park, status: r.status, evidence: r.evidence, also: r.also, note: notes[park] ?? null });
   }
   return out;
-}
-
-/**
- * Interim "unconfirmed park" rule (owner's direction, 5 Dec 2026): threatened animals stay findable at
- * park level. Runs only when the link rule above leaves an animal with no park. It then publishes the
- * author's parks that the blind audit could not confirm (listed as unsure, or the audit has no entry for
- * the animal), marked "unconfirmed". A park the audit contradicts (it named its parks and left this one
- * out, not as unsure) stays hidden. A later evidence ladder replaces this one function.
- * @param {{ author: string[], authorStatus: string, blindEntry: { parks?: string[], parks_unsure?: string[] } | null | undefined, gbifRecords: Record<string, number> | null }} p
- * @returns {{ park: string, evidence: 'listed', status: string, records: number|null, viaGbif: false }[]}
- */
-export function unconfirmedLinks({ author, authorStatus, blindEntry, gbifRecords }) {
-  const unsure = blindEntry ? new Set(blindEntry.parks_unsure ?? []) : null;
-  return [...new Set(author)]
-    .sort()
-    .filter((park) => unsure === null || unsure.has(park))
-    .map((park) => ({ park, evidence: 'listed', status: authorStatus, records: gbifRecords?.[park] ?? null, viaGbif: false }));
 }
 
 /** Strips internal fields from a fact for publishing and counts its status. */
@@ -180,6 +178,22 @@ export function buildData(inputs) {
   } else {
     warnings.push('data/audit/blind.json not found: the blind audit has not run, so author links are published unaudited.');
   }
+  let evidence = null;
+  if (inputs.evidence) {
+    const r = ParkEvidenceFile.safeParse(inputs.evidence);
+    if (!r.success) errors.push(...fmtIssues('data/evidence/park-evidence.json', r.error));
+    else evidence = r.data;
+  } else {
+    warnings.push('data/evidence/park-evidence.json not found: every park link is published as "unconfirmed" unless GBIF supports it.');
+  }
+  let catalogue = [];
+  if (inputs.evidenceSources) {
+    const r = EvidenceSources.safeParse(inputs.evidenceSources);
+    if (!r.success) errors.push(...fmtIssues('data/evidence/sources.json', r.error));
+    else catalogue = r.data.sources;
+  }
+  const evidenceByPair = new Map((evidence?.links ?? []).map((l) => [`${l.animal}|${l.park}`, l]));
+  const year = inputs.year ?? new Date().getUTCFullYear();
   let disputes = [];
   if (inputs.disputes) {
     const r = Disputes.safeParse(inputs.disputes);
@@ -271,23 +285,13 @@ export function buildData(inputs) {
     if (a.best_chance && !parks.has(a.best_chance.value.park)) errors.push(`${file}: best_chance names unknown park "${a.best_chance.value.park}".`);
     for (const w of a.ways_to_see?.value ?? []) if (w.park && !parks.has(w.park)) errors.push(`${file}: ways_to_see names unknown park "${w.park}".`);
 
-    const gbifRecords = gbif?.records[slug] ?? null;
-    for (const p of Object.keys(gbifRecords ?? {})) if (!parks.has(p)) errors.push(`gbif-evidence.json: ${slug} names unknown park "${p}".`);
-    let links = decideLinks({
-      author: a.parks.value,
-      authorStatus: a.parks.status,
-      blindParks: blind ? (blind.animals[slug]?.parks ?? []) : null,
-      gbifRecords,
-      disputedParks,
-    }).filter((l) => parks.has(l.park));
-    let parksStatus = 'confirmed';
-    if (links.length === 0 && blind) {
-      links = unconfirmedLinks({ author: a.parks.value, authorStatus: a.parks.status, blindEntry: blind.animals[slug], gbifRecords }).filter((l) => parks.has(l.park));
-      if (links.length > 0) {
-        parksStatus = 'unconfirmed';
-        warnings.push(`${slug}: no park passed the link rule; publishing ${links.map((l) => l.park).join(', ')} as "unconfirmed" (interim rule).`);
-      }
+    for (const p of Object.keys(gbif?.records[slug] ?? {})) if (!parks.has(p)) errors.push(`gbif-evidence.json: ${slug} names unknown park "${p}".`);
+    const notes = a.park_notes?.value ?? {};
+    for (const p of Object.keys(notes)) if (!a.parks.value.includes(p)) errors.push(`${file}: park_notes names "${p}", which is not in its parks list.`);
+    for (const p of disputedParks) {
+      if (a.parks.value.includes(p)) warnings.push(`${slug} at ${p}: the blind audit disputes this link; the evidence ladder decides how it is shown.`);
     }
+    const links = ladderLinks({ slug, author: a.parks.value.filter((p) => parks.has(p)), notes, evidenceByPair, gbif, catalogue, year, warnings });
     if (links.length === 0) errors.push(`${file}: no published park. Each animal needs at least one.`);
     if (a.best_chance && !links.some((l) => l.park === a.best_chance.value.park)) {
       warnings.push(`${slug}: best_chance park "${a.best_chance.value.park}" is not a published park.`);
@@ -326,17 +330,11 @@ export function buildData(inputs) {
           }),
         )
       : null;
-    const gbifSource = gbif ? { name: gbif.source, licence: gbif.licence, retrieved: gbif.retrieved } : undefined;
     const parkLinks = links.map((l) => {
-      counts[l.status] += 1;
-      return {
-        park: l.park,
-        evidence: l.evidence,
-        status: l.status,
-        records: l.records,
-        ...(l.viaGbif && gbifSource ? { source: gbifSource } : {}),
-      };
+      counts[l.status === 'confirmed' ? 'sourced' : 'draft'] += 1;
+      return l;
     });
+    if (a.park_notes) counts[a.park_notes.status] += 1;
 
     const detail = {
       slug,
@@ -352,13 +350,12 @@ export function buildData(inputs) {
       how_to_spot: publishFact(a.how_to_spot, counts),
       ways_to_see: ways,
       parks: parkLinks,
-      parks_status: parksStatus,
       favourite_food: publishFact(a.favourite_food, counts),
       relatives: publishFact(a.relatives, counts),
       also_found_in: publishFact(a.also_found_in, counts),
       draft: false,
     };
-    detail.draft = Object.values(detail).some((v) => v && typeof v === 'object' && !Array.isArray(v) && v.status === 'draft') || parkLinks.some((l) => l.status === 'draft');
+    detail.draft = Object.values(detail).some((v) => v && typeof v === 'object' && !Array.isArray(v) && v.status === 'draft') || parkLinks.some((l) => l.status !== 'confirmed');
     animals.push(detail);
   }
 
@@ -369,7 +366,7 @@ export function buildData(inputs) {
   for (const a of animals) for (const l of a.parks) parkCount.set(l.park, (parkCount.get(l.park) ?? 0) + 1);
 
   const dataVersion = createHash('sha256')
-    .update(stable({ a: inputs.animals.map((x) => x.data), p: inputs.parks.map((x) => x.data), t: inputs.towns, s: inputs.snapshots.map((x) => x.data), g: inputs.gbif, b: inputs.blind, d: inputs.disputes }))
+    .update(stable({ a: inputs.animals.map((x) => x.data), p: inputs.parks.map((x) => x.data), t: inputs.towns, s: inputs.snapshots.map((x) => x.data), g: inputs.gbif, b: inputs.blind, d: inputs.disputes, e: inputs.evidence, c: inputs.evidenceSources, y: year }))
     .digest('hex')
     .slice(0, 12);
   for (const a of animals) a.dataVersion = dataVersion;
@@ -387,7 +384,7 @@ export function buildData(inputs) {
       trend: a.trend?.value.direction ?? null,
       photo: a.photo ? { s128: a.photo.value.src.s128, s480: a.photo.value.src.s480, alt: a.photo.value.alt ?? a.name.value } : null,
       parks: a.parks.map((l) => l.park),
-      parks_status: a.parks_status,
+      parks_confirmed: a.parks.filter((l) => l.status === 'confirmed').length,
       draft: a.draft,
     })),
     parks: [...parks.values()]
@@ -415,6 +412,32 @@ export function buildData(inputs) {
     ...snapshots.map((s) => ({ name: s.source, retrieved: s.retrieved, licence: s.licence })),
     ...(gbif ? [{ name: gbif.source, retrieved: gbif.retrieved, licence: gbif.licence }] : []),
   ];
+  for (const [slug, n] of parkCount) if (n === 0) warnings.push(`Park ${slug} has no animals; the map shows it as a plain dot.`);
+
+  // Park links by status, and the evidence sources behind them (Sources page).
+  const linkCounts = { confirmed: 0, likely: 0, unconfirmed: 0 };
+  const bySource = new Map();
+  for (const a of animals) {
+    for (const l of a.parks) {
+      linkCounts[l.status] += 1;
+      for (const e of [l.evidence, l.also]) {
+        if (!e) continue;
+        const cat = catalogue.find((c) => e.url.startsWith(c.url_prefix));
+        const key = cat?.id ?? e.kind;
+        const row = bySource.get(key) ?? {
+          name: cat ? cat.name.replace(/^(the|a) /, '') : e.name,
+          publisher: cat?.publisher ?? (e.kind === 'gbif' ? gbif?.source ?? 'GBIF.org' : e.name),
+          licence: e.licence,
+          url: e.url,
+          links: 0,
+        };
+        row.links += 1;
+        bySource.set(key, row);
+      }
+    }
+  }
+  const evidenceSources = [...bySource.values()].sort((x, y) => y.links - x.links || x.name.localeCompare(y.name));
+
   const version = {
     dataVersion,
     region: REGION.id,
@@ -422,6 +445,8 @@ export function buildData(inputs) {
     parks: parks.size,
     facts: counts,
     sources: sourceList,
+    links: linkCounts,
+    evidence_sources: evidenceSources,
     audit: blind ? 'blind-audit' : 'none',
   };
 
@@ -466,6 +491,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const f = result.version.facts;
   console.log(
     `Data build ok: ${result.animals.length} animals, ${result.index.parks.length} parks, ${result.index.towns.length} towns. ` +
-      `Facts: ${f.draft} draft, ${f.sourced} sourced, ${f.checked} checked. Version ${result.version.dataVersion}.`,
+      `Facts: ${f.draft} draft, ${f.sourced} sourced, ${f.checked} checked. ` +
+      `Park links: ${result.version.links.confirmed} confirmed, ${result.version.links.likely} likely, ${result.version.links.unconfirmed} unconfirmed. ` +
+      `Version ${result.version.dataVersion}.`,
   );
 }

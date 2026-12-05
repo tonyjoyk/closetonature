@@ -24,6 +24,8 @@ export const PARK_SLUGS = /** @type {const} */ ([
   'periyar', 'parambikulam', 'thattekad', 'silent-valley', 'wayanad', 'vazhachal-athirappilly',
   'chinnar', 'aralam', 'eravikulam', 'shendurney', 'kumarakom', 'neyyar', 'peechi-vazhani',
   'kadalundi', 'chulannur', 'mangalavanam',
+  // Owner's decision 3 (5 Dec 2026): a 17th park, for the purple frog.
+  'idukki',
 ]);
 
 export const PARK_KINDS = /** @type {const} */ ([
@@ -41,10 +43,22 @@ export const PHOTO_SIZES = /** @type {const} */ ([128, 480, 1200]);
 // Loose box around Kerala. The outline check in validate.mjs is the strict one.
 export const KERALA_BBOX = Object.freeze({ west: 74.5, south: 8.0, east: 77.7, north: 13.0 });
 
-// Link evidence (plan 2.4): GBIF records within the park radius since this year.
+// GBIF counts (data/sources/gbif-evidence.json): precise records within the park radius since this year.
+// GBIF_MIN_RECORDS precise records make one supporting (tier 3) source on the evidence ladder.
 export const GBIF_SINCE = 2015;
 export const GBIF_MIN_RECORDS = 3;
-export const GBIF_SEEN_OFTEN = 20;
+
+// The evidence ladder (docs/research/2026-12-05-species-locations/README.md, section 2; owner, 5 Dec 2026).
+// Implemented in scripts/data/evidence-ladder.mjs.
+export const LADDER = Object.freeze({
+  tier1MaxAge: 15, // years; an older official report or paper drops to tier 3
+  tier2MaxAge: 10, // years; community records must be this recent
+  tier2MinRecords: 5, // research-grade records with true coordinates inside the park
+  tier2MinObservers: 3,
+  tier3MaxAge: 30, // years; older evidence is ignored
+});
+/** What a visitor is told about one animal-to-park link. A contradicted link is never published. */
+export const LINK_STATUSES = /** @type {const} */ (['confirmed', 'likely', 'unconfirmed']);
 
 export const MAX_RELATIVES = 5;
 export const MAX_ALSO_FOUND_IN = 5;
@@ -163,6 +177,8 @@ export const CuratedAnimal = z.strictObject({
   how_to_spot: fact(z.array(Text).min(1).max(8)).optional(),
   ways_to_see: fact(z.array(WayToSee).min(1).max(8).refine(riskyLast, 'Riskier ways to see go last.')).optional(),
   parks: fact(z.array(ParkSlug).min(1)),
+  // A short, plain note on one park link, such as how hard the animal is to see there. Shown under the park.
+  park_notes: fact(z.partialRecord(ParkSlug, Text.max(300))).optional(),
   favourite_food: fact(Text).optional(),
   relatives: fact(z.array(Text).min(1).max(MAX_RELATIVES)).optional(),
   also_found_in: fact(z.array(Text).min(1).max(MAX_ALSO_FOUND_IN)).optional(),
@@ -227,6 +243,54 @@ export const Disputes = z.strictObject({
   disputes: z.array(z.strictObject({ animal: Slug, field: z.string().min(1), park: ParkSlug.optional(), reason: Text })),
 });
 
+const EvidenceSourceRow = z.looseObject({
+  source_title: Text,
+  url: HttpsUrl,
+  year: z.number().int().nullable(),
+  quote: z.string().nullable().optional(),
+  checked_on: IsoDate,
+  tier: z.number().int().min(1).max(4).nullable().optional(),
+});
+
+/**
+ * data/evidence/park-evidence.json (species-locations research, 5 Dec 2026): one entry per link examined.
+ * The verdict is the researcher's reading; the build works the status out again with the ladder.
+ */
+export const ParkEvidenceFile = z.looseObject({
+  checked_on: IsoDate,
+  links: z.array(
+    z.looseObject({
+      animal: Slug,
+      park: Slug,
+      verdict: z.enum(['confirmed', 'likely', 'not found', 'contradicted']),
+      tier: z.number().int().min(1).max(4).nullable(),
+      source_title: Text.nullable(),
+      url: HttpsUrl.nullable(),
+      year: z.number().int().nullable(),
+      quote: z.string().nullable(),
+      checked_on: IsoDate,
+      other_sources: z.array(EvidenceSourceRow).optional(),
+      note: z.string().optional(),
+    }),
+  ),
+});
+
+/** data/evidence/sources.json: a short name and the licence of each evidence source, matched by URL. */
+export const EvidenceSources = z.strictObject({
+  about: Text,
+  sources: z.array(
+    z.strictObject({
+      id: Slug,
+      url_prefix: HttpsUrl,
+      name: Text.max(80), // on screen: "Listed in <name>, 2023."
+      publisher: Text,
+      kind: z.enum(['report', 'paper', 'survey', 'community']),
+      group: Slug, // sources in one group are not independent of each other; GBIF counts join "community"
+      licence: Text,
+    }),
+  ),
+});
+
 // ---------------------------------------------------------------- published files
 
 export const PubSource = z.strictObject({ name: Text, url: HttpsUrl.optional(), licence: Text.optional(), retrieved: IsoDate.optional() });
@@ -246,14 +310,38 @@ export const PubPhoto = Photo.extend({
   src: z.strictObject({ s128: Text, s480: Text, s1200: Text }), // paths under the base, no leading slash
 });
 
-export const LinkEvidence = z.enum(['seen-often', 'seen-sometimes', 'listed']);
+export const LinkStatus = z.enum(LINK_STATUSES);
+
+/** One source behind a park link, as the visitor sees it. */
+export const LinkSource = z.strictObject({
+  tier: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  kind: z.enum(['report', 'paper', 'survey', 'community', 'gbif']),
+  name: Text, // short name for the screen
+  title: Text, // the full title of the source
+  url: HttpsUrl,
+  year: z.number().int(),
+  quote: Text.nullable(),
+  checked_on: IsoDate,
+  licence: Text,
+  records: z.number().int().nullable(), // community and GBIF sources: records with true coordinates
+  observers: z.number().int().nullable(), // community sources: how many people made them
+  since: z.number().int().nullable(), // community and GBIF sources: counted from this year
+});
 
 /**
- * Whether the published park list passed the link rule (plan 2.4), or is the author's list published
- * under the interim "unconfirmed park" rule (build-data.mjs, unconfirmedLinks) so a threatened animal
- * stays findable at park level.
+ * One animal-to-park link (evidence ladder, owner 5 Dec 2026). `status` says how sure we are;
+ * `evidence` is the source that decides it, and `also` the second source when two supporting
+ * sources confirm a link together.
  */
-export const ParksStatus = z.enum(['confirmed', 'unconfirmed']);
+export const ParkLink = z
+  .strictObject({
+    park: ParkSlug,
+    status: LinkStatus,
+    evidence: LinkSource.nullable(),
+    also: LinkSource.nullable(),
+    note: Text.nullable(),
+  })
+  .refine((l) => (l.status === 'unconfirmed') === (l.evidence === null), { message: 'Only an unconfirmed link has no evidence.' });
 
 export const PublishedAnimal = z.strictObject({
   slug: Slug,
@@ -279,18 +367,7 @@ export const PublishedAnimal = z.strictObject({
       }),
     ),
   ).nullable(),
-  parks: z
-    .array(
-      z.strictObject({
-        park: ParkSlug,
-        evidence: LinkEvidence,
-        status: Status,
-        records: z.number().int().nullable(),
-        source: PubSource.optional(),
-      }),
-    )
-    .min(1),
-  parks_status: ParksStatus,
+  parks: z.array(ParkLink).min(1),
   favourite_food: pubFact(Text).nullable(),
   relatives: pubFact(z.array(Text).max(MAX_RELATIVES)).nullable(),
   also_found_in: pubFact(z.array(Text).max(MAX_ALSO_FOUND_IN)).nullable(),
@@ -305,8 +382,10 @@ export const IndexAnimal = z.strictObject({
   risk: z.strictObject({ category: z.enum(RISK_CATEGORIES).nullable(), number: z.number().int().nullable() }),
   trend: z.enum(TREND_DIRECTIONS).nullable(),
   photo: z.strictObject({ s128: Text, s480: Text, alt: Text }).nullable(),
+  // A plain list of park slugs, for code that asks "which parks is this animal linked to".
   parks: z.array(ParkSlug).min(1),
-  parks_status: ParksStatus,
+  // How many of those parks are confirmed by the evidence ladder (the tile's short form).
+  parks_confirmed: z.number().int().min(0),
   draft: z.boolean(),
 });
 
@@ -339,5 +418,8 @@ export const Version = z.strictObject({
   parks: z.number().int(),
   facts: z.strictObject({ draft: z.number().int(), sourced: z.number().int(), checked: z.number().int() }),
   sources: z.array(z.strictObject({ name: Text, retrieved: IsoDate, licence: Text })),
+  // Park links by evidence-ladder status, and the evidence sources behind the published links.
+  links: z.strictObject({ confirmed: z.number().int(), likely: z.number().int(), unconfirmed: z.number().int() }),
+  evidence_sources: z.array(z.strictObject({ name: Text, publisher: Text, licence: Text, url: HttpsUrl, links: z.number().int() })),
   audit: z.enum(['none', 'blind-audit']),
 });

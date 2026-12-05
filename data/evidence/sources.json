@@ -1,0 +1,95 @@
+{
+  "about": "Short names and licences for the evidence sources in park-evidence.json, matched by the start of each URL. Licence lines repeat what the species-locations research read on 5 Dec 2026 (README section 1). Used by scripts/data/build-data.mjs for the park links and the Sources page. Sources with the same group are not independent of each other (ladder rule: independence); GBIF counts are in the community group with iNaturalist.",
+  "sources": [
+    {
+      "id": "ntca-tiger-status-2022",
+      "url_prefix": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+      "name": "the national tiger survey report",
+      "publisher": "National Tiger Conservation Authority and Wildlife Institute of India",
+      "kind": "report",
+      "group": "ntca",
+      "licence": "Free to reproduce with credit (NTCA website policy)"
+    },
+    {
+      "id": "ntca-leopard-status-2022",
+      "url_prefix": "https://ntca.gov.in/assets/uploads/Reports/AITM/Leopard_status_2022",
+      "name": "the national leopard survey report",
+      "publisher": "National Tiger Conservation Authority and Wildlife Institute of India",
+      "kind": "report",
+      "group": "ntca",
+      "licence": "Free to reproduce with credit (NTCA website policy)"
+    },
+    {
+      "id": "ntca-mee-2023",
+      "url_prefix": "https://ntca.gov.in/assets/uploads/Reports/MEE/MEE_TR_Report_2023.pdf",
+      "name": "the national review of tiger reserves",
+      "publisher": "National Tiger Conservation Authority",
+      "kind": "report",
+      "group": "ntca",
+      "licence": "Free to reproduce with credit (NTCA website policy)"
+    },
+    {
+      "id": "vazhachal-bird-survey-2026",
+      "url_prefix": "https://zenodo.org/records/18820983",
+      "name": "the forest department's Vazhachal bird survey",
+      "publisher": "Kerala Forest Department and Western Ghats Hornbill Foundation, on Zenodo",
+      "kind": "report",
+      "group": "vazhachal-bird-survey-2026",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "ncf-hornbill-survey-2006",
+      "url_prefix": "https://zenodo.org/records/3965815",
+      "name": "a hornbill survey's field records",
+      "publisher": "Nature Conservation Foundation (Mudappa and Raman), on Zenodo",
+      "kind": "survey",
+      "group": "ncf-hornbill-survey-2006",
+      "licence": "CC0 1.0"
+    },
+    {
+      "id": "jott-parambikulam-small-carnivores-2016",
+      "url_prefix": "https://threatenedtaxa.org/index.php/JoTT/article/download/2311/",
+      "name": "a study of small carnivores in Parambikulam",
+      "publisher": "Journal of Threatened Taxa (Sreehari and Nameer)",
+      "kind": "paper",
+      "group": "jott-parambikulam-small-carnivores-2016",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "jott-kuttanad-birds-2011",
+      "url_prefix": "https://threatenedtaxa.org/index.php/JoTT/article/download/675/",
+      "name": "a study of the birds of the Kuttanad wetlands",
+      "publisher": "Journal of Threatened Taxa (Narayanan, Thomas and Sreekumar)",
+      "kind": "paper",
+      "group": "jott-kuttanad-birds-2011",
+      "licence": "CC BY 3.0"
+    },
+    {
+      "id": "jott-chinnar-grizzled-squirrel-2021",
+      "url_prefix": "https://threatenedtaxa.org/index.php/JoTT/article/download/7371/",
+      "name": "a study of the grizzled giant squirrel in Chinnar",
+      "publisher": "Journal of Threatened Taxa",
+      "kind": "paper",
+      "group": "jott-chinnar-grizzled-squirrel-2021",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "plos-purple-frog-calls-2014",
+      "url_prefix": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3917828/",
+      "name": "a study of the purple frog's calls",
+      "publisher": "PLoS ONE (Thomas and others), full text from Europe PMC",
+      "kind": "paper",
+      "group": "plos-purple-frog-calls-2014",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "inaturalist",
+      "url_prefix": "https://api.inaturalist.org/v1/observations",
+      "name": "iNaturalist",
+      "publisher": "iNaturalist, records with true coordinates only",
+      "kind": "community",
+      "group": "community",
+      "licence": "Counts only. Each record has its own licence."
+    }
+  ]
+}
