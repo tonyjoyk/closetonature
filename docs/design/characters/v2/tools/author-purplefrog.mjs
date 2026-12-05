@@ -9,22 +9,22 @@ import { blob, tube, ellipse, ellipsePts, shift, write } from './author-lib.mjs'
 
 // ---------------------------------------------------------------- outlines
 // Local units, origin on the ground under the belly, +x forward, +y down.
-const BODY = [[48, -17.5], [43, -23.5], [36.5, -29.5], [29, -34.5], [19, -43.5], [5, -49.6], [-12, -50], [-28, -44.5], [-38.5, -32], [-40, -17], [-32, -6], [-12, -2.8], [10, -3], [26, -4.4], [38, -7.6], [45, -11.4], [48, -14.6]];
-const SNOUT = [[48.2, -17.4], [44.6, -21.8], [40.8, -20.6], [40.4, -15.6], [43, -12.4], [46.4, -12.8], [48.2, -14.6]];
+const BODY = [[50.4, -15.6], [46, -19.6], [41, -23.4], [35.5, -29], [28, -35.5], [18, -44.5], [4, -50.4], [-13, -50.6], [-29, -44.5], [-39, -32], [-40.4, -17], [-32, -6], [-12, -2.8], [10, -3], [26, -4.4], [38, -7], [45, -10.4], [49.6, -13.2]];
+const SNOUT = [[50.6, -15.6], [47, -19.2], [43.2, -19.6], [41.6, -15.6], [43.6, -11.6], [47.4, -11.2], [50, -13.2]];
 const THROAT = [[41, -12], [36, -7.4], [28, -4.6], [22, -6.4], [28, -10.4], [35, -12.6]];
 const THROAT_OUT = [[42.6, -11.6], [39.6, -4.6], [29.6, -1], [20.4, -4.8], [28, -10.4], [35, -12.6]];
 const GLOSS = ellipsePts(-6, -42, 15, 2.6, -2);
-const EYE = [35.6, -24.4];
-const lid = (drop) => blob([[EYE[0] - 2.9, EYE[1] - 0.3], [EYE[0] - 1.9, EYE[1] - 2.4], [EYE[0], EYE[1] - 3.1], [EYE[0] + 1.9, EYE[1] - 2.4], [EYE[0] + 2.9, EYE[1] - 0.3], [EYE[0] + 1.8, EYE[1] - 2.1 + drop], [EYE[0], EYE[1] - 2.7 + drop * 1.1], [EYE[0] - 1.8, EYE[1] - 2.1 + drop]]);
+const EYE = [36.4, -24];
+const lid = (drop) => blob([[EYE[0] - 2.5, EYE[1] - 0.3], [EYE[0] - 1.6, EYE[1] - 2.1], [EYE[0], EYE[1] - 2.7], [EYE[0] + 1.6, EYE[1] - 2.1], [EYE[0] + 2.5, EYE[1] - 0.3], [EYE[0] + 1.5, EYE[1] - 1.8 + drop], [EYE[0], EYE[1] - 2.3 + drop * 1.1], [EYE[0] - 1.5, EYE[1] - 1.8 + drop]]);
 
 const ARM = { hip: [23, -15], knee: [19.6, -8.6], ankle: [25, -3], toe: [32, 0] };
 const armTube = [[22.5, -19], [21, -13], [19.8, -8.6], [22.2, -6], [23.6, -5.4]];
 const ARM_W = [10, 9, 7.4, 6.2, 5.6];
-const HAND = [[22.4, -6.2], [27, -5.2], [32.4, -2.6], [34.4, 0, 'c'], [28, 0], [22, 0, 'c'], [20.6, -3]];
+const HAND = [[22.4, -6.2], [27, -5.6], [31.5, -5], [34.2, -4.1], [33.2, -2.9], [35.8, -2.2], [34.6, -1.1], [35.8, 0], [28, 0], [22, 0, 'c'], [20.6, -3]];
 const HIND = { hip: [-30, -16], knee: [-14, -10], ankle: [-33, -4], toe: [-18, 0] };
 const THIGH = ellipsePts(-22, -13.4, 13.4, 9, 21);
 const SHANK = ellipsePts(-23.5, -7.2, 12.4, 4.8, -17);
-const FOOT = [[-36, -6], [-30.5, -6.2], [-22, -3.8], [-16, -2], [-15.4, 0, 'c'], [-24, 0], [-34.5, 0, 'c'], [-37.4, -2.6]];
+const FOOT = [[-36, -6], [-30.5, -6.2], [-22, -4.8], [-16, -4], [-13.8, -3.1], [-15.6, -2.2], [-13, -1.4], [-14.4, 0], [-24, 0], [-34.5, 0, 'c'], [-37.4, -2.6]];
 const THIGH_CAST = shift(ellipsePts(-22, -13.4, 14.6, 10, 21), 1.5, 2.6);
 const FAR = [6, -1.6];
 const leg = (id, J, dx, dy, extra) => ({
@@ -61,7 +61,7 @@ const data = {
   surfaces: {
     far: { base: 'far' },
     farPale: { base: 'farPale' },
-    skin: { base: 'skin', hi: 'skinHi', shade: 'skinShade', rim: 'skinLight', hiScale: 0.68, shadeScale: 1.25, rimAbove: -30 },
+    skin: { base: 'skin', hi: 'skinHi', shade: 'skinShade', rim: 'skinLight', hiScale: 0.68, shadeScale: 1.25, rimAbove: -20 },
     belly: { base: 'belly' },
     gloss: { base: 'gloss' },
     cast: { base: 'skinShade' },
@@ -88,13 +88,13 @@ const data = {
     { id: 'gloss', surface: 'gloss', over: 'skin', bind: 'body', minPx: 60, d: blob(GLOSS) },
     { id: 'thighCast', surface: 'cast', over: 'skin', bind: 'legNH.upper', d: blob(THIGH_CAST) },
     { id: 'snout', surface: 'snout', bind: 'body', d: blob(SNOUT) },
-    { id: 'mouth', surface: 'mouth', bind: 'body', minPx: 90, d: blob(tube([[46.6, -13.4], [42, -11.6], [36, -11.6], [31, -13.4]], [0.7, 1.2, 1.1, 0.6])) },
+    { id: 'mouth', surface: 'mouth', bind: 'body', minPx: 60, d: blob(tube([[49, -13.2], [44, -10.6], [37, -10.4], [31, -12.6], [28, -15.4]], [0.6, 1.1, 1.2, 1, 0.5])) },
     ...limbParts(null, 'N', 0, 0, 'limb', 'pale'),
     { id: 'thighN', surface: 'limb', bind: 'legNH.upper', d: blob(THIGH) },
-    { id: 'eyeRing', surface: 'ring', bind: 'body', d: ellipse(EYE[0], EYE[1], 2.9, 2.9) },
-    { id: 'eye', surface: 'eye', bind: 'body', d: ellipse(EYE[0], EYE[1], 2, 2.1) },
-    { id: 'eyeGlint', surface: 'glint', bind: 'body', minPx: 70, d: ellipse(EYE[0] - 0.6, EYE[1] - 0.7, 0.65, 0.65) },
-    { id: 'eyelid', surface: 'lid', bind: 'body', d: lid(0), shapes: { closed: lid(4.8) } },
+    { id: 'eyeRing', surface: 'ring', bind: 'body', d: ellipse(EYE[0], EYE[1], 2.5, 2.5) },
+    { id: 'eye', surface: 'eye', bind: 'body', d: ellipse(EYE[0], EYE[1], 1.65, 1.7) },
+    { id: 'eyeGlint', surface: 'glint', bind: 'body', minPx: 70, d: ellipse(EYE[0] - 0.5, EYE[1] - 0.6, 0.5, 0.5) },
+    { id: 'eyelid', surface: 'lid', bind: 'body', d: lid(0), shapes: { closed: lid(4.1) } },
   ],
   poses: {
     stand: { morph: { 'throat:out': 0.5 } },
@@ -135,4 +135,18 @@ const data = {
   blink: { channel: 'eyelid:closed', every: [4, 8], dur: 0.36 },
   shadow: { x: 2, y: 0, rx: 52, ry: 6.2, fadeAt: 40, foot: { rx: 9, ry: 2.4, dx: 0, dy: 0.2 } },
 };
+// The outlines above were drawn 50 units tall. The engine's light is measured
+// in local units (rim, lit top and shade widths set for animals about 100 units
+// tall), so the finished frog is written at twice the size.
+const K = 2;
+const sc = (v) => +(v * K).toFixed(1);
+const scPath = (d) => d.replace(/-?\d*\.?\d+/g, (n) => String(sc(+n)));
+data.height *= K;
+for (const b of data.bones) b.pivot = b.pivot.map(sc);
+for (const L of data.legs) { for (const k of Object.keys(L.joints)) L.joints[k] = L.joints[k].map(sc); L.lift *= K; L.blend = L.blend.map(sc); }
+for (const p of data.parts) { p.d = scPath(p.d); if (p.shapes) for (const k of Object.keys(p.shapes)) p.shapes[k] = scPath(p.shapes[k]); }
+for (const pose of Object.values(data.poses)) if (!Array.isArray(pose)) for (const b of Object.values(pose.bones || {})) { if (b.x) b.x = sc(b.x); if (b.y) b.y = sc(b.y); }
+data.gait.stride *= K; data.gait.speed *= K; data.gait.hop.height *= K;
+for (const sp of Object.values(data.springs)) sp.drive.forEach((d) => { if (d[0] === 'bodyVy') d[1] /= K; });
+const sh = data.shadow; for (const k of ['x', 'y', 'rx', 'ry', 'fadeAt']) sh[k] *= K; for (const k of ['rx', 'ry', 'dx', 'dy']) sh.foot[k] *= K;
 write(data);

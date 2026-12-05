@@ -161,7 +161,9 @@ def positions():
 
 
 EXPECT = {   # plan T07 step 3
-    'kadalundi': lambda r: r['sea_km'] <= 3, 'mangalavanam': lambda r: r['sea_km'] <= 4,
+    # on the coast: low, and on the sea or on the backwaters that open to it
+    'kadalundi': lambda r: r['height_m'] <= 20 and r['sea_km'] <= 3,
+    'mangalavanam': lambda r: r['height_m'] <= 20 and r['sea_km'] <= 6 and r['lake_km'] <= 1,
     'kumarakom': lambda r: r['lake_km'] <= 2,
     'chinnar': lambda r: r['border_km'] <= 8 and r['lon'] > 77.0,
     'periyar': lambda r: r['height_m'] >= 500 and r['forest'] >= 0.4,
@@ -173,9 +175,13 @@ EXPECT = {   # plan T07 step 3
 
 def shots():
     out = []
+    im, (ox, oy) = stitch(7)                     # zoom 7: every tile, 512 x 768
+    origin = (ox * TILE, oy * TILE)
+    im.save(os.path.join(CHECK, 'z7-all-raw.png')); draw_outline(im, 7, origin); im.save(os.path.join(CHECK, 'z7-all.png'))
+    out.append('z7-all')
     for z, lon, lat, W, H, name in [
-        (7, 76.15, 10.55, 640, 668, 'z7-first-view'),
-        (9, 76.55, 10.05, 1280, 720, 'z9-central'),
+        (9, 76.45, 10.05, 1280, 720, 'z9-central'),
+        (10, 76.60, 10.00, 1280, 720, 'z10-kochi-to-hills'),
         (11, 76.30, 9.95, 1280, 720, 'z11-kochi-coast'),
         (11, 77.06, 10.12, 1280, 720, 'z11-munnar-hills'),
     ]:

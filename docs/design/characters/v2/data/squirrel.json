@@ -3,7 +3,7 @@
   "id": "squirrel",
   "name": "Malabar giant squirrel",
   "about": "Local units: origin on the ground under the body, +x forward, +y down. Angles in degrees, positive = clockwise on screen. Outlines are SVG path strings with absolute M L Q C Z.",
-  "height": 108.9,
+  "height": 108.1,
   "sizes": {"map":48,"ui":160},
   "palette": {
     "day": {"coat":"#783a2c","coatHi":"#904838","coatMid":"#653025","coatShade":"#52261e","coatLight":"#c98a72","coatFar":"#4c241d","tail":"#4f2a25","tailHi":"#683730","tailShade":"#3a201c","tailLight":"#96584a","cream":"#ecdcb8","creamShade":"#cdb991","creamFar":"#b5a27d","ear":"#5f2b23","nose":"#5a3e3a","eye":"#17120f","glint":"#ffffff","lid":"#653025"},
@@ -62,7 +62,7 @@
     {"id":"eyelid","surface":"lid","bind":"head","d":"M39.5 -47.5C39.5 -47.7 40.5 -50 41.2 -50.8C42 -51.5 43.3 -51.9 44.2 -51.9C45.2 -51.9 46.5 -51.5 47.3 -50.8C48 -50 49 -47.7 49 -47.5C49 -47.2 47.6 -48.9 46.9 -49.3C46.1 -49.7 45.1 -50.1 44.2 -50.1C43.4 -50.1 42.4 -49.7 41.6 -49.3C40.9 -48.9 39.6 -47.2 39.5 -47.5Z","shapes":{"closed":"M39.5 -47.5C39.5 -49 40.5 -50 41.2 -50.8C42 -51.5 43.3 -51.9 44.2 -51.9C45.2 -51.9 46.5 -51.5 47.3 -50.8C48 -50 49 -49 49 -47.5C49 -45.9 47.6 -42.8 46.9 -41.9C46.1 -41 45.1 -41.9 44.2 -41.9C43.4 -41.9 42.4 -41 41.6 -41.9C40.9 -42.8 39.6 -45.9 39.5 -47.5Z"}}
   ],
   "poses": {
-    "stand": {"bones":{"root":{"y":-2.2}}},
+    "stand": {"bones":{"root":{"y":-1.4}}},
     "zero": {},
     "walk": [{"at":0,"pose":{"bones":{"head":{"rot":-2,"y":-0.4},"chest":{"rot":-2},"hips":{"rot":-1.5}},"chains":{"tail":[3,3,2,2,1]}}},{"at":0.25,"pose":{"bones":{"head":{"rot":1,"y":0.3},"chest":{"rot":0},"hips":{"rot":0}},"chains":{"tail":[0,0,0,0,0]}}},{"at":0.5,"pose":{"bones":{"head":{"rot":3,"y":0.8},"chest":{"rot":2},"hips":{"rot":1.5}},"chains":{"tail":[-3,-3,-2,-2,-1]}}},{"at":0.75,"pose":{"bones":{"head":{"rot":0,"y":0},"chest":{"rot":0},"hips":{"rot":0}},"chains":{"tail":[0,0,0,0,0]}}}],
     "sniffUp": {"bones":{"head":{"rot":-15,"y":-0.8},"chest":{"rot":-4},"earN":{"rot":-8},"earF":{"rot":-6}},"chains":{"tail":[2,2,2,1,1]}},

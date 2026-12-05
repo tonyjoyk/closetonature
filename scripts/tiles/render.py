@@ -50,7 +50,7 @@ def layers(g):
         ('rivok', lambda: np.clip((gaussian_filter(dem, g.cells(0.3)) - RIVER_MIN_M) / 10, 0, 1)
                           * (1 - np.clip(gaussian_filter(((lc == 80) | (lc == 0)).astype(np.float32), g.cells(0.15)) * 2, 0, 1))),
     ]:
-        L[name] = cached(g, f'L_{name}_{s}_{EXAGGERATION[g.name]}', fn)
+        L[name] = cached(g, f'L_{name}_{s}_{EXAGGERATION[g.name]}_{RIVER_MIN_M}', fn)
     L['fw'] = forest_weight(g)
     L['k'] = kerala_mask(g, sea)
     return L

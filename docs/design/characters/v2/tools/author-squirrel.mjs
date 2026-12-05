@@ -96,7 +96,7 @@ const data = {
     ...eyeParts(31.6, -33.4, 3, 'head'),
   ],
   poses: {
-    stand: { bones: { root: { y: -1.6 } } },
+    stand: { bones: { root: { y: -1 } } },
     zero: {},
     walk: [
       { at: 0.0, pose: { bones: { head: { rot: -2, y: -0.3 }, chest: { rot: -2 }, hips: { rot: -1.5 } }, chains: { tail: [3, 3, 2, 2, 1] } } },
