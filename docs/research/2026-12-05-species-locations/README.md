@@ -16,13 +16,14 @@ Research, 5 December 2026. Asks the owner to adopt an evidence rule for park lin
 
 | Decision | Options | Recommendation | Owner's call |
 | --- | --- | --- | --- |
-| Adopt the evidence ladder (section 2) | A) Adopt as written · B) Adopt, but community records (tier 2) only for animals that are not threatened · C) Keep the GBIF-only rule | A: it confirmed 29 links from named sources and never uses blurred records | |
-| Links that stay unconfirmed | A) Hide them · B) Show "likely" links as "Probably here, not yet confirmed"; hide "not found" · C) Show everything with a Draft tag | B: visitors still learn where to go, and the wording does not overclaim | |
-| Purple frog | A) Swap it for another amphibian (plan 4.1) · B) Ship it with no park and an honest note · C) Add Idukki Wildlife Sanctuary as a 17th park | A for the demo; C is a scope change to weigh later | |
-| Parks the evidence adds (tiger at Eravikulam and Vazhachal, leopard at Eravikulam and Vazhachal, smooth-coated otter at Parambikulam) | A) Add them to the curated lists · B) Leave the lists as they are | A: each rests on a tier 1 source | |
+| Adopt the evidence ladder (section 2) | A) Adopt as written · B) Adopt, but community records (tier 2) only for animals that are not threatened · C) Keep the GBIF-only rule | A: it confirmed 29 links from named sources and never uses blurred records | A (5 Dec) |
+| Links that stay unconfirmed | A) Hide them · B) Show "likely" links as "Probably here, not yet confirmed"; hide "not found" · C) Show everything with a Draft tag | B: visitors still learn where to go, and the wording does not overclaim | Show all, labelled: confirmed with source; likely as "Probably here, not yet confirmed"; the rest as "Park not confirmed yet" (5 Dec) |
+| Purple frog | A) Swap it for another amphibian (plan 4.1) · B) Ship it with no park and an honest note · C) Add Idukki Wildlife Sanctuary as a 17th park | A for the demo; C is a scope change to weigh later | C: add Idukki Wildlife Sanctuary as a 17th park, with an honest note (5 Dec) |
+| Parks the evidence adds (tiger at Eravikulam and Vazhachal, leopard at Eravikulam and Vazhachal, smooth-coated otter at Parambikulam) | A) Add them to the curated lists · B) Leave the lists as they are | A: each rests on a tier 1 source | A (5 Dec) |
 
 ### What changed since last version
 
+- 5 Dec: the owner adopted the ladder, chose to show every link with an honest label, added Idukki Wildlife Sanctuary for the purple frog, and accepted the extra parks.
 - First version.
 
 ### Open questions
