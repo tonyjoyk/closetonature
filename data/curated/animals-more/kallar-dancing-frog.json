@@ -1,0 +1,65 @@
+{
+  "slug": "kallar-dancing-frog",
+  "group": "amphibians",
+  "scientific_name": "Micrixalus herrei",
+  "tier": "more",
+  "wikidata_id": "Q16863140",
+  "kind": {
+    "value": "dancing frog",
+    "status": "draft",
+    "basis": "Family Micrixalidae on the iNaturalist taxon record 476763, read on 2026-12-05; iNaturalist's own group there is \"Dancing frogs\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Kallar dancing frog",
+    "status": "sourced",
+    "basis": "iNaturalist's English common name for taxon 476763 (\"Kallar Dancing Frog\"), read on 2026-12-05; Wikidata and Wikipedia give no English name to use. Capital letters set to sentence case.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "url": "https://api.inaturalist.org/v1/taxa/476763",
+      "licence": "CC0 1.0 (taxon names)",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Micrixalus_herrei",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q16863140, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q16863140",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [],
+    "status": "draft",
+    "basis": "sightings of this animal are blurred to protect it; no park source yet"
+  },
+  "look_for": {
+    "value": "A small brown frog on wet rocks beside streams that waves a foot as a signal.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Micrixalus_herrei.jpg",
+      "author": "Davidvraju",
+      "credit_short": "Davidvraju, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Lead image of the English Wikipedia article \"Micrixalus herrei\"; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Micrixalus_herrei.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

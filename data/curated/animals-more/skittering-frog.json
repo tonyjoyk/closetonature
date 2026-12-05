@@ -1,0 +1,79 @@
+{
+  "slug": "skittering-frog",
+  "group": "amphibians",
+  "scientific_name": "Euphlyctis cyanophlyctis",
+  "tier": "more",
+  "wikidata_id": "Q633639",
+  "kind": {
+    "value": "other frog",
+    "status": "draft",
+    "basis": "Family Dicroglossidae on the iNaturalist taxon record 26093, read on 2026-12-05; iNaturalist's own group there is \"Pond and burrowing frogs\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Skittering frog",
+    "status": "sourced",
+    "basis": "The name used in the first sentence of the English Wikipedia article \"Euphlyctis cyanophlyctis\", opened on 2026-12-05; the article title is the scientific name. Capital letters set to sentence case. The lead gives \"Indian skipper frog or skittering frog\"; iNaturalist says \"Common skittering frog\".",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Euphlyctis_cyanophlyctis",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q633639, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q633639",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Euphlyctis_cyanophlyctis",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q633639, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q633639",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad",
+      "wayanad"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A greenish-brown frog that floats at the edge of ponds with its eyes above the water and skips away over the surface.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://www.inaturalist.org/observations/375469122",
+      "author": "Alen Alex Pathisseril",
+      "credit_short": "Alen Alex Pathisseril, CC BY 4.0",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "status": "sourced",
+    "basis": "Wikimedia Commons refused the file download repeatedly (HTTP 429) on 2026-12-05, so an iNaturalist photo is used; iNaturalist observation 375469122, photo 686408941. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
+    "source": {
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/observations/375469122",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

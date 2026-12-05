@@ -1,0 +1,65 @@
+{
+  "slug": "large-scaled-pit-viper",
+  "group": "reptiles",
+  "scientific_name": "Craspedocephalus macrolepis",
+  "tier": "more",
+  "wikidata_id": "Q679436",
+  "kind": {
+    "value": "viper",
+    "status": "draft",
+    "basis": "Family Viperidae on the iNaturalist taxon record 1304707, read on 2026-12-05; iNaturalist's own group there is \"Vipers\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Large-scaled pit viper",
+    "status": "sourced",
+    "basis": "The name used in the first sentence of the English Wikipedia article \"Craspedocephalus macrolepis\", opened on 2026-12-05; the article title is the scientific name. Capital letters set to sentence case.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Craspedocephalus_macrolepis",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Craspedocephalus_macrolepis",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q679436, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q679436",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [],
+    "status": "draft",
+    "basis": "sightings of this animal are blurred to protect it; no park source yet"
+  },
+  "look_for": {
+    "value": "A green to brownish snake with a broad head and large scales, coiled on low branches.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Trimeresurus_macrolepis_profile.jpg",
+      "author": "Seshadri.K.S",
+      "credit_short": "Seshadri.K.S, CC BY-SA 3.0",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q679436; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Trimeresurus_macrolepis_profile.jpg",
+      "licence": "CC BY-SA 3.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

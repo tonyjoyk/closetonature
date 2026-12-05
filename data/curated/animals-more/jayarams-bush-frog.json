@@ -1,0 +1,78 @@
+{
+  "slug": "jayarams-bush-frog",
+  "group": "amphibians",
+  "scientific_name": "Raorchestes jayarami",
+  "tier": "more",
+  "wikidata_id": "Q3419073",
+  "kind": {
+    "value": "tree or bush frog",
+    "status": "draft",
+    "basis": "Family Rhacophoridae on the iNaturalist taxon record 70913, read on 2026-12-05; iNaturalist's own group there is \"Bush frogs\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Jayaram's bush frog",
+    "status": "sourced",
+    "basis": "English \"taxon common name\" (property P1843) on Wikidata item Q3419073, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q3419073",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "EN",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q3419073, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q3419073",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Raorchestes_jayarami",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q3419073, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q3419073",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "periyar"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A small bush frog that perches on low plants in the forest and calls at night.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Jayarami.jpg",
+      "author": "Davidvraju",
+      "credit_short": "Davidvraju, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q3419073; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Jayarami.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

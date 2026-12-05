@@ -1,0 +1,70 @@
+{
+  "slug": "elliots-forest-lizard",
+  "group": "reptiles",
+  "scientific_name": "Monilesaurus ellioti",
+  "tier": "more",
+  "wikidata_id": "Q2934377",
+  "kind": {
+    "value": "lizard",
+    "status": "draft",
+    "basis": "Family Agamidae on the iNaturalist taxon record 797728, read on 2026-12-05. We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Elliot's forest lizard",
+    "status": "sourced",
+    "basis": "The name used in the first sentence of the English Wikipedia article \"Monilesaurus ellioti\", opened on 2026-12-05; the article title is the scientific name. Capital letters set to sentence case.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Monilesaurus_ellioti",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Monilesaurus_ellioti",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q2934377, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2934377",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "aralam",
+      "thattekad",
+      "periyar",
+      "vazhachal-athirappilly"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A lizard with a ridge of spines along its back, resting on tree trunks in the forest.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://www.inaturalist.org/observations/106068930",
+      "author": "Paulmathi Vinod",
+      "credit_short": "Paulmathi Vinod, CC BY 4.0",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "status": "sourced",
+    "basis": "Wikimedia Commons refused the file download repeatedly (HTTP 429) on 2026-12-05, so an iNaturalist photo is used; iNaturalist observation 106068930, photo 178109007. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
+    "source": {
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/observations/106068930",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

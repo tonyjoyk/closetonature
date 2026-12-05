@@ -1,0 +1,79 @@
+{
+  "slug": "indian-black-turtle",
+  "group": "reptiles",
+  "scientific_name": "Melanochelys trijuga",
+  "tier": "more",
+  "wikidata_id": "Q2704304",
+  "kind": {
+    "value": "turtle",
+    "status": "draft",
+    "basis": "Family Geoemydidae on the iNaturalist taxon record 39959, read on 2026-12-05. We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Indian black turtle",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article, from the sitelink on Wikidata item Q2704304, read on 2026-12-05. Capital letters set to sentence case.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Indian_black_turtle",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q2704304, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2704304",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Indian_black_turtle",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q2704304, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2704304",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "periyar",
+      "thattekad"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A dark turtle with a high, rounded shell and pale streaks on its head, found in ponds and slow rivers.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://www.inaturalist.org/observations/231824481",
+      "author": "Navaneeth Sini George",
+      "credit_short": "Navaneeth Sini George, CC BY 4.0",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "status": "sourced",
+    "basis": "Wikimedia Commons refused the file download repeatedly (HTTP 429) on 2026-12-05, so an iNaturalist photo is used; iNaturalist observation 231824481, photo 411788875. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
+    "source": {
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/observations/231824481",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

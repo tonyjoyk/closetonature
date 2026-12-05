@@ -1,0 +1,82 @@
+{
+  "slug": "common-green-forest-lizard",
+  "group": "reptiles",
+  "scientific_name": "Calotes calotes",
+  "tier": "more",
+  "wikidata_id": "Q2705165",
+  "kind": {
+    "value": "lizard",
+    "status": "draft",
+    "basis": "Family Agamidae on the iNaturalist taxon record 31276, read on 2026-12-05. We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Common green forest lizard",
+    "status": "sourced",
+    "basis": "English \"taxon common name\" (property P1843) on Wikidata item Q2705165, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2705165",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q2705165, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2705165",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Calotes_calotes",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q2705165, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2705165",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad",
+      "periyar",
+      "chinnar",
+      "eravikulam",
+      "neyyar"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A slender green lizard with a long tail, often seen on a tree trunk or low branch.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Calotes_calotes_in_Sri_Lanka_-_June_2017.jpg",
+      "author": "Rehman Abubakr",
+      "credit_short": "Rehman Abubakr, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q2705165; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Calotes_calotes_in_Sri_Lanka_-_June_2017.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

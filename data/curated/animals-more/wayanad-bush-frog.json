@@ -1,0 +1,82 @@
+{
+  "slug": "wayanad-bush-frog",
+  "group": "amphibians",
+  "scientific_name": "Pseudophilautus wynaadensis",
+  "tier": "more",
+  "wikidata_id": "Q2699382",
+  "kind": {
+    "value": "tree or bush frog",
+    "status": "draft",
+    "basis": "Family Rhacophoridae on the iNaturalist taxon record 26433, read on 2026-12-05; iNaturalist's own group there is \"Tree frogs\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Wayanad bush frog",
+    "status": "sourced",
+    "basis": "The name used in the first sentence of the English Wikipedia article \"Pseudophilautus wynaadensis\", opened on 2026-12-05; the article title is the scientific name. Capital letters set to sentence case. iNaturalist writes it \"Waynad bush frog\"; the Wikipedia spelling is used.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pseudophilautus_wynaadensis",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q2699382, read on 2026-12-05. The item has 2 statuses; the preferred-rank one is used, as the project's Wikidata fetch does.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2699382",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Pseudophilautus_wynaadensis",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q2699382, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2699382",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad",
+      "periyar",
+      "aralam",
+      "parambikulam",
+      "peechi-vazhani"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A small brownish frog that sits on low leaves and bushes in the forest and calls at night.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Pseudophilautus_Wynadensis-Chamakkav.jpg",
+      "author": "Uajith",
+      "credit_short": "Uajith, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Lead image of the English Wikipedia article \"Pseudophilautus wynaadensis\"; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Pseudophilautus_Wynadensis-Chamakkav.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

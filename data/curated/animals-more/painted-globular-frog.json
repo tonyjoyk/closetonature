@@ -1,0 +1,78 @@
+{
+  "slug": "painted-globular-frog",
+  "group": "amphibians",
+  "scientific_name": "Uperodon taprobanicus",
+  "tier": "more",
+  "wikidata_id": "Q28024322",
+  "kind": {
+    "value": "other frog",
+    "status": "draft",
+    "basis": "Family Microhylidae on the iNaturalist taxon record 476582, read on 2026-12-05; iNaturalist's own group there is \"Narrow-mouthed frogs\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Painted globular frog",
+    "status": "sourced",
+    "basis": "The name used in the first sentence of the English Wikipedia article \"Uperodon taprobanicus\", opened on 2026-12-05; the article title is the scientific name. Capital letters set to sentence case. The lead lists several names, this one among them; iNaturalist agrees.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Uperodon_taprobanicus",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q28024322, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q28024322",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Uperodon_taprobanicus",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q28024322, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q28024322",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "parambikulam"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A round, plump frog with a small pointed head and a patterned back, often hidden on the ground.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:PaintedFrog.jpg",
+      "author": "vivek raj from mangalore, india",
+      "credit_short": "vivek raj from mangalore, india, CC BY 2.0",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q28024322; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:PaintedFrog.jpg",
+      "licence": "CC BY 2.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

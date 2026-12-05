@@ -81,7 +81,7 @@ for (const a of table) {
     scientific_name: a.sci,
     tier: 'more',
     wikidata_id: a.qid,
-    kind: { value: a.kind, status: 'draft', basis: `Family ${a.family} on the iNaturalist taxon record ${a.taxon_id}, read on ${DATE}${a.genus_sub ? `; iNaturalist's group there: ${a.genus_sub.toLowerCase()}` : ''}. We mapped the family${a.group === 'reptiles' || ['Rhacophoridae'].includes(a.family) ? ' and genus' : ''} to this plain group.`, source: { name: 'iNaturalist taxa API', retrieved: DATE } },
+    kind: { value: a.kind, status: 'draft', basis: `Family ${a.family} on the iNaturalist taxon record ${a.taxon_id}, read on ${DATE}${a.genus_sub ? `; iNaturalist's own group there is "${a.genus_sub}"` : ''}. We matched family and genus to this plain group.`, source: { name: 'iNaturalist taxa API', retrieved: DATE } },
     common_name: { value: a.common, status: 'sourced', basis: nb.basis + (NAME_NOTES[a.slug] ?? ''), source: nb.source },
   };
   const rk = riskFact(a); if (rk) rec.risk_category = rk;

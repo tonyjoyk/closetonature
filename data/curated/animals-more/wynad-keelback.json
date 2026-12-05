@@ -1,0 +1,67 @@
+{
+  "slug": "wynad-keelback",
+  "group": "reptiles",
+  "scientific_name": "Amphiesma monticola",
+  "tier": "more",
+  "wikidata_id": "Q2844215",
+  "kind": {
+    "value": "keelback",
+    "status": "draft",
+    "basis": "Family Colubridae on the iNaturalist taxon record 1403186, read on 2026-12-05; iNaturalist's own group there is \"Keelbacks\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Wynad keelback",
+    "status": "sourced",
+    "basis": "The name used in the first sentence of the English Wikipedia article \"Amphiesma monticola\", opened on 2026-12-05; the article title is the scientific name. Capital letters set to sentence case. The spelling \"Wynad\" is the sources'; the district is spelt Wayanad.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Amphiesma_monticola",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Amphiesma_monticola",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q2844215, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2844215",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "periyar"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A slender snake with ridged scales, found near streams and wet ground in hill forest.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Hill_keelback_Hebius_monticola.jpg",
+      "author": "Davidvraju",
+      "credit_short": "Davidvraju, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Lead image of the English Wikipedia article \"Amphiesma monticola\"; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Hill_keelback_Hebius_monticola.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

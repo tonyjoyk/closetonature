@@ -1,0 +1,79 @@
+{
+  "slug": "oriental-rat-snake",
+  "group": "reptiles",
+  "scientific_name": "Ptyas mucosa",
+  "tier": "more",
+  "wikidata_id": "Q2338867",
+  "kind": {
+    "value": "rat snake",
+    "status": "draft",
+    "basis": "Family Colubridae on the iNaturalist taxon record 28868, read on 2026-12-05; iNaturalist's own group there is \"Rat snakes\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Oriental rat snake",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article, from the sitelink on Wikidata item Q2338867, read on 2026-12-05. Capital letters set to sentence case.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oriental_rat_snake",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q2338867, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2338867",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Oriental_rat_snake",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q2338867, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2338867",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "periyar",
+      "thattekad"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A long, fast brown or yellowish snake, often seen crossing paths and fields in the day.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://www.inaturalist.org/observations/179126231",
+      "author": "Sunny Joseph",
+      "credit_short": "Sunny Joseph, CC BY 4.0",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "status": "sourced",
+    "basis": "Wikimedia Commons refused the file download repeatedly (HTTP 429) on 2026-12-05, so an iNaturalist photo is used; iNaturalist observation 179126231, photo 311813957. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
+    "source": {
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/observations/179126231",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

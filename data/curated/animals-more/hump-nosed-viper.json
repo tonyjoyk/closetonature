@@ -1,0 +1,81 @@
+{
+  "slug": "hump-nosed-viper",
+  "group": "reptiles",
+  "scientific_name": "Hypnale hypnale",
+  "tier": "more",
+  "wikidata_id": "Q2715959",
+  "kind": {
+    "value": "viper",
+    "status": "draft",
+    "basis": "Family Viperidae on the iNaturalist taxon record 68530, read on 2026-12-05; iNaturalist's own group there is \"Vipers\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Hump-nosed viper",
+    "status": "sourced",
+    "basis": "The name used in the first sentence of the English Wikipedia article \"Hypnale hypnale\", opened on 2026-12-05; the article title is the scientific name. Capital letters set to sentence case. Wikidata's own name is \"hump-nosed pit viper\"; Wikipedia and iNaturalist say \"hump-nosed viper\".",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hypnale_hypnale",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q2715959, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2715959",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Hypnale_hypnale",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q2715959, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2715959",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad",
+      "peechi-vazhani",
+      "aralam",
+      "parambikulam",
+      "neyyar"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A stout brown snake with a turned-up, pointed snout, lying still among dead leaves.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Babysnake800pix.jpg",
+      "author": "Vssekm at en.wikipedia",
+      "credit_short": "Vssekm at en.wikipedia, Public domain",
+      "licence": "Public domain"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q2715959; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Babysnake800pix.jpg",
+      "licence": "Public domain",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "slug": "anamala-pit-viper",
+  "group": "reptiles",
+  "scientific_name": "Craspedocephalus anamallensis",
+  "tier": "more",
+  "wikidata_id": "Q118489339",
+  "kind": {
+    "value": "viper",
+    "status": "draft",
+    "basis": "Family Viperidae on the iNaturalist taxon record 1304809, read on 2026-12-05; iNaturalist's own group there is \"Vipers\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Anamala pit viper",
+    "status": "sourced",
+    "basis": "English label of Wikidata item Q118489339, read on 2026-12-05. Wikipedia calls the same species the \"Malabarian pit viper\"; iNaturalist agrees with Wikidata (\"Anamala Pit Viper\"). Names differ between sources, so a person should check.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q118489339",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Craspedocephalus_anamallensis",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q118489339, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q118489339",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad",
+      "periyar",
+      "peechi-vazhani",
+      "eravikulam",
+      "vazhachal-athirappilly"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A green or brownish snake with a broad, triangular head, usually coiled on a low branch.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Craspedocephalus_anamallensis_455060465.jpg",
+      "author": "rajesh rocky",
+      "credit_short": "rajesh rocky, CC BY 4.0",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q118489339; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Craspedocephalus_anamallensis_455060465.jpg",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

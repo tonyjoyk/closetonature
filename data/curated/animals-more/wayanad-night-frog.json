@@ -1,0 +1,65 @@
+{
+  "slug": "wayanad-night-frog",
+  "group": "amphibians",
+  "scientific_name": "Nyctibatrachus grandis",
+  "tier": "more",
+  "wikidata_id": "Q3346621",
+  "kind": {
+    "value": "night frog",
+    "status": "draft",
+    "basis": "Family Nyctibatrachidae on the iNaturalist taxon record 134752, read on 2026-12-05; iNaturalist's own group there is \"Night frogs\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Wayanad night frog",
+    "status": "sourced",
+    "basis": "English \"taxon common name\" (property P1843) on Wikidata item Q3346621, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q3346621",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Nyctibatrachus_grandis",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q3346621, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q3346621",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [],
+    "status": "draft",
+    "basis": "sightings of this animal are blurred to protect it; no park source yet"
+  },
+  "look_for": {
+    "value": "A big, sturdy brown frog with a bumpy back, sitting on rocks and boulders by streams after dark.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Nyctibatrachus_grandis.jpg",
+      "author": "Davidvraju",
+      "credit_short": "Davidvraju, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q3346621; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Nyctibatrachus_grandis.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

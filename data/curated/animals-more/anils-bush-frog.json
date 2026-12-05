@@ -1,0 +1,79 @@
+{
+  "slug": "anils-bush-frog",
+  "group": "amphibians",
+  "scientific_name": "Raorchestes anili",
+  "tier": "more",
+  "wikidata_id": "Q28064565",
+  "kind": {
+    "value": "tree or bush frog",
+    "status": "draft",
+    "basis": "Family Rhacophoridae on the iNaturalist taxon record 66358, read on 2026-12-05; iNaturalist's own group there is \"Bush frogs\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Anil's bush frog",
+    "status": "sourced",
+    "basis": "The name used in the first sentence of the English Wikipedia article \"Raorchestes anili\", opened on 2026-12-05; the article title is the scientific name. Capital letters set to sentence case.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Raorchestes_anili",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q28064565, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q28064565",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Raorchestes_anili",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q28064565, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q28064565",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "periyar",
+      "aralam"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A small brownish frog that calls from low bushes after rain.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Raorchestes_anili_calling.jpg",
+      "author": "Shyamal",
+      "credit_short": "Shyamal, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q28064565; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Raorchestes_anili_calling.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

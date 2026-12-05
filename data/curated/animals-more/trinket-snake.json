@@ -1,0 +1,67 @@
+{
+  "slug": "trinket-snake",
+  "group": "reptiles",
+  "scientific_name": "Coelognathus helena",
+  "tier": "more",
+  "wikidata_id": "Q280938",
+  "kind": {
+    "value": "rat snake",
+    "status": "draft",
+    "basis": "Family Colubridae on the iNaturalist taxon record 30264, read on 2026-12-05; iNaturalist's own group there is \"Rat snakes\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Trinket snake",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article, from the sitelink on Wikidata item Q280938, read on 2026-12-05. Capital letters set to sentence case.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trinket_snake",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Trinket_snake",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q280938, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q280938",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "periyar"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A slim, quick snake with a delicate pattern of fine lines and spots, seen on the ground and in bushes.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Coelognathus_helena_-_Hopeland_-_118243648.jpeg",
+      "author": "Hopeland",
+      "credit_short": "Hopeland, CC BY 4.0",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q280938; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Coelognathus_helena_-_Hopeland_-_118243648.jpeg",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

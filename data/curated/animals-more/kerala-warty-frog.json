@@ -1,0 +1,82 @@
+{
+  "slug": "kerala-warty-frog",
+  "group": "amphibians",
+  "scientific_name": "Minervarya keralensis",
+  "tier": "more",
+  "wikidata_id": "Q112922559",
+  "kind": {
+    "value": "other frog",
+    "status": "draft",
+    "basis": "Family Dicroglossidae on the iNaturalist taxon record 717509, read on 2026-12-05; iNaturalist's own group there is \"Pond and burrowing frogs\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Kerala warty frog",
+    "status": "sourced",
+    "basis": "The name used in the first sentence of the English Wikipedia article \"Minervarya keralensis\", opened on 2026-12-05; the article title is the scientific name. Capital letters set to sentence case. iNaturalist agrees (\"Kerala Warty Frog\").",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Minervarya_keralensis",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "VU",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q112922559, read on 2026-12-05. The item has 2 statuses; the preferred-rank one is used, as the project's Wikidata fetch does.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q112922559",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Minervarya_keralensis",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q112922559, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q112922559",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "periyar",
+      "parambikulam",
+      "shendurney",
+      "thattekad",
+      "neyyar"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A small brown frog with a warty back, found on damp ground near water.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:ZakeranaKeralensis.jpg",
+      "author": "L. Shyamal",
+      "credit_short": "L. Shyamal, CC BY-SA 3.0",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "status": "sourced",
+    "basis": "Lead image of the English Wikipedia article \"Minervarya keralensis\"; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:ZakeranaKeralensis.jpg",
+      "licence": "CC BY-SA 3.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

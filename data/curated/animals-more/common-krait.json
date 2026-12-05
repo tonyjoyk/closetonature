@@ -1,0 +1,76 @@
+{
+  "slug": "common-krait",
+  "group": "reptiles",
+  "scientific_name": "Bungarus caeruleus",
+  "tier": "more",
+  "wikidata_id": "Q2910062",
+  "kind": {
+    "value": "cobra or krait",
+    "status": "draft",
+    "basis": "Family Elapidae on the iNaturalist taxon record 96224, read on 2026-12-05; iNaturalist's own group there is \"Cobras and kraits\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Common krait",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article, from the sitelink on Wikidata item Q2910062, read on 2026-12-05. Capital letters set to sentence case.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Common_krait",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q2910062, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2910062",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Common_krait",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q2910062, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2910062",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [],
+    "status": "draft",
+    "basis": "sightings of this animal are blurred to protect it; no park source yet"
+  },
+  "look_for": {
+    "value": "A glossy black or blue-black snake with thin white bands that show best toward the tail.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Bungarus_caerulus.jpg",
+      "author": "Jayendra Chiplunkar",
+      "credit_short": "Jayendra Chiplunkar, CC BY-SA 3.0",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q2910062; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Bungarus_caerulus.jpg",
+      "licence": "CC BY-SA 3.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

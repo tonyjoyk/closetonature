@@ -1,0 +1,79 @@
+{
+  "slug": "travancore-wolf-snake",
+  "group": "reptiles",
+  "scientific_name": "Lycodon travancoricus",
+  "tier": "more",
+  "wikidata_id": "Q2713955",
+  "kind": {
+    "value": "other snake",
+    "status": "draft",
+    "basis": "Family Colubridae on the iNaturalist taxon record 29550, read on 2026-12-05; iNaturalist's own group there is \"Other snakes\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Travancore wolf snake",
+    "status": "sourced",
+    "basis": "The name used in the first sentence of the English Wikipedia article \"Lycodon travancoricus\", opened on 2026-12-05; the article title is the scientific name. Capital letters set to sentence case.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lycodon_travancoricus",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q2713955, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2713955",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Lycodon_travancoricus",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q2713955, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2713955",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "periyar",
+      "thattekad"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A slim dark snake with narrow pale bands across its back, mostly seen at night.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://www.inaturalist.org/observations/281550793",
+      "author": "R K",
+      "credit_short": "R K, CC BY 4.0",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "status": "sourced",
+    "basis": "Wikimedia Commons refused the file download repeatedly (HTTP 429) on 2026-12-05, so an iNaturalist photo is used; iNaturalist observation 281550793, photo 505783547. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
+    "source": {
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/observations/281550793",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

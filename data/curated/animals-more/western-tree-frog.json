@@ -1,0 +1,80 @@
+{
+  "slug": "western-tree-frog",
+  "group": "amphibians",
+  "scientific_name": "Polypedates occidentalis",
+  "tier": "more",
+  "wikidata_id": "Q3395722",
+  "kind": {
+    "value": "tree or bush frog",
+    "status": "draft",
+    "basis": "Family Rhacophoridae on the iNaturalist taxon record 66517, read on 2026-12-05; iNaturalist's own group there is \"Tree frogs\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Western tree frog",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article, from the sitelink on Wikidata item Q3395722, read on 2026-12-05. Capital letters set to sentence case.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Western_tree_frog",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q3395722, read on 2026-12-05. The item has 2 statuses; the preferred-rank one is used, as the project's Wikidata fetch does.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q3395722",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Western_tree_frog",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q3395722, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q3395722",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "periyar",
+      "thattekad",
+      "aralam"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A brown tree frog with darker stripes on its back, often resting on leaves and walls near water.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Western_tree_frog-Polypedates_occidentalis.jpg",
+      "author": "Anagha devi",
+      "credit_short": "Anagha devi, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q3395722; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Western_tree_frog-Polypedates_occidentalis.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "slug": "black-coral-snake",
+  "group": "reptiles",
+  "scientific_name": "Calliophis nigrescens",
+  "tier": "more",
+  "wikidata_id": "Q2934225",
+  "kind": {
+    "value": "cobra or krait",
+    "status": "draft",
+    "basis": "Family Elapidae on the iNaturalist taxon record 30431, read on 2026-12-05; iNaturalist's own group there is \"Cobras and kraits\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Black coral snake",
+    "status": "sourced",
+    "basis": "The name used in the first sentence of the English Wikipedia article \"Calliophis nigrescens\", opened on 2026-12-05; the article title is the scientific name. Capital letters set to sentence case.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Calliophis_nigrescens",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q2934225, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2934225",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Calliophis_nigrescens",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q2934225, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2934225",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [],
+    "status": "draft",
+    "basis": "sightings of this animal are blurred to protect it; no park source yet"
+  },
+  "look_for": {
+    "value": "A slim, glossy black snake with a bright red or orange head, moving among leaf litter.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Calliophis_nigrescens_(1).jpg",
+      "author": "Davidvraju",
+      "credit_short": "Davidvraju, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q2934225; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Calliophis_nigrescens_(1).jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

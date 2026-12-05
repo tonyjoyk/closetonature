@@ -1,0 +1,65 @@
+{
+  "slug": "vub-night-frog",
+  "group": "amphibians",
+  "scientific_name": "Nyctibatrachus vrijeuni",
+  "tier": "more",
+  "wikidata_id": "Q1948060",
+  "kind": {
+    "value": "night frog",
+    "status": "draft",
+    "basis": "Family Nyctibatrachidae on the iNaturalist taxon record 134760, read on 2026-12-05; iNaturalist's own group there is \"Night frogs\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "VUB night frog",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article, from the sitelink on Wikidata item Q1948060, read on 2026-12-05. Capital letters set to sentence case. The only English name given is this acronym, which stands for Vrije Universiteit Brussel.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/VUB_night_frog",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/VUB_night_frog",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q1948060, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1948060",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [],
+    "status": "draft",
+    "basis": "sightings of this animal are blurred to protect it; no park source yet"
+  },
+  "look_for": {
+    "value": "A small brown frog with a rough back, found on rocks and low plants beside forest streams at night.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Nyctibatrachus_vrijeuni.jpg",
+      "author": "Mvshreeram",
+      "credit_short": "Mvshreeram, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Lead image of the English Wikipedia article \"VUB night frog\"; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Nyctibatrachus_vrijeuni.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

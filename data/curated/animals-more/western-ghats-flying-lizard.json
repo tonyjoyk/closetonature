@@ -1,0 +1,82 @@
+{
+  "slug": "western-ghats-flying-lizard",
+  "group": "reptiles",
+  "scientific_name": "Draco dussumieri",
+  "tier": "more",
+  "wikidata_id": "Q3014692",
+  "kind": {
+    "value": "lizard",
+    "status": "draft",
+    "basis": "Family Agamidae on the iNaturalist taxon record 31198, read on 2026-12-05. We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Western Ghats flying lizard",
+    "status": "sourced",
+    "basis": "English \"taxon common name\" (property P1843) on Wikidata item Q3014692, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q3014692",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q3014692, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q3014692",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Draco_dussumieri",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q3014692, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q3014692",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad",
+      "aralam",
+      "periyar",
+      "vazhachal-athirappilly",
+      "neyyar"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A small lizard that glides between tree trunks on wing-like flaps of skin along its sides and rests head-down on bark.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Draco_dussumieri.jpg",
+      "author": "Prashanthns",
+      "credit_short": "Prashanthns, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q3014692; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Draco_dussumieri.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

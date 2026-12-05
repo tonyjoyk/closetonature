@@ -1,0 +1,68 @@
+{
+  "slug": "nilgiri-keelback",
+  "group": "reptiles",
+  "scientific_name": "Sahyadriophis beddomei",
+  "tier": "more",
+  "wikidata_id": "Q122585500",
+  "kind": {
+    "value": "keelback",
+    "status": "draft",
+    "basis": "Family Colubridae on the iNaturalist taxon record 1499804, read on 2026-12-05; iNaturalist's own group there is \"Other snakes\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Nilgiri keelback",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article, from the sitelink on Wikidata item Q2384401, read on 2026-12-05. Capital letters set to sentence case.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nilgiri_keelback",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Nilgiri_keelback",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q2384401, read on 2026-12-05. The article was opened on the same day. Read from the item Q2384401, the older name of the same animal; item Q122585500 has no English Wikipedia link.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2384401",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "periyar",
+      "aralam"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A slender snake with rough, ridged scales, found near water in hill forest.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Sahyadriophis_beddomei_(10.3390-taxonomy3030024)_Figure_9_(cropped).png",
+      "author": "Zeeshan A. Mirza",
+      "credit_short": "Zeeshan A. Mirza, CC BY 4.0",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q122585500 or Q2384401; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Sahyadriophis_beddomei_(10.3390-taxonomy3030024)_Figure_9_(cropped).png",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

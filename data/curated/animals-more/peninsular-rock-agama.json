@@ -1,0 +1,80 @@
+{
+  "slug": "peninsular-rock-agama",
+  "group": "reptiles",
+  "scientific_name": "Psammophilus dorsalis",
+  "tier": "more",
+  "wikidata_id": "Q3017882",
+  "kind": {
+    "value": "lizard",
+    "status": "draft",
+    "basis": "Family Agamidae on the iNaturalist taxon record 31408, read on 2026-12-05. We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Peninsular rock agama",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article, from the sitelink on Wikidata item Q3017882, read on 2026-12-05. Capital letters set to sentence case. iNaturalist says \"Rock Dragon\", which is awkward; the Wikipedia title is used.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Peninsular_rock_agama",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "IUCN Red List status (property P141) on Wikidata item Q3017882, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q3017882",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Peninsular_rock_agama",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q3017882, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q3017882",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad",
+      "chinnar",
+      "vazhachal-athirappilly"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A lizard of bare rocks; breeding males turn bright orange and black while the others stay brown.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://www.inaturalist.org/observations/406925959",
+      "author": "Afsar Nayakkan",
+      "credit_short": "Afsar Nayakkan, CC BY 4.0",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "status": "sourced",
+    "basis": "Wikimedia Commons refused the file download repeatedly (HTTP 429) on 2026-12-05, so an iNaturalist photo is used; iNaturalist observation 406925959, photo 747711712. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
+    "source": {
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/observations/406925959",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

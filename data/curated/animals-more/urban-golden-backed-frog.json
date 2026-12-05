@@ -1,0 +1,56 @@
+{
+  "slug": "urban-golden-backed-frog",
+  "group": "amphibians",
+  "scientific_name": "Hylarana urbis",
+  "tier": "more",
+  "wikidata_id": "Q18435906",
+  "kind": {
+    "value": "stream frog",
+    "status": "draft",
+    "basis": "Family Ranidae on the iNaturalist taxon record 1677651, read on 2026-12-05; iNaturalist's own group there is \"Stream and wood frogs\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Urban golden-backed frog",
+    "status": "sourced",
+    "basis": "iNaturalist's English common name for taxon 1677651 (\"Urban Golden-backed Frog\"), read on 2026-12-05; Wikidata and Wikipedia give no English name to use. Capital letters set to sentence case.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "url": "https://api.inaturalist.org/v1/taxa/1677651",
+      "licence": "CC0 1.0 (taxon names)",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A slender brownish frog with a pale golden stripe along each side of its back, found near streams and ponds.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Indosylvirana_urbis-Kadavoor-2017-05-05-002.jpg",
+      "author": "© 2017 Jee & Rani Nature Photography (License: CC BY-SA 4.0)",
+      "credit_short": "© 2017 Jee & Rani Nature Photography (License: CC BY-SA 4.0), CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q18435906; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Indosylvirana_urbis-Kadavoor-2017-05-05-002.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "slug": "malabar-vine-snake",
+  "group": "reptiles",
+  "scientific_name": "Ahaetulla malabarica",
+  "tier": "more",
+  "wikidata_id": "Q102109394",
+  "kind": {
+    "value": "vine or tree snake",
+    "status": "draft",
+    "basis": "Family Colubridae on the iNaturalist taxon record 1161475, read on 2026-12-05; iNaturalist's own group there is \"Vine and tree snakes\". We matched family and genus to this plain group.",
+    "source": {
+      "name": "iNaturalist taxa API",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "common_name": {
+    "value": "Malabar vine snake",
+    "status": "sourced",
+    "basis": "The name used in the first sentence of the English Wikipedia article \"Ahaetulla malabarica\", opened on 2026-12-05; the article title is the scientific name. Capital letters set to sentence case.",
+    "source": {
+      "name": "English Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ahaetulla_malabarica",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Ahaetulla_malabarica",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q102109394, read on 2026-12-05. The article was opened on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q102109394",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "parks": {
+    "value": [
+      "aralam"
+    ],
+    "status": "draft",
+    "basis": "exact-location sightings near this park"
+  },
+  "look_for": {
+    "value": "A thin snake with a pointed head, green above, that moves slowly through leaves and shrubs.",
+    "status": "draft",
+    "basis": "written from general knowledge, not checked"
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://www.inaturalist.org/observations/141043734",
+      "author": "Shyamal",
+      "credit_short": "Shyamal, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "status": "sourced",
+    "basis": "No usable photo on Wikimedia Commons; iNaturalist observation 141043734, photo 241533400. Author and licence read from the iNaturalist API on 2026-12-05; iNaturalist licences are version 4.0.",
+    "source": {
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/observations/141043734",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}
