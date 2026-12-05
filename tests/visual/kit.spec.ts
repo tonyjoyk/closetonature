@@ -231,10 +231,8 @@ test.describe('kit page', () => {
           // Painted pixels: the focus ring against the white on both sides of it.
           pinFocusVsInnerWhite: floor2(weakest(shot, pinF.x, pinF.y, PIN_RAYS, [26.5], [23.5, 24])),
           pinFocusVsOuterWhite: floor2(weakest(shot, pinF.x, pinF.y, PIN_RAYS, [26.5], [29, 29.5])),
-          // The dashed ring: its dashes against the white under them.
-          dashedRingVsWhite: floor2(
-            Math.max(...range(0, 359, 1).map((a) => ratio(band(shot, pinR.x, pinR.y, a === 0 ? 180 : 130 + (a % 130), [26], 'dark'), halo))),
-          ),
+          // The best-painted dash pixel on the left arc, against the halo colour.
+          dashedRingVsWhite: floor2(Math.max(...range(130, 260, 1).map((a) => ratio(band(shot, pinR.x, pinR.y, a, [26], 'dark'), halo)))),
           dotVsHalo: floor2(weakest(shot, dotN.x, dotN.y, ALL_RAYS, [0, 1, 2], [6, 6.5])),
           selectedDotVsHalo: floor2(weakest(shot, dotS.x, dotS.y, ALL_RAYS, [0, 1, 2], [7, 7.5])),
           fadedDotLineVsFill: floor2(weakest(shot, dotX.x, dotX.y, ALL_RAYS, [4.5, 5, 5.5], [0, 1])),

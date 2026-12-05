@@ -20,7 +20,7 @@ How the demo looks, and the rules every screen follows. Nothing here needs a new
 
 ### Summary
 
-- **What:** Tokens (colour, type, space, radius, focus, motion), 15 components, and a kit page that shows every state. The look is Contour V1: paper, one lagoon blue, the coloured relief map.
+- **What:** Tokens (colour, type, space, radius, focus, motion), 16 components, and a kit page that shows every state. The look is Contour V1: paper, one lagoon blue, the coloured relief map.
 - **For whom:** You check the look on the kit page. Tasks T08 to T12 build every screen from these parts.
 - **Why now:** The map, list, panel and flag form are built next, by four agents at once. They need one look.
 - **Scope:** The look and the parts. No screen layout, no copy, no map tiles. A second black-and-white look is kept as a switch.
@@ -32,7 +32,7 @@ None. Ready to build.
 
 ### What changed since last version
 
-- First version. It differs from the drawn screens in six small ways (section 7): faded pins, the score number in words, no initials on pins, one corner style for popovers, labelled map controls, and the "Draft" tag.
+- First version. It differs from the drawn screens in six small ways (section 7): faded pins, the score number in words, no initials on pins, a softer popover shadow, labelled map controls, and the "Draft" tag.
 
 ### Open questions
 
