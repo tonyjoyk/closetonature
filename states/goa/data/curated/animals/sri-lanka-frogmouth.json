@@ -1,0 +1,115 @@
+{
+  "slug": "sri-lanka-frogmouth",
+  "group": "birds",
+  "scientific_name": "Batrachostomus moniliger",
+  "wikidata_id": "Q1267780",
+  "common_name": {
+    "value": "Sri Lanka frogmouth",
+    "status": "sourced",
+    "basis": "Matches the English label of the Wikidata item for this species, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1267780",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Sri_Lanka_frogmouth",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1267780",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1267780",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "spotting": {
+    "value": {
+      "score": 2,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: a night bird that looks like a dead branch by day, so it is very hard to find."
+  },
+  "best_chance": {
+    "value": {
+      "park": "bondla",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "time_of_day": "dusk and after dark"
+    },
+    "status": "draft",
+    "basis": "Bondla and Mollem name it on their Wikipedia park pages (read 2026-12-05); the months are a rough guide."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Dusk, and after dark on a night walk.",
+      "Season: November to March.",
+      "Look for: A grey-brown bird that looks like a broken branch, sitting upright and still in a tree.",
+      "Bring: A torch."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of the bird and its habits, written for Goa."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "trek",
+        "text": "Forest trail walk at Bondla, with a local guide",
+        "park": "bondla",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+  },
+  "parks": {
+    "value": [
+      "bondla",
+      "bhagwan-mahaveer-mollem"
+    ],
+    "status": "draft",
+    "basis": "Named for this bird on the Wikipedia park pages of Bondla and Mollem, read on 2026-12-05."
+  },
+  "favourite_food": {
+    "value": "Insects, such as moths and beetles, caught at night.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Hodgson's frogmouth",
+      "Tawny frogmouth"
+    ],
+    "status": "draft",
+    "basis": "Other frogmouths, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Sri Lanka",
+      "Karnataka",
+      "Goa",
+      "Tamil Nadu"
+    ],
+    "status": "draft",
+    "basis": "Places within its range, from general knowledge."
+  }
+}

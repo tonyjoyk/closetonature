@@ -1,0 +1,125 @@
+{
+  "slug": "grey-junglefowl",
+  "group": "birds",
+  "scientific_name": "Gallus sonneratii",
+  "wikidata_id": "Q304434",
+  "common_name": {
+    "value": "Grey junglefowl",
+    "status": "sourced",
+    "basis": "Matches the English label of the Wikidata item for this species, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q304434",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Grey_junglefowl",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q304434",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q304434",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "spotting": {
+    "value": {
+      "score": 5,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: birds often feed near forest paths in the early morning, but they run for cover when startled."
+  },
+  "best_chance": {
+    "value": {
+      "park": "bhagwan-mahaveer-mollem",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "time_of_day": "early morning"
+    },
+    "status": "draft",
+    "basis": "Mollem names it on its Wikipedia park page (read 2026-12-05); the months are a rough guide."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Early morning and late afternoon, along quiet forest paths.",
+      "Season: November to March.",
+      "Look for: A grey fowl; the male has golden spangled feathers on its neck and a long dark tail. It scratches in leaf litter.",
+      "Listen for: Loud, ringing calls from the male, and rustling in dry leaves.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of the bird and its habits, written for Goa."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "jeep-safari",
+        "text": "Jeep ride into the forest of Bhagwan Mahaveer Wildlife Sanctuary and Mollem National Park",
+        "park": "bhagwan-mahaveer-mollem",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+  },
+  "parks": {
+    "value": [
+      "bhagwan-mahaveer-mollem",
+      "bondla"
+    ],
+    "status": "draft",
+    "basis": "Mollem names it on its Wikipedia park page (read 2026-12-05); Bondla is added from general knowledge."
+  },
+  "park_notes": {
+    "value": {
+      "bondla": "Not named on the Bondla park page; listed from general knowledge."
+    },
+    "status": "draft",
+    "basis": "Short plain notes on how sure each link is, written by the editor."
+  },
+  "favourite_food": {
+    "value": "Seeds, berries and insects.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Red junglefowl",
+      "Sri Lanka junglefowl",
+      "Green junglefowl",
+      "Indian peafowl"
+    ],
+    "status": "draft",
+    "basis": "Other junglefowl and peafowl, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Karnataka",
+      "Tamil Nadu",
+      "Maharashtra",
+      "Goa"
+    ],
+    "status": "draft",
+    "basis": "Places within its range in peninsular India, from general knowledge."
+  }
+}

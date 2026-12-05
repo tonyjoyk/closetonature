@@ -1,0 +1,236 @@
+{
+  "towns": [
+    {
+      "slug": "panaji",
+      "wikidata_id": "Q214681",
+      "name": {
+        "value": "Panaji",
+        "status": "sourced",
+        "basis": "The English label of the Wikidata item for the town, read on 2026-12-05.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q214681",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 73.83,
+          "lat": 15.48
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (property P625) on the Wikidata item, read on 2026-12-05 and rounded to two decimals.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q214681",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    {
+      "slug": "margao",
+      "wikidata_id": "Q515117",
+      "name": {
+        "value": "Margao",
+        "status": "sourced",
+        "basis": "The English label of the Wikidata item for the town, read on 2026-12-05.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q515117",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 73.96,
+          "lat": 15.27
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (property P625) on the Wikidata item, read on 2026-12-05 and rounded to two decimals.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q515117",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    {
+      "slug": "vasco-da-gama",
+      "wikidata_id": "Q978780",
+      "name": {
+        "value": "Vasco da Gama",
+        "status": "sourced",
+        "basis": "The English label of the Wikidata item for the town, read on 2026-12-05.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q978780",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 73.81,
+          "lat": 15.4
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (property P625) on the Wikidata item, read on 2026-12-05 and rounded to two decimals.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q978780",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    {
+      "slug": "mapusa",
+      "wikidata_id": "Q2087705",
+      "name": {
+        "value": "Mapusa",
+        "status": "sourced",
+        "basis": "The English label of the Wikidata item for the town, read on 2026-12-05.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2087705",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 73.81,
+          "lat": 15.59
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (property P625) on the Wikidata item, read on 2026-12-05 and rounded to two decimals. The item has two coordinates that agree to two decimals; the first is used.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2087705",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    {
+      "slug": "ponda",
+      "wikidata_id": "Q2287007",
+      "name": {
+        "value": "Ponda",
+        "status": "sourced",
+        "basis": "The English label of the Wikidata item for the town, read on 2026-12-05.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2287007",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 74.02,
+          "lat": 15.4
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (property P625) on the Wikidata item, read on 2026-12-05 and rounded to two decimals.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2287007",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    {
+      "slug": "valpoi",
+      "wikidata_id": "Q2734533",
+      "name": {
+        "value": "Valpoi",
+        "status": "sourced",
+        "basis": "The English label of the Wikidata item for the town, read on 2026-12-05.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2734533",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 74.13,
+          "lat": 15.53
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (property P625) on the Wikidata item, read on 2026-12-05 and rounded to two decimals.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q2734533",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    {
+      "slug": "canacona",
+      "wikidata_id": "Q5029212",
+      "name": {
+        "value": "Canacona",
+        "status": "sourced",
+        "basis": "The English label of the Wikidata item for the town, read on 2026-12-05.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q5029212",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 74.04,
+          "lat": 15.01
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (property P625) on the Wikidata item, read on 2026-12-05 and rounded to two decimals.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q5029212",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    },
+    {
+      "slug": "sanguem",
+      "wikidata_id": "Q614055",
+      "name": {
+        "value": "Sanguem",
+        "status": "sourced",
+        "basis": "The English label of the Wikidata item for the town, read on 2026-12-05.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q614055",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      },
+      "position": {
+        "value": {
+          "lon": 74.17,
+          "lat": 15.23
+        },
+        "status": "sourced",
+        "basis": "Coordinate location (property P625) on the Wikidata item, read on 2026-12-05 and rounded to two decimals.",
+        "source": {
+          "name": "Wikidata",
+          "url": "https://www.wikidata.org/wiki/Q614055",
+          "licence": "CC0 1.0",
+          "retrieved": "2026-12-05"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "slug": "great-hornbill",
+  "group": "birds",
+  "scientific_name": "Buceros bicornis",
+  "wikidata_id": "Q232768",
+  "common_name": {
+    "value": "Great hornbill",
+    "status": "sourced",
+    "basis": "Matches the English label of the Wikidata item for this species, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q232768",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Great_hornbill",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q232768",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "VU",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q232768",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "trend": {
+    "value": {
+      "direction": "falling",
+      "scope": "worldwide"
+    },
+    "status": "draft",
+    "basis": "The IUCN assessment describes the worldwide population as decreasing, from general knowledge."
+  },
+  "spotting": {
+    "value": {
+      "score": 3,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: a few birds live in Goa and they are shy, so a sighting is not likely on a single visit."
+  },
+  "best_chance": {
+    "value": {
+      "park": "bhagwan-mahaveer-mollem",
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "time_of_day": "early morning"
+    },
+    "status": "draft",
+    "basis": "The dry season is when it is easiest to see, from general knowledge; Mollem is chosen as the most visited of its Goa parks, so this is an estimate."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Early morning, when hornbills fly to fruiting trees.",
+      "Season: December to April, when many wild figs are in fruit.",
+      "Look for: A very large black and white bird with a big yellow horn on top of its bill, in tall forest trees.",
+      "Listen for: Loud, whooshing wingbeats you can hear before you see the bird, and deep barking calls.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of hornbill watching in the Western Ghats, written for Goa."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "jeep-safari",
+        "text": "Jeep ride into the forest of Bhagwan Mahaveer Wildlife Sanctuary and Mollem National Park",
+        "park": "bhagwan-mahaveer-mollem",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+  },
+  "parks": {
+    "value": [
+      "netravali",
+      "bhagwan-mahaveer-mollem",
+      "mhadei"
+    ],
+    "status": "draft",
+    "basis": "Named for this bird on the Wikipedia pages of Netravali and Mhadei, and on the Mollem page as the greater Indian hornbill, read on 2026-12-05."
+  },
+  "favourite_food": {
+    "value": "Fruit, especially wild figs.",
+    "status": "draft",
+    "basis": "General knowledge of the hornbill diet."
+  },
+  "relatives": {
+    "value": [
+      "Malabar pied hornbill",
+      "Malabar grey hornbill",
+      "Indian grey hornbill",
+      "Rhinoceros hornbill"
+    ],
+    "status": "draft",
+    "basis": "Other hornbills, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Karnataka",
+      "Assam",
+      "Arunachal Pradesh",
+      "Thailand",
+      "Malaysia"
+    ],
+    "status": "draft",
+    "basis": "Places within its range, from general knowledge."
+  }
+}

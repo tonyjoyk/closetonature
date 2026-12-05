@@ -115,8 +115,13 @@ def kerala_area_coarse():
         sea = sea_mask(g, lc)
         k = rasterize(g) > 0.5
         r = int(round(g.cells(MASKS['close_lakes_km'])))
-        yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
-        closed = binary_closing(np.pad(k, r), structure=(xx ** 2 + yy ** 2 <= r * r))[r:-r, r:-r]
+        # Closing with a disc of radius r, done with distance transforms: the same cells as
+        # binary_closing with that disc (tested on Kerala), but fast for the large radius in
+        # cells that a fine coarse grid gives (Goa: 76 cells). Padding of 2r + 1 stands in
+        # for the zeros that binary_closing assumes beyond the edge.
+        p = 2 * r + 1
+        dil = distance_transform_edt(~np.pad(k, p)) <= r
+        closed = (distance_transform_edt(dil) > r)[p:-p, p:-p]
         return (closed & ~sea & (lc == 80)) | k          # fill lakes only, never land-border bends
     return cached(COARSE, 'kclosed2', run).astype(bool)
 

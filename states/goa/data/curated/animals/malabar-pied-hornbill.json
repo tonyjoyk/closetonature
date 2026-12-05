@@ -1,0 +1,126 @@
+{
+  "slug": "malabar-pied-hornbill",
+  "group": "birds",
+  "scientific_name": "Anthracoceros coronatus",
+  "wikidata_id": "Q908959",
+  "common_name": {
+    "value": "Malabar pied hornbill",
+    "status": "draft",
+    "basis": "Common English name, from general knowledge; the Wikidata English label read on 2026-12-05 is \"Indian Pied Hornbill\", so it stays a draft until a person checks it."
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Malabar_pied_hornbill",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q908959",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "NT",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q908959",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "trend": {
+    "value": {
+      "direction": "falling",
+      "scope": "worldwide"
+    },
+    "status": "draft",
+    "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."
+  },
+  "spotting": {
+    "value": {
+      "score": 6,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: a common hornbill that is easy to hear and often seen in the forest of Mollem."
+  },
+  "best_chance": {
+    "value": {
+      "park": "bhagwan-mahaveer-mollem",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "time_of_day": "early morning"
+    },
+    "status": "draft",
+    "basis": "Mollem is the best-known place for it in Goa, from general knowledge and the Mollem park page; the months are a rough guide."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Early morning, when it flies between fruiting trees.",
+      "Season: November to March, when the weather is dry and the forest is open.",
+      "Look for: A black and white hornbill with a pale yellow bill and a large horn on top of it, in tall trees at the forest edge.",
+      "Listen for: Loud, harsh cackling calls.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of the bird and its habits, written for Goa."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "jeep-safari",
+        "text": "Jeep ride into the forest of Bhagwan Mahaveer Wildlife Sanctuary and Mollem National Park",
+        "park": "bhagwan-mahaveer-mollem",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+  },
+  "parks": {
+    "value": [
+      "bhagwan-mahaveer-mollem",
+      "bondla"
+    ],
+    "status": "draft",
+    "basis": "Mollem is named for this bird on its Wikipedia park page (read 2026-12-05); Bondla is added from general knowledge of the bird as widespread in Goa's forests."
+  },
+  "park_notes": {
+    "value": {
+      "bondla": "Not named on the Bondla park page; listed from general knowledge, so it is less sure than Mollem."
+    },
+    "status": "draft",
+    "basis": "Short plain notes on how sure each link is, written by the editor."
+  },
+  "favourite_food": {
+    "value": "Fruit, especially figs, and sometimes small animals.",
+    "status": "draft",
+    "basis": "General knowledge of the hornbill diet."
+  },
+  "relatives": {
+    "value": [
+      "Oriental pied hornbill",
+      "Great hornbill",
+      "Malabar grey hornbill",
+      "Rhinoceros hornbill"
+    ],
+    "status": "draft",
+    "basis": "Other hornbills, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Sri Lanka",
+      "Karnataka",
+      "Goa"
+    ],
+    "status": "draft",
+    "basis": "Places within its range, from general knowledge."
+  }
+}

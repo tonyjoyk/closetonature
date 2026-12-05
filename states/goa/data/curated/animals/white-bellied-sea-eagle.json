@@ -1,0 +1,133 @@
+{
+  "slug": "white-bellied-sea-eagle",
+  "group": "birds",
+  "scientific_name": "Haliaeetus leucogaster",
+  "wikidata_id": "Q45974",
+  "common_name": {
+    "value": "White-bellied sea eagle",
+    "status": "sourced",
+    "basis": "Matches the English label of the Wikidata item for this species (\"White-bellied Sea Eagle\", ignoring capitals), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q45974",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/White-bellied_sea_eagle",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page exists on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q45974",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q45974",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "trend": {
+    "value": {
+      "direction": "falling",
+      "scope": "worldwide"
+    },
+    "status": "draft",
+    "basis": "The IUCN assessment is recalled as describing the worldwide population as decreasing, from general knowledge, so it stays a draft."
+  },
+  "spotting": {
+    "value": {
+      "score": 4,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: seen along the Mandovi and the coast, but the one park here is small."
+  },
+  "best_chance": {
+    "value": {
+      "park": "salim-ali",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "time_of_day": "morning"
+    },
+    "status": "draft",
+    "basis": "It hunts over estuaries, and Dr Salim Ali Bird Sanctuary lies on the Mandovi; the months are a rough guide."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Morning, when it hunts over open water.",
+      "Season: November to March, when the weather is dry.",
+      "Look for: A large eagle with a white head and white underparts and dark grey wings, soaring over water or perched on a tall tree near the shore.",
+      "Listen for: Loud, honking calls.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of the bird and its habits, written for Goa."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "other",
+        "text": "Walk the paved path through the mangroves at Dr Salim Ali Bird Sanctuary, reached by ferry from Ribandar to Chorao",
+        "park": "salim-ali",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+  },
+  "parks": {
+    "value": [
+      "salim-ali"
+    ],
+    "status": "draft",
+    "basis": "It hunts over estuaries and the sanctuary is on the Mandovi estuary; its Wikipedia park page (read 2026-12-05) does not name it."
+  },
+  "park_notes": {
+    "value": {
+      "salim-ali": "Not named on the park page, so this link needs evidence."
+    },
+    "status": "draft",
+    "basis": "Short plain notes on how sure each link is, written by the editor."
+  },
+  "favourite_food": {
+    "value": "Fish and sea snakes, taken near the surface of the water.",
+    "status": "draft",
+    "basis": "General knowledge of the eagle diet."
+  },
+  "relatives": {
+    "value": [
+      "White-tailed eagle",
+      "Bald eagle",
+      "Steller's sea eagle",
+      "Pallas's fish eagle"
+    ],
+    "status": "draft",
+    "basis": "Other sea eagles and fish eagles, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Kerala",
+      "Sri Lanka",
+      "Thailand",
+      "Indonesia",
+      "Australia"
+    ],
+    "status": "draft",
+    "basis": "Places within its range, from general knowledge."
+  }
+}

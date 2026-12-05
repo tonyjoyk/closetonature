@@ -1,0 +1,57 @@
+# Learnings
+
+What we learned the hard way while building Close to Nature, and what we do now because of it. Add to this file whenever something fails, surprises us or gets decided by experience. Newest entries go at the top of each section. Keep each entry to: what happened, why, what we do now.
+
+Related: [decisions.md](decisions.md) (what was decided and where it is recorded) and [feature-map.md](feature-map.md) (where each feature lives in the code).
+
+## Data and sources
+
+- **Sightings of threatened animals are blurred on purpose.** iNaturalist hides the exact place of threatened species by about 31 km, and those records flow into GBIF. All purple frog records, 62 of 65 elephant records at Periyar and all 69 gaur records were blurred. *Now:* only exact-location records count as evidence; blurred and unknown-precision records are counted separately and never confirm a park. Published park checklists and official reports are the main evidence for threatened animals (the evidence ladder, `docs/research/2026-12-05-species-locations/`).
+- **One source of truth for a park link is not enough.** A GBIF-only rule left 24 links blocked and one animal with no park. *Now:* the evidence ladder decides, every link is shown with an honest label, and nothing is hidden unless a source contradicts it.
+- **Wikidata coordinates can be badly wrong.** Thattekad was 49 km off, Kumarakom 16.6 km, Neyyar 17.6 km. *Now:* curated positions win when Wikidata disagrees by more than about 5 km, and the disagreement is logged for a person (`data/sources/wikidata-report.json`).
+- **Labels match more than one Wikidata item.** Bengal tiger and Chulannur each matched several. *Now:* set an explicit `wikidata_id` in the curated file; fetchers never search by label when an ID is present.
+- **A park radius must come from the park's real size.** A default 10 km radius put city sightings inside Mangalavanam (2.74 hectares). *Now:* radius is worked out from the park's area, with its source.
+- **Automatic evidence must not widen the data.** The GBIF step once would have published 12 animals at parks no author listed. *Now:* evidence is only applied to parks an author listed; anything else goes to a report as a suggestion.
+- **Taxonomy moves.** The king cobra was split into several species in 2024 and the Red List has not caught up; the purple frog's category on Wikidata differed from our example data. *Now:* a fact the sources disagree on is shown as "Being checked", never as a guess.
+- **Model-written facts read like checked facts unless labelled.** *Now:* every fact has a status (draft, sourced, checked) and a basis; a URL is recorded only if it was opened in that session; an empty field beats a guess.
+- **Specific tours and prices go stale and cannot be checked from here.** "Jeep safari in Parambikulam" was in 13 files with no source. *Now:* no operator, price, timing or tour is stated unless the park's own page was opened.
+- **Photo credits copied from Commons can carry personal details and very long text.** One credit held an email address; one photo was rejected because its author text was long. *Now:* email addresses are stripped from credits; a long credit is shortened on the photo and shown in full on the Sources page.
+
+## Licensing
+
+- **Check the licence of every data file before the repo goes public.** The first Kerala outline came from GADM, which may not be redistributed. It had to be replaced and removed from the whole Git history with a forced push. *Now:* boundaries come from geoBoundaries (CC BY), and `NOTICE.md` lists every third-party source.
+- **"Open" sources differ.** The geoBoundaries India layer is CC BY 2.5 India in its own metadata; IUCN and eBird terms are stricter than CC licences. *Now:* record the licence as the source states it, per file.
+
+## Network and tools in the cloud sandbox
+
+- **Most data hosts are blocked until allowed, and some refuse bots even then.** Allowed hosts are added to the `closetonature` environment by approval. The Kerala Forest Department site, IUCN Red List, eBird, India Biodiversity Portal and iNaturalist's website refused automated reading; their public APIs (GBIF, iNaturalist API, Wikidata, OpenAlex, Crossref, Europe PMC) work. *Now:* prefer public APIs; respect every refusal and record it; never retry in another guise.
+- **Wikimedia rate-limits quickly.** Several agents fetching at once got 429s. *Now:* space requests, back off, use a descriptive bot User-Agent with no personal details, and do not run several Wikimedia-heavy agents at the same time.
+- **Git LFS files on GitHub come from a different host** (`media.githubusercontent.com`).
+- **Playwright must match the preinstalled browser.** `@playwright/test` is pinned to 1.63.0 and never reinstalled.
+
+## Working with many agents
+
+- **Too many agents at once hits the usage limit.** Eight in parallel, three on the most capable model, used up a 5-hour window and stopped all of them mid-edit. *Now:* at most two or three at a time on the critical path; the most capable model only for design, art, independent review and audits; cheaper models for work that follows a settled pattern.
+- **Stopped agents can be resumed.** Their work is on disk and their context is kept; resume with a message instead of starting again. Check that half-written files parse first.
+- **Makers must not review their own work.** Every character and the dataset were judged by a fresh agent that had not seen the maker's notes. It found real problems each time.
+- **Bound every task.** Each brief names inputs, owned paths, gates, a round limit and a stop rule. Unbounded "improve until great" loops were never used.
+- **Parallel agents need separate paths and separate servers.** Two agents sharing one preview port broke each other's test runs; agents editing the same file produced false test failures. *Now:* every brief lists owned paths; agents that run browser tests use a private port and, if needed, a private copy of the build.
+- **Tests must not depend on today's data.** Tests that expected "3 animals" or "a missing park file" broke as the data grew. *Now:* tests read counts from the published data or build their own fixture.
+- **Flaky map tests were machine load, not bugs.** They failed only when the box was overloaded. *Now:* time-sensitive map tests are marked slow; no assertion was weakened.
+- **Work-in-progress commits must not publish.** The deploy once ran on every push to `main`, so half-finished work would have gone live. *Now:* the deploy workflow runs only when started by hand.
+- **An agent's report is not the result.** Reports were checked against screenshots, test runs and the live page before anything was told to the owner.
+
+## Design and usability
+
+- **Hover previews must end when the pointer leaves.** A preview that stays behind looks like a bug. Keyboard focus still previews.
+- **"Low risk" read as "safe to be near".** *Now:* "Not threatened". Words on risk are about the species, never about danger to people.
+- **Too many "Draft" tags make a screen anxious.** *Now:* one line on the list and one tag in the panel that opens the detail.
+- **Roaming animals need room.** At the whole-state view Kerala is a strip about 100 px wide and full of pins, so only one or two animals fit while staying on land and clear of pins. Zoomed in, four to six fit. This is an open design question.
+- **Characters must be judged at the size they are used.** Reviews at 48 px caught problems that looked fine at 400 px.
+- **A pin with "0" is noise.** Parks with no animals are plain dots.
+
+## Building for more states
+
+- **Keep a state's work in its own folder until the app is ready for it.** Goa is built under `states/goa/` with the same file shapes as Kerala, so the Kerala demo is never at risk.
+- **Kerala is hard-coded in the schema and scripts** (the park slug list, the bounding box, routes, tile bounds). The Goa data could only be validated through a mapping script. *Now:* the multi-state step (plan G6) makes the state a setting; until then, new states copy and adapt scripts inside their own folder.
+- **Shared animals share a slug.** An animal in two states keeps one slug, one photo and one set of global facts; only the state parts differ.

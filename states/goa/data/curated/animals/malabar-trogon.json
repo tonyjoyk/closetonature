@@ -1,0 +1,121 @@
+{
+  "slug": "malabar-trogon",
+  "group": "birds",
+  "scientific_name": "Harpactes fasciatus",
+  "wikidata_id": "Q1274580",
+  "common_name": {
+    "value": "Malabar trogon",
+    "status": "sourced",
+    "basis": "Matches the English label of the Wikidata item for this species, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1274580",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Malabar_trogon",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1274580",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1274580",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "spotting": {
+    "value": {
+      "score": 4,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: seen at Bondla and Cotigao, but it sits very still in shade and is easy to miss."
+  },
+  "best_chance": {
+    "value": {
+      "park": "bondla",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "time_of_day": "early morning"
+    },
+    "status": "draft",
+    "basis": "Bondla is where it is named first on its Wikipedia park page (read 2026-12-05); the months are a rough guide."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Early morning, when it is most active.",
+      "Season: November to March.",
+      "Look for: A shy, colourful bird with a yellow or orange belly, sitting still on a shaded branch in the middle layer of the forest.",
+      "Bring: Binoculars and patience."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of the bird and its habits, written for Goa."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "trek",
+        "text": "Forest trail walk at Bondla, with a local guide",
+        "park": "bondla",
+        "risky": false
+      },
+      {
+        "kind": "trek",
+        "text": "Nature trail walk in Cotigao Wildlife Sanctuary",
+        "park": "cotigao",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+  },
+  "parks": {
+    "value": [
+      "bondla",
+      "cotigao"
+    ],
+    "status": "draft",
+    "basis": "Named for this bird on the Wikipedia park pages of Bondla and Cotigao, read on 2026-12-05."
+  },
+  "favourite_food": {
+    "value": "Insects, such as caterpillars and moths.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Red-headed trogon",
+      "Orange-breasted trogon"
+    ],
+    "status": "draft",
+    "basis": "Other Asian trogons, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Sri Lanka",
+      "Karnataka",
+      "Goa",
+      "Tamil Nadu"
+    ],
+    "status": "draft",
+    "basis": "Places within its range, from general knowledge."
+  }
+}

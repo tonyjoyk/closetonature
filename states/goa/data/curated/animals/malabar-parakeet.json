@@ -1,0 +1,119 @@
+{
+  "slug": "malabar-parakeet",
+  "group": "birds",
+  "scientific_name": "Psittacula columboides",
+  "wikidata_id": "Q1007526",
+  "common_name": {
+    "value": "Malabar parakeet",
+    "status": "draft",
+    "basis": "Common English name, from general knowledge; the Wikidata English label read on 2026-12-05 is \"Blue-winged Parakeet\", so it stays a draft until a person checks it."
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Blue-winged_parakeet",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1007526",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1007526",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "spotting": {
+    "value": {
+      "score": 5,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: a noisy, fast-flying bird, often heard first, and fairly regular in the Ghats forest."
+  },
+  "best_chance": {
+    "value": {
+      "park": "bhagwan-mahaveer-mollem",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "time_of_day": "early morning"
+    },
+    "status": "draft",
+    "basis": "Mollem is the most visited Ghats forest where it is likely, from general knowledge; the months are a rough guide."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Early morning, when flocks fly out to feed.",
+      "Season: November to March.",
+      "Look for: A green parakeet with a bluish tinge on its wings and tail, in small flocks near fruiting trees.",
+      "Listen for: Thin, whistling calls as the flock flies past.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of the bird and its habits, written for Goa."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "jeep-safari",
+        "text": "Jeep ride into the forest of Bhagwan Mahaveer Wildlife Sanctuary and Mollem National Park",
+        "park": "bhagwan-mahaveer-mollem",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+  },
+  "parks": {
+    "value": [
+      "mhadei",
+      "bhagwan-mahaveer-mollem"
+    ],
+    "status": "draft",
+    "basis": "Mhadei lists it among its bird area species on its Wikipedia park page (read 2026-12-05); Mollem is added from general knowledge."
+  },
+  "park_notes": {
+    "value": {
+      "bhagwan-mahaveer-mollem": "Not named on the Mollem park page; listed from general knowledge, so it is less sure than Mhadei."
+    },
+    "status": "draft",
+    "basis": "Short plain notes on how sure each link is, written by the editor."
+  },
+  "favourite_food": {
+    "value": "Seeds, fruit and flowers.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Layard's parakeet",
+      "Plum-headed parakeet",
+      "Rose-ringed parakeet",
+      "Alexandrine parakeet"
+    ],
+    "status": "draft",
+    "basis": "Other parakeets of South Asia, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Karnataka",
+      "Goa",
+      "Tamil Nadu",
+      "Maharashtra"
+    ],
+    "status": "draft",
+    "basis": "It lives only in the Western Ghats; these states hold parts of them, from general knowledge."
+  }
+}

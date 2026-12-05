@@ -1,0 +1,127 @@
+{
+  "slug": "crested-serpent-eagle",
+  "group": "birds",
+  "scientific_name": "Spilornis cheela",
+  "wikidata_id": "Q431212",
+  "common_name": {
+    "value": "Crested serpent eagle",
+    "status": "sourced",
+    "basis": "Matches the English label of the Wikidata item for this species, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q431212",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Crested_serpent_eagle",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q431212",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q431212",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "spotting": {
+    "value": {
+      "score": 5,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: a common forest eagle that often calls loudly from a perch or soars over the trees."
+  },
+  "best_chance": {
+    "value": {
+      "park": "mhadei",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "time_of_day": "mid morning"
+    },
+    "status": "draft",
+    "basis": "Mhadei names it on its Wikipedia park page (read 2026-12-05); the months are a rough guide."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Mid morning, when it soars on warm air above the forest.",
+      "Season: November to March.",
+      "Look for: A brown eagle with a short crest and white spots underneath, perched in a tall tree or circling above the canopy.",
+      "Listen for: Loud, high, ringing whistles.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of the bird and its habits, written for Goa."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "jeep-safari",
+        "text": "Jeep ride into the forest of Bhagwan Mahaveer Wildlife Sanctuary and Mollem National Park",
+        "park": "bhagwan-mahaveer-mollem",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+  },
+  "parks": {
+    "value": [
+      "mhadei",
+      "bhagwan-mahaveer-mollem",
+      "bondla"
+    ],
+    "status": "draft",
+    "basis": "Mhadei names it on its Wikipedia park page (read 2026-12-05); Mollem and Bondla are added from general knowledge of this bird as widespread over Goa's forests."
+  },
+  "park_notes": {
+    "value": {
+      "bhagwan-mahaveer-mollem": "Listed from general knowledge only.",
+      "bondla": "Listed from general knowledge only."
+    },
+    "status": "draft",
+    "basis": "Short plain notes on how sure each link is, written by the editor."
+  },
+  "favourite_food": {
+    "value": "Snakes, and also lizards and frogs.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Andaman serpent eagle",
+      "Nicobar serpent eagle",
+      "Short-toed snake eagle"
+    ],
+    "status": "draft",
+    "basis": "Other serpent and snake eagles, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Sri Lanka",
+      "Nepal",
+      "Thailand",
+      "Malaysia",
+      "Indonesia"
+    ],
+    "status": "draft",
+    "basis": "Places within its wide range in Asia, from general knowledge."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "malabar-tree-toad",
+  "group": "amphibians",
+  "scientific_name": "Pedostibes tuberculosus",
+  "wikidata_id": "Q2715878",
+  "common_name": {
+    "value": "Malabar tree toad",
+    "status": "draft",
+    "basis": "Common English name, from general knowledge; the Wikidata English label read on 2026-12-05 is \"Pedostibes tuberculosus\", so it stays a draft until a person checks it."
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Malabar_tree_toad",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page exists on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2715878",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05. The item has two statements and the preferred one is used.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q2715878",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "spotting": {
+    "value": {
+      "score": 3,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: a night-time toad of forest streams, seldom seen outside the monsoon."
+  },
+  "best_chance": {
+    "value": {
+      "park": "cotigao",
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "time_of_day": "after dark, after rain"
+    },
+    "status": "draft",
+    "basis": "Cotigao names it on its Wikipedia park page (read 2026-12-05); the months are a rough guide for the monsoon."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: After dark, on rainy nights near forest streams.",
+      "Season: June to September, in the monsoon.",
+      "Look for: A rough-skinned, dark toad on tree trunks and low branches close to a stream.",
+      "Bring: A torch and a raincoat."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of the toad and its habits, written for Goa."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "trek",
+        "text": "Nature trail walk in Cotigao Wildlife Sanctuary",
+        "park": "cotigao",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+  },
+  "parks": {
+    "value": [
+      "cotigao"
+    ],
+    "status": "draft",
+    "basis": "Named for this toad on the Wikipedia page of Cotigao, read on 2026-12-05."
+  },
+  "favourite_food": {
+    "value": "Insects.",
+    "status": "draft",
+    "basis": "General knowledge of toad diets."
+  },
+  "relatives": {
+    "value": [
+      "Asian common toad"
+    ],
+    "status": "draft",
+    "basis": "A related toad that also lives in Goa, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Karnataka",
+      "Kerala",
+      "Maharashtra"
+    ],
+    "status": "draft",
+    "basis": "Places in the Western Ghats within its range, from general knowledge."
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "slug": "flame-throated-bulbul",
+  "group": "birds",
+  "scientific_name": "Rubigula gularis",
+  "wikidata_id": "Q83024430",
+  "common_name": {
+    "value": "Flame-throated bulbul",
+    "status": "sourced",
+    "basis": "Matches the English label of the Wikidata item for this species (\"Flame-throated Bulbul\", ignoring capitals), read on 2026-12-05. The Wikipedia article is on item Q83024430 (Rubigula gularis). The older item Q12112548 (Pycnonotus gularis) has no Wikipedia link and no Red List value.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q83024430",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Flame-throated_bulbul",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page exists on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q83024430",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q83024430",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "spotting": {
+    "value": {
+      "score": 6,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: a lively, vocal bird of forest edges at Bondla and Mollem, often seen in the open."
+  },
+  "best_chance": {
+    "value": {
+      "park": "bondla",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "time_of_day": "early morning"
+    },
+    "status": "draft",
+    "basis": "Bondla and Mollem name it on their Wikipedia park pages (read 2026-12-05); the months are a rough guide."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Early morning, when it sits in the open on treetops.",
+      "Season: November to March.",
+      "Look for: A small bulbul with a black head and a bright orange throat, in trees at the forest edge.",
+      "Listen for: Cheerful, bubbling calls.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of the bird and its habits, written for Goa."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "trek",
+        "text": "Forest trail walk at Bondla, with a local guide",
+        "park": "bondla",
+        "risky": false
+      },
+      {
+        "kind": "jeep-safari",
+        "text": "Jeep ride into the forest of Bhagwan Mahaveer Wildlife Sanctuary and Mollem National Park",
+        "park": "bhagwan-mahaveer-mollem",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+  },
+  "parks": {
+    "value": [
+      "bondla",
+      "bhagwan-mahaveer-mollem"
+    ],
+    "status": "draft",
+    "basis": "Named for this bird on the Wikipedia park pages of Bondla and Mollem, read on 2026-12-05."
+  },
+  "favourite_food": {
+    "value": "Fruit and berries, and some insects.",
+    "status": "draft",
+    "basis": "General knowledge of the bulbul diet."
+  },
+  "relatives": {
+    "value": [
+      "Red-whiskered bulbul",
+      "Grey-headed bulbul",
+      "Red-vented bulbul"
+    ],
+    "status": "draft",
+    "basis": "Other bulbuls, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Karnataka",
+      "Kerala",
+      "Tamil Nadu"
+    ],
+    "status": "draft",
+    "basis": "Places in the Western Ghats within its range, from general knowledge."
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "slug": "malabar-whistling-thrush",
+  "group": "birds",
+  "scientific_name": "Myophonus horsfieldii",
+  "wikidata_id": "Q1063234",
+  "common_name": {
+    "value": "Malabar whistling thrush",
+    "status": "sourced",
+    "basis": "Matches the English label of the Wikidata item for this species, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1063234",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Malabar_whistling_thrush",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1063234",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1063234",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "spotting": {
+    "value": {
+      "score": 5,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: easy to hear at forest streams, harder to see, as it hides among rocks."
+  },
+  "best_chance": {
+    "value": {
+      "park": "bhagwan-mahaveer-mollem",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "time_of_day": "early morning, near streams"
+    },
+    "status": "draft",
+    "basis": "It lives beside forest streams, and Mollem has many; this is from general knowledge and the months are a rough guide."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Early morning, near rocky forest streams.",
+      "Season: November to April, when streams are low and clear.",
+      "Look for: A dark blue bird with bright blue patches, hopping over wet rocks beside a stream.",
+      "Listen for: A loud, clear, whistling song.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of the bird and its habits, written for Goa."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "jeep-safari",
+        "text": "Jeep ride into the forest of Bhagwan Mahaveer Wildlife Sanctuary and Mollem National Park",
+        "park": "bhagwan-mahaveer-mollem",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+  },
+  "parks": {
+    "value": [
+      "bhagwan-mahaveer-mollem",
+      "bondla",
+      "netravali"
+    ],
+    "status": "draft",
+    "basis": "Forest streams in Goa's Ghats parks, from general knowledge; none of these park pages names it."
+  },
+  "park_notes": {
+    "value": {
+      "bondla": "Listed from general knowledge only.",
+      "netravali": "Listed from general knowledge only."
+    },
+    "status": "draft",
+    "basis": "Short plain notes on how sure each link is, written by the editor."
+  },
+  "favourite_food": {
+    "value": "Snails, insects, crabs and small frogs.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Sri Lanka whistling thrush",
+      "Blue whistling thrush"
+    ],
+    "status": "draft",
+    "basis": "Other whistling thrushes, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Karnataka",
+      "Goa",
+      "Tamil Nadu",
+      "Maharashtra"
+    ],
+    "status": "draft",
+    "basis": "Places within its range, from general knowledge."
+  }
+}

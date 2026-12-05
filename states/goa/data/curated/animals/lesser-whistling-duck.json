@@ -1,0 +1,125 @@
+{
+  "slug": "lesser-whistling-duck",
+  "group": "birds",
+  "scientific_name": "Dendrocygna javanica",
+  "wikidata_id": "Q244284",
+  "common_name": {
+    "value": "Lesser whistling duck",
+    "status": "sourced",
+    "basis": "Matches the English label of the Wikidata item for this species (\"Lesser Whistling Duck\", ignoring capitals), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q244284",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Lesser_whistling_duck",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page exists on the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q244284",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q244284",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "spotting": {
+    "value": {
+      "score": 4,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: easy to see on freshwater lakes in Goa, but the one park here is a mangrove estuary."
+  },
+  "best_chance": {
+    "value": {
+      "park": "salim-ali",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "time_of_day": "morning"
+    },
+    "status": "draft",
+    "basis": "It is a water bird, so Dr Salim Ali Bird Sanctuary is the nearest park; the months are a rough guide."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Morning, when flocks rest on the water.",
+      "Season: November to March, when many water birds are about.",
+      "Look for: A small, brown duck with a long neck, resting in flocks on still water or in trees beside it.",
+      "Listen for: Thin, whistling calls as flocks fly over.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of the bird and its habits, written for Goa."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "other",
+        "text": "Walk the paved path through the mangroves at Dr Salim Ali Bird Sanctuary, reached by ferry from Ribandar to Chorao",
+        "park": "salim-ali",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+  },
+  "parks": {
+    "value": [
+      "salim-ali"
+    ],
+    "status": "draft",
+    "basis": "A freshwater bird; the lakes where it is best seen, such as Carambolim, are not in the park list, so the nearest park is used."
+  },
+  "park_notes": {
+    "value": {
+      "salim-ali": "Weak link. The Wikipedia park page (read 2026-12-05) does not name it, and it prefers freshwater lakes, so this link needs evidence."
+    },
+    "status": "draft",
+    "basis": "Short plain notes on how sure each link is, written by the editor."
+  },
+  "favourite_food": {
+    "value": "Water plants, seeds and small water animals.",
+    "status": "draft",
+    "basis": "General knowledge of the duck diet."
+  },
+  "relatives": {
+    "value": [
+      "Fulvous whistling duck",
+      "Wandering whistling duck",
+      "White-faced whistling duck",
+      "Plumed whistling duck"
+    ],
+    "status": "draft",
+    "basis": "Other whistling ducks, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Karnataka",
+      "Kerala",
+      "Sri Lanka",
+      "Bangladesh",
+      "Thailand"
+    ],
+    "status": "draft",
+    "basis": "Places within its range, from general knowledge."
+  }
+}

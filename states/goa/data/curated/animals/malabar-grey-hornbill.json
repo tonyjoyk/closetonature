@@ -1,0 +1,133 @@
+{
+  "slug": "malabar-grey-hornbill",
+  "group": "birds",
+  "scientific_name": "Ocyceros griseus",
+  "wikidata_id": "Q1094387",
+  "common_name": {
+    "value": "Malabar grey hornbill",
+    "status": "sourced",
+    "basis": "Matches the English label of the Wikidata item for this species, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1094387",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Malabar_grey_hornbill",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on the Wikidata item, read on 2026-12-05; the page loaded the same day.",
+    "source": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1094387",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "risk_category": {
+    "value": "VU",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on the Wikidata item, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1094387",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05"
+    }
+  },
+  "trend": {
+    "value": {
+      "direction": "falling",
+      "scope": "worldwide"
+    },
+    "status": "draft",
+    "basis": "The IUCN assessment describes the population as decreasing, from general knowledge."
+  },
+  "spotting": {
+    "value": {
+      "score": 6,
+      "method_version": "demo-1"
+    },
+    "status": "draft",
+    "basis": "Editor's estimate: a regular bird of the forest at Bondla and Mollem, but it moves between trees quickly."
+  },
+  "best_chance": {
+    "value": {
+      "park": "bondla",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "time_of_day": "early morning"
+    },
+    "status": "draft",
+    "basis": "Bondla is a small sanctuary where it is named on its Wikipedia park page (read 2026-12-05); the months follow the October to March advice for Bondla and are a rough guide."
+  },
+  "how_to_spot": {
+    "value": [
+      "Best time: Early morning, when small groups fly to fruiting trees.",
+      "Season: November to March.",
+      "Look for: A grey-brown hornbill with a pale, curved bill, flying in small groups from tree to tree.",
+      "Listen for: Loud, shrill, laughing calls.",
+      "Bring: Binoculars."
+    ],
+    "status": "draft",
+    "basis": "General knowledge of the bird and its habits, written for Goa."
+  },
+  "ways_to_see": {
+    "value": [
+      {
+        "kind": "trek",
+        "text": "Forest trail walk at Bondla, with a local guide",
+        "park": "bondla",
+        "risky": false
+      },
+      {
+        "kind": "jeep-safari",
+        "text": "Jeep ride into the forest of Bhagwan Mahaveer Wildlife Sanctuary and Mollem National Park",
+        "park": "bhagwan-mahaveer-mollem",
+        "risky": false
+      }
+    ],
+    "status": "draft",
+    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+  },
+  "parks": {
+    "value": [
+      "bondla",
+      "bhagwan-mahaveer-mollem",
+      "mhadei"
+    ],
+    "status": "draft",
+    "basis": "Named for this bird on the Wikipedia park pages of Bondla, Mollem and Mhadei, read on 2026-12-05."
+  },
+  "favourite_food": {
+    "value": "Fruit, especially figs, and some insects.",
+    "status": "draft",
+    "basis": "General knowledge of its diet."
+  },
+  "relatives": {
+    "value": [
+      "Indian grey hornbill",
+      "Sri Lanka grey hornbill",
+      "Great hornbill",
+      "Malabar pied hornbill"
+    ],
+    "status": "draft",
+    "basis": "Other hornbills, from general knowledge."
+  },
+  "also_found_in": {
+    "value": [
+      "Karnataka",
+      "Goa",
+      "Tamil Nadu",
+      "Maharashtra"
+    ],
+    "status": "draft",
+    "basis": "It lives only in the Western Ghats; these states hold parts of them, from general knowledge."
+  }
+}
