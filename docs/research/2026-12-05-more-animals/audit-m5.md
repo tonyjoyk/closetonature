@@ -18,14 +18,14 @@ Each row is a real choice. The fixes that have only one sensible answer are belo
 
 | Decision | Options | Recommendation | Owner's call |
 | --- | --- | --- | --- |
-| D1. Seven records show no risk because Wikidata has none, yet the IUCN Red List has one (three are Endangered). See 3.1 | A) Leave blank · B) Fill in by hand from the Red List, with the source · C) Hold these records back | B: an Endangered frog shown with no risk misleads | |
-| D2. Name for `northern-red-muntjac`. See 6, row 14 | A) Keep "Northern red muntjac" · B) "Barking deer" · C) Move the record to the split species, "Malabar red muntjac" | B: the name Kerala visitors use. It keeps the Red List species and its risk | |
-| D3. Two photos carry the photographer's name on the image (`indian-cobra`, `brown-fish-owl`) | A) Replace both · B) Crop the mark off both and say "cropped" in the credit | Replace the cobra (it is also only 320 px wide). Crop the owl | |
-| D4. `kind` for `black-coral-snake` is "cobra or krait". A coral snake is neither | A) Keep · B) Rename the kind "cobra, krait or coral snake" · C) Use "other snake" | B: true to the animal, and still marks it as one of the dangerous group | |
+| D1. Seven records show no risk because Wikidata has none, yet the IUCN Red List has one (three are Endangered). See 3.1 | A) Leave blank · B) Fill in by hand from the Red List, with the source · C) Hold these records back | B: an Endangered frog shown with no risk misleads | Not asked yet. Built as: filled from the status iNaturalist shows (it names the IUCN Red List as its authority), marked as not compared with the Red List itself. Owner may change. |
+| D2. Name for `northern-red-muntjac`. See 6, row 14 | A) Keep "Northern red muntjac" · B) "Barking deer" · C) Move the record to the split species, "Malabar red muntjac" | B: the name Kerala visitors use. It keeps the Red List species and its risk | Not asked yet. Built as B ("Barking deer"). Owner may change. |
+| D3. Two photos carry the photographer's name on the image (`indian-cobra`, `brown-fish-owl`) | A) Replace both · B) Crop the mark off both and say "cropped" in the credit | Replace the cobra (it is also only 320 px wide). Crop the owl | Not needed if both are replaced with clean photos; a replacement is being sought for both. |
+| D4. `kind` for `black-coral-snake` is "cobra or krait". A coral snake is neither | A) Keep · B) Rename the kind "cobra, krait or coral snake" · C) Use "other snake" | B: true to the animal, and still marks it as one of the dangerous group | Not asked yet. Built as: this record's kind is "coral snake" (kinds are per record). Owner may change. |
 
 ### What changed since last version
 
-- First version.
+- 5 Dec 2026, coordinator: the text, risk, name and kind fixes below were applied (17 look-for lines, 8 risk categories, "Barking deer", "Wayanad keelback"). Photo replacements are recorded in `data/curated/animals-more/NOTES-M5-photos.md`. The audit's findings below are left as written.
 
 ### Open questions
 

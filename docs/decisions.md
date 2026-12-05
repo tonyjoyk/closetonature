@@ -84,6 +84,9 @@ Decisions whose "Owner's call" is blank, and open questions the documents still 
 
 | Decision | Options in short | Status | Recorded in |
 | --- | --- | --- | --- |
+| Risk for 7 new animals with no status on Wikidata (audit M5, D1) | Leave blank, fill from the Red List by hand, or hold the records back | Not asked. Built with the status iNaturalist shows, labelled as not compared with the Red List. | [audit-m5](research/2026-12-05-more-animals/audit-m5.md), Decisions needed |
+| Name of the muntjac (audit M5, D2) | "Northern red muntjac", "Barking deer" or "Malabar red muntjac" | Not asked. Built as "Barking deer". | [audit-m5](research/2026-12-05-more-animals/audit-m5.md), Decisions needed |
+| Kind word for the black coral snake (audit M5, D4) | Keep "cobra or krait", widen the word, or "other snake" | Not asked. Built as "coral snake" for this record. | [audit-m5](research/2026-12-05-more-animals/audit-m5.md), Decisions needed |
 | Animals at launch | 100 fixed, or whatever passes review (aim for 100, launch with at least 60) | Blank. The demo has 40 and a plan for about 100 exists. | [mvp-audit](research/2026-12-04-mvp-audit/README.md), Decisions needed, 4 |
 | Keep "Also found in" (other countries) | Keep or drop | Blank. The screens keep it. | [mvp-audit](research/2026-12-04-mvp-audit/README.md), Decisions needed, 5; [design/README.md](design/README.md), Decisions needed, 2 |
 | Repository public or private | Private or public | Blank in the audit; answered by the launch review (public, 5 Dec). | [mvp-audit](research/2026-12-04-mvp-audit/README.md), Decisions needed, 6 |

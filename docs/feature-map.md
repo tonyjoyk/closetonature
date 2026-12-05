@@ -246,6 +246,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Character study | `docs/research/2026-12-05-character-study/` |
 | Evidence for park links | `docs/research/2026-12-05-species-locations/README.md` |
 | Plan for about 100 animals, and what was built (section 7) | `docs/research/2026-12-05-more-animals/README.md`, `shortlist.md` |
+| Independent audit of the 74 light records (photos, names, lines, risk) and what was fixed | `docs/research/2026-12-05-more-animals/audit-m5.md`, `data/curated/animals-more/NOTES-M5-photos.md` |
 | Future versions: nature digest and Goa (planned, not started) | `_bmad-output/future/README.md` |
 | BMAD skills (never edit) | `.claude/skills/` |
 
