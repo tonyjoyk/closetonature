@@ -1,0 +1,5182 @@
+{
+ "note": "Final list for the \"More to spot\" tier. Made from kerala-more.json (the rule-based shortlist) plus the coordinator review of 5 Dec 2026. Drops and adds are editorial: they change which animals are shown, not any fact.",
+ "dropped": {
+  "Jungle Babbler": "plain everyday bird",
+  "Jungle Myna": "plain everyday bird",
+  "Little Egret": "plain everyday bird",
+  "Grey Wagtail": "small plain bird",
+  "White-browed Wagtail": "small plain bird",
+  "Asian Brown Flycatcher": "small plain bird, a look-alike",
+  "Little Cormorant": "plain everyday waterbird"
+ },
+ "added": {
+  "Indian Paradise-Flycatcher": "striking long-tailed bird",
+  "Malabar Barbet": "colourful Western Ghats bird",
+  "Black-hooded Oriole": "bright yellow and black",
+  "Jungle Owlet": "a small owl seen by day",
+  "Brown Fish-Owl": "a large owl",
+  "Changeable Hawk-Eagle": "a crested forest eagle",
+  "Blue-tailed Bee-eater": "colourful and easy to watch",
+  "Russell's Viper": "one of the snakes people most want to know",
+  "Common Krait": "one of the snakes people most want to know",
+  "Large-scaled Pit Viper": "a Western Ghats pit viper",
+  "Malabar Vine Snake": "a slender green tree snake",
+  "Malabar Fungoid Frog": "a bright orange-backed frog"
+ },
+ "animals": [
+  {
+   "taxon_id": 145104,
+   "scientific_name": "Sturnia blythii",
+   "common_name": "Malabar Starling",
+   "group": "birds",
+   "family": "Sturnidae",
+   "kerala_records": 348,
+   "kerala_observers": 129,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 62,
+     "observers": 39
+    },
+    {
+     "park": "periyar",
+     "exact_records": 10,
+     "observers": 8
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 5,
+     "observers": 4
+    },
+    {
+     "park": "idukki",
+     "exact_records": 3,
+     "observers": 1
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 53,
+   "conservation_status": null,
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": true,
+   "western_ghats_endemic_source": "iNaturalist Western Ghats checklist lists it as endemic",
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "http://en.wikipedia.org/wiki/Malabar_starling",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) Prajwalkm, some rights reserved (CC BY-SA)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12044863/medium.jpg",
+    "photo_id": 12044863
+   },
+   "scores": {
+    "appeal": 0.67,
+    "findability": 0.933,
+    "specialness": 0.5,
+    "score": 74.1
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 1 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 1 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 793155,
+   "scientific_name": "Rubigula gularis",
+   "common_name": "Flame-throated Bulbul",
+   "group": "birds",
+   "family": "Pycnonotidae",
+   "kerala_records": 309,
+   "kerala_observers": 140,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 86,
+     "observers": 43
+    },
+    {
+     "park": "periyar",
+     "exact_records": 4,
+     "observers": 3
+    },
+    {
+     "park": "idukki",
+     "exact_records": 3,
+     "observers": 2
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 3,
+     "observers": 2
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "shendurney",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 2,
+     "observers": 2
+    }
+   ],
+   "park_observers_distinct": 51,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": true,
+   "western_ghats_endemic_source": "iNaturalist Western Ghats checklist lists it as endemic",
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Rubigula gularis",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:Flame-throated bulbul.jpg",
+    "licence": "CC BY-SA 3.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Flame-throated_bulbul.jpg"
+   },
+   "scores": {
+    "appeal": 0.67,
+    "findability": 0.929,
+    "specialness": 0.5,
+    "score": 73.9
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 2 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 2 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 14591,
+   "scientific_name": "Pycnonotus jocosus",
+   "common_name": "Red-whiskered Bulbul",
+   "group": "birds",
+   "family": "Pycnonotidae",
+   "kerala_records": 1577,
+   "kerala_observers": 526,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 43,
+     "observers": 21
+    },
+    {
+     "park": "thattekad",
+     "exact_records": 42,
+     "observers": 22
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 16,
+     "observers": 13
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 10,
+     "observers": 8
+    },
+    {
+     "park": "idukki",
+     "exact_records": 7,
+     "observers": 4
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 5,
+     "observers": 2
+    },
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 4,
+     "observers": 2
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 3,
+     "observers": 2
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 3,
+     "observers": 2
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "neyyar",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "silent-valley",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 72,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Pycnonotus jocosus",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) Zinogre, some rights reserved (CC BY-SA), uploaded by Zinogre",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/120402274/medium.jpg",
+    "photo_id": 120402274
+   },
+   "scores": {
+    "appeal": 0.853,
+    "findability": 0.966,
+    "specialness": 0,
+    "score": 72.8
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 3 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 3 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 204519,
+   "scientific_name": "Halcyon smyrnensis",
+   "common_name": "White-throated Kingfisher",
+   "group": "birds",
+   "family": "Alcedinidae",
+   "kerala_records": 1490,
+   "kerala_observers": 505,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 47,
+     "observers": 27
+    },
+    {
+     "park": "periyar",
+     "exact_records": 24,
+     "observers": 16
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 5,
+     "observers": 5
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 5,
+     "observers": 5
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 3,
+     "observers": 3
+    },
+    {
+     "park": "kadalundi",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "neyyar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 60,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Halcyon smyrnensis",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:White-throated kingfisher (Halcyon smyrnensis) Galle.jpg",
+    "licence": "CC BY-SA 4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:White-throated_kingfisher_(Halcyon_smyrnensis)_Galle.jpg"
+   },
+   "scores": {
+    "appeal": 0.847,
+    "findability": 0.946,
+    "specialness": 0,
+    "score": 71.7
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 4 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 4 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 204502,
+   "scientific_name": "Dicrurus paradiseus",
+   "common_name": "Greater Racket-tailed Drongo",
+   "group": "birds",
+   "family": "Dicruridae",
+   "kerala_records": 1057,
+   "kerala_observers": 400,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 94,
+     "observers": 42
+    },
+    {
+     "park": "periyar",
+     "exact_records": 39,
+     "observers": 28
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 4,
+     "observers": 2
+    },
+    {
+     "park": "mangalavanam",
+     "exact_records": 3,
+     "observers": 3
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 3,
+     "observers": 2
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "aralam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 78,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Dicrurus paradiseus",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Sunny Joseph, some rights reserved (CC BY), uploaded by Sunny Joseph",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/381289317/medium.jpeg",
+    "photo_id": 381289317
+   },
+   "scores": {
+    "appeal": 0.812,
+    "findability": 0.974,
+    "specialness": 0,
+    "score": 71.5
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 5 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 5 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 5406,
+   "scientific_name": "Haliastur indus",
+   "common_name": "Brahminy Kite",
+   "group": "birds",
+   "family": "Accipitridae",
+   "kerala_records": 2898,
+   "kerala_observers": 533,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 25,
+     "observers": 16
+    },
+    {
+     "park": "periyar",
+     "exact_records": 14,
+     "observers": 9
+    },
+    {
+     "park": "kadalundi",
+     "exact_records": 7,
+     "observers": 3
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 5,
+     "observers": 4
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 4,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "chinnar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 36,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Haliastur indus",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) pimelea, some rights reserved (CC BY), uploaded by pimelea",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/365931448/medium.jpeg",
+    "photo_id": 365931448
+   },
+   "scores": {
+    "appeal": 0.887,
+    "findability": 0.892,
+    "specialness": 0,
+    "score": 71.2
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 6 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 6 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 145147,
+   "scientific_name": "Leptocoma minima",
+   "common_name": "Crimson-backed Sunbird",
+   "group": "birds",
+   "family": "Nectariniidae",
+   "kerala_records": 203,
+   "kerala_observers": 94,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 49,
+     "observers": 27
+    },
+    {
+     "park": "periyar",
+     "exact_records": 18,
+     "observers": 6
+    },
+    {
+     "park": "idukki",
+     "exact_records": 4,
+     "observers": 1
+    },
+    {
+     "park": "aralam",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "eravikulam",
+     "exact_records": 2,
+     "observers": 1
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "silent-valley",
+     "exact_records": 2,
+     "observers": 1
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 42,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": true,
+   "western_ghats_endemic_source": "iNaturalist Western Ghats checklist lists it as endemic",
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Leptocoma minima",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) Lip Kee Yap, some rights reserved (CC BY-SA)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/44011/medium.jpg",
+    "photo_id": 44011
+   },
+   "scores": {
+    "appeal": 0.618,
+    "findability": 0.908,
+    "specialness": 0.5,
+    "score": 71.1
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 7 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 7 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 367536,
+   "scientific_name": "Psilopogon viridis",
+   "common_name": "White-cheeked Barbet",
+   "group": "birds",
+   "family": "Megalaimidae",
+   "kerala_records": 1079,
+   "kerala_observers": 369,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 54,
+     "observers": 30
+    },
+    {
+     "park": "periyar",
+     "exact_records": 19,
+     "observers": 14
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 4,
+     "observers": 3
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 3,
+     "observers": 3
+    },
+    {
+     "park": "idukki",
+     "exact_records": 3,
+     "observers": 2
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "parambikulam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 51,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "http://en.wikipedia.org/wiki/White-cheeked_barbet",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Sandeep, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/52258/medium.jpg",
+    "photo_id": 52258
+   },
+   "scores": {
+    "appeal": 0.807,
+    "findability": 0.929,
+    "specialness": 0,
+    "score": 69.4
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 9 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 9 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 979697,
+   "scientific_name": "Dinopium benghalense",
+   "common_name": "Black-rumped Flameback",
+   "group": "birds",
+   "family": "Picidae",
+   "kerala_records": 910,
+   "kerala_observers": 340,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 62,
+     "observers": 29
+    },
+    {
+     "park": "periyar",
+     "exact_records": 13,
+     "observers": 12
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 4,
+     "observers": 4
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 4,
+     "observers": 4
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "chinnar",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "aralam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "mangalavanam",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 53,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Dinopium benghalense",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Vijay Vanaparthy, some rights reserved (CC BY), uploaded by Vijay Vanaparthy",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/41039760/medium.jpg",
+    "photo_id": 41039760
+   },
+   "scores": {
+    "appeal": 0.792,
+    "findability": 0.933,
+    "specialness": 0,
+    "score": 69
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 10 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 10 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 2599,
+   "scientific_name": "Alcedo atthis",
+   "common_name": "Common Kingfisher",
+   "group": "birds",
+   "family": "Alcedinidae",
+   "kerala_records": 720,
+   "kerala_observers": 266,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 40,
+     "observers": 31
+    },
+    {
+     "park": "kadalundi",
+     "exact_records": 7,
+     "observers": 5
+    },
+    {
+     "park": "periyar",
+     "exact_records": 7,
+     "observers": 7
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "parambikulam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 2,
+     "observers": 1
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 48,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Alcedo atthis",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Frank Sengpiel, some rights reserved (CC BY), uploaded by Frank Sengpiel",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/33183952/medium.jpg",
+    "photo_id": 33183952
+   },
+   "scores": {
+    "appeal": 0.762,
+    "findability": 0.923,
+    "specialness": 0,
+    "score": 67.4
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 11 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 11 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 495192,
+   "scientific_name": "Acritillas indica",
+   "common_name": "Yellow-browed Bulbul",
+   "group": "birds",
+   "family": "Pycnonotidae",
+   "kerala_records": 513,
+   "kerala_observers": 182,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 88,
+     "observers": 42
+    },
+    {
+     "park": "periyar",
+     "exact_records": 20,
+     "observers": 10
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 10,
+     "observers": 6
+    },
+    {
+     "park": "idukki",
+     "exact_records": 6,
+     "observers": 4
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 3,
+     "observers": 2
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "silent-valley",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "aralam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 64,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "http://en.wikipedia.org/wiki/Yellow-browed_bulbul",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) William Stephens, some rights reserved (CC BY), uploaded by William Stephens",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/63120016/medium.jpg",
+    "photo_id": 63120016
+   },
+   "scores": {
+    "appeal": 0.716,
+    "findability": 0.953,
+    "specialness": 0,
+    "score": 66.8
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 12 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 12 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 201048,
+   "scientific_name": "Treron affinis",
+   "common_name": "Gray-fronted Green-Pigeon",
+   "group": "birds",
+   "family": "Columbidae",
+   "kerala_records": 234,
+   "kerala_observers": 111,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 42,
+     "observers": 31
+    },
+    {
+     "park": "periyar",
+     "exact_records": 6,
+     "observers": 5
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 4,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 40,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": true,
+   "western_ghats_endemic_source": "iNaturalist Western Ghats checklist lists it as endemic",
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Treron affinis",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) Pkspks, some rights reserved (CC BY-SA)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2290656/medium.jpeg",
+    "photo_id": 2290656
+   },
+   "scores": {
+    "appeal": 0.638,
+    "findability": 0.778,
+    "specialness": 0.5,
+    "score": 66.6
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 13 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 13 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 26433,
+   "scientific_name": "Pseudophilautus wynaadensis",
+   "common_name": "Waynad bush frog",
+   "group": "amphibians",
+   "family": "Rhacophoridae",
+   "kerala_records": 1026,
+   "kerala_observers": 312,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 16,
+     "observers": 12
+    },
+    {
+     "park": "periyar",
+     "exact_records": 13,
+     "observers": 5
+    },
+    {
+     "park": "aralam",
+     "exact_records": 7,
+     "observers": 5
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 5,
+     "observers": 3
+    },
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "kadalundi",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 29,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "frogs",
+   "kind": "Tree frogs",
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Pseudophilautus wynaadensis",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Ahirbudhnyan M, some rights reserved (CC BY), uploaded by Ahirbudhnyan M",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/278114039/medium.jpeg",
+    "photo_id": 278114039
+   },
+   "scores": {
+    "appeal": 0.792,
+    "findability": 0.869,
+    "specialness": 0,
+    "score": 66.5
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 14 of 345 eligible by score (counted as tree frogs, so kept for variety).",
+   "final_reason": "Chosen: rank 14 of 345 eligible by score (counted as tree frogs, so kept for variety)."
+  },
+  {
+   "taxon_id": 717333,
+   "scientific_name": "Pericrocotus flammeus",
+   "common_name": "Orange Minivet",
+   "group": "birds",
+   "family": "Campephagidae",
+   "kerala_records": 482,
+   "kerala_observers": 198,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 69,
+     "observers": 26
+    },
+    {
+     "park": "periyar",
+     "exact_records": 26,
+     "observers": 11
+    },
+    {
+     "park": "idukki",
+     "exact_records": 16,
+     "observers": 5
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 8,
+     "observers": 2
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 6,
+     "observers": 6
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 5,
+     "observers": 5
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 5,
+     "observers": 4
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "eravikulam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "silent-valley",
+     "exact_records": 2,
+     "observers": 1
+    },
+    {
+     "park": "aralam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 57,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "http://en.wikipedia.org/wiki/Orange_minivet",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:Orange Minivet, Ganeshgudi, 28 FEB 2016, Vimal Rajyaguru.jpg",
+    "licence": "CC BY-SA 4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Orange_Minivet,_Ganeshgudi,_28_FEB_2016,_Vimal_Rajyaguru.jpg"
+   },
+   "scores": {
+    "appeal": 0.719,
+    "findability": 0.941,
+    "specialness": 0,
+    "score": 66.4
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 15 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 15 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 717509,
+   "scientific_name": "Minervarya keralensis",
+   "common_name": "Kerala Warty Frog",
+   "group": "amphibians",
+   "family": "Dicroglossidae",
+   "kerala_records": 108,
+   "kerala_observers": 66,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 12,
+     "observers": 10
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 5,
+     "observers": 3
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 4,
+     "observers": 3
+    },
+    {
+     "park": "thattekad",
+     "exact_records": 4,
+     "observers": 4
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 2,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 24,
+   "conservation_status": "VU",
+   "threatened": true,
+   "threatened_category": "VU",
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "frogs",
+   "kind": "Pond and burrowing frogs",
+   "lookalike_review": "Cricket frogs: several species look alike.",
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Minervarya keralensis",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) Manoj Karingamadathil, some rights reserved (CC BY-SA), uploaded by Manoj Karingamadathil",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/48965714/medium.jpeg",
+    "photo_id": 48965714
+   },
+   "scores": {
+    "appeal": 0.559,
+    "findability": 0.849,
+    "specialness": 0.5,
+    "score": 66.3
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 16 of 345 eligible by score (counted as pond and burrowing frogs, so kept for variety). Flag for the coordinator: Cricket frogs: several species look alike.",
+   "final_reason": "Chosen: rank 16 of 345 eligible by score (counted as pond and burrowing frogs, so kept for variety). Flag for the coordinator: Cricket frogs: several species look alike."
+  },
+  {
+   "taxon_id": 204501,
+   "scientific_name": "Dicaeum concolor",
+   "common_name": "Nilgiri Flowerpecker",
+   "group": "birds",
+   "family": "Dicaeidae",
+   "kerala_records": 157,
+   "kerala_observers": 86,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 39,
+     "observers": 26
+    },
+    {
+     "park": "periyar",
+     "exact_records": 10,
+     "observers": 6
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "idukki",
+     "exact_records": 2,
+     "observers": 1
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 39,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": true,
+   "western_ghats_endemic_source": "iNaturalist Western Ghats checklist lists it as endemic",
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Dicaeum concolor",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) Manoj Karingamadathil, some rights reserved (CC BY-SA), uploaded by Manoj Karingamadathil",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/53819264/medium.jpg",
+    "photo_id": 53819264
+   },
+   "scores": {
+    "appeal": 0.598,
+    "findability": 0.776,
+    "specialness": 0.5,
+    "score": 64.9
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 18 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 18 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 2208,
+   "scientific_name": "Merops leschenaulti",
+   "common_name": "Chestnut-headed Bee-eater",
+   "group": "birds",
+   "family": "Meropidae",
+   "kerala_records": 393,
+   "kerala_observers": 169,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 31,
+     "observers": 22
+    },
+    {
+     "park": "periyar",
+     "exact_records": 21,
+     "observers": 14
+    },
+    {
+     "park": "idukki",
+     "exact_records": 9,
+     "observers": 3
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 5,
+     "observers": 4
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 4,
+     "observers": 4
+    },
+    {
+     "park": "aralam",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "parambikulam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 49,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Merops leschenaulti",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Sunny Joseph, some rights reserved (CC BY), uploaded by Sunny Joseph",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/186063254/medium.jpeg",
+    "photo_id": 186063254
+   },
+   "scores": {
+    "appeal": 0.696,
+    "findability": 0.925,
+    "specialness": 0,
+    "score": 64.8
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 19 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 19 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 145092,
+   "scientific_name": "Gracula indica",
+   "common_name": "Southern Hill Myna",
+   "group": "birds",
+   "family": "Sturnidae",
+   "kerala_records": 287,
+   "kerala_observers": 152,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 66,
+     "observers": 34
+    },
+    {
+     "park": "periyar",
+     "exact_records": 23,
+     "observers": 12
+    },
+    {
+     "park": "idukki",
+     "exact_records": 6,
+     "observers": 3
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 3,
+     "observers": 3
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 3,
+     "observers": 2
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "wayanad",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "silent-valley",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 52,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "http://en.wikipedia.org/wiki/Southern_hill_myna",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) PJeganathan, some rights reserved (CC BY-SA)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56032960/medium.jpg",
+    "photo_id": 56032960
+   },
+   "scores": {
+    "appeal": 0.672,
+    "findability": 0.931,
+    "specialness": 0,
+    "score": 64.1
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 20 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 20 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 31198,
+   "scientific_name": "Draco dussumieri",
+   "common_name": "Western Ghats Flying Lizard",
+   "group": "reptiles",
+   "family": "Agamidae",
+   "kerala_records": 232,
+   "kerala_observers": 155,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 36,
+     "observers": 28
+    },
+    {
+     "park": "aralam",
+     "exact_records": 4,
+     "observers": 3
+    },
+    {
+     "park": "periyar",
+     "exact_records": 4,
+     "observers": 3
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 4,
+     "observers": 3
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "chinnar",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 51,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Draco dussumieri",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) Ankit Solanki, some rights reserved (CC BY-SA)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/15621/medium.jpg",
+    "photo_id": 15621
+   },
+   "scores": {
+    "appeal": 0.661,
+    "findability": 0.929,
+    "specialness": 0,
+    "score": 63.6
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 21 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 21 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 18974,
+   "scientific_name": "Loriculus vernalis",
+   "common_name": "Vernal Hanging-Parrot",
+   "group": "birds",
+   "family": "Psittaculidae",
+   "kerala_records": 306,
+   "kerala_observers": 147,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 42,
+     "observers": 29
+    },
+    {
+     "park": "periyar",
+     "exact_records": 6,
+     "observers": 4
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 4,
+     "observers": 3
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 3,
+     "observers": 3
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "shendurney",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 44,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Loriculus vernalis",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Gerard Chartier, some rights reserved (CC BY), uploaded by Gerard Chartier",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/101873476/medium.jpg",
+    "photo_id": 101873476
+   },
+   "scores": {
+    "appeal": 0.673,
+    "findability": 0.913,
+    "specialness": 0,
+    "score": 63.4
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 22 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 22 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 68530,
+   "scientific_name": "Hypnale hypnale",
+   "common_name": "Hump-nosed Viper",
+   "group": "reptiles",
+   "family": "Viperidae",
+   "kerala_records": 257,
+   "kerala_observers": 170,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 17,
+     "observers": 17
+    },
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 12,
+     "observers": 8
+    },
+    {
+     "park": "aralam",
+     "exact_records": 6,
+     "observers": 5
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 5,
+     "observers": 5
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 4,
+     "observers": 4
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "idukki",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "silent-valley",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 42,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Vipers",
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Hypnale hypnale",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Ken-ichi Ueda, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/52442/medium.jpg",
+    "photo_id": 52442
+   },
+   "scores": {
+    "appeal": 0.674,
+    "findability": 0.908,
+    "specialness": 0,
+    "score": 63.3
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 23 of 345 eligible by score (counted as vipers, so kept for variety).",
+   "final_reason": "Chosen: rank 23 of 345 eligible by score (counted as vipers, so kept for variety)."
+  },
+  {
+   "taxon_id": 12007,
+   "scientific_name": "Chloropsis aurifrons",
+   "common_name": "Golden-fronted Leafbird",
+   "group": "birds",
+   "family": "Chloropseidae",
+   "kerala_records": 322,
+   "kerala_observers": 121,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 47,
+     "observers": 24
+    },
+    {
+     "park": "periyar",
+     "exact_records": 20,
+     "observers": 7
+    },
+    {
+     "park": "idukki",
+     "exact_records": 6,
+     "observers": 3
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 4,
+     "observers": 2
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "parambikulam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "aralam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 41,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Chloropsis aurifrons",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Rejoice Gassah, some rights reserved (CC BY), uploaded by Rejoice Gassah",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/32466293/medium.jpg",
+    "photo_id": 32466293
+   },
+   "scores": {
+    "appeal": 0.661,
+    "findability": 0.906,
+    "specialness": 0,
+    "score": 62.7
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 24 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 24 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 12013,
+   "scientific_name": "Irena puella",
+   "common_name": "Asian Fairy-bluebird",
+   "group": "birds",
+   "family": "Irenidae",
+   "kerala_records": 222,
+   "kerala_observers": 110,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 70,
+     "observers": 35
+    },
+    {
+     "park": "periyar",
+     "exact_records": 15,
+     "observers": 7
+    },
+    {
+     "park": "idukki",
+     "exact_records": 5,
+     "observers": 2
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 5,
+     "observers": 5
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "shendurney",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "silent-valley",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 50,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Irena puella",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:Asian fairy bluebird male marayoor.jpg",
+    "licence": "CC BY-SA 4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Asian_fairy_bluebird_male_marayoor.jpg"
+   },
+   "scores": {
+    "appeal": 0.634,
+    "findability": 0.927,
+    "specialness": 0,
+    "score": 62.5
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 25 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 25 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 68499,
+   "scientific_name": "Psittacula cyanocephala",
+   "common_name": "Plum-headed Parakeet",
+   "group": "birds",
+   "family": "Psittaculidae",
+   "kerala_records": 323,
+   "kerala_observers": 125,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 42,
+     "observers": 22
+    },
+    {
+     "park": "periyar",
+     "exact_records": 6,
+     "observers": 4
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 3,
+     "observers": 2
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "parambikulam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 34,
+   "conservation_status": null,
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Psittacula cyanocephala",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Hari K  Patibanda, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/349177488/medium.jpg",
+    "photo_id": 349177488
+   },
+   "scores": {
+    "appeal": 0.664,
+    "findability": 0.886,
+    "specialness": 0,
+    "score": 62
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 27 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 27 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 42134,
+   "scientific_name": "Sus scrofa",
+   "common_name": "Wild Boar",
+   "group": "mammals",
+   "family": "Suidae",
+   "kerala_records": 159,
+   "kerala_observers": 123,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 34,
+     "observers": 28
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 9,
+     "observers": 9
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 6,
+     "observers": 6
+    },
+    {
+     "park": "thattekad",
+     "exact_records": 3,
+     "observers": 3
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "eravikulam",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 47,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Sus scrofa",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:Wildschwein, Nähe Pulverstampftor (cropped).jpg",
+    "licence": "CC BY-SA 3.0 AT",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Wildschwein,_N%C3%A4he_Pulverstampftor_(cropped).jpg"
+   },
+   "scores": {
+    "appeal": 0.624,
+    "findability": 0.92,
+    "specialness": 0,
+    "score": 61.8
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 28 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 28 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 31276,
+   "scientific_name": "Calotes calotes",
+   "common_name": "Common Green Forest Lizard",
+   "group": "reptiles",
+   "family": "Agamidae",
+   "kerala_records": 300,
+   "kerala_observers": 209,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 12,
+     "observers": 10
+    },
+    {
+     "park": "periyar",
+     "exact_records": 5,
+     "observers": 3
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 4,
+     "observers": 4
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 3,
+     "observers": 1
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 3,
+     "observers": 2
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 23,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Calotes calotes",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:Green garden lizard (Calotes calotes) male breeding.jpg",
+    "licence": "CC BY-SA 4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Green_garden_lizard_(Calotes_calotes)_male_breeding.jpg"
+   },
+   "scores": {
+    "appeal": 0.697,
+    "findability": 0.845,
+    "specialness": 0,
+    "score": 61.7
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 29 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 29 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 144458,
+   "scientific_name": "Pernis ptilorhynchus",
+   "common_name": "Oriental Honey-buzzard",
+   "group": "birds",
+   "family": "Accipitridae",
+   "kerala_records": 404,
+   "kerala_observers": 103,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 50,
+     "observers": 18
+    },
+    {
+     "park": "periyar",
+     "exact_records": 19,
+     "observers": 6
+    },
+    {
+     "park": "idukki",
+     "exact_records": 9,
+     "observers": 3
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 6,
+     "observers": 3
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 3,
+     "observers": 2
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "chinnar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "silent-valley",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 31,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Pernis ptilorhynchus",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) egorbirder, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/138282075/medium.jpg",
+    "photo_id": 138282075
+   },
+   "scores": {
+    "appeal": 0.662,
+    "findability": 0.876,
+    "specialness": 0,
+    "score": 61.5
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 31 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 31 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 1304809,
+   "scientific_name": "Craspedocephalus anamallensis",
+   "common_name": "Anamala Pit Viper",
+   "group": "reptiles",
+   "family": "Viperidae",
+   "kerala_records": 124,
+   "kerala_observers": 90,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 33,
+     "observers": 30
+    },
+    {
+     "park": "periyar",
+     "exact_records": 8,
+     "observers": 8
+    },
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 4,
+     "observers": 4
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 3,
+     "observers": 2
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 3,
+     "observers": 2
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "idukki",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 2,
+     "observers": 2
+    }
+   ],
+   "park_observers_distinct": 48,
+   "conservation_status": null,
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Vipers",
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Craspedocephalus anamallensis",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc0",
+    "attribution": "no rights reserved, uploaded by Vijay Karthick",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/65095174/medium.jpeg",
+    "photo_id": 65095174
+   },
+   "scores": {
+    "appeal": 0.589,
+    "findability": 0.923,
+    "specialness": 0,
+    "score": 60.4
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 35 of 345 eligible by score (counted as vipers, so kept for variety).",
+   "final_reason": "Chosen: rank 35 of 345 eligible by score (counted as vipers, so kept for variety)."
+  },
+  {
+   "taxon_id": 7875,
+   "scientific_name": "Oriolus xanthornus",
+   "common_name": "Black-hooded Oriole",
+   "group": "birds",
+   "family": "Oriolidae",
+   "kerala_records": 632,
+   "kerala_observers": 225,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 29,
+     "observers": 22
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 5,
+     "observers": 5
+    },
+    {
+     "park": "periyar",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "silent-valley",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 31,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Oriolus xanthornus",
+   "photo": null,
+   "scores": {
+    "appeal": 0.743,
+    "findability": 0.751,
+    "specialness": 0,
+    "score": 59.8
+   },
+   "chosen": true,
+   "reason": "Ranked below the cut: the list is full and its group had enough higher-scoring animals.",
+   "final_reason": "Added by the coordinator: bright yellow and black",
+   "needs_photo_check": true
+  },
+  {
+   "taxon_id": 73100,
+   "scientific_name": "Nisaetus cirrhatus",
+   "common_name": "Changeable Hawk-Eagle",
+   "group": "birds",
+   "family": "Accipitridae",
+   "kerala_records": 165,
+   "kerala_observers": 87,
+   "parks_with_records": [
+    {
+     "park": "chinnar",
+     "exact_records": 12,
+     "observers": 10
+    },
+    {
+     "park": "thattekad",
+     "exact_records": 11,
+     "observers": 9
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 7,
+     "observers": 4
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 6,
+     "observers": 6
+    },
+    {
+     "park": "periyar",
+     "exact_records": 3,
+     "observers": 2
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "eravikulam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "silent-valley",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 36,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Nisaetus cirrhatus",
+   "photo": null,
+   "scores": {
+    "appeal": 0.602,
+    "findability": 0.892,
+    "specialness": 0,
+    "score": 59.7
+   },
+   "chosen": true,
+   "reason": "Ranked below the cut: the list is full and its group had enough higher-scoring animals.",
+   "final_reason": "Added by the coordinator: a crested forest eagle",
+   "needs_photo_check": true
+  },
+  {
+   "taxon_id": 19871,
+   "scientific_name": "Glaucidium radiatum",
+   "common_name": "Jungle Owlet",
+   "group": "birds",
+   "family": "Strigidae",
+   "kerala_records": 420,
+   "kerala_observers": 158,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 32,
+     "observers": 25
+    },
+    {
+     "park": "periyar",
+     "exact_records": 21,
+     "observers": 15
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 3,
+     "observers": 1
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "neyyar",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "chulannur",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 41,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Glaucidium radiatum",
+   "photo": null,
+   "scores": {
+    "appeal": 0.695,
+    "findability": 0.781,
+    "specialness": 0,
+    "score": 59
+   },
+   "chosen": true,
+   "reason": "Ranked below the cut: the list is full and its group had enough higher-scoring animals.",
+   "final_reason": "Added by the coordinator: a small owl seen by day",
+   "needs_photo_check": true
+  },
+  {
+   "taxon_id": 367519,
+   "scientific_name": "Psilopogon malabaricus",
+   "common_name": "Malabar Barbet",
+   "group": "birds",
+   "family": "Megalaimidae",
+   "kerala_records": 116,
+   "kerala_observers": 78,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 44,
+     "observers": 29
+    },
+    {
+     "park": "periyar",
+     "exact_records": 11,
+     "observers": 5
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "parambikulam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 2,
+     "observers": 1
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 2,
+     "observers": 2
+    }
+   ],
+   "park_observers_distinct": 37,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": true,
+   "western_ghats_endemic_source": "iNaturalist Western Ghats checklist lists it as endemic",
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "http://en.wikipedia.org/wiki/Malabar_barbet",
+   "photo": null,
+   "scores": {
+    "appeal": 0.575,
+    "findability": 0.645,
+    "specialness": 0.5,
+    "score": 58.8
+   },
+   "chosen": true,
+   "reason": "Ranked below the cut: the list is full and its group had enough higher-scoring animals.",
+   "final_reason": "Added by the coordinator: colourful Western Ghats bird",
+   "needs_photo_check": true
+  },
+  {
+   "taxon_id": 549464,
+   "scientific_name": "Terpsiphone paradisi",
+   "common_name": "Indian Paradise-Flycatcher",
+   "group": "birds",
+   "family": "Monarchidae",
+   "kerala_records": 455,
+   "kerala_observers": 167,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 30,
+     "observers": 24
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 4,
+     "observers": 3
+    },
+    {
+     "park": "periyar",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "parambikulam",
+     "exact_records": 2,
+     "observers": 1
+    },
+    {
+     "park": "aralam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 35,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Terpsiphone paradisi",
+   "photo": null,
+   "scores": {
+    "appeal": 0.703,
+    "findability": 0.764,
+    "specialness": 0,
+    "score": 58.7
+   },
+   "chosen": true,
+   "reason": "Ranked below the cut: the list is full and its group had enough higher-scoring animals.",
+   "final_reason": "Added by the coordinator: striking long-tailed bird",
+   "needs_photo_check": true
+  },
+  {
+   "taxon_id": 797728,
+   "scientific_name": "Monilesaurus ellioti",
+   "common_name": "Elliot's Forest Lizard",
+   "group": "reptiles",
+   "family": "Agamidae",
+   "kerala_records": 198,
+   "kerala_observers": 129,
+   "parks_with_records": [
+    {
+     "park": "aralam",
+     "exact_records": 5,
+     "observers": 4
+    },
+    {
+     "park": "thattekad",
+     "exact_records": 5,
+     "observers": 5
+    },
+    {
+     "park": "periyar",
+     "exact_records": 4,
+     "observers": 3
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "neyyar",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 19,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Monilesaurus_ellioti",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Paulmathi Vinod, some rights reserved (CC BY), uploaded by Paulmathi Vinod",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/178109007/medium.jpg",
+    "photo_id": 178109007
+   },
+   "scores": {
+    "appeal": 0.64,
+    "findability": 0.825,
+    "specialness": 0,
+    "score": 58.6
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 42 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 42 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 20343,
+   "scientific_name": "Ketupa zeylonensis",
+   "common_name": "Brown Fish-Owl",
+   "group": "birds",
+   "family": "Strigidae",
+   "kerala_records": 100,
+   "kerala_observers": 80,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 14,
+     "observers": 13
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 11,
+     "observers": 10
+    },
+    {
+     "park": "periyar",
+     "exact_records": 9,
+     "observers": 7
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 6,
+     "observers": 5
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "aralam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 35,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Ketupa zeylonensis",
+   "photo": null,
+   "scores": {
+    "appeal": 0.569,
+    "findability": 0.889,
+    "specialness": 0,
+    "score": 58.3
+   },
+   "chosen": true,
+   "reason": "Ranked below the cut: the list is full and its group had enough higher-scoring animals.",
+   "final_reason": "Added by the coordinator: a large owl",
+   "needs_photo_check": true
+  },
+  {
+   "taxon_id": 45937,
+   "scientific_name": "Funambulus tristriatus",
+   "common_name": "Jungle Palm Squirrel",
+   "group": "mammals",
+   "family": "Sciuridae",
+   "kerala_records": 626,
+   "kerala_observers": 266,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 25,
+     "observers": 21
+    },
+    {
+     "park": "periyar",
+     "exact_records": 18,
+     "observers": 13
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 35,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "http://en.wikipedia.org/wiki/Jungle_palm_squirrel",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Devika M B, some rights reserved (CC BY), uploaded by Devika M B",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/173278198/medium.jpeg",
+    "photo_id": 173278198
+   },
+   "scores": {
+    "appeal": 0.754,
+    "findability": 0.639,
+    "specialness": 0,
+    "score": 55.7
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 53 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 53 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 66517,
+   "scientific_name": "Polypedates occidentalis",
+   "common_name": "Western Tree Frog",
+   "group": "amphibians",
+   "family": "Rhacophoridae",
+   "kerala_records": 331,
+   "kerala_observers": 179,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 14,
+     "observers": 7
+    },
+    {
+     "park": "thattekad",
+     "exact_records": 6,
+     "observers": 4
+    },
+    {
+     "park": "aralam",
+     "exact_records": 4,
+     "observers": 4
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 17,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "frogs",
+   "kind": "Tree frogs",
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Polypedates occidentalis",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) premchand, some rights reserved (CC BY-SA), uploaded by premchand",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/132304888/medium.jpeg",
+    "photo_id": 132304888
+   },
+   "scores": {
+    "appeal": 0.691,
+    "findability": 0.689,
+    "specialness": 0,
+    "score": 55.2
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 56 of 345 eligible by score (counted as tree frogs, so kept for variety).",
+   "final_reason": "Chosen: rank 56 of 345 eligible by score (counted as tree frogs, so kept for variety)."
+  },
+  {
+   "taxon_id": 2212,
+   "scientific_name": "Merops philippinus",
+   "common_name": "Blue-tailed Bee-eater",
+   "group": "birds",
+   "family": "Meropidae",
+   "kerala_records": 1237,
+   "kerala_observers": 269,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 19,
+     "observers": 15
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 3,
+     "observers": 1
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "kadalundi",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "aralam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 20,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Merops philippinus",
+   "photo": null,
+   "scores": {
+    "appeal": 0.792,
+    "findability": 0.581,
+    "specialness": 0,
+    "score": 54.9
+   },
+   "chosen": true,
+   "reason": "Ranked below the cut: the list is full and its group had enough higher-scoring animals.",
+   "final_reason": "Added by the coordinator: colourful and easy to watch",
+   "needs_photo_check": true
+  },
+  {
+   "taxon_id": 31408,
+   "scientific_name": "Psammophilus dorsalis",
+   "common_name": "Rock Dragon",
+   "group": "reptiles",
+   "family": "Agamidae",
+   "kerala_records": 137,
+   "kerala_observers": 88,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 18,
+     "observers": 16
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 8,
+     "observers": 7
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 3,
+     "observers": 2
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "neyyar",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "silent-valley",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 29,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Psammophilus dorsalis",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Subhadra Devi, some rights reserved (CC BY), uploaded by Subhadra Devi",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/58043907/medium.jpg",
+    "photo_id": 58043907
+   },
+   "scores": {
+    "appeal": 0.592,
+    "findability": 0.744,
+    "specialness": 0,
+    "score": 53.5
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 63 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 63 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 39959,
+   "scientific_name": "Melanochelys trijuga",
+   "common_name": "Indian Black Turtle",
+   "group": "reptiles",
+   "family": "Geoemydidae",
+   "kerala_records": 710,
+   "kerala_observers": 199,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 15,
+     "observers": 14
+    },
+    {
+     "park": "thattekad",
+     "exact_records": 7,
+     "observers": 7
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "kadalundi",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "mangalavanam",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 23,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Melanochelys trijuga",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Sandeep Gangadharan, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/8411267/medium.jpg",
+    "photo_id": 8411267
+   },
+   "scores": {
+    "appeal": 0.74,
+    "findability": 0.595,
+    "specialness": 0,
+    "score": 53.4
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 64 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 64 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 28868,
+   "scientific_name": "Ptyas mucosa",
+   "common_name": "Oriental Rat Snake",
+   "group": "reptiles",
+   "family": "Colubridae",
+   "kerala_records": 493,
+   "kerala_observers": 247,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 10,
+     "observers": 7
+    },
+    {
+     "park": "thattekad",
+     "exact_records": 8,
+     "observers": 7
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "chinnar",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "silent-valley",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "kadalundi",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 21,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Rat snakes",
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Ptyas mucosa",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) \nArun Kumar Thyadi, some rights reserved (CC BY-SA)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/323553661/medium.jpg",
+    "photo_id": 323553661
+   },
+   "scores": {
+    "appeal": 0.736,
+    "findability": 0.586,
+    "specialness": 0,
+    "score": 52.9
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 68 of 345 eligible by score (counted as rat snakes, so kept for variety).",
+   "final_reason": "Chosen: rank 68 of 345 eligible by score (counted as rat snakes, so kept for variety)."
+  },
+  {
+   "taxon_id": 1161476,
+   "scientific_name": "Ahaetulla isabellina",
+   "common_name": "Wall's Vine Snake",
+   "group": "reptiles",
+   "family": "Colubridae",
+   "kerala_records": 98,
+   "kerala_observers": 77,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 23,
+     "observers": 14
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 3,
+     "observers": 3
+    },
+    {
+     "park": "periyar",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "neyyar",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 26,
+   "conservation_status": null,
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Vine and tree snakes",
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Ahaetulla isabellina",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Hopeland, some rights reserved (CC BY), uploaded by Hopeland",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/126913827/medium.jpeg",
+    "photo_id": 126913827
+   },
+   "scores": {
+    "appeal": 0.565,
+    "findability": 0.733,
+    "specialness": 0,
+    "score": 51.9
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 75 of 345 eligible by score (counted as vine and tree snakes, so kept for variety).",
+   "final_reason": "Chosen: rank 75 of 345 eligible by score (counted as vine and tree snakes, so kept for variety)."
+  },
+  {
+   "taxon_id": 925977,
+   "scientific_name": "Urva edwardsii",
+   "common_name": "Indian Grey Mongoose",
+   "group": "mammals",
+   "family": "Herpestidae",
+   "kerala_records": 232,
+   "kerala_observers": 141,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 9,
+     "observers": 7
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "wayanad",
+     "exact_records": 2,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 11,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Urva edwardsii",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Sunny Joseph, some rights reserved (CC BY), uploaded by Sunny Joseph",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/168761463/medium.jpeg",
+    "photo_id": 168761463
+   },
+   "scores": {
+    "appeal": 0.655,
+    "findability": 0.52,
+    "specialness": 0,
+    "score": 47
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 105 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 105 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 29550,
+   "scientific_name": "Lycodon travancoricus",
+   "common_name": "Travancore Wolf Snake",
+   "group": "reptiles",
+   "family": "Colubridae",
+   "kerala_records": 179,
+   "kerala_observers": 127,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 7,
+     "observers": 3
+    },
+    {
+     "park": "thattekad",
+     "exact_records": 4,
+     "observers": 4
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "parambikulam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "aralam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 11,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Other snakes",
+   "lookalike_review": "Wolf snakes: several species look alike.",
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Lycodon travancoricus",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Ashwin Viswanathan, some rights reserved (CC BY), uploaded by Ashwin Viswanathan",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/46128300/medium.jpeg",
+    "photo_id": 46128300
+   },
+   "scores": {
+    "appeal": 0.633,
+    "findability": 0.52,
+    "specialness": 0,
+    "score": 46.1
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 110 of 345 eligible by score (counted as other snakes, so kept for variety). Flag for the coordinator: Wolf snakes: several species look alike.",
+   "final_reason": "Chosen: rank 110 of 345 eligible by score (counted as other snakes, so kept for variety). Flag for the coordinator: Wolf snakes: several species look alike."
+  },
+  {
+   "taxon_id": 1499804,
+   "scientific_name": "Sahyadriophis beddomei",
+   "common_name": "Nilgiri keelback",
+   "group": "reptiles",
+   "family": "Colubridae",
+   "kerala_records": 135,
+   "kerala_observers": 101,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 9,
+     "observers": 7
+    },
+    {
+     "park": "aralam",
+     "exact_records": 5,
+     "observers": 4
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "parambikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "thattekad",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 14,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Other snakes",
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Nilgiri_keelback",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Ashwin Viswanathan, some rights reserved (CC BY), uploaded by Ashwin Viswanathan",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/46128722/medium.jpeg",
+    "photo_id": 46128722
+   },
+   "scores": {
+    "appeal": 0.601,
+    "findability": 0.544,
+    "specialness": 0,
+    "score": 45.8
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 112 of 345 eligible by score (counted as other snakes, so kept for variety).",
+   "final_reason": "Chosen: rank 112 of 345 eligible by score (counted as other snakes, so kept for variety)."
+  },
+  {
+   "taxon_id": 966799,
+   "scientific_name": "Fowlea piscator",
+   "common_name": "Chequered Keelback",
+   "group": "reptiles",
+   "family": "Colubridae",
+   "kerala_records": 438,
+   "kerala_observers": 211,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 4,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "periyar",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "aralam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 12,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Keelbacks",
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Fowlea piscator",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Sunny Joseph, some rights reserved (CC BY), uploaded by Sunny Joseph",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/77139493/medium.jpeg",
+    "photo_id": 77139493
+   },
+   "scores": {
+    "appeal": 0.718,
+    "findability": 0.403,
+    "specialness": 0,
+    "score": 44.9
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 117 of 345 eligible by score (counted as keelbacks, so kept for variety).",
+   "final_reason": "Chosen: rank 117 of 345 eligible by score (counted as keelbacks, so kept for variety)."
+  },
+  {
+   "taxon_id": 66358,
+   "scientific_name": "Raorchestes anili",
+   "common_name": "Anil's Bush Frog",
+   "group": "amphibians",
+   "family": "Rhacophoridae",
+   "kerala_records": 119,
+   "kerala_observers": 73,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 17,
+     "observers": 6
+    },
+    {
+     "park": "aralam",
+     "exact_records": 8,
+     "observers": 5
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 13,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "frogs",
+   "kind": "Bush frogs",
+   "lookalike_review": "Bush frogs: many small species, some tell-apart only by call.",
+   "parks_note": null,
+   "wikipedia_url": "http://en.wikipedia.org/wiki/Raorchestes_anili",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Ramesh Shenai, some rights reserved (CC BY), uploaded by Ramesh Shenai",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/245508535/medium.jpg",
+    "photo_id": 245508535
+   },
+   "scores": {
+    "appeal": 0.571,
+    "findability": 0.537,
+    "specialness": 0,
+    "score": 44.3
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 119 of 345 eligible by score (counted as bush frogs, so kept for variety). Flag for the coordinator: Bush frogs: many small species, some tell-apart only by call.",
+   "final_reason": "Chosen: rank 119 of 345 eligible by score (counted as bush frogs, so kept for variety). Flag for the coordinator: Bush frogs: many small species, some tell-apart only by call."
+  },
+  {
+   "taxon_id": 70913,
+   "scientific_name": "Raorchestes jayarami",
+   "common_name": "Jayaram's Bush Frog",
+   "group": "amphibians",
+   "family": "Rhacophoridae",
+   "kerala_records": 99,
+   "kerala_observers": 58,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 3,
+     "observers": 1
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "eravikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 4,
+   "conservation_status": "EN",
+   "threatened": true,
+   "threatened_category": "EN",
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "frogs",
+   "kind": "Bush frogs",
+   "lookalike_review": "Bush frogs: many small species, some tell-apart only by call.",
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Raorchestes jayarami",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:Male Raorchestes jayarami calling.jpg",
+    "licence": "CC BY-SA 4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Male_Raorchestes_jayarami_calling.jpg"
+   },
+   "scores": {
+    "appeal": 0.545,
+    "findability": 0.3,
+    "specialness": 0.5,
+    "score": 43.8
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 123 of 345 eligible by score (counted as bush frogs, so kept for variety). Flag for the coordinator: Bush frogs: many small species, some tell-apart only by call.",
+   "final_reason": "Chosen: rank 123 of 345 eligible by score (counted as bush frogs, so kept for variety). Flag for the coordinator: Bush frogs: many small species, some tell-apart only by call."
+  },
+  {
+   "taxon_id": 26093,
+   "scientific_name": "Euphlyctis cyanophlyctis",
+   "common_name": "Common skittering frog",
+   "group": "amphibians",
+   "family": "Dicroglossidae",
+   "kerala_records": 85,
+   "kerala_observers": 66,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 8,
+     "observers": 8
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 2,
+     "observers": 1
+    },
+    {
+     "park": "aralam",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 13,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "frogs",
+   "kind": "Pond and burrowing frogs",
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Euphlyctis cyanophlyctis",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Dr. Alexey Yakovlev, some rights reserved (CC BY), uploaded by Dr. Alexey Yakovlev",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/585716278/medium.jpg",
+    "photo_id": 585716278
+   },
+   "scores": {
+    "appeal": 0.546,
+    "findability": 0.537,
+    "specialness": 0,
+    "score": 43.3
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 126 of 345 eligible by score (counted as pond and burrowing frogs, so kept for variety).",
+   "final_reason": "Chosen: rank 126 of 345 eligible by score (counted as pond and burrowing frogs, so kept for variety)."
+  },
+  {
+   "taxon_id": 74659,
+   "scientific_name": "Muntiacus vaginalis",
+   "common_name": "Northern Red Muntjac",
+   "group": "mammals",
+   "family": "Cervidae",
+   "kerala_records": 55,
+   "kerala_observers": 53,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 11,
+     "observers": 11
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "eravikulam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "thattekad",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 19,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Muntiacus vaginalis",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) Pieter Prins, some rights reserved (CC BY-SA), uploaded by Pieter Prins",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56094041/medium.jpg",
+    "photo_id": 56094041
+   },
+   "scores": {
+    "appeal": 0.507,
+    "findability": 0.575,
+    "specialness": 0,
+    "score": 43.3
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 127 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 127 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 70908,
+   "scientific_name": "Raorchestes akroparallagi",
+   "common_name": "Variable Bush Frog",
+   "group": "amphibians",
+   "family": "Rhacophoridae",
+   "kerala_records": 264,
+   "kerala_observers": 124,
+   "parks_with_records": [
+    {
+     "park": "aralam",
+     "exact_records": 10,
+     "observers": 7
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "shendurney",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 14,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "frogs",
+   "kind": "Bush frogs",
+   "lookalike_review": "Bush frogs: many small species, some tell-apart only by call.",
+   "parks_note": null,
+   "wikipedia_url": "http://en.wikipedia.org/wiki/Raorchestes_akroparallagi",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Renjith Jacob Mathews, some rights reserved (CC BY), uploaded by Renjith Jacob Mathews",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/132556841/medium.jpeg",
+    "photo_id": 132556841
+   },
+   "scores": {
+    "appeal": 0.652,
+    "findability": 0.419,
+    "specialness": 0,
+    "score": 42.9
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 130 of 345 eligible by score (counted as bush frogs, so kept for variety). Flag for the coordinator: Bush frogs: many small species, some tell-apart only by call.",
+   "final_reason": "Chosen: rank 130 of 345 eligible by score (counted as bush frogs, so kept for variety). Flag for the coordinator: Bush frogs: many small species, some tell-apart only by call."
+  },
+  {
+   "taxon_id": 1161475,
+   "scientific_name": "Ahaetulla malabarica",
+   "common_name": "Malabar Vine Snake",
+   "group": "reptiles",
+   "family": "Colubridae",
+   "kerala_records": 177,
+   "kerala_observers": 106,
+   "parks_with_records": [
+    {
+     "park": "aralam",
+     "exact_records": 11,
+     "observers": 9
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "silent-valley",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 2,
+     "observers": 2
+    }
+   ],
+   "park_observers_distinct": 13,
+   "conservation_status": null,
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Vine and tree snakes",
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Ahaetulla malabarica",
+   "photo": null,
+   "scores": {
+    "appeal": 0.62,
+    "findability": 0.412,
+    "specialness": 0,
+    "score": 41.2
+   },
+   "chosen": true,
+   "reason": "Ranked below the cut: the list is full and its group had enough higher-scoring animals.",
+   "final_reason": "Added by the coordinator: a slender green tree snake",
+   "needs_photo_check": true
+  },
+  {
+   "taxon_id": 476582,
+   "scientific_name": "Uperodon taprobanicus",
+   "common_name": "Painted Globular Frog",
+   "group": "amphibians",
+   "family": "Microhylidae",
+   "kerala_records": 369,
+   "kerala_observers": 183,
+   "parks_with_records": [
+    {
+     "park": "parambikulam",
+     "exact_records": 5,
+     "observers": 4
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "wayanad",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 5,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "frogs",
+   "kind": "Narrow-mouthed frogs",
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Uperodon_taprobanicus",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:Kaloula taprobanica - Salt Lake City - Kolkata 2012-08-16 0763.JPG",
+    "licence": "CC BY 3.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Kaloula_taprobanica_-_Salt_Lake_City_-_Kolkata_2012-08-16_0763.JPG"
+   },
+   "scores": {
+    "appeal": 0.698,
+    "findability": 0.32,
+    "specialness": 0,
+    "score": 40.7
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 138 of 345 eligible by score (counted as narrow-mouthed frogs, so kept for variety).",
+   "final_reason": "Chosen: rank 138 of 345 eligible by score (counted as narrow-mouthed frogs, so kept for variety)."
+  },
+  {
+   "taxon_id": 44175,
+   "scientific_name": "Hystrix indica",
+   "common_name": "Indian Crested Porcupine",
+   "group": "mammals",
+   "family": "Hystricidae",
+   "kerala_records": 104,
+   "kerala_observers": 66,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 14,
+     "observers": 14
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 2,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 15,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Hystrix indica",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:Weissschwanzstachelschwein Hystrix indica Tierpark Hellabrunn-12 (cropped).jpg",
+    "licence": "CC BY-SA 3.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Weissschwanzstachelschwein_Hystrix_indica_Tierpark_Hellabrunn-12_(cropped).jpg"
+   },
+   "scores": {
+    "appeal": 0.557,
+    "findability": 0.426,
+    "specialness": 0,
+    "score": 39.3
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 147 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 147 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 30264,
+   "scientific_name": "Coelognathus helena",
+   "common_name": "Trinket Snake",
+   "group": "reptiles",
+   "family": "Colubridae",
+   "kerala_records": 158,
+   "kerala_observers": 116,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 5,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "aralam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "shendurney",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 7,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Rat snakes",
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Coelognathus helena",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:Close Up of A Common Trinket.JPG",
+    "licence": "CC BY-SA 4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Close_Up_of_A_Common_Trinket.JPG"
+   },
+   "scores": {
+    "appeal": 0.62,
+    "findability": 0.351,
+    "specialness": 0,
+    "score": 38.8
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 151 of 345 eligible by score (counted as rat snakes, so kept for variety).",
+   "final_reason": "Chosen: rank 151 of 345 eligible by score (counted as rat snakes, so kept for variety)."
+  },
+  {
+   "taxon_id": 1677651,
+   "scientific_name": "Hylarana urbis",
+   "common_name": "Urban Golden-backed Frog",
+   "group": "amphibians",
+   "family": "Ranidae",
+   "kerala_records": 40,
+   "kerala_observers": 24,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [],
+   "park_observers_distinct": 3,
+   "conservation_status": "VU",
+   "threatened": true,
+   "threatened_category": "VU",
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "frogs",
+   "kind": "Stream and wood frogs",
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": null,
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) Jeevan Jose\n, some rights reserved (CC BY-SA)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56035525/medium.jpg",
+    "photo_id": 56035525
+   },
+   "scores": {
+    "appeal": 0.435,
+    "findability": 0.276,
+    "specialness": 0.5,
+    "score": 38.4
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 155 of 345 eligible by score (counted as stream and wood frogs, so kept for variety).",
+   "final_reason": "Chosen: rank 155 of 345 eligible by score (counted as stream and wood frogs, so kept for variety)."
+  },
+  {
+   "taxon_id": 925714,
+   "scientific_name": "Paradoxurus hermaphroditus",
+   "common_name": "Northern Palm Civet",
+   "group": "mammals",
+   "family": "Viverridae",
+   "kerala_records": 100,
+   "kerala_observers": 73,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 4,
+     "observers": 4
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "aralam",
+     "exact_records": 2,
+     "observers": 1
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "periyar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 9,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Paradoxurus hermaphroditus",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Prashanth N S, some rights reserved (CC BY), uploaded by Prashanth N S",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/49122932/medium.jpg",
+    "photo_id": 49122932
+   },
+   "scores": {
+    "appeal": 0.562,
+    "findability": 0.375,
+    "specialness": 0,
+    "score": 37.5
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 162 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 162 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 1250320,
+   "scientific_name": "Blaira ornata",
+   "common_name": "Malabar Torrent Toad",
+   "group": "amphibians",
+   "family": "Bufonidae",
+   "kerala_records": 38,
+   "kerala_observers": 16,
+   "parks_with_records": [],
+   "parks_other_exact_records": [],
+   "park_observers_distinct": 0,
+   "conservation_status": "VU",
+   "threatened": true,
+   "threatened_category": "VU",
+   "western_ghats_endemic": true,
+   "western_ghats_endemic_source": "iNaturalist Western Ghats checklist lists it as endemic",
+   "subgroup": "frogs",
+   "kind": "Toads",
+   "lookalike_review": null,
+   "parks_note": "No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Blaira_ornata",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) Seshadri.K.S, some rights reserved (CC BY-SA)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/13106514/medium.jpg",
+    "photo_id": 13106514
+   },
+   "scores": {
+    "appeal": 0.404,
+    "findability": 0,
+    "specialness": 1,
+    "score": 36.2
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 170 of 345 eligible by score (counted as toads, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "final_reason": "Chosen: rank 170 of 345 eligible by score (counted as toads, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts."
+  },
+  {
+   "taxon_id": 74526,
+   "scientific_name": "Loris lydekkerianus",
+   "common_name": "Grey Slender Loris",
+   "group": "mammals",
+   "family": "Lorisidae",
+   "kerala_records": 40,
+   "kerala_observers": 37,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 16,
+     "observers": 16
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "aralam",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 17,
+   "conservation_status": "NT",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Loris lydekkerianus",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) Dr. K.A.I. Nekaris, some rights reserved (CC BY-SA)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31961469/medium.jpg",
+    "photo_id": 31961469
+   },
+   "scores": {
+    "appeal": 0.465,
+    "findability": 0.439,
+    "specialness": 0,
+    "score": 36.1
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 172 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 172 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 1403186,
+   "scientific_name": "Amphiesma monticola",
+   "common_name": "Wynad Keelback",
+   "group": "reptiles",
+   "family": "Colubridae",
+   "kerala_records": 65,
+   "kerala_observers": 55,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 6,
+     "observers": 4
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "vazhachal-athirappilly",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 9,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Keelbacks",
+   "lookalike_review": "Keelbacks: some look alike.",
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Amphiesma_monticola",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc0",
+    "attribution": "no rights reserved, uploaded by Sushant More",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/104910580/medium.jpeg",
+    "photo_id": 104910580
+   },
+   "scores": {
+    "appeal": 0.519,
+    "findability": 0.375,
+    "specialness": 0,
+    "score": 35.8
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 175 of 345 eligible by score (counted as keelbacks, so kept for variety). Flag for the coordinator: Keelbacks: some look alike.",
+   "final_reason": "Chosen: rank 175 of 345 eligible by score (counted as keelbacks, so kept for variety). Flag for the coordinator: Keelbacks: some look alike."
+  },
+  {
+   "taxon_id": 925968,
+   "scientific_name": "Urva vitticollis",
+   "common_name": "Stripe-necked Mongoose",
+   "group": "mammals",
+   "family": "Herpestidae",
+   "kerala_records": 40,
+   "kerala_observers": 37,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 8,
+     "observers": 8
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "eravikulam",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "chinnar",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "thattekad",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 13,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Urva vitticollis",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) T R Shankar Raman, some rights reserved (CC BY), uploaded by T R Shankar Raman",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/609691968/medium.jpg",
+    "photo_id": 609691968
+   },
+   "scores": {
+    "appeal": 0.465,
+    "findability": 0.412,
+    "specialness": 0,
+    "score": 35.1
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 181 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 181 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 53492,
+   "scientific_name": "Naja naja",
+   "common_name": "Indian Cobra",
+   "group": "reptiles",
+   "family": "Elapidae",
+   "kerala_records": 113,
+   "kerala_observers": 79,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 4,
+     "observers": 1
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "eravikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 3,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Cobras and kraits",
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Naja naja",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:Indian Cobra, crop.jpg",
+    "licence": "CC BY-SA 3.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Indian_Cobra,_crop.jpg"
+   },
+   "scores": {
+    "appeal": 0.574,
+    "findability": 0.276,
+    "specialness": 0,
+    "score": 34
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 188 of 345 eligible by score (counted as cobras and kraits, so kept for variety).",
+   "final_reason": "Chosen: rank 188 of 345 eligible by score (counted as cobras and kraits, so kept for variety)."
+  },
+  {
+   "taxon_id": 45984,
+   "scientific_name": "Petaurista philippensis",
+   "common_name": "Common Giant Flying Squirrel",
+   "group": "mammals",
+   "family": "Sciuridae",
+   "kerala_records": 27,
+   "kerala_observers": 22,
+   "parks_with_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 3,
+     "observers": 3
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "wayanad",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "aralam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "eravikulam",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "parambikulam",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 8,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Petaurista philippensis",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) Pieter Prins, some rights reserved (CC BY-SA), uploaded by Pieter Prins",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/55086298/medium.jpg",
+    "photo_id": 55086298
+   },
+   "scores": {
+    "appeal": 0.408,
+    "findability": 0.364,
+    "specialness": 0,
+    "score": 30.9
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 209 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 209 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 1071035,
+   "scientific_name": "Semnopithecus hypoleucos",
+   "common_name": "Malabar Sacred Langur",
+   "group": "mammals",
+   "family": "Cercopithecidae",
+   "kerala_records": 46,
+   "kerala_observers": 20,
+   "parks_with_records": [
+    {
+     "park": "wayanad",
+     "exact_records": 7,
+     "observers": 6
+    }
+   ],
+   "parks_other_exact_records": [],
+   "park_observers_distinct": 6,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Black-footed_gray_langur",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc0",
+    "attribution": "no rights reserved, uploaded by Светлана Царахова",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/353311184/medium.jpeg",
+    "photo_id": 353311184
+   },
+   "scores": {
+    "appeal": 0.429,
+    "findability": 0.336,
+    "specialness": 0,
+    "score": 30.6
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 212 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 212 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 476760,
+   "scientific_name": "Micrixalus adonis",
+   "common_name": "Beautiful Dancing Frog",
+   "group": "amphibians",
+   "family": "Micrixalidae",
+   "kerala_records": 56,
+   "kerala_observers": 35,
+   "parks_with_records": [],
+   "parks_other_exact_records": [],
+   "park_observers_distinct": 0,
+   "conservation_status": "EN",
+   "threatened": true,
+   "threatened_category": "EN",
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "frogs",
+   "kind": "Dancing frogs",
+   "lookalike_review": null,
+   "parks_note": "No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "wikipedia_url": "http://en.wikipedia.org/wiki/Micrixalus_adonis",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:Micrixalus adonis.jpg",
+    "licence": "CC BY-SA 4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Micrixalus_adonis.jpg"
+   },
+   "scores": {
+    "appeal": 0.479,
+    "findability": 0,
+    "specialness": 0.5,
+    "score": 29.2
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 222 of 345 eligible by score (counted as dancing frogs, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "final_reason": "Chosen: rank 222 of 345 eligible by score (counted as dancing frogs, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts."
+  },
+  {
+   "taxon_id": 925975,
+   "scientific_name": "Urva fusca",
+   "common_name": "Indian Brown Mongoose",
+   "group": "mammals",
+   "family": "Herpestidae",
+   "kerala_records": 13,
+   "kerala_observers": 12,
+   "parks_with_records": [
+    {
+     "park": "eravikulam",
+     "exact_records": 12,
+     "observers": 11
+    }
+   ],
+   "parks_other_exact_records": [],
+   "park_observers_distinct": 11,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Indian_brown_mongoose",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:Indian Brown Mongoose.jpg",
+    "licence": "CC BY-SA 3.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Indian_Brown_Mongoose.jpg"
+   },
+   "scores": {
+    "appeal": 0.329,
+    "findability": 0.395,
+    "specialness": 0,
+    "score": 28.9
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 224 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 224 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 476763,
+   "scientific_name": "Micrixalus herrei",
+   "common_name": "Kallar Dancing Frog",
+   "group": "amphibians",
+   "family": "Micrixalidae",
+   "kerala_records": 15,
+   "kerala_observers": 9,
+   "parks_with_records": [],
+   "parks_other_exact_records": [
+    {
+     "park": "shendurney",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "neyyar",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 2,
+   "conservation_status": "EN",
+   "threatened": true,
+   "threatened_category": "EN",
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "frogs",
+   "kind": "Dancing frogs",
+   "lookalike_review": null,
+   "parks_note": "No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "wikipedia_url": "http://en.wikipedia.org/wiki/Micrixalus_herrei",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by-sa",
+    "attribution": "(c) Davidvraju, some rights reserved (CC BY-SA)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/109249233/medium.jpg",
+    "photo_id": 109249233
+   },
+   "scores": {
+    "appeal": 0.317,
+    "findability": 0.119,
+    "specialness": 0.5,
+    "score": 27.5
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 232 of 345 eligible by score (counted as dancing frogs, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "final_reason": "Chosen: rank 232 of 345 eligible by score (counted as dancing frogs, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts."
+  },
+  {
+   "taxon_id": 30431,
+   "scientific_name": "Calliophis nigrescens",
+   "common_name": "Black Coralsnake",
+   "group": "reptiles",
+   "family": "Elapidae",
+   "kerala_records": 52,
+   "kerala_observers": 43,
+   "parks_with_records": [],
+   "parks_other_exact_records": [
+    {
+     "park": "periyar",
+     "exact_records": 2,
+     "observers": 2
+    },
+    {
+     "park": "thattekad",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "wayanad",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 4,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Cobras and kraits",
+   "lookalike_review": null,
+   "parks_note": "No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Calliophis nigrescens",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Prashanth N S, some rights reserved (CC BY), uploaded by Prashanth N S",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/48323140/medium.jpg",
+    "photo_id": 48323140
+   },
+   "scores": {
+    "appeal": 0.489,
+    "findability": 0.175,
+    "specialness": 0,
+    "score": 26.6
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 237 of 345 eligible by score (counted as cobras and kraits, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "final_reason": "Chosen: rank 237 of 345 eligible by score (counted as cobras and kraits, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts."
+  },
+  {
+   "taxon_id": 1677700,
+   "scientific_name": "Hylarana malabaricus",
+   "common_name": "Malabar Fungoid Frog",
+   "group": "amphibians",
+   "family": "Ranidae",
+   "kerala_records": 91,
+   "kerala_observers": 55,
+   "parks_with_records": [],
+   "parks_other_exact_records": [
+    {
+     "park": "peechi-vazhani",
+     "exact_records": 2,
+     "observers": 2
+    }
+   ],
+   "park_observers_distinct": 2,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "frogs",
+   "kind": "Stream and wood frogs",
+   "lookalike_review": null,
+   "parks_note": "No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "wikipedia_url": null,
+   "photo": null,
+   "scores": {
+    "appeal": 0.537,
+    "findability": 0.119,
+    "specialness": 0,
+    "score": 26.2
+   },
+   "chosen": true,
+   "reason": "Ranked below the cut: the list is full and its group had enough higher-scoring animals.",
+   "final_reason": "Added by the coordinator: a bright orange-backed frog",
+   "needs_photo_check": true
+  },
+  {
+   "taxon_id": 74649,
+   "scientific_name": "Moschiola indica",
+   "common_name": "Indian Chevrotain",
+   "group": "mammals",
+   "family": "Tragulidae",
+   "kerala_records": 11,
+   "kerala_observers": 11,
+   "parks_with_records": [
+    {
+     "park": "periyar",
+     "exact_records": 4,
+     "observers": 4
+    }
+   ],
+   "parks_other_exact_records": [
+    {
+     "park": "thattekad",
+     "exact_records": 2,
+     "observers": 2
+    }
+   ],
+   "park_observers_distinct": 6,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": null,
+   "kind": null,
+   "lookalike_review": null,
+   "parks_note": null,
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Moschiola indica",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) awayk3n, some rights reserved (CC BY), uploaded by awayk3n",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/241134738/medium.jpeg",
+    "photo_id": 241134738
+   },
+   "scores": {
+    "appeal": 0.315,
+    "findability": 0.336,
+    "specialness": 0,
+    "score": 26
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 245 of 345 eligible by score.",
+   "final_reason": "Chosen: rank 245 of 345 eligible by score."
+  },
+  {
+   "taxon_id": 30687,
+   "scientific_name": "Daboia russelii",
+   "common_name": "Russell's Viper",
+   "group": "reptiles",
+   "family": "Viperidae",
+   "kerala_records": 101,
+   "kerala_observers": 56,
+   "parks_with_records": [],
+   "parks_other_exact_records": [
+    {
+     "park": "periyar",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 1,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Vipers",
+   "lookalike_review": null,
+   "parks_note": "No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Daboia russelii",
+   "photo": null,
+   "scores": {
+    "appeal": 0.544,
+    "findability": 0.075,
+    "specialness": 0,
+    "score": 24.8
+   },
+   "chosen": true,
+   "reason": "Ranked below the cut: the list is full and its group had enough higher-scoring animals.",
+   "final_reason": "Added by the coordinator: one of the snakes people most want to know",
+   "needs_photo_check": true
+  },
+  {
+   "taxon_id": 96224,
+   "scientific_name": "Bungarus caeruleus",
+   "common_name": "Common Krait",
+   "group": "reptiles",
+   "family": "Elapidae",
+   "kerala_records": 52,
+   "kerala_observers": 44,
+   "parks_with_records": [],
+   "parks_other_exact_records": [
+    {
+     "park": "idukki",
+     "exact_records": 1,
+     "observers": 1
+    },
+    {
+     "park": "periyar",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 2,
+   "conservation_status": "LC",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Cobras and kraits",
+   "lookalike_review": null,
+   "parks_note": "No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "wikipedia_url": "http://en.wikipedia.org/wiki/Common_krait",
+   "photo": null,
+   "scores": {
+    "appeal": 0.491,
+    "findability": 0.119,
+    "specialness": 0,
+    "score": 24.4
+   },
+   "chosen": true,
+   "reason": "Ranked below the cut: the list is full and its group had enough higher-scoring animals.",
+   "final_reason": "Added by the coordinator: one of the snakes people most want to know",
+   "needs_photo_check": true
+  },
+  {
+   "taxon_id": 1304707,
+   "scientific_name": "Craspedocephalus macrolepis",
+   "common_name": "Large-scaled Pit Viper",
+   "group": "reptiles",
+   "family": "Viperidae",
+   "kerala_records": 125,
+   "kerala_observers": 94,
+   "parks_with_records": [],
+   "parks_other_exact_records": [],
+   "park_observers_distinct": 0,
+   "conservation_status": "NT",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Vipers",
+   "lookalike_review": null,
+   "parks_note": "No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Craspedocephalus macrolepis",
+   "photo": null,
+   "scores": {
+    "appeal": 0.592,
+    "findability": 0,
+    "specialness": 0,
+    "score": 23.7
+   },
+   "chosen": true,
+   "reason": "Ranked below the cut: the list is full and its group had enough higher-scoring animals.",
+   "final_reason": "Added by the coordinator: a Western Ghats pit viper",
+   "needs_photo_check": true
+  },
+  {
+   "taxon_id": 134760,
+   "scientific_name": "Nyctibatrachus vrijeuni",
+   "common_name": "VUB Night Frog",
+   "group": "amphibians",
+   "family": "Nyctibatrachidae",
+   "kerala_records": 12,
+   "kerala_observers": 11,
+   "parks_with_records": [],
+   "parks_other_exact_records": [],
+   "park_observers_distinct": 0,
+   "conservation_status": "VU",
+   "threatened": true,
+   "threatened_category": "VU",
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "frogs",
+   "kind": "Night frogs",
+   "lookalike_review": "Night frogs: many species look alike.",
+   "parks_note": "No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "wikipedia_url": "http://en.wikipedia.org/wiki/VUB_night_frog",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:Nyctibatrachus vrijeuni.jpg",
+    "licence": "CC BY-SA 4.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Nyctibatrachus_vrijeuni.jpg"
+   },
+   "scores": {
+    "appeal": 0.319,
+    "findability": 0,
+    "specialness": 0.5,
+    "score": 22.8
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 265 of 345 eligible by score (counted as night frogs, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts. Flag for the coordinator: Night frogs: many species look alike.",
+   "final_reason": "Chosen: rank 265 of 345 eligible by score (counted as night frogs, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts. Flag for the coordinator: Night frogs: many species look alike."
+  },
+  {
+   "taxon_id": 134752,
+   "scientific_name": "Nyctibatrachus grandis",
+   "common_name": "Wayanad Night Frog",
+   "group": "amphibians",
+   "family": "Nyctibatrachidae",
+   "kerala_records": 11,
+   "kerala_observers": 10,
+   "parks_with_records": [],
+   "parks_other_exact_records": [],
+   "park_observers_distinct": 0,
+   "conservation_status": "EN",
+   "threatened": true,
+   "threatened_category": "EN",
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "frogs",
+   "kind": "Night frogs",
+   "lookalike_review": "Night frogs: many species look alike.",
+   "parks_note": "No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "wikipedia_url": "https://en.wikipedia.org/wiki/Nyctibatrachus grandis",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Ansil B.R., some rights reserved (CC BY), uploaded by Ansil B.R.",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/145880148/medium.jpeg",
+    "photo_id": 145880148
+   },
+   "scores": {
+    "appeal": 0.308,
+    "findability": 0,
+    "specialness": 0.5,
+    "score": 22.3
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 272 of 345 eligible by score (counted as night frogs, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts. Flag for the coordinator: Night frogs: many species look alike.",
+   "final_reason": "Chosen: rank 272 of 345 eligible by score (counted as night frogs, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts. Flag for the coordinator: Night frogs: many species look alike."
+  },
+  {
+   "taxon_id": 32403,
+   "scientific_name": "Melanophidium bilineatum",
+   "common_name": "Two-lined Black Earth Snake",
+   "group": "reptiles",
+   "family": "Uropeltidae",
+   "kerala_records": 10,
+   "kerala_observers": 9,
+   "parks_with_records": [],
+   "parks_other_exact_records": [],
+   "park_observers_distinct": 0,
+   "conservation_status": "VU",
+   "threatened": true,
+   "threatened_category": "VU",
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Shieldtails",
+   "lookalike_review": null,
+   "parks_note": "No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "wikipedia_url": "http://en.wikipedia.org/wiki/Melanophidium_bilineatum",
+   "photo": {
+    "found": true,
+    "source": "Wikimedia Commons",
+    "file": "File:Melanophidium bilineatum (1).jpg",
+    "licence": "CC0 1.0",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Melanophidium_bilineatum_(1).jpg"
+   },
+   "scores": {
+    "appeal": 0.297,
+    "findability": 0,
+    "specialness": 0.5,
+    "score": 21.9
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 276 of 345 eligible by score (counted as shieldtails, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "final_reason": "Chosen: rank 276 of 345 eligible by score (counted as shieldtails, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts."
+  },
+  {
+   "taxon_id": 540301,
+   "scientific_name": "Uropeltis maculata",
+   "common_name": "Spotted Earth Snake",
+   "group": "reptiles",
+   "family": "Uropeltidae",
+   "kerala_records": 7,
+   "kerala_observers": 7,
+   "parks_with_records": [],
+   "parks_other_exact_records": [
+    {
+     "park": "eravikulam",
+     "exact_records": 1,
+     "observers": 1
+    }
+   ],
+   "park_observers_distinct": 1,
+   "conservation_status": "DD",
+   "threatened": false,
+   "threatened_category": null,
+   "western_ghats_endemic": null,
+   "western_ghats_endemic_source": null,
+   "subgroup": "snakes",
+   "kind": "Shieldtails",
+   "lookalike_review": null,
+   "parks_note": "No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "wikipedia_url": "http://en.wikipedia.org/wiki/Uropeltis_maculata",
+   "photo": {
+    "found": true,
+    "source": "iNaturalist",
+    "licence_code": "cc-by",
+    "attribution": "(c) Ansil B.R., some rights reserved (CC BY), uploaded by Ansil B.R.",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/96741343/medium.jpeg",
+    "photo_id": 96741343
+   },
+   "scores": {
+    "appeal": 0.263,
+    "findability": 0.075,
+    "specialness": 0,
+    "score": 13.5
+   },
+   "chosen": true,
+   "reason": "Chosen: rank 324 of 345 eligible by score (counted as shieldtails, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts.",
+   "final_reason": "Chosen: rank 324 of 345 eligible by score (counted as shieldtails, so kept for variety). No park has 3 or more exact-location records (sightings of threatened species are blurred, or it is not recorded in our parks). Parks left empty; ranked on Kerala-wide counts."
+  }
+ ]
+}
