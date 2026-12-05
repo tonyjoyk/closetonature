@@ -24,15 +24,18 @@ Helps people find the animals that live around them, and learn how to spot them.
 
 - Kerala only.
 - Mammals, birds, reptiles, amphibians only.
-- Desktop only.
+- Desktop first. Phone visitors get a note and a readable animal page, with no map.
 - One image per animal.
-- Black-and-white UI; only animal photos are in colour, until the interaction design is final.
+- Look: Contour V1 (owner's decision, 5 Dec 2026). Paper UI, one blue accent, the coloured relief map, animal photos and characters in natural colour. Tokens and rules: DESIGN.md.
+- Eight signature animals roam the map near the parks where they live, with a budget that stops crowding and a Pause control. Rules: docs/research/2026-12-05-character-study/. No guide characters yet.
 - Data correctness and usability come first. Data must be easy to source, populate and refresh over time.
-- Non-commercial and open source.
+- Non-commercial and open source: MIT for code, CC BY 4.0 for our text, data and art (LICENSE, LICENSE-content.md, NOTICE.md).
+- Facts not yet checked by a person show "Draft, not checked yet". The site stays out of search engines until they are checked.
 - Every animal is shown at park level, including animals at risk from poaching. Nothing is more precise than park level.
 - No scientific names on screen. Nothing works only on hover. English only. No safety tips or kid mode. Riskier ways to see an animal go last, with a short risk note.
 - Visitors flag mistakes through "Flag for review". Each flag is saved as a spreadsheet row.
-- Final screens: docs/design/README.md. Audit and owner decisions: docs/research/2026-12-04-mvp-audit/README.md.
+- Final screens: docs/design/README.md. Audit and owner decisions: docs/research/2026-12-04-mvp-audit/README.md. Demo build plan and its decisions: docs/research/2026-12-05-launch-review/.
+- Future versions (weekly nature digest, Goa) are planned in _bmad-output/future/ and are not part of this build.
 
 ## Planning docs: Decision-first standard
 
