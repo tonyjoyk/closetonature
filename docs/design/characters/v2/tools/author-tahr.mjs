@@ -25,7 +25,7 @@ const HIND = { hip: [-36, -42], knee: [-41.6, -21.5], ankle: [-39, -6], toe: [-3
 const FORE_C = [[19, -56], [21, -40], [22.4, -29.5], [23, -20], [22.6, -12.5], [22.4, -6], [23, -3]];
 const FORE_W = [29, 23.5, 17.5, 13.6, 10.4, 10.8, 11.4];
 const HIND_C = [[-35, -58], [-36, -42], [-38.6, -31], [-41.6, -21.5], [-40.2, -13], [-39, -6], [-38.4, -3]];
-const HIND_W = [36, 29, 17, 12.4, 10.4, 10.8, 11.4];
+const HIND_W = [36, 30, 19, 13, 10.4, 10.8, 11.4];
 const FAR = { fx: 5, hx: 6, y: -2.2 };
 
 // ------------------------------------------------------------------ palette
@@ -78,9 +78,9 @@ const data = {
     { id: 'tail', parent: 'hips', pivot: [-48.5, -66], limit: { rot: [-40, 40] } },
   ],
   legs: [
-    legDef('legNH', 'hips', HIND, 0, 0, { lift: 4.4, fold: 20, heel: 24 }),
+    legDef('legNH', 'hips', HIND, 0, 0, { lift: 4.4, fold: 13, heel: 15 }),
     legDef('legNF', 'chest', FORE, 0, 0, { lift: 5, fold: 30, heel: 18 }),
-    legDef('legFH', 'hips', HIND, FAR.hx, FAR.y, { lift: 4.4, fold: 20, heel: 24 }),
+    legDef('legFH', 'hips', HIND, FAR.hx, FAR.y, { lift: 4.4, fold: 13, heel: 15 }),
     legDef('legFF', 'chest', FORE, FAR.fx, FAR.y, { lift: 5, fold: 30, heel: 18 }),
   ],
   chains: [],
