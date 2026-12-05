@@ -14,12 +14,12 @@ import { hexToRgb, rgbToHex, tint, css } from './util.js';
 // rim and shade are widths in local units; rimMinPx keeps the rim visible at map size.
 export const LIGHTS = {
   day: {
-    name: 'day', dir: [-0.3, -0.954], rim: 2.6, hi: 21, shade: 9, rimMinPx: 1.2,
+    name: 'day', dir: [-0.3, -0.954], rimDir: [-0.1, -0.995], rim: 2.6, hi: 21, shade: 6.5, rimMinPx: 1.2,
     shadow: { color: '#1f2e22', alpha: 0.34, foot: 0.26 },
     grain: 0.035,
   },
   dusk: {
-    name: 'dusk', dir: [-0.34, -0.94], rim: 2.8, hi: 17, shade: 10, rimMinPx: 1.2,
+    name: 'dusk', dir: [-0.34, -0.94], rimDir: [-0.12, -0.993], rim: 2.8, hi: 17, shade: 7.5, rimMinPx: 1.2,
     shadow: { color: '#2a1b33', alpha: 0.3, foot: 0.22 },
     grain: 0.04,
   },
@@ -38,7 +38,8 @@ const HAS_PATH2D = typeof Path2D !== 'undefined';
 // Fill one surface. build(target) traces every outline of the surface onto a
 // context or Path2D. tones: { base, shade, rim } as CSS colours; shade and
 // rim are optional. lx, ly: unit vector towards the light in local space.
-export function fillSurface(ctx, build, tones, lx, ly, rimW, shadeW, hiW = 0, overlays = null) {
+// rx, ry: direction for the rim alone (kept near vertical so only top edges catch it).
+export function fillSurface(ctx, build, tones, lx, ly, rimW, shadeW, hiW = 0, overlays = null, rx = lx, ry = ly) {
   let P = null;
   if (HAS_PATH2D) { P = new Path2D(); build(P); }
   const fill = () => { if (P) ctx.fill(P); else { ctx.beginPath(); build(ctx); ctx.fill(); } };
@@ -50,14 +51,16 @@ export function fillSurface(ctx, build, tones, lx, ly, rimW, shadeW, hiW = 0, ov
   clip();
   // bands facing the light, widest last: each is "everything in this tone,
   // then keep painting only where the shape shifted away from the light covers"
-  const band = (tone, w) => {
-    ctx.fillStyle = tone; fill();
-    ctx.translate(-lx * w, -ly * w);
+  // The first fill of a band is pulled a little towards the light so it never
+  // touches the far edges (no light fringe there).
+  const band = (tone, w, dx, dy) => {
+    ctx.save(); ctx.translate(dx * 3, dy * 3); ctx.fillStyle = tone; fill(); ctx.restore();
+    ctx.translate(-dx * w, -dy * w);
     clip();
-    ctx.translate(lx * w, ly * w);
+    ctx.translate(dx * w, dy * w);
   };
-  if (tones.rim) band(tones.rim, rimW);
-  if (tones.hi && hiW) band(tones.hi, hiW);
+  if (tones.rim) band(tones.rim, rimW, rx, ry);
+  if (tones.hi && hiW) band(tones.hi, hiW, 0, -1); // the lit top: straight down, so legs get no side stripe
   if (tones.shade) {
     ctx.fillStyle = tones.shade; fill();
     ctx.save();
@@ -108,7 +111,7 @@ export function bakeRun(rig, run, pal, light, ppu, flip) {
     const t = run.tones;
     fillSurface(c, (target) => { for (const i of run.parts) trace(target, rig.parts[i].ops, rig.parts[i].rest); },
       { base: pal[t.base], hi: pal[t.hi], shade: pal[t.shade], rim: pal[t.rim] }, light.dir[0] * flip, light.dir[1],
-      Math.max(light.rim, light.rimMinPx / ppu), light.shade * (t.shadeScale ?? 1), light.hi * (t.hiScale ?? 1));
+      Math.max(light.rim, light.rimMinPx / ppu), light.shade * (t.shadeScale ?? 1), light.hi * (t.hiScale ?? 1), null, light.rimDir[0] * flip, light.rimDir[1]);
     b = { canvas, x: x0, y: y0, w: W / ppu, h: H / ppu };
   }
   if (rig.bakes.size >= MAX_BAKES) rig.bakes.clear();

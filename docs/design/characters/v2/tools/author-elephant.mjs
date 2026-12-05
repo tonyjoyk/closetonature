@@ -83,9 +83,9 @@ const FAR_Y = -2.5;
 const TRUNK_C = [[70, -84], [75, -68], [78.5, -54], [81, -42], [82, -31], [81.4, -21.5], [82.6, -13.6], [87.4, -9.8]];
 const TRUNK_W = [40, 36, 29, 22.5, 17.5, 14, 11.8, 10];
 const trunkTip = (c, d, n, w) => [
-  [c[0] + d[0] * w * 0.4 + n[0] * w * 0.22, c[1] + d[1] * w * 0.4 + n[1] * w * 0.22],
-  [c[0] + d[0] * w * 0.22, c[1] + d[1] * w * 0.22], // the notch under the finger
-  [c[0] + d[0] * w * 0.95 - n[0] * w * 0.34, c[1] + d[1] * w * 0.95 - n[1] * w * 0.34], // the single finger of an Asian elephant
+  [c[0] + d[0] * w * 0.3 + n[0] * w * 0.3, c[1] + d[1] * w * 0.3 + n[1] * w * 0.3],
+  [c[0] + d[0] * w * 0.5 - n[0] * w * 0.05, c[1] + d[1] * w * 0.5 - n[1] * w * 0.05],
+  [c[0] + d[0] * w * 0.85 - n[0] * w * 0.4, c[1] + d[1] * w * 0.85 - n[1] * w * 0.4], // the single finger of an Asian elephant
 ];
 const TAIL_C = [[-49.5, -88], [-55, -77], [-57.5, -64.5], [-58.1, -52], [-57.3, -40]].map(dn);
 const TAIL_W = [7, 5.4, 4.4, 3.8, 3.4];
@@ -102,12 +102,12 @@ const leg = (id, parent, L, dx, dy, extra) => ({
 
 // ------------------------------------------------------------------ palette
 const day = {
-  skin: '#877c70', skinHi: '#988d7f', skinMid: '#766b61', skinShade: '#645a52', skinLight: '#cfc3b0', skinFar: '#574e47',
+  skin: '#877c70', skinHi: '#988d7f', skinMid: '#7b7065', skinShade: '#645a52', skinLight: '#cfc3b0', skinFar: '#574e47',
   ear: '#7a6e64', earHi: '#8a7d72', earShade: '#5e534c', earPink: '#9a8377',
   tusk: '#f4ecd9', tuskShade: '#d2c4a8', nail: '#c4b8a8', hair: '#3a322d',
   eye: '#17120f', glint: '#ffffff', lid: '#4f453e', dust: '#c2a583',
 };
-const dusk = { ...tintPalette(day, '#cdbcd0', 0.72), skinLight: '#e2b79c', ear: '#4d4350', earHi: '#5d5160', earShade: '#3a323e', glint: '#ffe9d6' };
+const dusk = { ...tintPalette(day, '#cdbcd0', 0.72), skinLight: '#e2b79c', ear: '#4f4449', earHi: '#5c5055', earShade: '#3b3237', earPink: '#75606a', tusk: '#dccbbb', tuskShade: '#b3a093', glint: '#ffe9d6' };
 
 // --------------------------------------------------------------------- data
 const data = {
@@ -148,7 +148,7 @@ const data = {
   ],
   chains: [
     { id: 'tail', parent: 'hips', joints: TAIL_C, stiff: [0.1, 0.035], drag: 0.93, gravity: 60, inertia: 0.5, limit: { bend: 40 } },
-    { id: 'trunk', parent: 'head', joints: TRUNK_C, stiff: [0.2, 0.035], drag: 0.92, gravity: 0, inertia: 0.35, limit: { bend: 64 } },
+    { id: 'trunk', parent: 'head', joints: TRUNK_C, stiff: [0.22, 0.07], drag: 0.88, gravity: 0, inertia: 0.35, limit: { bend: 64 } },
   ],
   parts: [
     { id: 'tail', surface: 'far', bind: { chain: 'tail' }, d: blob(tube(TAIL_C, TAIL_W)) },
@@ -161,8 +161,7 @@ const data = {
     { id: 'legNF', surface: 'near', bind: { chain: 'legNF' }, d: blob(foreLeg(FORE.x)) },
     { id: 'trunk', surface: 'near', bind: { chain: 'trunk' }, d: blob(tube(TRUNK_C, TRUNK_W, { endCap: trunkTip })) },
     { id: 'head', surface: 'near', bind: 'head', d: blob(HEAD) },
-    { id: 'shoulderForm', surface: 'form', over: 'near', bind: { blend: ['hips', 'chest'], from: [-24, -61], to: [16, -61] }, d: blob([[15, -84], [9, -70], [8, -54], [12, -40], [17, -36], [14.5, -50], [15, -66], [19, -80]].map(dn)) },
-    { id: 'hipForm', surface: 'form', over: 'near', bind: { blend: ['hips', 'chest'], from: [-24, -61], to: [16, -61] }, d: blob([[-21, -84], [-15.5, -72], [-14.5, -58], [-17, -46], [-21, -43], [-19, -56], [-19.5, -70], [-24, -80]].map(dn)) },
+    { id: 'shoulderForm', surface: 'form', over: 'near', bind: { blend: ['hips', 'chest'], from: [-24, -61], to: [16, -61] }, d: blob([[20, -92], [9, -78], [5, -60], [8, -44], [16, -38], [13, -52], [14, -68], [24, -84]].map(dn)) },
     { id: 'earCast', surface: 'cast', over: 'near', bind: 'earN', follows: 'earN', d: blob(shift(EAR, 3.5, 6)), shapes: { fan: blob(shift(EAR_FAN, 5, 7)) } },
     { id: 'tusk', surface: 'ivory', bind: 'head', d: blob(tube([[67, -52.5], [76, -45], [86.5, -40.6]], [7.6, 6, 2.6], { startCap: 0.3 })) },
     { id: 'earN', surface: 'ear', bind: 'earN', d: blob(EAR), shapes: { fan: blob(EAR_FAN) } },
@@ -192,16 +191,17 @@ const data = {
     dustReach: { bones: { head: { rot: 6, y: 1 }, chest: { rot: 1.2 } }, chains: { trunk: [5, 5, 2, -6, -16, -24, -26] }, morph: { 'earN:fan': 0.15 } },
     dustScoop: { bones: { head: { rot: 5, y: 0.8 }, chest: { rot: 1 } }, chains: { trunk: [4, 8, 12, 16, 20, 24, 20] }, morph: { 'earN:fan': 0.1 } },
     dustWind: { bones: { head: { rot: 2 }, chest: { rot: 0.4 } }, chains: { trunk: [-4, 0, 8, 18, 26, 30, 26] }, morph: { 'earN:fan': 0.3, 'earF:fan': 0.3 } },
-    dustThrow: { bones: { root: { x: -1.6 }, head: { rot: -9.5, y: -0.6 }, chest: { rot: -2.6 }, hips: { rot: -0.8 } }, chains: { trunk: [-46, -46, -44, -40, -32, -22, -10] }, morph: { 'earN:fan': 0.9, 'earF:fan': 0.9 } },
-    dustOver: { bones: { root: { x: -1 }, head: { rot: -7, y: -0.4 }, chest: { rot: -1.8 }, hips: { rot: -0.5 } }, chains: { trunk: [-40, -40, -36, -30, -22, -12, -2] }, morph: { 'earN:fan': 0.6, 'earF:fan': 0.6 } },
-    dustDown: { bones: { root: { x: 0.6 }, head: { rot: 2.2, y: 0.5 }, chest: { rot: 0.9 } }, chains: { trunk: [-18, -16, -10, -2, 8, 16, 18] }, morph: { 'earN:fan': 0.3, 'earF:fan': 0.3 } },
+    dustThrow: { bones: { root: { x: -1.6 }, head: { rot: -9.5, y: -0.6 }, chest: { rot: -2.6 }, hips: { rot: -0.8 } }, chains: { trunk: [-30, -38, -42, -42, -38, -28, -14] }, morph: { 'earN:fan': 0.9, 'earF:fan': 0.9 } },
+    dustOver: { bones: { root: { x: -1 }, head: { rot: -7, y: -0.4 }, chest: { rot: -1.8 }, hips: { rot: -0.5 } }, chains: { trunk: [-28, -36, -38, -34, -26, -14, -2] }, morph: { 'earN:fan': 0.6, 'earF:fan': 0.6 } },
+    dustMid: { bones: { head: { rot: -2, y: 0 }, chest: { rot: -0.4 } }, chains: { trunk: [-18, -13, 3, 13, 22, 32, 44] }, morph: { 'earN:fan': 0.45, 'earF:fan': 0.45 } },
+    dustDown: { bones: { root: { x: 0.6 }, head: { rot: 2.2, y: 0.5 }, chest: { rot: 0.9 } }, chains: { trunk: [-12, -8, 0, 8, 14, 18, 16] }, morph: { 'earN:fan': 0.3, 'earF:fan': 0.3 } },
     dustSettle: { bones: { head: { rot: -0.8 }, chest: { rot: -0.3 } }, chains: { trunk: [-4, -3, 0, 4, 8, 10, 8] }, morph: { 'earN:fan': 0.1, 'earF:fan': 0.1 } },
   },
   clips: {
     earFan: { kind: 'idle', weight: 3, keys: [{ t: 0, pose: 'zero' }, { t: 0.75, pose: 'earOut' }, { t: 1.45, pose: 'earBack' }, { t: 2.15, pose: 'earOut' }, { t: 2.85, pose: 'earBack' }, { t: 3.5, pose: 'earHalf' }, { t: 4.5, pose: 'zero' }] },
     trunkSway: { kind: 'idle', weight: 2, keys: [{ t: 0, pose: 'zero' }, { t: 1.3, pose: 'trunkSniff' }, { t: 2.5, pose: 'trunkIn' }, { t: 3.8, pose: 'zero' }] },
     tailSwish: { kind: 'idle', weight: 2, keys: [{ t: 0, pose: 'zero' }, { t: 0.55, pose: 'tailLeft' }, { t: 1.1, pose: 'tailRight' }, { t: 1.6, pose: 'tailLeft' }, { t: 2.5, pose: 'zero' }] },
-    dustBath: { kind: 'special', weight: 0, keys: [{ t: 0, pose: 'zero' }, { t: 1.1, pose: 'dustReach' }, { t: 1.8, pose: 'dustScoop' }, { t: 2.4, pose: 'dustWind' }, { t: 2.95, pose: 'dustThrow', ease: 'out' }, { t: 3.5, pose: 'dustOver' }, { t: 4.4, pose: 'dustDown' }, { t: 5.2, pose: 'dustSettle' }, { t: 6.2, pose: 'zero' }], fx: [{ t: 2.88, kind: 'puff', chain: 'trunk', tone: 'dust', count: 14 }] },
+    dustBath: { kind: 'special', weight: 0, keys: [{ t: 0, pose: 'zero' }, { t: 1.1, pose: 'dustReach' }, { t: 1.8, pose: 'dustScoop' }, { t: 2.4, pose: 'dustWind' }, { t: 2.95, pose: 'dustThrow', ease: 'out' }, { t: 3.5, pose: 'dustOver' }, { t: 4.1, pose: 'dustMid' }, { t: 4.8, pose: 'dustDown' }, { t: 5.6, pose: 'dustSettle' }, { t: 6.6, pose: 'zero' }], fx: [{ t: 2.88, kind: 'puff', chain: 'trunk', tone: 'dust', count: 14, dir: [-0.86, -0.5] }] },
   },
   special: 'dustBath',
   gait: {

@@ -36,3 +36,11 @@ Desktop.ini
 
 # BMAD personal overrides (also covered by _bmad/custom/.gitignore)
 *.user.toml
+
+# Demo app build output (T02)
+data/published/
+.astro/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/

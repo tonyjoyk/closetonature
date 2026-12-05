@@ -192,14 +192,15 @@ export class Character {
     }
   }
 
-  // A clip effect. { kind: 'puff', chain, tone, count }: a little dust thrown from the tip of a chain.
+  // A clip effect. { kind: 'puff', chain, tone, count, dir }: a little dust thrown from the tip of a
+  // chain, along the tip or along dir (local space) if given.
   emit(fx) {
     const c = this.chains.find((k) => k.def.id === fx.chain);
     if (!c || fx.kind !== 'puff') return;
     const s = c.sim, n = c.def.n;
     const dx = s.x[n] - s.x[n - 1], dy = s.y[n] - s.y[n - 1], len = Math.hypot(dx, dy) || 1;
     for (let i = 0; i < (fx.count || 6); i++) {
-      const a = Math.atan2(dy, dx) + (this.rand() - 0.5) * 1.1, v = 34 + this.rand() * 40;
+      const a = (fx.dir ? Math.atan2(fx.dir[1], fx.dir[0]) : Math.atan2(dy, dx)) + (this.rand() - 0.5) * 0.9, v = 40 + this.rand() * 50;
       this.puffs.push({ x: s.x[n] + dx / len * 3, y: s.y[n] + dy / len * 3, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 14, age: -this.rand() * 0.12, life: 1 + this.rand() * 0.5, r: 1.8 + this.rand() * 2, tone: fx.tone });
     }
   }
@@ -430,7 +431,7 @@ export class Character {
       }
       fillSurface(ctx, (target) => { for (const i of run.parts) trace(target, rig.parts[i].ops, this.pts[i]); },
         { base: pal[t.base], hi: pal[t.hi], shade: pal[t.shade], rim: pal[t.rim] }, lx, ly, rimW, L.shade * (t.shadeScale ?? 1), L.hi * (t.hiScale ?? 1),
-        run.overlays && run.overlays.map((o) => ({ color: pal[o.tone], build: (target) => trace(target, rig.parts[o.part].ops, this.pts[o.part]) })));
+        run.overlays && run.overlays.map((o) => ({ color: pal[o.tone], build: (target) => trace(target, rig.parts[o.part].ops, this.pts[o.part]) })), L.rimDir[0] * flip, L.rimDir[1]);
     }
     if (this.puffs.length) {
       const a0 = ctx.globalAlpha;

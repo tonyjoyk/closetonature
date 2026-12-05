@@ -30,7 +30,7 @@ Local units: origin on the ground under the body, +x forward, +y down. Angles in
 | Key | What it holds |
 | --- | --- |
 | `parts` | Back to front. Each has an outline `d` (SVG path, absolute `M L Q C Z` only), a `surface`, and `bind`: a bone name (rigid), `{blend:[a,b], from, to}` (gradient between two bones), `{chain}` (follows a leg, trunk or tail), or explicit `{weights}`. Optional `shapes`: alternative outlines with the same commands, blended point by point (ear fan, eyelid). `minPx`: hide below this size. |
-| `surfaces` | Tones per surface: `base`, optional `shade` and `rim` (palette names). Neighbouring parts on one surface are shaded as one silhouette. |
+| `surfaces` | Tones per surface: `base`, optional `hi` (lit top), `shade` and `rim` (palette names). A part with `over: '<surface>'` is a shade shape painted on that surface and clipped to it (ear cast shade). Neighbouring parts on one surface are shaded as one silhouette. |
 | `bones` | Rest pose: `id`, `parent`, `pivot`, joint `limit`. |
 | `legs` | Hip, knee, ankle and toe points; solved by the gait and two-bone IK. |
 | `chains` | Trunk and tail: joints of a Verlet rope that is pulled towards the posed shape. |
@@ -60,10 +60,10 @@ Needs Playwright with Chromium, and Python with Pillow for the GIFs.
 | Gate | Result | Limit |
 | --- | --- | --- |
 | Paw slide in stance | 0 px/frame | < 1 |
-| Walk loop seam | 0.03 px/point | < 1 |
-| Self-intersecting outlines | 0 of 990 | 0 |
+| Walk loop seam | 0.08 px/point | < 1 |
+| Self-intersecting outlines | 0 | 0 |
 | Joints within limits | all | all |
-| Frame time per animal (48 px) | 0.07 ms | < 0.4 |
+| Frame time per animal (48 px) | 0.10 ms | < 0.4 |
 | 48 px silhouette difference | 39% against the v1 gaur | ≥ 15% |
 
 ## Done

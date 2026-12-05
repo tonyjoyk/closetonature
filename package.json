@@ -1,0 +1,51 @@
+{
+  "name": "closetonature",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Close to Nature: find the animals that live around you, and learn how to spot them. Kerala demo.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run data:build && astro dev",
+    "data:build": "node scripts/data/build-data.mjs",
+    "build": "npm run data:build && astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "check": "npm run check:data && npm run check:copy && npm run check:external && npm run check:types && npm run test:unit && node scripts/check/size-budget.mjs --skip-if-unbuilt",
+    "check:data": "node scripts/data/build-data.mjs && node scripts/data/validate.mjs",
+    "check:copy": "node scripts/check/copy-lint.mjs",
+    "check:external": "node scripts/check/no-external.mjs",
+    "check:size": "node scripts/check/size-budget.mjs",
+    "check:types": "astro sync && astro check --minimumFailingSeverity error",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test --project=e2e",
+    "test:smoke": "playwright test --project=e2e --grep @smoke",
+    "test:a11y": "playwright test --project=a11y --pass-with-no-tests",
+    "test:visual": "playwright test --project=visual --pass-with-no-tests",
+    "test:perf": "playwright test --project=perf --pass-with-no-tests"
+  },
+  "dependencies": {
+    "@astrojs/preact": "6.1.6",
+    "@fontsource-variable/fraunces": "5.3.0",
+    "@fontsource-variable/instrument-sans": "5.3.0",
+    "@fontsource/dm-mono": "5.3.0",
+    "@preact/signals": "2.11.4",
+    "astro": "7.4.14",
+    "maplibre-gl": "6.21.0",
+    "preact": "11.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}
