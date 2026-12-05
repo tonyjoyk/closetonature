@@ -1,0 +1,69 @@
+{
+  "slug": "stripe-necked-mongoose",
+  "group": "mammals",
+  "scientific_name": "Urva vitticollis",
+  "tier": "more",
+  "wikidata_id": "Q99217639",
+  "common_name": {
+    "value": "Stripe-necked mongoose",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article linked from Wikidata item Q99217639 (English label \"Urva vitticollis\"), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q99217639"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Stripe-necked_mongoose",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q99217639, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q99217639"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q99217639, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q99217639"
+    }
+  },
+  "parks": {
+    "value": [
+      "periyar"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A large, grey-brown mongoose with a dark stripe on each side of the neck.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Urva_vitticollis_-_T_R_Shankar_Raman_-_609188552.jpeg",
+      "author": "T R Shankar Raman",
+      "credit_short": "T R Shankar Raman, CC BY 4.0",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q99217639; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Urva_vitticollis_-_T_R_Shankar_Raman_-_609188552.jpeg",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

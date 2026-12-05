@@ -1,0 +1,72 @@
+{
+  "slug": "common-kingfisher",
+  "group": "birds",
+  "scientific_name": "Alcedo atthis",
+  "tier": "more",
+  "wikidata_id": "Q79915",
+  "common_name": {
+    "value": "Common kingfisher",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article linked from Wikidata item Q79915 (English label \"Common Kingfisher\"), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q79915"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Common_kingfisher",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q79915, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q79915"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q79915, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q79915"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad",
+      "kadalundi",
+      "periyar",
+      "chinnar"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A small kingfisher with a bright blue back and an orange belly, perched low above water.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Alcedo_Atthis.jpg",
+      "author": "Artemy Voikhansky",
+      "credit_short": "Artemy Voikhansky, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q79915; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Alcedo_Atthis.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

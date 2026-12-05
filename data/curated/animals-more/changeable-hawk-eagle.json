@@ -1,0 +1,73 @@
+{
+  "slug": "changeable-hawk-eagle",
+  "group": "birds",
+  "scientific_name": "Nisaetus cirrhatus",
+  "tier": "more",
+  "wikidata_id": "Q116670",
+  "common_name": {
+    "value": "Changeable hawk-eagle",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article linked from Wikidata item Q116670 (English label \"Changeable Hawk Eagle\"), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q116670"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Changeable_hawk-eagle",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q116670, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q116670"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q116670, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q116670"
+    }
+  },
+  "parks": {
+    "value": [
+      "chinnar",
+      "thattekad",
+      "wayanad",
+      "parambikulam",
+      "periyar"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A large forest eagle with a streaked or barred chest, often seen perched high or soaring over the trees.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Changeable_Hawk-Eagle_in_Bandhavgarh_National_Park_May_2026_by_Tisha_Mukherjee_08.jpg",
+      "author": "Tisha Mukherjee",
+      "credit_short": "Tisha Mukherjee, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q116670; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Changeable_Hawk-Eagle_in_Bandhavgarh_National_Park_May_2026_by_Tisha_Mukherjee_08.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

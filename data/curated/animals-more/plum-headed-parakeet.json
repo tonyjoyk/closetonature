@@ -1,0 +1,72 @@
+{
+  "slug": "plum-headed-parakeet",
+  "group": "birds",
+  "scientific_name": "Psittacula cyanocephala",
+  "tier": "more",
+  "wikidata_id": "Q913813",
+  "common_name": {
+    "value": "Plum-headed parakeet",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article linked from Wikidata item Q913813 (English label \"Plum-headed Parakeet\"), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q913813"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Plum-headed_parakeet",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q913813, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q913813"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q913813, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q913813"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad",
+      "periyar",
+      "vazhachal-athirappilly",
+      "wayanad"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A green parakeet with a long tail and a plum-coloured head on the male, flying in noisy flocks.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:A_Male_Plum_Headed_Parakeet_(50262273588).jpg",
+      "author": "Hari K Patibanda",
+      "credit_short": "Hari K Patibanda, CC BY 2.0",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q913813; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Male_Plum_Headed_Parakeet_(50262273588).jpg",
+      "licence": "CC BY 2.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

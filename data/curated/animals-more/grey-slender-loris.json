@@ -1,0 +1,63 @@
+{
+  "slug": "grey-slender-loris",
+  "group": "mammals",
+  "scientific_name": "Loris lydekkerianus",
+  "tier": "more",
+  "wikidata_id": "Q262590",
+  "common_name": {
+    "value": "Grey slender loris",
+    "status": "draft",
+    "basis": "The English Wikipedia article title on Wikidata item Q262590 is \"Gray slender loris\"; spelling changed to the Indian \"grey\", so this is not copied exactly from the source."
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Gray_slender_loris",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q262590, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q262590"
+    }
+  },
+  "risk_category": {
+    "value": "NT",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q262590, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q262590"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A tiny, slow-moving night animal with huge eyes, thin limbs and no tail.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Slender_Loris.jpg",
+      "author": "Kalyan Varma (Kalyanvarma)",
+      "credit_short": "Kalyan Varma (Kalyanvarma), CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q262590; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Slender_Loris.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

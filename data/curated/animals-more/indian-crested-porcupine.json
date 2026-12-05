@@ -1,0 +1,69 @@
+{
+  "slug": "indian-crested-porcupine",
+  "group": "mammals",
+  "scientific_name": "Hystrix indica",
+  "tier": "more",
+  "wikidata_id": "Q741524",
+  "common_name": {
+    "value": "Indian crested porcupine",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article linked from Wikidata item Q741524 (English label \"Indian crested porcupine\"), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q741524"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Indian_crested_porcupine",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q741524, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q741524"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q741524, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q741524"
+    }
+  },
+  "parks": {
+    "value": [
+      "periyar"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A big porcupine with long black and white quills and a crest down its back, mostly active after dark.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Hystrix_indica_(Indian_Crested_Porcupine)_at_IG_Zoological_park,_Visakhapatnam_03.JPG",
+      "author": "Adityamadhav83",
+      "credit_short": "Adityamadhav83, CC BY-SA 3.0",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q741524; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Hystrix_indica_(Indian_Crested_Porcupine)_at_IG_Zoological_park,_Visakhapatnam_03.JPG",
+      "licence": "CC BY-SA 3.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

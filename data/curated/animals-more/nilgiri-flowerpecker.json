@@ -1,0 +1,71 @@
+{
+  "slug": "nilgiri-flowerpecker",
+  "group": "birds",
+  "scientific_name": "Dicaeum concolor",
+  "tier": "more",
+  "wikidata_id": "Q74106",
+  "common_name": {
+    "value": "Nilgiri flowerpecker",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article linked from Wikidata item Q74106 (English label \"Nilgiri Flowerpecker\"), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q74106"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Nilgiri_flowerpecker",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q74106, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q74106"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q74106, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q74106"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad",
+      "periyar",
+      "eravikulam"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A tiny, plain bird that feeds on small fruit high in the trees.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Dicaeum_concolor.jpg",
+      "author": "Lip Kee Yap from Singapore, Republic of Singapore",
+      "credit_short": "Lip Kee Yap from Singapore, Republic of Singapore, CC BY-SA 2.0",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q74106; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Dicaeum_concolor.jpg",
+      "licence": "CC BY-SA 2.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

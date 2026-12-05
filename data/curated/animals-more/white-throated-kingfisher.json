@@ -1,0 +1,74 @@
+{
+  "slug": "white-throated-kingfisher",
+  "group": "birds",
+  "scientific_name": "Halcyon smyrnensis",
+  "tier": "more",
+  "wikidata_id": "Q735158",
+  "common_name": {
+    "value": "White-throated kingfisher",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article linked from Wikidata item Q735158 (English label \"White-throated Kingfisher\"), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q735158"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/White-throated_kingfisher",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q735158, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q735158"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q735158, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q735158"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad",
+      "periyar",
+      "vazhachal-athirappilly",
+      "wayanad",
+      "chinnar",
+      "kadalundi"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A kingfisher with a chestnut head, a white bib and bright blue wings, often sitting on a wire or a low branch.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Halcyon_smyrnensis_-_White-throated_kingfisher_02.jpg",
+      "author": "Zeynel Cebeci",
+      "credit_short": "Zeynel Cebeci, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q735158; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Halcyon_smyrnensis_-_White-throated_kingfisher_02.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

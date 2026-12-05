@@ -1,0 +1,69 @@
+{
+  "slug": "asian-palm-civet",
+  "group": "mammals",
+  "scientific_name": "Paradoxurus hermaphroditus",
+  "tier": "more",
+  "wikidata_id": "Q18764",
+  "common_name": {
+    "value": "Asian palm civet",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article linked from Wikidata item Q18764 (English label \"Paradoxurus hermaphroditus\"), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q18764"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Asian_palm_civet",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q18764, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q18764"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q18764, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q18764"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A grey-brown, cat-like animal with a long tail and a dark face mask, active mostly at night.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Asian_palm_civet_in_Rabindra_Sarobar_October_2024_by_Tisha_Mukherjee_01.jpg",
+      "author": "Tisha Mukherjee",
+      "credit_short": "Tisha Mukherjee, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q18764; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Asian_palm_civet_in_Rabindra_Sarobar_October_2024_by_Tisha_Mukherjee_01.jpg",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

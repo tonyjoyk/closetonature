@@ -1,0 +1,72 @@
+{
+  "slug": "golden-fronted-leafbird",
+  "group": "birds",
+  "scientific_name": "Chloropsis aurifrons",
+  "tier": "more",
+  "wikidata_id": "Q199963",
+  "common_name": {
+    "value": "Golden-fronted leafbird",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article linked from Wikidata item Q199963 (English label \"Golden-fronted Leafbird\"), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q199963"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Golden-fronted_leafbird",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q199963, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q199963"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q199963, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q199963"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad",
+      "periyar",
+      "idukki",
+      "vazhachal-athirappilly"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A bright green bird with a golden forehead and a dark face, often hidden among leaves.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Golden_Fronted_Leafbird_Mukulhinge.jpg",
+      "author": "Mukul Hinge",
+      "credit_short": "Mukul Hinge, CC BY 3.0",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q199963; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Golden_Fronted_Leafbird_Mukulhinge.jpg",
+      "licence": "CC BY 3.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

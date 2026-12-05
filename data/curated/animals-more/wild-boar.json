@@ -1,0 +1,73 @@
+{
+  "slug": "wild-boar",
+  "group": "mammals",
+  "scientific_name": "Sus scrofa",
+  "tier": "more",
+  "wikidata_id": "Q58697",
+  "common_name": {
+    "value": "Wild boar",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article linked from Wikidata item Q58697 (English label \"wild boar\"), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q58697"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Wild_boar",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q58697, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q58697"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q58697, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q58697"
+    }
+  },
+  "parks": {
+    "value": [
+      "periyar",
+      "parambikulam",
+      "chinnar",
+      "thattekad",
+      "wayanad"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A stocky, dark, bristly pig with a long snout, often seen rooting in the ground.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Wildschwein,_N%C3%A4he_Pulverstampftor.jpg",
+      "author": "Valentin Panzirsch",
+      "credit_short": "Valentin Panzirsch, CC BY-SA 3.0 AT",
+      "licence": "CC BY-SA 3.0 AT",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q58697; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Wildschwein,_N%C3%A4he_Pulverstampftor.jpg",
+      "licence": "CC BY-SA 3.0 AT",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

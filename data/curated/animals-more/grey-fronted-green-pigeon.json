@@ -1,0 +1,71 @@
+{
+  "slug": "grey-fronted-green-pigeon",
+  "group": "birds",
+  "scientific_name": "Treron affinis",
+  "tier": "more",
+  "wikidata_id": "Q2984132",
+  "common_name": {
+    "value": "Grey-fronted green pigeon",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article linked from Wikidata item Q2984132 (English label \"Grey-fronted Green Pigeon\"), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q2984132"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Grey-fronted_green_pigeon",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q2984132, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q2984132"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q2984132, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q2984132"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad",
+      "periyar",
+      "parambikulam"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A plump green pigeon with a grey forehead, often feeding high in fruiting trees.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Treron_pompadora_affinis.JPG",
+      "author": "Pkspks",
+      "credit_short": "Pkspks, CC BY-SA 3.0",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q2984132; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Treron_pompadora_affinis.JPG",
+      "licence": "CC BY-SA 3.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

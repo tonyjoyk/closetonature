@@ -1,0 +1,63 @@
+{
+  "slug": "black-footed-grey-langur",
+  "group": "mammals",
+  "scientific_name": "Semnopithecus hypoleucos",
+  "tier": "more",
+  "wikidata_id": "Q980085",
+  "common_name": {
+    "value": "Black-footed grey langur",
+    "status": "draft",
+    "basis": "The English Wikipedia article title on Wikidata item Q980085 is \"Black-footed gray langur\"; spelling changed to the Indian \"grey\", so this is not copied exactly from the source."
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Black-footed_gray_langur",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q980085, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q980085"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q980085, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q980085"
+    }
+  },
+  "parks": {
+    "value": [
+      "wayanad"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A grey monkey with a dark face, dark hands and feet and a long tail, living in troops.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Semnopithecus_hypoleucos.JPG",
+      "author": "D momaya at English Wikipedia",
+      "credit_short": "D momaya at English Wikipedia, CC BY 2.5",
+      "licence": "CC BY 2.5",
+      "licence_url": "https://creativecommons.org/licenses/by/2.5"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q980085; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Semnopithecus_hypoleucos.JPG",
+      "licence": "CC BY 2.5",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

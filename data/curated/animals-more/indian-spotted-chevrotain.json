@@ -1,0 +1,69 @@
+{
+  "slug": "indian-spotted-chevrotain",
+  "group": "mammals",
+  "scientific_name": "Moschiola indica",
+  "tier": "more",
+  "wikidata_id": "Q247220",
+  "common_name": {
+    "value": "Indian spotted chevrotain",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article linked from Wikidata item Q247220 (English label \"Indian spotted chevrotain\"), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q247220"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Indian_spotted_chevrotain",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q247220, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q247220"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q247220, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q247220"
+    }
+  },
+  "parks": {
+    "value": [
+      "periyar"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A very small, shy, deer-like animal with a rounded back and rows of pale spots.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Moschiola_indica_in_Singapore_Zoo.jpg",
+      "author": "Drew Avery",
+      "credit_short": "Drew Avery, CC BY 2.0",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q247220; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Moschiola_indica_in_Singapore_Zoo.jpg",
+      "licence": "CC BY 2.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}

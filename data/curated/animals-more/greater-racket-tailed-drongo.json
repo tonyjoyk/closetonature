@@ -1,0 +1,73 @@
+{
+  "slug": "greater-racket-tailed-drongo",
+  "group": "birds",
+  "scientific_name": "Dicrurus paradiseus",
+  "tier": "more",
+  "wikidata_id": "Q856531",
+  "common_name": {
+    "value": "Greater racket-tailed drongo",
+    "status": "sourced",
+    "basis": "Title of the English Wikipedia article linked from Wikidata item Q856531 (English label \"Greater Racket-tailed Drongo\"), read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q856531"
+    }
+  },
+  "wikipedia": {
+    "value": "https://en.wikipedia.org/wiki/Greater_racket-tailed_drongo",
+    "status": "sourced",
+    "basis": "The English Wikipedia sitelink on Wikidata item Q856531, read on 2026-12-05.",
+    "source": {
+      "name": "Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q856531"
+    }
+  },
+  "risk_category": {
+    "value": "LC",
+    "status": "sourced",
+    "basis": "Red List status (property P141) on Wikidata item Q856531, read on 2026-12-05.",
+    "source": {
+      "name": "IUCN Red List category, read from Wikidata",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-05",
+      "url": "https://www.wikidata.org/wiki/Q856531"
+    }
+  },
+  "parks": {
+    "value": [
+      "thattekad",
+      "periyar",
+      "wayanad",
+      "mangalavanam",
+      "parambikulam"
+    ],
+    "status": "draft",
+    "basis": "Exact-location sightings near this park, from the 5 Dec 2026 shortlist of iNaturalist records (data/candidates/kerala-more-final.json); the evidence ladder will label each link later."
+  },
+  "look_for": {
+    "value": "A glossy black bird with a crest on its forehead and long tail streamers that end in small rackets.",
+    "status": "draft",
+    "basis": "Written from general knowledge, not checked."
+  },
+  "photo": {
+    "value": {
+      "file_page": "https://commons.wikimedia.org/wiki/File:Greater_Racket-tailed_Drongo_Dicrurus_paradiseus_(Linnaeus,_1766)_(16169002507).jpg",
+      "author": "Len Worthington",
+      "credit_short": "Len Worthington, CC BY-SA 2.0",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "status": "sourced",
+    "basis": "Image on Wikidata item Q856531; author and licence read from the Commons file page.",
+    "source": {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Greater_Racket-tailed_Drongo_Dicrurus_paradiseus_(Linnaeus,_1766)_(16169002507).jpg",
+      "licence": "CC BY-SA 2.0",
+      "retrieved": "2026-12-05"
+    }
+  }
+}
