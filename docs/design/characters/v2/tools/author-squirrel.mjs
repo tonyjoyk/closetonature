@@ -117,11 +117,11 @@ const data = {
     // one bound per cycle: the fore paws land (0), the back arches as the hind paws come under (0.25),
     // the hind paws land together (0.45) and push (0.7), the body stretches through a low flight (0.92)
     walk: [
-      { at: 0.05, pose: { bones: { root: { y: 0.9 }, chest: { rot: 5 }, hips: { rot: 2 }, head: { rot: -5 } }, chains: { tail: [-3, -3, -2, -2, -1] } } },
+      { at: 0.09, pose: { bones: { root: { y: 0.7 }, chest: { rot: 4 }, hips: { rot: 2 }, head: { rot: -5 } }, chains: { tail: [-3, -3, -2, -2, -1] } } },
       { at: 0.25, pose: { bones: { root: { y: -0.6 }, chest: { rot: 2, x: -1 }, hips: { rot: 7, x: 1.6 }, head: { rot: -1 } }, chains: { tail: [-2, -3, -3, -3, -2] } } },
       { at: 0.48, pose: { bones: { root: { y: 0.8 }, chest: { rot: -3 }, hips: { rot: 2, x: 0.6 }, head: { rot: 2 } }, chains: { tail: [1, 1, 0, -2, -2] } } },
       { at: 0.72, pose: { bones: { root: { y: -1.8 }, chest: { rot: -6, x: 1.2 }, hips: { rot: -4, x: -1.2 }, head: { rot: 4 } }, chains: { tail: [3, 3, 2, 1, 0] } } },
-      { at: 0.92, pose: { bones: { root: { y: -4.2 }, chest: { rot: -1, x: 1.4 }, hips: { rot: -5, x: -1.4 }, head: { rot: 0 } }, chains: { tail: [1, 2, 2, 2, 2] } } },
+      { at: 0.88, pose: { bones: { root: { y: -3.4 }, chest: { rot: -1, x: 1.4 }, hips: { rot: -5, x: -1.4 }, head: { rot: 0 } }, chains: { tail: [1, 2, 2, 2, 2] } } },
     ],
     sniffUp: { bones: { head: { rot: -15, y: -0.6 }, chest: { rot: -4 }, earN: { rot: -8 }, earF: { rot: -6 } }, chains: { tail: [2, 2, 2, 1, 1] } },
     tailFwd: { chains: { tail: [5, 5, 4, 3, 2] } },

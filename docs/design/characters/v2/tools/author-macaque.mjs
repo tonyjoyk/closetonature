@@ -11,7 +11,7 @@ import { blob, tube, ellipse, shift, scaleAbout, legOutline, legDef, eyeParts, d
 const NECK = [21, -52], HEAD_K = 1.1;
 const hd = (pts) => scaleAbout(shift(pts, 0, 12), NECK, HEAD_K);
 const hd1 = (x, y) => hd([[x, y]])[0];
-const BODY = [[18, -58.5], [25, -50.5], [26.5, -40], [20.5, -31], [8, -27], [-8, -27.5], [-22, -29], [-33, -35], [-38, -45], [-36, -55], [-29, -62], [-17, -64.5], [-3, -63], [9, -61.5]];
+const BODY = [[18, -58.5], [25, -50.5], [26.5, -40], [20.5, -31], [8, -27], [-8, -27.5], [-22, -29], [-33, -35], [-38, -45], [-36.5, -54], [-30, -60.5], [-18, -65.5], [-4, -66.5], [9, -63.5]];
 // the mane frames the face on every side: a narrow band over the brow, full
 // cheeks, three soft tufts below; the black crown sits straight on top of it
 const MANE = hd([[41, -85], [35.5, -87.5], [29, -86.5], [23, -83], [18.5, -77.5], [14.5, -72], [17, -66.5], [14, -60.5], [19.5, -59], [21, -53], [27, -55], [31, -49.5], [36.5, -53.5], [42, -55.5], [45.5, -60], [46.5, -67], [46.5, -76], [45, -82]]);
@@ -27,14 +27,14 @@ const FORE = { hip: [20, -40], knee: [18.6, -22], ankle: [17.4, -4.6], toe: [24.
 const HIND = { hip: [-37, -41], knee: [-28.2, -23.5], ankle: [-27.4, -5], toe: [-18.6, 0], bend: 1, blend: [4, 2.5], flex: [0, 150] };
 const FORE_C = [[17.6, -52], [17, -40], [15.4, -30], [14.5, -22], [15.6, -12], [17.2, -6.4], [18.2, -3.4]];
 const FORE_W = [20, 17.5, 14.4, 12.4, 10.6, 9.6, 9.2];
-const HIND_C = [[-28.5, -54], [-27, -41], [-23.4, -31.5], [-21, -23.5], [-24, -13.5], [-27, -7], [-26.8, -3.4]];
-const HIND_W = [27, 24, 18, 14.4, 11.2, 9.8, 9.4];
+const HIND_C = [[-27.6, -45], [-27, -41], [-23.4, -31.5], [-21, -23.5], [-24, -13.5], [-27, -7], [-26.8, -3.4]];
+const HIND_W = [21, 22, 18, 14.4, 11.2, 9.8, 9.4];
 const HAND = { toe: 6.2, heel: 0.8, paw: true, instep: [0.5, 4.4] }, FOOT = { toe: 8, heel: 1.8, paw: true, instep: [0.5, 4.4] };
 const FAR = { fx: 5, hx: 6, y: -2 };
 
 // ------------------------------------------------------------------ palette
 const day = {
-  fur: '#2f2d31', furHi: '#3f3d43', furMid: '#252327', furShade: '#1c1a1e', furLight: '#8f909d', furFar: '#19181b',
+  fur: '#2f2d31', furHi: '#39373c', furMid: '#252327', furShade: '#1c1a1e', furLight: '#80818d', furFar: '#19181b',
   mane: '#bdb8ab', maneHi: '#d2cdc1', maneShade: '#9a9487', maneFar: '#8f897d',
   face: '#242124', faceHi: '#373236', tuft: '#1e1c1f',
   eye: '#8a5524', pupil: '#17120f', glint: '#ffffff', lid: '#242124',
@@ -50,18 +50,17 @@ const EYE = hd1(42.6, -72.2);
 // (dx, dy). The chest bone is not a child of the hips, so its offset is
 // worked out here. k (0..1) is how far into the sit the pose is.
 const rot = ([x, y], deg) => { const a = deg * Math.PI / 180; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]; };
-const SIT = { deg: -56, dx: -3, dy: 33.5, feet: 16, head: 46 };
-function sit(k, { head = SIT.head * k, hands = k, groom = null, tail = [24, 20, 10, -2, -12] } = {}) {
+const SIT = { deg: -56, dx: -17, dy: 31, head: 46 };
+function sit(k, { head = SIT.head * k, hands = k, groom = null, tail = [34, 30, 18, 6, -6] } = {}) {
   const deg = SIT.deg * k, hx = SIT.dx * k, hy = SIT.dy * k;
   const c = rot([CHEST[0] - HIPS[0], CHEST[1] - HIPS[1]], deg);
-  const step = Math.sin(Math.PI * k) * -4; // the paws lift a little while they move to their new spots
-  const nf = groom || [-15, -24, -62];
+  const step = Math.sin(Math.PI * k) * -3; // the hands lift a little on their way up; the feet never leave the ground
+  const nf = groom || [-34, -20, -62];
   return {
     bones: { hips: { x: r1(hx), y: r1(hy), rot: r1(deg) }, chest: { x: r1(HIPS[0] + hx + c[0] - CHEST[0]), y: r1(HIPS[1] + hy + c[1] - CHEST[1]), rot: r1(deg) }, head: { rot: r1(head) } },
     legs: {
-      legNH: { home: k, x: r1(SIT.feet * k), y: r1(step) }, legFH: { home: k, x: r1((SIT.feet - 6) * k), y: r1(step) },
       legNF: { home: hands, x: r1(nf[0] * hands), y: r1(nf[1] * hands + step), rot: r1(nf[2] * hands) },
-      legFF: { home: hands, x: r1(-31 * hands), y: r1(-19 * hands + step), rot: r1(-30 * hands) },
+      legFF: { home: hands, x: r1(-44 * hands), y: r1(-17 * hands + step), rot: r1(-30 * hands) },
     },
     chains: { tail: tail.map((a) => r1(a * k)) },
   };
@@ -81,6 +80,7 @@ const data = {
     near: { base: 'fur', hi: 'furHi', shade: 'furShade', rim: 'furLight', rimAbove: -40, hiScale: 0.6 },
     crown: { base: 'fur' },
     form: { base: 'furMid' },
+    armLit: { base: 'furHi' },
     mane: { base: 'mane', hi: 'maneHi', shade: 'maneShade', hiScale: 0.4, shadeScale: 0.9 },
     face: { base: 'face', hi: 'faceHi', hiScale: 0.3 },
     eye: { base: 'eye' },
@@ -113,6 +113,7 @@ const data = {
     { id: 'legNF', surface: 'near', bind: { chain: 'legNF' }, d: blob(legOutline(FORE_C, FORE_W, { ...HAND, startCap: 0.3 })) },
     { id: 'haunchForm', surface: 'form', over: 'near', bind: BODY_BIND, d: blob([[-13, -50], [-8, -41], [-10, -32], [-18, -27], [-14.5, -36], [-14.5, -44]]) },
     { id: 'shoulderForm', surface: 'form', over: 'near', bind: BODY_BIND, d: blob([[8, -50], [5, -41], [7, -33], [12, -27], [10, -37], [10, -44]]) },
+    { id: 'armLit', surface: 'armLit', over: 'near', bind: { chain: 'legNF' }, d: blob(tube([[13.2, -30], [12, -22], [13.2, -12], [15, -6.4]], [3.4, 4.4, 3.8, 2.6])) },
     { id: 'skull', surface: 'crown', bind: 'head', d: blob(SKULL) },
     { id: 'mane', surface: 'mane', bind: 'head', d: blob(MANE) },
     { id: 'face', surface: 'face', bind: 'head', d: blob(FACE) },
@@ -133,14 +134,14 @@ const data = {
     lookUpPose: { bones: { head: { rot: -10, y: -0.5 }, chest: { rot: -1 } } },
     lookDown: { bones: { head: { rot: 5 } } },
     sitHalf: sit(0.5, { hands: 0.3 }),
-    sit: sit(1, { groom: [-9, -15, -40] }),
-    groomA: sit(1, { head: 60, groom: [-17.5, -28, -70] }),
-    groomB: sit(1, { head: 56, groom: [-13.5, -20, -60] }),
+    sit: sit(1, { groom: [-30, -14, -40] }),
+    groomA: sit(1, { head: 60, groom: [-35.4, -23.4, -70] }),
+    groomB: sit(1, { head: 57, groom: [-33.4, -19.4, -64] }),
   },
   clips: {
     tailCurl: { kind: 'idle', weight: 3, keys: [{ t: 0, pose: 'zero' }, { t: 0.9, pose: 'tailUp' }, { t: 1.9, pose: 'tailLow' }, { t: 3, pose: 'zero' }] },
     lookRound: { kind: 'idle', weight: 2, keys: [{ t: 0, pose: 'zero' }, { t: 1, pose: 'lookUpPose' }, { t: 2.2, pose: 'lookUpPose' }, { t: 3.2, pose: 'lookDown' }, { t: 4.2, pose: 'zero' }] },
-    sitGroom: { kind: 'special', weight: 0, keys: [{ t: 0, pose: 'zero' }, { t: 1, pose: 'sitHalf', ease: 'in' }, { t: 2, pose: 'sit', ease: 'out' }, { t: 2.9, pose: 'groomA' }, { t: 3.8, pose: 'groomB' }, { t: 4.7, pose: 'groomA' }, { t: 5.6, pose: 'groomB' }, { t: 6.5, pose: 'groomA' }, { t: 7.4, pose: 'sit' }, { t: 8.4, pose: 'sitHalf', ease: 'in' }, { t: 9.4, pose: 'zero', ease: 'out' }] },
+    sitGroom: { kind: 'special', weight: 0, keys: [{ t: 0, pose: 'zero' }, { t: 1, pose: 'sitHalf', ease: 'in' }, { t: 2, pose: 'sit', ease: 'out' }, { t: 3, pose: 'groomA' }, { t: 4.1, pose: 'groomB' }, { t: 5.2, pose: 'groomA' }, { t: 6.4, pose: 'groomA' }, { t: 7.4, pose: 'sit' }, { t: 8.4, pose: 'sitHalf', ease: 'in' }, { t: 9.4, pose: 'zero', ease: 'out' }] },
   },
   special: 'sitGroom',
   gait: {
@@ -153,7 +154,7 @@ const data = {
   springs: {},
   breath: { period: 3.6, channels: { 'chest.sy': 0.02, 'hips.sy': 0.01, 'head.y': -0.25 } },
   blink: { channel: 'eyelid:closed', every: [2.8, 5.5], dur: 0.2 },
-  shadow: { x: -4, y: 0, rx: 44, ry: 7, foot: { rx: 7.5, ry: 2.6, dx: -3, dy: 0.4 } },
+  shadow: { x: -14, y: 0, rx: 58, ry: 7, foot: { rx: 7.5, ry: 2.6, dx: -3, dy: 0.4 } },
 };
 
 // drawn at about 80 units tall; enlarged so the rim is as thin against the body as the elephant's

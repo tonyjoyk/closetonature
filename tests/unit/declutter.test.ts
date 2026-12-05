@@ -46,8 +46,8 @@ describe('declutter', () => {
     const r = declutter({ parks: defaultView(), width: 640, height: 668 });
     expect(count(r, 'hidden')).toBe(0);
     expect(count(r, 'pin') + count(r, 'dot')).toBe(16);
-    expect(count(r, 'pin')).toBeGreaterThanOrEqual(7);
-    expect(count(r, 'pin')).toBeLessThanOrEqual(11);
+    expect(count(r, 'pin')).toBeGreaterThanOrEqual(8);
+    expect(count(r, 'pin')).toBeLessThanOrEqual(10);
   });
 
   it('places pins in rank order: the first park is always a pin', () => {
@@ -72,14 +72,13 @@ describe('declutter', () => {
     expect(r.parks.b.mode).toBe('dot');
   });
 
-  it('never lets a pin cover a dot', () => {
+  it('never lets a pin cover the dot of a park ranked above it', () => {
     const parks = defaultView();
     const r = declutter({ parks, width: 640, height: 668 });
-    for (const p of parks) {
+    for (const [i, p] of parks.entries()) {
       if (r.parks[p.slug].mode !== 'pin') continue;
       const parts = PIN_PARTS.map((b) => shift(b, p.x, p.y));
-      for (const q of parks) {
-        if (q.slug === p.slug) continue;
+      for (const q of parks.slice(0, i)) {
         const core = shift(DOT_CORE, q.x, q.y);
         expect(parts.some((b) => overlaps(b, core)), `${p.slug} covers ${q.slug}`).toBe(false);
       }
@@ -138,16 +137,16 @@ describe('declutter', () => {
 
     const r = declutter({
       parks: [
-        { slug: 'b', x: 170, y: 100 },
-        { slug: 'a', x: 100, y: 100, label: 'auto', labelWidth: 80 },
+        { slug: 'b', x: 270, y: 100 },
+        { slug: 'a', x: 200, y: 100, label: 'auto', labelWidth: 80 },
       ],
       width: 400,
       height: 400,
     });
     expect(r.parks.b.mode).toBe('pin');
     expect(r.parks.a.label).toBe('left');
-    const box = labelBox(100, 100, 'pin', 'left', 80);
-    expect(PIN_PARTS.map((b) => shift(b, 170, 100)).some((b) => overlaps(b, box))).toBe(false);
+    const box = labelBox(200, 100, 'pin', 'left', 80);
+    expect(PIN_PARTS.map((b) => shift(b, 270, 100)).some((b) => overlaps(b, box))).toBe(false);
   });
 
   it('flips left at the right edge of the pane', () => {

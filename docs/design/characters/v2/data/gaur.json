@@ -82,7 +82,7 @@
   "poses": {
     "stand": {"bones":{"root":{"y":1.5}}},
     "zero": {},
-    "walk": [{"at":0.06,"pose":{"bones":{"head":{"rot":1,"y":-0.6}},"chains":{"tail":[4,3,1,-1]}}},{"at":0.31,"pose":{"bones":{"head":{"rot":9,"y":2}},"chains":{"tail":[1,2,3,3]}}},{"at":0.56,"pose":{"bones":{"head":{"rot":1,"y":-0.6}},"chains":{"tail":[-4,-3,-1,1]}}},{"at":0.81,"pose":{"bones":{"head":{"rot":9,"y":2}},"chains":{"tail":[-1,-2,-3,-3]}}}],
+    "walk": [{"at":0.06,"pose":{"bones":{"head":{"rot":2,"y":-0.3}},"chains":{"tail":[4,3,1,-1]}}},{"at":0.31,"pose":{"bones":{"head":{"rot":6,"y":1}},"chains":{"tail":[1,2,3,3]}}},{"at":0.56,"pose":{"bones":{"head":{"rot":2,"y":-0.3}},"chains":{"tail":[-4,-3,-1,1]}}},{"at":0.81,"pose":{"bones":{"head":{"rot":6,"y":1}},"chains":{"tail":[-1,-2,-3,-3]}}}],
     "earBack": {"bones":{"earN":{"rot":16},"earF":{"rot":12}}},
     "earFwd": {"bones":{"earN":{"rot":-14},"earF":{"rot":-10}}},
     "tailLeft": {"chains":{"tail":[12,5,-4,-9]}},
