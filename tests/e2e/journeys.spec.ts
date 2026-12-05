@@ -1,0 +1,142 @@
+// T14 gap tests: the parts of J1 to J9 and of the newer features that the area files did not cover.
+// Park labels on tiles (exact words from the data), the 17th park (Idukki), J3 with Back and a deep link,
+// J4 by keyboard on a tile with a park label, J9 across park, search and flag flows, and the phone home.
+import { readFileSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+
+type Animal = { slug: string; name: string; parks: string[]; parks_confirmed: number };
+type Park = { slug: string; name: string; shortName: string };
+const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };
+const BASE = process.env.SITE_BASE ?? '/closetonature/';
+
+const hydrated = (page: Page) => page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
+const map = (page: Page) => page.locator('[data-area="map"]');
+const tile = (page: Page, slug: string) => page.locator(`[data-area="list"] a.tile[data-slug="${slug}"]`);
+async function ready(page: Page, path = 'in/kerala/') {
+  await page.goto(path);
+  await hydrated(page);
+  await expect(map(page)).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
+}
+
+/** The words the tile must carry, from the published counts. */
+function livesIn(parks: number, confirmed: number): string {
+  const n = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : many}`;
+  if (confirmed >= parks) return `Lives in ${n(parks, 'park', 'parks')}`;
+  if (confirmed === 0) return parks === 1 ? '1 park, not confirmed yet' : `${n(parks, 'park', 'parks')}, none confirmed yet`;
+  return `${n(parks, 'park', 'parks')}, ${confirmed} confirmed`;
+}
+
+test.describe('park labels on tiles', () => {
+  test('every tile says how many of its parks a source confirms, in the server HTML', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto(`${baseURL}in/kerala/`);
+    for (const a of INDEX.animals) {
+      await expect(tile(page, a.slug).locator('.tile-meta'), a.slug).toContainText(livesIn(a.parks.length, a.parks_confirmed));
+    }
+    await context.close();
+  });
+
+  test('the data holds all three kinds of label, so the words above are all exercised', () => {
+    const kinds = new Set(INDEX.animals.map((a) => (a.parks_confirmed >= a.parks.length ? 'all' : a.parks_confirmed === 0 ? 'none' : 'some')));
+    expect([...kinds].sort()).toEqual(expect.arrayContaining(['none']));
+    expect(kinds.size).toBeGreaterThanOrEqual(2);
+  });
+});
+
+test.describe('the 17th park, Idukki', () => {
+  const idukki = INDEX.parks.find((p) => p.slug === 'idukki');
+
+  test('there are 17 parks and each is a pin or a dot with a name', async ({ page }) => {
+    expect(INDEX.parks).toHaveLength(17);
+    expect(idukki).toBeTruthy();
+    await ready(page);
+    await expect(map(page).locator('[data-park]')).toHaveCount(INDEX.parks.length);
+    const n = INDEX.animals.filter((a) => a.parks.includes('idukki')).length;
+    await expect(map(page).locator('[data-park="idukki"]')).toHaveAttribute('aria-label', new RegExp(`^${idukki!.name}, ${n} animals?$`));
+  });
+
+  test('search finds it, and choosing it scopes the list and the URL', async ({ page }) => {
+    await ready(page);
+    const box = page.getByRole('combobox', { name: 'Search animals or parks' });
+    await box.fill('idukki');
+    await page.getByRole('listbox', { name: 'Parks' }).getByRole('option', { name: new RegExp(idukki!.name) }).click();
+    await expect(page).toHaveURL(/\?park=idukki$/);
+    const n = INDEX.animals.filter((a) => a.parks.includes('idukki')).length;
+    await expect(page.locator('#list-heading')).toHaveText(`${n} ${n === 1 ? 'animal' : 'animals'} at ${idukki!.name}`);
+  });
+});
+
+test.describe('J3 and J4', () => {
+  test('a park in the link opens scoped, and the chip clears it (choosing a park replaces the history entry, so Back leaves the page)', async ({ page }) => {
+    await ready(page, 'in/kerala/?park=periyar');
+    await expect(map(page).locator('[data-park="periyar"]')).toHaveAttribute('aria-pressed', 'true');
+    const n = INDEX.animals.filter((a) => a.parks.includes('periyar')).length;
+    await expect(page.locator('[data-area="list"] a.tile')).toHaveCount(n);
+    await page.getByRole('button', { name: /\. Show all of Kerala$/ }).click();
+    await expect(page).not.toHaveURL(/park=/);
+    await expect(page.locator('[data-area="list"] a.tile')).toHaveCount(INDEX.animals.length);
+  });
+
+  test('focus on a tile rings exactly its parks, and focus elsewhere clears the rings', async ({ page }) => {
+    await ready(page);
+    await page.getByRole('button', { name: 'Got it' }).click();
+    await page.getByRole('button', { name: 'Not now' }).click();
+    const a = INDEX.animals.find((x) => x.parks.length >= 2)!;
+    await tile(page, a.slug).focus();
+    await expect(map(page).locator('[data-park][data-ring="true"]')).toHaveCount(a.parks.length);
+    for (const slug of a.parks) await expect(map(page).locator(`[data-park="${slug}"]`)).toHaveAttribute('data-ring', 'true');
+    await page.getByRole('combobox', { name: 'Search animals or parks' }).focus(); // Tab would land on the next tile, which rings its own parks
+    await expect(map(page).locator('[data-park][data-ring="true"]')).toHaveCount(0);
+  });
+});
+
+test.describe('J9 across the whole journey', () => {
+  test('park, search, panel, flag (mocked) and the static pages make no request outside the base path', async ({ page, baseURL }) => {
+    const seen: URL[] = [];
+    page.on('request', (r) => seen.push(new URL(r.url())));
+    await page.addInitScript(() => {
+      (window as unknown as { __CTN_FLAG_ENDPOINT__: string }).__CTN_FLAG_ENDPOINT__ = 'https://flags.test/exec';
+    });
+    await page.route('https://flags.test/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }),
+    );
+    await ready(page);
+    await map(page).locator('[data-park]').first().click();
+    await page.getByRole('combobox', { name: 'Search animals or parks' }).fill('frog');
+    await page.keyboard.press('Escape');
+    await page.goto('in/kerala/great-hornbill/');
+    await hydrated(page);
+    await page.getByRole('button', { name: 'More actions' }).click();
+    await page.getByRole('menuitem', { name: 'Flag for review' }).click();
+    await page.getByLabel('Add a note').fill('Test note.');
+    await page.getByRole('dialog').getByRole('button', { name: 'Send' }).click();
+    await expect(page.getByText('Thanks. We got your flag.')).toBeVisible();
+    for (const p of ['how-we-score/', 'sources/']) await page.goto(p);
+    await page.waitForLoadState('networkidle');
+    const origin = new URL(baseURL!).origin;
+    const outside = seen.filter((u) => u.protocol !== 'data:' && u.protocol !== 'blob:' && u.host !== 'flags.test' && (u.origin !== origin || !u.pathname.startsWith(BASE)));
+    expect(outside.map(String)).toEqual([]);
+    expect(seen.filter((u) => u.host === 'flags.test').length).toBeGreaterThan(0);
+  });
+});
+
+test.describe('phone', () => {
+  test.use({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+  test('a flag can be sent from the phone animal page without a map', async ({ page }) => {
+    await page.addInitScript(() => {
+      (window as unknown as { __CTN_FLAG_ENDPOINT__: string }).__CTN_FLAG_ENDPOINT__ = 'https://flags.test/exec';
+    });
+    await page.route('https://flags.test/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }),
+    );
+    await page.goto('in/kerala/great-hornbill/');
+    await hydrated(page);
+    await page.getByRole('button', { name: 'More actions' }).click();
+    await page.getByRole('menuitem', { name: 'Flag for review' }).click();
+    await page.getByLabel('Add a note').fill('Phone note.');
+    await page.getByRole('dialog').getByRole('button', { name: 'Send' }).click();
+    await expect(page.getByText('Thanks. We got your flag.')).toBeVisible();
+    await expect(page.locator('[data-area="map"]')).toBeHidden();
+  });
+});

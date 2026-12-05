@@ -9,19 +9,26 @@ import type { IndexAnimal, IndexPark } from '../../lib/types';
 import type { Group } from '../../lib/url';
 import type { MapHandle } from '../../state/map';
 import { createCharacter, type Character, type CharacterInput } from '../../vendor/characters/engine/index.js';
-import { createRoamWorld, decodeMasks, type RoamContext, type RoamPark, type RoamRect, type RoamWorld, type Roamer } from '../../vendor/characters/roam/roam.js';
+import { createRoamWorld, decodeMasks, type RoamContext, type RoamMasks, type RoamPark, type RoamRect, type RoamWorld, type Roamer } from '../../vendor/characters/roam/roam.js';
 import masksUrl from '../../vendor/characters/roam/masks.json?url';
 import { linkedParks, speciesByPark } from './links';
-import { ROAMERS, SPECIAL_LEAD, WORLD_SPECIES, clearanceBox, inSeason, type Box, type RoamerDef } from './species';
+import { ROAMERS, SPECIAL_LEAD, WORLD_SPECIES, bodyBox, inSeason, type Box, type RoamerDef } from './species';
 
 // ---------------------------------------------------------------- tuning
 /**
- * Gap between a roamer's whole drawn box and every pin, dot, label, control and card (BUD-7), at every
- * zoom. The character study asks for 24 px around a 48 by 40 px box; the drawings are up to 96 by 55 px,
- * so 12 px around the true box keeps an animal at least as far from a pin as that rule did.
- * 12 px is also the coordinator's default for state zoom (roam README, 5 Dec 2026).
+ * Gap between a roamer's body box and every pin, dot, label, control and card (BUD-7), at every zoom.
+ * 12 px is the coordinator's value (roam README and the tuning round of 5 Dec 2026).
  */
 const UI_GAP = 12;
+/**
+ * Size on the map. At the view of all of Kerala the animals are drawn at three quarters of their map
+ * size (36 px tall, the frog 24), and grow to the full 48 px by park zoom. Zooms are 256 px tile zooms,
+ * as in the roam world. The size moves in steps of a twentieth, so baked parts are reused.
+ */
+const SIZE_STATE = 0.75;
+const SIZE_ZOOM: [number, number] = [7.75, 9];
+/** The spec's own spacing between two roamers (BUD-6); never less than one body box. */
+const SPACING = 64;
 /**
  * Share of a home ring an animal must be able to stand on (the roam world's own value is 0.15).
  * At the state view the pins leave two small clear patches of land, at the north tip and in the south.
@@ -76,6 +83,8 @@ export interface RoamInputs {
   paused: boolean;
   /** 1 to 12, or null for today's month */
   month: number | null;
+  /** which cards are open on the map; a change makes the runtime read the boxes again at once */
+  cards: string;
 }
 
 /** What RoamLayer needs to render one roamer's button. */
@@ -120,13 +129,16 @@ export interface RoamDebug {
     seed: number;
     band: string;
     gap: number;
-    box: { w: number; h: number; down: number };
+    /** the clearance box at this zoom, and the size the animals are drawn at (1 is full map size) */
+    box: { w: number; h: number };
+    size: number;
     month: number;
     loaded: string[];
     fans: number;
     glides: number;
     specials: number;
     skips: { kind: number; wait: number; time: number; room: number };
+    longest: { fit: number; step: number };
   };
   roamers(): {
     id: string;
@@ -141,11 +153,14 @@ export interface RoamDebug {
     speed: number;
     pose: 'base' | 'special' | 'glide';
     box: { x: number; y: number; w: number; h: number };
+    corners: [number, number][];
   }[];
   uiRects(): RoamRect[];
   context(): { bounds: number[]; zoom: number; w: number; h: number; parks: RoamPark[]; anchors: { park: string; x: number; y: number; r: number }[] };
   bench(count: number, frames?: number): { medianMs: number; p95Ms: number; count: number; frames: number; species: string[] };
   fanDueNow(): void;
+  /** for a close look: the next long enough idle of this animal plays its signature clip, if it has room */
+  specialNext(slug: string | null): void;
 }
 
 const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
@@ -155,13 +170,55 @@ const median = (a: number[]) => {
   return s[Math.floor(s.length / 2)];
 };
 
+/**
+ * Marks, inside one part of the mask, the cells where an animal may stand so that its whole body box
+ * is on Kerala's ground: the cell itself is land, and every cell from `hx` to the left to `hx` to the
+ * right, and from the feet up to `up` cells north, is territory. Running sums, so the cost does not
+ * grow with the box; only the rows and columns on screen are worked out.
+ */
+function bodyLand(
+  out: Uint8Array,
+  territory: Uint8Array,
+  land: Uint8Array,
+  w: number,
+  hx: number,
+  up: number,
+  part: { c0: number; c1: number; r0: number; r1: number },
+): void {
+  const { c0, c1, r0, r1 } = part;
+  const a = Math.max(0, c0 - hx);
+  const b = Math.min(w - 1, c1 + hx);
+  const sum = new Int32Array(w + 1);
+  const run = new Int32Array(c1 - c0 + 1);
+  for (let r = Math.max(0, r0 - up); r <= r1; r++) {
+    const o = r * w;
+    sum[a] = 0;
+    for (let x = a; x <= b; x++) sum[x + 1] = sum[x] + territory[o + x];
+    for (let x = c0; x <= c1; x++) {
+      const wide = x - hx >= 0 && x + hx < w && sum[x + hx + 1] - sum[x - hx] === 2 * hx + 1;
+      const k = x - c0;
+      run[k] = wide ? run[k] + 1 : 0;
+      if (r >= r0) out[o + x] = run[k] > up && land[o + x] ? 1 : 0;
+    }
+  }
+}
+
 export class RoamRuntime {
   private readonly map: MapLibreMap;
   private readonly handle: MapHandle;
   private readonly canvas: HTMLCanvasElement;
   private readonly g: CanvasRenderingContext2D;
   private readonly onList: (list: ProxyInfo[]) => void;
-  private readonly box = clearanceBox();
+  /** the body box at full map size; the roam world gets it scaled by `size` */
+  private box = bodyBox(new Date().getMonth() + 1);
+  private size = 1;
+  private boxMonth = 0;
+  private masks: RoamMasks | null = null;
+  private land0: Uint8Array | null = null;
+  private territory: Uint8Array | null = null;
+  private landKey = '';
+  private landBuf: Uint8Array | null = null;
+  private landPart: { c0: number; c1: number; r0: number; r1: number } | null = null;
   private readonly seed = Math.floor(Math.random() * 0xffff) + 1;
   private rand: () => number;
 
@@ -209,6 +266,9 @@ export class RoamRuntime {
   private skips = { kind: 0, wait: 0, time: 0, room: 0 };
   private fanDue = new Map<string, number>(); // park|slug -> active seconds when the next fan may start
   private fanBy: string | null = null;
+  private forceSpecial: string | null = null;
+  /** the longest single calls so far, in ms: the land mask for a new zoom, and the roam world's step */
+  private longest = { fit: 0, step: 0 };
 
   private scratch: HTMLCanvasElement | null = null;
   private sg: CanvasRenderingContext2D | null = null;
@@ -337,7 +397,8 @@ export class RoamRuntime {
       this.parksDirty = true;
       this.contextAt = -Infinity;
     }
-    if (!prev || prev.paused !== inputs.paused || this.parksDirty) this.wake();
+    if (prev && prev.cards !== inputs.cards) this.contextAt = -Infinity; // a card opened or closed (BUD-7)
+    if (!prev || prev.paused !== inputs.paused || prev.cards !== inputs.cards || this.parksDirty) this.wake();
   }
 
   /** The roamer under keyboard focus and the one under the pointer. Either one stops for you (INT-3). */
@@ -371,25 +432,31 @@ export class RoamRuntime {
   private async start(): Promise<void> {
     const res = await fetch(masksUrl);
     if (!res.ok) throw new Error(`masks: ${res.status}`);
-    const masks = decodeMasks(await res.json());
+    const json = (await res.json()) as { w: number; h: number; territory?: number[] };
+    const masks = decodeMasks(json);
     if (this.destroyed) return;
+    this.masks = masks;
+    this.land0 = masks.land;
+    // territory: the land with its small waters closed (scripts/vendor-characters.mjs), same run-length form
+    if (json.territory) {
+      const t = new Uint8Array(json.w * json.h);
+      let i = 0;
+      let v = 0;
+      for (const n of json.territory) {
+        if (v) t.fill(1, i, i + n);
+        i += n;
+        v ^= 1;
+      }
+      this.territory = t;
+    }
     this.world = createRoamWorld({
       masks,
       seed: this.seed,
       species: WORLD_SPECIES,
-      // The roam world's own 64 px between two roamers was set for 48 px boxes. The drawings are up to
-      // 96 px long, so two animals keep a whole box apart and never stand on each other (BUD-6). A home
-      // ring is 140 px across at park zoom: with that spacing it holds one animal that can still walk,
-      // so each park shows one at a time (BUD-2 allows up to 3) and the rotation brings the others.
-      config: {
-        boxW: this.box.w,
-        boxH: this.box.h,
-        clearance: 'box',
-        uiGap: UI_GAP,
-        spacing: Math.max(64, this.box.w),
-        perParkPark: 1,
-        minWalkable: MIN_WALKABLE,
-      },
+      // One animal for each park at park zoom too (BUD-2 allows up to 3): a home ring is 140 px across,
+      // and with a body box between them two animals have no room left to walk. The rotation brings
+      // the park's other species.
+      config: { boxW: this.box.w, boxH: this.box.h, clearance: 'box', uiGap: UI_GAP, spacing: SPACING, perParkPark: 1, minWalkable: MIN_WALKABLE },
     });
     (window as { __ctnRoam?: RoamDebug }).__ctnRoam = this.debug;
     this.lastTick = performance.now();
@@ -477,8 +544,13 @@ export class RoamRuntime {
     // Park zoom keeps a home ring nearer its park than the roam world's own limit (see ANCHOR_PARK).
     const t = clamp((ctx.zoom - world.config.zoomState) / (world.config.zoomPark - world.config.zoomState), 0, 1);
     world.config.anchorMax = t >= 0.5 ? ANCHOR_PARK : ANCHOR_STATE;
-
+    const t1 = performance.now();
+    this.fit(world, ctx.zoom, ctx.month);
+    const t2 = performance.now();
     const list = world.step(dt, ctx);
+    const t3 = performance.now();
+    this.longest.fit = Math.max(this.longest.fit, t2 - t1);
+    this.longest.step = Math.max(this.longest.step, t3 - t2);
     if (!world.frozen && !still) this.activeSeconds += dt;
     this.act(list, dt, still, world.frozen);
     this.draw(list);
@@ -494,6 +566,57 @@ export class RoamRuntime {
       this.frameAt.shift();
     }
     this.watchCost(now);
+  }
+
+  /**
+   * Size, clearance box and standable land for this zoom.
+   * - The animals are smaller at the view of all of Kerala and full size by park zoom.
+   * - The roam world's one box is the body box at that size.
+   * - The land mask is worn down by that box, so a place is standable only if the whole body box
+   *   around it lies on Kerala's ground: never over the sea, a wide backwater or a neighbouring state.
+   */
+  private fit(world: RoamWorld, zoom: number, month: number): void {
+    const k = clamp((zoom - SIZE_ZOOM[0]) / (SIZE_ZOOM[1] - SIZE_ZOOM[0]), 0, 1);
+    const size = Math.round((SIZE_STATE + (1 - SIZE_STATE) * k) * 20) / 20;
+    if (size !== this.size || month !== this.boxMonth) {
+      this.size = size;
+      this.boxMonth = month;
+      this.box = bodyBox(month);
+      for (const a of this.actors.values()) a.scale = a.char.scaleFor(a.def.size) * size;
+      this.listKey = ''; // the buttons change size too
+    }
+    const boxW = 2 * Math.ceil((this.box.w * size) / 2);
+    const boxH = Math.ceil(this.box.h * size);
+    world.config.boxW = boxW;
+    world.config.boxH = boxH;
+    world.config.spacing = Math.max(SPACING, boxW);
+
+    const masks = this.masks;
+    if (!masks || !this.territory || !this.land0 || this.mapMoving || this.W < 2) return;
+    // box size in mask cells at this zoom (a cell is 1/375 of a degree; latitude is stretched by Mercator)
+    const b = this.ctx.bounds;
+    const pxPerDeg = this.W / (b[2] - b[0]);
+    const lat = ((b[1] + b[3]) / 2) * (Math.PI / 180);
+    const hx = Math.ceil(boxW / 2 / (pxPerDeg * masks.res));
+    const up = Math.ceil(boxH / ((pxPerDeg / Math.cos(lat)) * masks.res));
+    // only the part of the mask that is on screen
+    const part = {
+      c0: clamp(Math.floor((b[0] - masks.west) / masks.res) - 2, 0, masks.w - 1),
+      c1: clamp(Math.ceil((b[2] - masks.west) / masks.res) + 2, 0, masks.w - 1),
+      r0: clamp(Math.floor((masks.north - b[3]) / masks.res) - 2, 0, masks.h - 1),
+      r1: clamp(Math.ceil((masks.north - b[1]) / masks.res) + 2, 0, masks.h - 1),
+    };
+    const key = `${hx},${up},${part.c0},${part.c1},${part.r0},${part.r1}`;
+    if (key === this.landKey) return;
+    this.landKey = key;
+    const out = (this.landBuf ??= new Uint8Array(masks.w * masks.h));
+    // clear what the last view left, then work this view out
+    const p = this.landPart;
+    if (p) for (let r = p.r0; r <= p.r1; r++) out.fill(0, r * masks.w + p.c0, r * masks.w + p.c1 + 1);
+    this.landPart = part;
+    bodyLand(out, this.territory, this.land0, masks.w, hx, up, part);
+    // A new view makes the roam world lay its rings out again, and it reads this mask when it does.
+    masks.land = out;
   }
 
   /** ADR "Frame budget": slow frames for 3 s halve the rate; if they stay slow, the animals stand still. */
@@ -516,8 +639,8 @@ export class RoamRuntime {
   /** Boxes of every pin, dot, label, control and card, in map pixels. True if they changed. */
   private readRects(): boolean {
     const root = this.map.getContainer();
+    const pane = root.parentElement ?? root;
     const o = root.getBoundingClientRect();
-    const down = this.box.down;
     const rects: RoamRect[] = [];
     let key = '';
     const add = (r: DOMRect) => {
@@ -527,24 +650,30 @@ export class RoamRuntime {
       const w = Math.round(r.width * 2) / 2;
       const h = Math.round(r.height * 2) / 2;
       if (x > this.W || y > this.H || x + w < 0 || y + h < 0) return;
-      // The contact shadow lies a little below the feet: move each box's top edge up by that much.
-      rects.push({ x, y: y - down, w, h: h + down });
+      rects.push({ x, y, w, h });
       key += `${x},${y},${w},${h};`;
     };
+    const sig = (r: DOMRect) => `${r.left},${r.top},${r.width},${r.height}`;
     // A dot is a 32 px button around a small mark. Only the mark can be seen, so only the mark (with its
     // halo) is kept clear; with the gap on top, a roamer still never reaches the button. A dot that is
     // chosen, ringed or in focus is drawn larger and keeps its whole button.
     const marks = new Map<string, number>();
-    const sig = (r: DOMRect) => `${r.left},${r.top},${r.width},${r.height}`;
     for (const el of root.querySelectorAll<HTMLElement>('.ui-dot')) {
       const plain = !el.dataset.ring && !el.dataset.focus && !el.matches(':focus-visible');
       const size = !plain ? 0 : el.dataset.state === 'normal' ? DOT_MARK : el.dataset.state === 'faded' ? DOT_MARK_FADED : 0;
       if (size) marks.set(sig(el.getBoundingClientRect()), size);
     }
+    // The map controls and the corner are columns of buttons. The column's own box is wider than most
+    // of its buttons, so each button is kept clear on its own and the empty part of the column is not.
+    const groups = new Map<string, Element>();
+    for (const el of pane.querySelectorAll('.map-controls, .map-corner')) groups.set(sig(el.getBoundingClientRect()), el);
     for (const r of this.handle.obstacles()) {
       const mark = marks.get(sig(r));
+      const group = groups.get(sig(r));
       if (mark && r.width > mark && r.height > mark) add(new DOMRect(r.left + (r.width - mark) / 2, r.top + (r.height - mark) / 2, mark, mark));
-      else add(r);
+      else if (group) {
+        for (const child of group.children) if (!child.matches('.map-card')) add(child.getBoundingClientRect());
+      } else add(r);
     }
     // the visitor's own mark, which the handle's list leaves out
     for (const el of root.querySelectorAll('.map-you')) add(el.getBoundingClientRect());
@@ -630,7 +759,7 @@ export class RoamRuntime {
         const json = this.data.get(r.species);
         if (!def || !json) continue;
         const char = createCharacter(json, { size: def.size, seed: Math.floor(this.rand() * 1e6) + 1, phase: this.rand(), pixelRatio: this.dpr });
-        a = { def, char, scale: char.scaleFor(def.size), lastDistance: r.distance, lastOpacity: -1, prevState: '', special: 'no', specialIdle: 0, glide: null, glideWait: false, seen, px: NaN, py: NaN };
+        a = { def, char, scale: char.scaleFor(def.size) * this.size, lastDistance: r.distance, lastOpacity: -1, prevState: '', special: 'no', specialIdle: 0, glide: null, glideWait: false, seen, px: NaN, py: NaN };
         this.actors.set(r.id, a);
       }
       a.seen = seen;
@@ -740,10 +869,11 @@ export class RoamRuntime {
     return c.walkT === 0 && !c.clip && !c.pending && !a.glide && c.air === 0 && (!c.hop || c.hop.t < 0) && Math.abs(c.faceT) === 1;
   }
 
-  /** The drawn box of a pose, in map pixels, for the way the animal faces. */
+  /** The drawn box of a pose at the current size, in map pixels, for the way the animal faces. */
   private poseBox(r: Roamer, a: Actor, box: Box): { x: number; y: number; w: number; h: number } {
+    const k = this.size;
     const right = a.char.faceWant >= 0;
-    return { x: r.x - (right ? box.back : box.fwd), y: r.y - box.up, w: box.fwd + box.back, h: box.up + box.down };
+    return { x: r.x - (right ? box.back : box.fwd) * k, y: r.y - box.up * k, w: (box.fwd + box.back) * k, h: (box.up + box.down) * k };
   }
 
   private clear(b: { x: number; y: number; w: number; h: number }, gap: number): boolean {
@@ -761,7 +891,9 @@ export class RoamRuntime {
       return false;
     };
     if (r.focused || r.displaced) return false;
-    if (a.def.rareSpecial) {
+    if (this.forceSpecial === r.species) {
+      // asked for through the debug hook: time and room still decide
+    } else if (a.def.rareSpecial) {
       // The fan is a rare treat: one bird at a time, minutes apart for each bird, never soon after it appears.
       const k = `${r.park}|${r.species}`;
       let due = this.fanDue.get(k);
@@ -785,7 +917,9 @@ export class RoamRuntime {
     const len = Math.hypot(dx, dy);
     if (len < GLIDE_MIN_PX) return;
     // the air above the whole path must be clear of pins, labels and controls
-    const wide: Box = { fwd: Math.max(box.fwd, box.back), back: Math.max(box.fwd, box.back), up: box.up, down: box.down };
+    const k = this.size;
+    const half = Math.max(box.fwd, box.back) * k;
+    const wide: Box = { fwd: half, back: half, up: box.up * k, down: box.down * k };
     for (let i = 0; i <= 4; i++) {
       const x = r.x + (dx * i) / 4;
       const y = r.y + (dy * i) / 4;
@@ -859,10 +993,11 @@ export class RoamRuntime {
       const el = this.proxies.get(r.id);
       if (!a || !el) continue;
       const b = a.def.extents.base;
+      const k = this.size;
       const right = a.char.face >= 0;
       const lift = a.char.alt > 0 ? a.char.alt * a.scale : 0;
-      const x = r.x - (right ? b.back : b.fwd);
-      const y = r.y - b.up - lift;
+      const x = r.x - (right ? b.back : b.fwd) * k;
+      const y = r.y - b.up * k - lift;
       if (Math.abs(x - a.px) < 0.25 && Math.abs(y - a.py) < 0.25) continue;
       a.px = x;
       a.py = y;
@@ -879,7 +1014,7 @@ export class RoamRuntime {
       const a = this.actors.get(r.id);
       if (!a || r.state === 'leave') continue;
       const b = a.def.extents.base;
-      out.push({ id: r.id, slug: r.species, animal: names.get(r.species) ?? r.species, park: r.park, parkName: r.parkName, w: Math.max(32, b.fwd + b.back), h: Math.max(32, b.up) });
+      out.push({ id: r.id, slug: r.species, animal: names.get(r.species) ?? r.species, park: r.park, parkName: r.parkName, w: Math.max(32, Math.round((b.fwd + b.back) * this.size)), h: Math.max(32, Math.round(b.up * this.size)) });
     }
     this.onList(out);
   }
@@ -897,11 +1032,13 @@ export class RoamRuntime {
       seed: this.seed,
       band: this.world?.band ?? '',
       gap: this.world?.config.uiGap ?? 0,
-      box: this.box,
+      box: { w: this.world?.config.boxW ?? 0, h: this.world?.config.boxH ?? 0 },
+      size: this.size,
       month: this.ctx.month ?? 0,
       loaded: [...this.data.keys()],
       ...this.counts,
       skips: { ...this.skips },
+      longest: { ...this.longest },
     }),
     roamers: () =>
       (this.world?.roamers ?? []).flatMap((r) => {
@@ -909,12 +1046,21 @@ export class RoamRuntime {
         if (!a) return [];
         const pose = a.glide ? 'glide' : a.special !== 'no' ? 'special' : 'base';
         const e = a.def.extents;
-        const box = pose === 'glide' ? e.glideBox! : pose === 'special' ? e.specialBox : e.base;
+        const k = this.size;
+        // What must stay clear and on land: the body while it walks or stands, the whole drawing of a
+        // signature clip or a glide.
+        const box = pose === 'glide' ? e.glideBox! : pose === 'special' ? e.specialBox : e.body;
         const right = a.char.face >= 0;
         // while it turns round, both sides count
         const turning = Math.abs(a.char.faceT) !== 1;
-        const back = turning ? Math.max(box.back, box.fwd) : right ? box.back : box.fwd;
-        const fwd = turning ? Math.max(box.back, box.fwd) : right ? box.fwd : box.back;
+        const back = (turning ? Math.max(box.back, box.fwd) : right ? box.back : box.fwd) * k;
+        const fwd = (turning ? Math.max(box.back, box.fwd) : right ? box.fwd : box.back) * k;
+        const x0 = r.x - back;
+        const y0 = r.y - box.up * k;
+        const at = (x: number, y: number): [number, number] => {
+          const l = this.map.unproject([x, y]);
+          return [l.lng, l.lat];
+        };
         return [
           {
             id: r.id,
@@ -928,7 +1074,9 @@ export class RoamRuntime {
             opacity: r.opacity,
             speed: r.speed,
             pose,
-            box: { x: r.x - back, y: r.y - box.up, w: back + fwd, h: box.up + box.down },
+            box: { x: x0, y: y0, w: back + fwd, h: (box.up + box.down) * k },
+            // the body's corners on the ground and at its top, as longitude and latitude
+            corners: [at(x0, r.y), at(x0 + back + fwd, r.y), at(x0, y0), at(x0 + back + fwd, y0)],
           },
         ];
       }),
@@ -972,6 +1120,9 @@ export class RoamRuntime {
       const world = this.world;
       if (world) this.draw(world.roamers);
       return { medianMs: times[Math.floor(times.length / 2)], p95Ms: times[Math.floor(times.length * 0.95)], count, frames, species: chars.map((c) => c.def.engine) };
+    },
+    specialNext: (slug) => {
+      this.forceSpecial = slug;
     },
     fanDueNow: () => {
       for (const k of this.fanDue.keys()) this.fanDue.set(k, 0);

@@ -6,7 +6,7 @@ import './roam.css';
 import { createPortal } from 'preact/compat';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { roam as copy } from '../../copy/roam';
-import { parkCounts, type MapHandle } from '../../state/map';
+import { keyOpen, parkCounts, type MapHandle } from '../../state/map';
 import { roamMonth, roamStatus } from '../../state/roam';
 import { data, focusAnimal, group, openAnimal, openAnimalBySlug, parkRank, selectedPark, ui } from '../../state/store';
 import { RoamRuntime, type ProxyInfo } from './runtime';
@@ -120,6 +120,7 @@ export default function RoamLayer({ handle }: { handle: MapHandle }) {
     counts: parkCounts.value,
     paused: ui.value.animalsPaused,
     month: roamMonth.value,
+    cards: `${keyOpen.value ? 'key' : ''}|${ui.value.locationCard}`,
   };
   useEffect(() => {
     if (index) runtime.current?.setInputs(inputs);

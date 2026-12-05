@@ -14,7 +14,10 @@ interface Extents {
   size: number;
   special: string;
   specialSeconds: number;
+  /** everything drawn while it walks, stands or plays a small idle */
   base: Box;
+  /** the body alone, without tail, trunk or train, standing and walking */
+  body: Box;
   specialBox: Box;
   glideBox?: Box;
 }
@@ -94,20 +97,20 @@ export const ROAMERS: Record<string, RoamerDef> = Object.fromEntries(
 export const WORLD_SPECIES: Record<string, RoamSpecies> = Object.fromEntries(Object.entries(ROAMERS).map(([slug, d]) => [slug, d.world]));
 
 /**
- * The one box the roam world keeps clear of pins, labels and controls: wide and tall enough for every
- * species while it walks, stands or plays a small idle, whichever way it faces. Signature clips and
- * the glide reach further; the runtime checks their own boxes before it lets them start.
+ * The one box the roam world keeps clear of pins, labels and controls, and wholly on Kerala's ground:
+ * the body of the largest species in season, whichever way it faces, at full map size. A tail or a
+ * trunk may reach past it (it is drawn under the pins). Signature clips and the glide reach much
+ * further; the runtime checks their own whole boxes before it lets them start.
  */
-export function clearanceBox(): { w: number; h: number; down: number } {
-  let half = 24;
-  let up = 40;
-  let down = 0;
+export function bodyBox(month: number): { w: number; h: number } {
+  let half = 20;
+  let up = 30;
   for (const d of Object.values(ROAMERS)) {
-    half = Math.max(half, d.extents.base.fwd, d.extents.base.back);
-    up = Math.max(up, d.extents.base.up);
-    down = Math.max(down, d.extents.base.down);
+    if (!inSeason(d, month)) continue;
+    half = Math.max(half, d.extents.body.fwd, d.extents.body.back);
+    up = Math.max(up, d.extents.body.up);
   }
-  return { w: half * 2, h: up, down };
+  return { w: half * 2, h: up };
 }
 
 /** Does the species show in this month (1 to 12)? The purple frog roams from June to September. */

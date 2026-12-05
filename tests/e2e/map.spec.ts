@@ -112,6 +112,7 @@ test.describe('map', () => {
   });
 
   test('opening an animal fits the map to its parks', async ({ page }) => {
+    test.slow(); // the map eases for a moment, and software WebGL on a busy machine is slow to settle
     await ready(page);
     await page.locator(`[data-area="list"] a.tile[data-slug="${SPREAD.slug}"]`).click();
     await expect(page).toHaveURL(new RegExp(`in/kerala/${SPREAD.slug}/`));
@@ -123,7 +124,7 @@ test.describe('map', () => {
         .poll(async () => {
           const b = await mark.boundingBox();
           return !!b && b.x >= box.x && b.x + b.width <= box.x + box.width && b.y >= box.y && b.y + b.height <= box.y + box.height;
-        })
+        }, { timeout: 15_000 })
         .toBe(true);
     }
   });
@@ -131,6 +132,7 @@ test.describe('map', () => {
 
 test.describe('map key', () => {
   test('opens by itself on the first visit only, then from its button', async ({ page }) => {
+    test.slow(); // two map loads and a 4 s wall-clock wait for the location card: close to the 30 s limit on a busy machine
     await ready(page, 'in/kerala/', { closeHelp: false });
     const key = page.getByRole('group', { name: 'Map key' });
     await expect(key).toBeVisible();
@@ -141,7 +143,7 @@ test.describe('map key', () => {
     await ready(page, 'in/kerala/', { closeHelp: false });
     await expect(key).toBeHidden();
     // The location card comes after a few seconds when the key was seen before (LR-S4).
-    await expect(page.getByRole('region', { name: 'See which parks are near you?' })).toBeVisible({ timeout: 8000 });
+    await expect(page.getByRole('region', { name: 'See which parks are near you?' })).toBeVisible({ timeout: 15_000 });
     const button = page.getByRole('button', { name: 'Map key' });
     await expect(button).toHaveAttribute('aria-expanded', 'false');
     await button.click();

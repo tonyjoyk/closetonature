@@ -1,7 +1,7 @@
 {
  "note": "Written by scripts/vendor-characters.mjs. Do not edit by hand.",
  "source": "commit 6408bfe",
- "script": "a228bf1209a643d84baddc82711fe50096e5238a79be96614bafeb1815e0de68",
+ "script": "32a2ebb50bb263af2dce1159fa3f92c61c1cb607fe7ddee0756779ac179120fc",
  "sources": {
   "docs/design/characters/v2/engine/character.js": "fd84bf4cd10ba7331c0967f5e435ad0cca3602037bb6f4db4347938eded5e177",
   "docs/design/characters/v2/engine/ik.js": "f2aeefca95e2e71858b34e025647a77be39c1e2a475f83e6ccca24b8713f7d35",

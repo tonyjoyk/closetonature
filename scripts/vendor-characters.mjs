@@ -10,7 +10,8 @@
 //   roam/roam.js       docs/design/characters/roam/roam.js, byte for byte under a header
 //   data/<id>.json     docs/design/characters/v2/data, without whitespace and "about" notes
 //   roam/masks.json    the roam world's land and forest masks, cut to the app's Kerala outline
-//                      (public/geo/kerala-outline.geojson, task T01), so no roamer stands outside it
+//                      (public/geo/kerala-outline.geojson, task T01), so no roamer stands outside it,
+//                      plus a territory mask (land with small waters closed) for the body box
 //   extents.json       how far each species is drawn from its feet point at map size, measured by
 //                      running the engine here (walk, every idle, the special, the glide)
 //   engine/index.d.ts, roam/roam.d.ts   types for the two interfaces the app uses
@@ -164,8 +165,41 @@ for (const f of dataFiles) {
     forest[i] &= inside[i];
     after += land[i];
   }
+  // Territory: the ground an animal's whole body may be drawn over. It is the land with its rivers,
+  // reservoirs and other small gaps closed (up to about 2.4 km wide), still inside the outline. The sea,
+  // the wide backwaters and the neighbouring states stay out. The app wears this mask down by the body
+  // box at each zoom, so no animal hangs over the coast or the border.
+  const CLOSE = 4; // cells, about 1.2 km each way
+  const box = (src, r, all) => {
+    // square window of radius r: all cells set (erode) or any cell set (dilate), in two passes
+    const pass = (a, horizontal) => {
+      const o = new Uint8Array(a.length);
+      const n = horizontal ? m.w : m.h;
+      const lines = horizontal ? m.h : m.w;
+      const P = new Int32Array(n + 1);
+      for (let l = 0; l < lines; l++) {
+        for (let i = 0; i < n; i++) P[i + 1] = P[i] + a[horizontal ? l * m.w + i : i * m.w + l];
+        for (let i = 0; i < n; i++) {
+          const lo = Math.max(0, i - r);
+          const hi = Math.min(n, i + r + 1);
+          const count = P[hi] - P[lo];
+          // past the mask's edge counts as not set
+          const v = all ? (count === 2 * r + 1 ? 1 : 0) : count > 0 ? 1 : 0;
+          o[horizontal ? l * m.w + i : i * m.w + l] = v;
+        }
+      }
+      return o;
+    };
+    return pass(pass(src, true), false);
+  };
+  const territory = box(box(land, CLOSE, false), CLOSE, true);
+  let filled = 0;
+  for (let i = 0; i < territory.length; i++) {
+    territory[i] = (territory[i] | land[i]) & inside[i];
+    filled += territory[i] - land[i];
+  }
   const out = {
-    note: `${m.note} Cut to public/geo/kerala-outline.geojson by scripts/vendor-characters.mjs: ${before - after} of ${before} land cells fell outside it.`,
+    note: `${m.note} Cut to public/geo/kerala-outline.geojson by scripts/vendor-characters.mjs: ${before - after} of ${before} land cells fell outside it. territory: land with gaps up to ${2 * CLOSE} cells wide closed (${filled} cells), same encoding.`,
     west: m.west,
     north: m.north,
     res: m.res,
@@ -173,6 +207,7 @@ for (const f of dataFiles) {
     h: m.h,
     land: rle(land),
     forest: rle(forest),
+    territory: rle(territory),
   };
   put(join(OUT, 'roam', 'masks.json'), JSON.stringify(out));
   console.log(`masks: ${before - after} of ${before} land cells were outside the app's outline and are now off.`);
@@ -232,6 +267,31 @@ for (const f of dataFiles) {
       for (let i = 0; i < 120; i++) { c.update(DT, { speed: walkSpeed, heading: 0 }); grow(c, base); }
     }
 
+    // The body alone, without tail, trunk or train: standing and walking.
+    const loose = new Set((data.chains || []).map((c) => c.id));
+    const isBody = data.parts.map((p) => {
+      const bone = typeof p.bind === 'string' ? p.bind.split('.')[0] : p.bind && p.bind.chain;
+      return !(loose.has(bone) || bone === 'tail');
+    });
+    const body = box();
+    {
+      const c = make(6);
+      const growBody = () => {
+        c.pts.forEach((pts, pi) => {
+          if (!isBody[pi]) return;
+          for (let i = 0; i < pts.length; i += 2) {
+            const x = pts[i] * scale;
+            const y = pts[i + 1] * scale;
+            if (x > body.fwd) body.fwd = x;
+            if (-x > body.back) body.back = -x;
+            if (-y > body.up) body.up = -y;
+          }
+        });
+      };
+      for (let i = 0; i < 60; i++) { c.update(DT, { speed: 0, heading: 0, state: 'pause' }); growBody(); }
+      for (let i = 0; i < 600; i++) { c.update(DT, { speed: walkSpeed, heading: 0 }); growBody(); }
+    }
+
     const special = box();
     {
       const c = make(4);
@@ -249,10 +309,10 @@ for (const f of dataFiles) {
       for (let i = 0; i < 60; i++) { c.update(DT, { speed: 0, heading: 0, state: 'pause' }); grow(c, glide); }
     }
     const clipSeconds = Object.fromEntries(Object.entries(data.clips).map(([name, clip]) => [name, clip.keys[clip.keys.length - 1].t]));
-    extents[id] = { size, special: data.special, specialSeconds: clipSeconds[data.special], base: round(base), specialBox: round(special), ...(glide ? { glideBox: round(glide) } : {}) };
+    extents[id] = { size, special: data.special, specialSeconds: clipSeconds[data.special], base: round(base), body: round(body), specialBox: round(special), ...(glide ? { glideBox: round(glide) } : {}) };
   }
   put(join(OUT, 'extents.json'), JSON.stringify(extents, null, 1) + '\n');
-  for (const [id, e] of Object.entries(extents)) console.log(`extents ${id.padEnd(11)} base ${JSON.stringify(e.base)} special ${JSON.stringify(e.specialBox)}${e.glideBox ? ` glide ${JSON.stringify(e.glideBox)}` : ''}`);
+  for (const [id, e] of Object.entries(extents)) console.log(`extents ${id.padEnd(11)} body ${JSON.stringify(e.body)} base ${JSON.stringify(e.base)} special ${JSON.stringify(e.specialBox)}${e.glideBox ? ` glide ${JSON.stringify(e.glideBox)}` : ''}`);
 }
 
 // ---------------------------------------------------------------- types for the two interfaces

@@ -42,7 +42,10 @@ interface Roamer {
   opacity: number;
   speed: number;
   pose: string;
+  /** what must stay clear and on land: the body, or the whole drawing of a signature clip or a glide */
   box: { x: number; y: number; w: number; h: number };
+  /** the corners of that box as [longitude, latitude] */
+  corners: [number, number][];
 }
 interface Stats {
   frames: number;
@@ -116,7 +119,8 @@ async function uiBoxes(page: Page) {
   return page.evaluate(() => {
     const root = document.querySelector('[data-area="map"]')!;
     const o = root.querySelector('.map-canvas')!.getBoundingClientRect();
-    return [...root.querySelectorAll('.ui-pin, .ui-dot, .ui-maplabel, .map-controls, .map-corner, .map-card:not([hidden])')]
+    // every pin, dot and label, every button of the map controls and the corner, and every open card
+    return [...root.querySelectorAll('.ui-pin, .ui-dot, .ui-maplabel, .map-controls > *, .map-corner > *, .map-card:not([hidden])')]
       .map((el) => ({ el: `${el.className} ${el.getAttribute('data-park') ?? el.textContent?.slice(0, 20) ?? ''}`, r: el.getBoundingClientRect() }))
       .filter((b) => b.r.width > 0 && b.r.height > 0)
       .map((b) => ({ el: b.el, x: b.r.left - o.left, y: b.r.top - o.top, w: b.r.width, h: b.r.height }));
@@ -139,6 +143,8 @@ async function watch(page: Page, ms: number): Promise<{ problems: string[]; seen
       }
       if (b.x < 0 || b.y < 0 || b.x + b.w > size.width || b.y + b.h > size.height) problems.push(`${r.slug} at ${r.park} is cut by the map's edge`);
       if (!inKerala(r.lon, r.lat)) problems.push(`${r.slug} at ${r.park} stands outside Kerala (${r.lon.toFixed(4)}, ${r.lat.toFixed(4)})`);
+      // the whole body box is on Kerala's ground, not only the feet: no corner over the sea or a neighbouring state
+      if (r.pose === 'base' && !r.corners.every(([lon, lat]) => inKerala(lon, lat))) problems.push(`${r.slug} at ${r.park} has part of its body outside Kerala`);
       const animal = bySlug.get(r.slug);
       if (!animal || !animal.parks.includes(r.park)) problems.push(`${r.slug} roams at ${r.park}, which the published data does not link it to`);
     }
@@ -217,6 +223,24 @@ test.describe('roaming animals', () => {
     const list = shown(await roamers(page));
     expect(list.length).toBeLessThanOrEqual(6);
     expect(new Set(list.map((r) => r.park)).size).toBe(list.length);
+  });
+
+  test('first visit: no animal under the map key or the location card', async ({ page }) => {
+    expect(await open(page, '', { closeHelp: false })).toBe(true);
+    // The key opens by itself on a first visit.
+    await expect(page.locator('.map-key')).toBeVisible();
+    await page.waitForTimeout(2500);
+    const withKey = await watch(page, 3000);
+    expect(withKey.problems).toEqual([]);
+    // Closing the key brings the location card. An animal it lands on fades out (0.8 s); none walks in under it.
+    await page.getByRole('button', { name: 'Got it' }).click();
+    await expect(page.locator('.map-location')).toBeVisible();
+    await page.waitForTimeout(1500);
+    const withCard = await watch(page, 4000);
+    expect(withCard.problems).toEqual([]);
+    await page.getByRole('button', { name: 'Not now' }).click();
+    await waitForRoamers(page);
+    expect((await watch(page, 2000)).problems).toEqual([]);
   });
 
   test('never over a pin, label or control; always inside Kerala (park zoom, labels on every pin)', async ({ page }) => {
