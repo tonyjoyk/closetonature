@@ -27,3 +27,9 @@ Planning. No app code yet.
 - Audit report (UX, product, architecture): [docs/research/2026-12-04-mvp-audit/README.md](docs/research/2026-12-04-mvp-audit/README.md)
 - Final journey and screens: [docs/design/README.md](docs/design/README.md)
 - Docs index: [docs/README.md](docs/README.md)
+
+## Licence
+
+- Code: MIT, see [LICENSE](LICENSE). Text, data and illustrations: CC BY 4.0, see [LICENSE-content.md](LICENSE-content.md).
+- Third-party data and images keep their own licences: see [NOTICE.md](NOTICE.md).
+- The Kerala boundary comes from geoBoundaries (CC BY); its credit is in NOTICE.md.
