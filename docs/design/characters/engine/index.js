@@ -3,10 +3,11 @@
 import elephant from './species/elephant.js';
 import gaur from './species/gaur.js';
 import tahr from './species/tahr.js';
+import macaque from './species/macaque.js';
 import { LIGHTS, getLight, applyGrain } from './shading.js';
 import { cycleLen } from './rig.js';
 
-export const ROAMERS = [elephant, tahr, gaur];
+export const ROAMERS = [elephant, tahr, macaque, gaur];
 export const GUIDES = [];
 export const ALL = [...ROAMERS, ...GUIDES];
 export const SPECIES = Object.fromEntries(ALL.map((s) => [s.id, s]));
