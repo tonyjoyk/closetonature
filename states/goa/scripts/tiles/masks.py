@@ -42,8 +42,32 @@ def sea_mask(g, lc):
         for lon, lat in SEA_SEEDS:
             r, c = int(round(float(g.row(lat)))), int(round(float(g.col(lon))))
             if 0 <= r < g.ny and 0 <= c < g.nx and lab[r, c]: ids.add(lab[r, c])
-        return binary_dilation(np.isin(lab, list(ids)), iterations=k + max(1, k // 2), mask=wet)
+        core = np.isin(lab, list(ids))
+        grow = k + max(1, k // 2)
+        if MASKS.get('sea_regrow', 'cross') == 'cross':      # Kerala: cross steps, a diamond
+            return binary_dilation(core, iterations=grow, mask=wet)
+        # 'disc': grow back by a round distance, so no wedges of lake colour are left between
+        # headlands at high zoom; keep only the wet pieces joined to the core
+        near = wet & (distance_transform_edt(~core) <= grow)
+        lab2, _ = label(near)
+        keep = np.unique(lab2[core & near]); keep = keep[keep > 0]
+        return np.isin(lab2, keep)
     return cached(g, 'sea', run).astype(bool)
+
+
+def islands(g, k, sea):
+    """Small islands off the state's coast that the outline leaves out (Goa: Grande Island,
+    St George's Island): land pieces cut off by the sea, smaller than island_max_km2 and
+    within islands_km of the state. Off when islands_km is 0 (Kerala)."""
+    km = MASKS.get('islands_km', 0)
+    if not km: return np.zeros_like(k)
+    lab, n = label(~sea & ~k)
+    size = np.bincount(lab.ravel())
+    cell_km2 = g.dx * g.dy / 1e6
+    small = np.flatnonzero(size * cell_km2 < MASKS.get('island_max_km2', 20)); small = small[small > 0]
+    near = distance_transform_edt(~k) <= g.cells(km)
+    ids = np.unique(lab[np.isin(lab, small) & near]); ids = ids[ids > 0]
+    return np.isin(lab, ids)
 
 
 def rasterize(g, rings_fn=None, ss=2):
@@ -140,6 +164,7 @@ def kerala_mask(g, sea, feather_km=MASKS['feather_km'], coast_km=MASKS['coast_km
             kc = to_grid(COARSE, kerala_area_coarse().astype(np.float32), g) > 0.5
             _, lc = load(g)
             k = k | (kc & ~sea & (lc == 80))
+        k = k | islands(g, k, sea)
         # coast reach: cells outside k within coast_km of k, where the sea is nearer than foreign land
         dist_k = distance_transform_edt(~k)                    # cells to Kerala
         foreign = ~k & ~sea

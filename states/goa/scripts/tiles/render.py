@@ -35,6 +35,20 @@ OVERLAP = 4                                       # output px rendered above and
 def hexc(h): return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], np.float32) / 255
 
 
+def seawater(g, lc, sea):
+    """How much of the sea colour each cell takes. Kerala (sea_blend_km 0): the sea mask, softened
+    by 0.7 cells. With sea_blend_km, where the sea meets an estuary or lake the sea colour fades
+    into the water colour over about that distance, instead of a hard straight line; the coast
+    against land stays as sharp as before."""
+    base = gaussian_filter(sea.astype(np.float32), 0.7)
+    km = CFG['masks'].get('sea_blend_km', 0)
+    if not km: return base
+    wet = ((lc == 0) | (lc == 80)).astype(np.float32)
+    s = g.cells(km)
+    share = gaussian_filter(sea.astype(np.float32) * wet, s) / np.maximum(gaussian_filter(wet, s), 1e-3)
+    return np.where(sea, base, np.minimum(base, 0) + 0) * 0 + np.where(wet > 0, np.maximum(base, share * (wet > 0)), base)
+
+
 def layers(g):
     dem, lc = load(g)
     sea = sea_mask(g, lc)
@@ -45,7 +59,7 @@ def layers(g):
         ('tree', lambda: sm(lc == 10)), ('open', lambda: sm((lc == 20) | (lc == 30) | (lc == 40))),
         ('built', lambda: sm(lc == 50)), ('bare', lambda: sm((lc == 60) | (lc == 70) | (lc == 100))),
         ('water', lambda: sm((((lc == 80) | (lc == 0)) & ~sea) | (lc == 90))), ('mangrove', lambda: sm(lc == 95)),
-        ('seawater', lambda: gaussian_filter(sea.astype(np.float32), 0.7)),
+        ('seawater', lambda: seawater(g, lc, sea)),
         ('hs', lambda: gaussian_filter(hillshade(g, dem, EXAGGERATION[g.name]), HS_SMOOTH[g.name])),
         # where a traced river may show: not on the flat, low coastal plain (the traced lines are
         # guesses there) and not over lakes and reservoirs, which the land cover already draws
