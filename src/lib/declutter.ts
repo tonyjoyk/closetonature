@@ -5,8 +5,6 @@
 // 2. Each park in view gets a full pin unless the pin would overlap a pin already placed, cover the
 //    point of another park, or sit under a map control. Then it is a dot. A pin never hides a park,
 //    so in a tight cluster the park whose pin covers nothing wins, and zooming in opens the rest.
-//    The pin's outer PIN_GRAZE pixels are halo and may graze another park's dot: a 1 px touch on
-//    Idukki's dot cost Periyar, the park with the most animals, its pin at 1280 x 720 (review F5).
 // 3. Dots never vanish: every park in view is a pin or a dot. Only parks outside the view are hidden.
 // 4. Labels go right of the mark, or flip left if the right side would cover a pin, a dot, a label
 //    or a control. A label the visitor asked for (select, focus, hover) always shows.
@@ -25,9 +23,6 @@ export const PIN_PARTS: readonly Box[] = [
   { x0: -7, y0: -10, x1: 7, y1: 3 }, // pointer
   { x0: 6, y0: -57, x1: 30, y1: -36 }, // count badge
 ];
-/** Pixels at the edge of each pin part (its halo) that may touch another park's dot core (review F5). */
-export const PIN_GRAZE = 2;
-export const inset = (b: Box, d: number): Box => ({ x0: b.x0 + d, y0: b.y0 + d, x1: b.x1 - d, y1: b.y1 - d });
 /** The part of a dot that must stay visible. */
 export const DOT_CORE: Box = { x0: -8, y0: -8, x1: 8, y1: 8 };
 export const LABEL_HEIGHT = 24;
@@ -120,7 +115,7 @@ export function declutter(input: DeclutterInput): DeclutterResult {
       const parts = PIN_PARTS.map((b) => shift(b, p.x, p.y));
       const placed = [...pinBoxes.values()].flat();
       const otherCores = visible.filter((q) => q.slug !== p.slug).map((q) => cores.get(q.slug)!);
-      pin = !parts.some((b) => hitsAny(b, placed) || hitsAny(inset(b, PIN_GRAZE), otherCores) || hitsAny(b, obstacles));
+      pin = !parts.some((b) => hitsAny(b, placed) || hitsAny(b, otherCores) || hitsAny(b, obstacles));
       if (pin) pinBoxes.set(p.slug, parts);
     }
     out[p.slug] = { mode: pin ? 'pin' : 'dot', label: null };

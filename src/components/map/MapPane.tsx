@@ -178,9 +178,7 @@ export default function MapPane() {
       ...PLACE_LABELS.map((pl) => ({ id: pl.id, ...engine.project(pl), width: textWidth(copy.places[pl.id], placeFont) + 8 })),
       ...(z >= TOWN_ZOOM ? index.towns.map((t) => ({ id: t.slug, ...engine.project(t), width: textWidth(t.name, townFont) + 8 })) : []),
     ];
-    // Each control is its own box: the group's box is mostly empty map, and cost Periyar its pin (review F5).
-    const controlEls = controls.current ? [...controls.current.children] : [];
-    const obstacles = [...controlEls.map((c) => relativeBox(c, rect)), relativeBox(corner.current, rect)].filter((b): b is NonNullable<typeof b> => !!b);
+    const obstacles = [relativeBox(controls.current, rect), relativeBox(corner.current, rect)].filter((b): b is NonNullable<typeof b> => !!b);
     setLayout(declutter({ parks: input, width: rect.width, height: rect.height, obstacles, places }));
     setZoom(z);
     // eslint-disable-next-line react-hooks/exhaustive-deps
