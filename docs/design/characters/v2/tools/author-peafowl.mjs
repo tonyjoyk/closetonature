@@ -49,7 +49,8 @@ const STAGE = { shut: [0.085, 0.56], half: [0.5, 0.86], open: [1, 1] }; // [shar
 const fanShape = (r, stage, n = 15) => {
   const [k, len] = STAGE[stage];
   const arc = Array.from({ length: n }, (_, i) => fanPt(-SPREAD + 2 * SPREAD * i / (n - 1), r * len * (i % 2 ? 1 - 0.025 * (stage === 'shut' ? 0 : k) : 1), k));
-  return [fanPt(-SPREAD, 3, k * 0.5), ...arc, fanPt(SPREAD, 3, k * 0.5)];
+  arc[0].push('c'); arc[n - 1].push('c'); // the long straight sides must not bend the tight arc
+  return [[...fanPt(-SPREAD, 3, k * 0.5), 'c'], ...arc, [...fanPt(SPREAD, 3, k * 0.5), 'c']];
 };
 const fanSpots = [];
 [[0.8, 10, 5], [0.52, 9, 4.2]].forEach(([q, n, r]) => {
