@@ -7,7 +7,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 const BASE = process.env.SITE_BASE ?? '/closetonature/';
 const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as {
-  animals: { slug: string; name: string; trend: string | null }[];
+  animals: { slug: string; name: string; tier: 'featured' | 'more'; trend: string | null }[];
 };
 const PUB = (slug: string) => JSON.parse(readFileSync(`data/published/animals/${slug}.json`, 'utf8'));
 const SCIENTIFIC = readdirSync('data/curated/animals').map((f) => JSON.parse(readFileSync(`data/curated/animals/${f}`, 'utf8')).scientific_name.toLowerCase() as string);
@@ -15,7 +15,8 @@ const SCIENTIFIC = readdirSync('data/curated/animals').map((f) => JSON.parse(rea
 const nameKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const byName = new Map(INDEX.animals.map((a) => [nameKey(a.name), a]));
 const MAIN = INDEX.animals.find((a) => a.slug === 'great-hornbill') ?? INDEX.animals[0];
-const NO_TREND = INDEX.animals.find((a) => a.trend === null);
+// A featured animal with no trend: a light "More to spot" page has no trend row at all.
+const NO_TREND = INDEX.animals.find((a) => a.tier === 'featured' && a.trend === null);
 const NO_RELATIVES = INDEX.animals.find((a) => { const p = PUB(a.slug); return !p.relatives && !p.also_found_in; });
 const WITH_RELATIVE = INDEX.animals
   .map((a) => ({ a, rel: ((PUB(a.slug).relatives?.value ?? []) as string[]).map((n) => byName.get(nameKey(n))).find((r) => r && r.slug !== a.slug) }))

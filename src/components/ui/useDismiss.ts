@@ -2,10 +2,12 @@
 // Esc is marked as handled (preventDefault and stopPropagation), so the layer below stays open:
 // "Esc closes the top layer only" (plan 2.8). App.tsx skips Esc when defaultPrevented is set.
 import type { RefObject } from 'preact';
-import { useEffect } from 'preact/hooks';
+import { useLayoutEffect } from 'preact/hooks';
 
 export function useDismiss(open: boolean, root: RefObject<HTMLElement | null>, close: (returnFocus: boolean) => void) {
-  useEffect(() => {
+  // A layout effect, so the listeners are in place as soon as the layer is open. A plain effect runs a
+  // frame later, and an Esc pressed in that gap was lost.
+  useLayoutEffect(() => {
     if (!open) return;
     const onPointer = (e: Event) => {
       if (root.current && !root.current.contains(e.target as Node)) close(false);

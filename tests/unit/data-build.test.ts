@@ -261,7 +261,8 @@ describe('tiers: featured and "More to spot" (more-animals plan, sections 1, 4 a
     for (const l of k.parks) expect(['confirmed', 'likely', 'unconfirmed']).toContain(l.status);
     const ik = r.index.animals.find((a: { slug: string }) => a.slug === 'fixture-kingfisher')!;
     expect(ik).toMatchObject({ tier: 'more', spot: null, trend: null, parks: ['periyar', 'thattekad'], risk: { category: 'LC', number: 1 } });
-    expect(r.version.tiers).toEqual({ featured: r.version.animals - 2, more: 2 });
+    const base = buildData(loadInputs());
+    expect(r.version.tiers).toEqual({ featured: base.version.tiers.featured, more: base.version.tiers.more + 2 });
   });
 
   it('publishes a light record with no park, and counts it on no pin', () => {

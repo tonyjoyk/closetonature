@@ -11,7 +11,14 @@ const map = (page: Page) => page.locator('[data-area="map"]');
 
 async function settle(page: Page) {
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForFunction(() => [...document.images].every((i) => i.complete));
+  // Only the photos on screen: tiles far down a long list load lazily and are never complete.
+  await page.waitForFunction(() =>
+    [...document.images].every((i) => {
+      if (i.complete) return true;
+      const r = i.getBoundingClientRect();
+      return r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth;
+    }),
+  );
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(400); // map tiles finish painting
 }

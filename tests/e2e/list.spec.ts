@@ -271,7 +271,9 @@ test.describe('list', () => {
     };
     await ready(page);
     await page.locator(`a.tile[data-slug="${ANIMALS[0].slug}"]`).click(); // for the return row
+    await expect(page).toHaveURL(new RegExp(`in/kerala/${ANIMALS[0].slug}/`));
     await page.keyboard.press('Escape');
+    await expect(page).toHaveURL(/in\/kerala\/$/); // closing is not instant; a reload before it lands stays on the animal page
     await page.reload();
     await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
     await expect(page.getByText('You looked at')).toBeVisible();
