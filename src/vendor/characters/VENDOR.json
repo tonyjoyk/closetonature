@@ -1,7 +1,7 @@
 {
  "note": "Written by scripts/vendor-characters.mjs. Do not edit by hand.",
  "source": "commit 6408bfe",
- "script": "32a2ebb50bb263af2dce1159fa3f92c61c1cb607fe7ddee0756779ac179120fc",
+ "script": "3262163700ff1886a2437ad66594e7749487431a9d73011ef4efbb2ca9a11beb",
  "sources": {
   "docs/design/characters/v2/engine/character.js": "fd84bf4cd10ba7331c0967f5e435ad0cca3602037bb6f4db4347938eded5e177",
   "docs/design/characters/v2/engine/ik.js": "f2aeefca95e2e71858b34e025647a77be39c1e2a475f83e6ccca24b8713f7d35",
@@ -21,6 +21,8 @@
   "docs/design/characters/v2/data/tahr.json": "8ec2af59925b5a81bcd659362c56662d7c2e4446823b341f6d67bcb6a1d6fc41",
   "docs/design/characters/roam/roam.js": "cf104911ba572481781742d66ee1f1279eb749c198d91a4328b84ed849e94d34",
   "docs/design/characters/roam/data/masks.json": "c99ce82f67aab28139955bc06c04c51d3d3e01f0805350e025bae21940a5381a",
-  "public/geo/kerala-outline.geojson": "9eb76038146af4400a827586797a5823990e3ea3db1b197934823019a93fb174"
+  "public/geo/kerala-outline.geojson": "9eb76038146af4400a827586797a5823990e3ea3db1b197934823019a93fb174",
+  "public/geo/goa-outline.geojson": "7e469adc537cf231c4aaf94250263481a35717b9a027e1041bf049d591fc6ab1",
+  "public/tiles/goa/12/*": "db78efa5009bf48d4d7f541351c08a28280d17e55bad75435aa451846e9e78a1"
  }
 }

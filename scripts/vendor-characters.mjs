@@ -9,9 +9,10 @@
 //   engine/*.js        docs/design/characters/v2/engine, byte for byte under a header
 //   roam/roam.js       docs/design/characters/roam/roam.js, byte for byte under a header
 //   data/<id>.json     docs/design/characters/v2/data, without whitespace and "about" notes
-//   roam/masks.json    the roam world's land and forest masks, cut to the app's Kerala outline
-//                      (public/geo/kerala-outline.geojson, task T01), so no roamer stands outside it,
-//                      plus a territory mask (land with small waters closed) for the body box
+//   roam/masks-<state>.json   for every state in states/registry.json (G7): the roam world's land and
+//                      forest masks, cut to the state's outline (public/<outline>), so no roamer stands
+//                      outside it, plus a territory mask (land with small waters closed) for the body box.
+//                      Kerala's grid is the roam world's own; another state's is read from its map tiles
 //   extents.json       how far each species is drawn from its feet point at map size, measured by
 //                      running the engine here (walk, every idle, the special, the glide)
 //   engine/index.d.ts, roam/roam.d.ts   types for the two interfaces the app uses
@@ -25,8 +26,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const SRC = join(ROOT, 'docs', 'design', 'characters');
 const OUT = join(ROOT, 'src', 'vendor', 'characters');
-const OUTLINE = join(ROOT, 'public', 'geo', 'kerala-outline.geojson');
+const REGISTRY = JSON.parse(readFileSync(join(ROOT, 'states', 'registry.json'), 'utf8'));
+/** Every state gets a mask set, whether its roam flag is on or not, so turning it on needs no rebuild. */
+const STATES = REGISTRY.states;
 const CHECK = process.argv.includes('--check');
+/** Tile zoom read for a mask built from a state's tiles (Goa: tile zoom 8 to 13; 12 is about 37 m a pixel). */
+const MASK_TILE_ZOOM = 12;
 
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 const rel = (p) => relative(ROOT, p).split('\\').join('/');
@@ -47,9 +52,17 @@ const sources = [
   ...dataFiles.map((f) => join(SRC, 'v2', 'data', f)),
   join(SRC, 'roam', 'roam.js'),
   join(SRC, 'roam', 'data', 'masks.json'),
-  OUTLINE,
+  ...STATES.map((s) => join(ROOT, 'public', s.outline)),
 ];
 const hashes = Object.fromEntries(sources.map((p) => [rel(p), sha(readFileSync(p))]));
+// A state whose mask comes from its tiles: one hash over the tiles that are read.
+for (const s of STATES) {
+  if (s.slug === 'kerala') continue;
+  const dir = join(ROOT, 'public', s.tiles, String(MASK_TILE_ZOOM));
+  const h = createHash('sha256');
+  for (const x of readdirSync(dir).sort()) for (const y of readdirSync(join(dir, x)).sort()) h.update(`${x}/${y}`).update(readFileSync(join(dir, x, y)));
+  hashes[`public/${s.tiles}/${MASK_TILE_ZOOM}/*`] = h.digest('hex');
+}
 const scriptHash = sha(readFileSync(fileURLToPath(import.meta.url)));
 
 if (CHECK) {
@@ -100,39 +113,157 @@ for (const f of dataFiles) {
   put(join(OUT, 'data', f), JSON.stringify(data));
 }
 
-// ---------------------------------------------------------------- masks, cut to the app's outline
-{
-  const m = JSON.parse(readFileSync(join(SRC, 'roam', 'data', 'masks.json'), 'utf8'));
-  const geo = JSON.parse(readFileSync(OUTLINE, 'utf8'));
-  const state = geo.features.find((f) => f.properties?.part === 'state');
-  if (!state) throw new Error('kerala-outline.geojson has no feature with part "state"');
-  const polys = state.geometry.type === 'MultiPolygon' ? state.geometry.coordinates : [state.geometry.coordinates];
-  const unrle = (runs) => {
-    const a = new Uint8Array(m.w * m.h);
-    let i = 0;
-    let v = 0;
-    for (const n of runs) {
-      if (v) a.fill(1, i, i + n);
-      i += n;
+// ---------------------------------------------------------------- masks, one set per state (G7)
+// Each state in states/registry.json gets its own file, roam/masks-<state>.json, so a page downloads only
+// the mask of the state it shows. The source grid differs:
+//   kerala  docs/design/characters/roam/data/masks.json (WorldCover, 1/375 degree cells), as before G7
+//   others  the state's own map tiles (public/<tiles>/, tile zoom MASK_TILE_ZOOM), read colour by colour:
+//           the tiles were drawn from the same WorldCover land cover, and they are in the repo
+// Both are then cut to the state's outline and given a territory mask, by the same code.
+/** Cells per degree of the mask grid built from tiles. 1/750 degree (about 150 m) keeps a coast or an
+ * estuary within 2 to 8 px at Goa's zooms; Kerala's 1/375 would be 4 to 16 px there. */
+const TILE_MASK_CELLS = 750;
+const unrleTo = (runs, n) => {
+  const a = new Uint8Array(n);
+  let i = 0;
+  let v = 0;
+  for (const k of runs) {
+    if (v) a.fill(1, i, i + k);
+    i += k;
+    v ^= 1;
+  }
+  return a;
+};
+const rle = (a) => {
+  const runs = [];
+  let v = 0;
+  let n = 0;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === v) n++;
+    else {
+      runs.push(n);
       v ^= 1;
+      n = 1;
     }
-    return a;
-  };
-  const rle = (a) => {
-    const runs = [];
-    let v = 0;
-    let n = 0;
-    for (let i = 0; i < a.length; i++) {
-      if (a[i] === v) n++;
-      else {
-        runs.push(n);
-        v ^= 1;
-        n = 1;
+  }
+  runs.push(n);
+  return runs;
+};
+/** Square window of radius r: all cells set (erode) or any cell set (dilate), in two passes. Past the
+ * mask's edge counts as not set. */
+const boxFilter = (src, w, h, r, all) => {
+  const pass = (a, horizontal) => {
+    const o = new Uint8Array(a.length);
+    const n = horizontal ? w : h;
+    const lines = horizontal ? h : w;
+    const P = new Int32Array(n + 1);
+    for (let l = 0; l < lines; l++) {
+      for (let i = 0; i < n; i++) P[i + 1] = P[i] + a[horizontal ? l * w + i : i * w + l];
+      for (let i = 0; i < n; i++) {
+        const lo = Math.max(0, i - r);
+        const hi = Math.min(n, i + r + 1);
+        const count = P[hi] - P[lo];
+        const v = all ? (count === 2 * r + 1 ? 1 : 0) : count > 0 ? 1 : 0;
+        o[horizontal ? l * w + i : i * w + l] = v;
       }
     }
-    runs.push(n);
-    return runs;
+    return o;
   };
+  return pass(pass(src, true), false);
+};
+const outlinePolys = (file) => {
+  const geo = JSON.parse(readFileSync(file, 'utf8'));
+  const state = geo.features.find((f) => f.properties?.part === 'state');
+  if (!state) throw new Error(`${rel(file)} has no feature with part "state"`);
+  return state.geometry.type === 'MultiPolygon' ? state.geometry.coordinates : [state.geometry.coordinates];
+};
+
+/** Kerala's source grid: the roam world's own masks. */
+function keralaSource() {
+  const m = JSON.parse(readFileSync(join(SRC, 'roam', 'data', 'masks.json'), 'utf8'));
+  return { note: m.note, west: m.west, north: m.north, res: m.res, w: m.w, h: m.h, land: unrleTo(m.land, m.w * m.h), forest: unrleTo(m.forest, m.w * m.h), close: 4 };
+}
+
+/**
+ * Another state's source grid, from its map tiles. Each cell takes nine samples of the tile pixels under
+ * it and a majority vote:
+ *   wet     the sea, an estuary, a lake or a river: blue above red (sea E3ECEE, water AFCFDB, river 8CB6C8;
+ *           every land colour has red at or above blue, and the hill shade scales all three alike)
+ *   forest  a strong green (forest 5E9A57, mangrove 3E7A56); the light lowland greens are not forest
+ * land is "not wide water": wet cells that are at least WIDE cells across in both directions are out, so
+ * narrow rivers stay land, as in Kerala's source. The neighbouring states are cut by the outline below.
+ */
+async function tileSource(state) {
+  const { default: sharp } = await import('sharp');
+  const dir = join(ROOT, 'public', state.tiles);
+  const polys = outlinePolys(join(ROOT, 'public', state.outline));
+  let [W, S, E, N] = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const poly of polys) for (const [x, y] of poly[0]) {
+    W = Math.min(W, x); E = Math.max(E, x); S = Math.min(S, y); N = Math.max(N, y);
+  }
+  const res = 1 / TILE_MASK_CELLS;
+  const west = Math.floor((W - 0.02) * TILE_MASK_CELLS) / TILE_MASK_CELLS;
+  const north = Math.ceil((N + 0.02) * TILE_MASK_CELLS) / TILE_MASK_CELLS;
+  const w = Math.ceil((E + 0.02 - west) / res);
+  const h = Math.ceil((north - (S - 0.02)) / res);
+  const z = MASK_TILE_ZOOM;
+  const world = 256 * 2 ** z;
+  const px = (lon) => ((lon + 180) / 360) * world;
+  const py = (lat) => {
+    const r = (lat * Math.PI) / 180;
+    return ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * world;
+  };
+  const tiles = new Map();
+  const tile = async (tx, ty) => {
+    const k = `${tx}/${ty}`;
+    if (!tiles.has(k)) {
+      const f = join(dir, String(z), String(tx), `${ty}.webp`);
+      tiles.set(k, existsSync(f) ? (await sharp(f).removeAlpha().raw().toBuffer({ resolveWithObject: true })).data : null);
+    }
+    return tiles.get(k);
+  };
+  const wet = new Uint8Array(w * h);
+  const forest = new Uint8Array(w * h);
+  for (let row = 0; row < h; row++) {
+    for (let col = 0; col < w; col++) {
+      let nWet = 0;
+      let nForest = 0;
+      let n = 0;
+      for (const fy of [0.2, 0.5, 0.8]) {
+        for (const fx of [0.2, 0.5, 0.8]) {
+          const x = Math.floor(px(west + (col + fx) * res));
+          const y = Math.floor(py(north - (row + fy) * res));
+          const data = await tile(x >> 8, y >> 8);
+          if (!data) continue;
+          const o = ((y & 255) * 256 + (x & 255)) * 3;
+          const [r, g, b] = [data[o], data[o + 1], data[o + 2]];
+          n++;
+          if (b >= r + 5) nWet++;
+          else if (g >= r + 30 && g >= b + 15) nForest++;
+        }
+      }
+      // no tile here: off the map, so not land
+      wet[row * w + col] = n === 0 || nWet * 2 > n ? 1 : 0;
+      forest[row * w + col] = n > 0 && nForest * 2 > n ? 1 : 0;
+    }
+  }
+  const WIDE = 3; // cells: water about 450 m across or more is not land
+  const wide = boxFilter(boxFilter(wet, w, h, (WIDE - 1) / 2, true), w, h, (WIDE - 1) / 2, false);
+  const land = new Uint8Array(w * h);
+  let wetCount = 0;
+  for (let i = 0; i < land.length; i++) {
+    land[i] = wide[i] & wet[i] ? 0 : 1;
+    forest[i] &= land[i];
+    wetCount += wet[i];
+  }
+  const note = `Built by scripts/vendor-characters.mjs from the map tiles public/${state.tiles}/ at tile zoom ${z} (drawn from ESA WorldCover 2021, CC BY 4.0): nine samples a cell, a majority vote; wet = blue above red (${wetCount} cells), land = not water ${WIDE} cells across or more, forest = strong green. Cell (col, row) covers lon west + col*res .. +res, lat north - row*res .. -res.`;
+  return { note, west, north, res, w, h, land, forest, close: 4 };
+}
+
+/** Cuts a source grid to the state's outline and adds the territory mask. */
+function cutMasks(state, m) {
+  const outline = join(ROOT, 'public', state.outline);
+  const polys = outlinePolys(outline);
   // Even-odd scanline fill of the outline at each row's middle latitude; a cell is inside when its
   // centre is inside.
   const inside = new Uint8Array(m.w * m.h);
@@ -155,8 +286,7 @@ for (const f of dataFiles) {
       if (c1 >= c0) inside.fill(1, row * m.w + c0, row * m.w + c1 + 1);
     }
   }
-  const land = unrle(m.land);
-  const forest = unrle(m.forest);
+  const { land, forest } = m;
   let before = 0;
   let after = 0;
   for (let i = 0; i < land.length; i++) {
@@ -166,40 +296,19 @@ for (const f of dataFiles) {
     after += land[i];
   }
   // Territory: the ground an animal's whole body may be drawn over. It is the land with its rivers,
-  // reservoirs and other small gaps closed (up to about 2.4 km wide), still inside the outline. The sea,
-  // the wide backwaters and the neighbouring states stay out. The app wears this mask down by the body
-  // box at each zoom, so no animal hangs over the coast or the border.
-  const CLOSE = 4; // cells, about 1.2 km each way
-  const box = (src, r, all) => {
-    // square window of radius r: all cells set (erode) or any cell set (dilate), in two passes
-    const pass = (a, horizontal) => {
-      const o = new Uint8Array(a.length);
-      const n = horizontal ? m.w : m.h;
-      const lines = horizontal ? m.h : m.w;
-      const P = new Int32Array(n + 1);
-      for (let l = 0; l < lines; l++) {
-        for (let i = 0; i < n; i++) P[i + 1] = P[i] + a[horizontal ? l * m.w + i : i * m.w + l];
-        for (let i = 0; i < n; i++) {
-          const lo = Math.max(0, i - r);
-          const hi = Math.min(n, i + r + 1);
-          const count = P[hi] - P[lo];
-          // past the mask's edge counts as not set
-          const v = all ? (count === 2 * r + 1 ? 1 : 0) : count > 0 ? 1 : 0;
-          o[horizontal ? l * m.w + i : i * m.w + l] = v;
-        }
-      }
-      return o;
-    };
-    return pass(pass(src, true), false);
-  };
-  const territory = box(box(land, CLOSE, false), CLOSE, true);
+  // reservoirs and other small gaps closed (up to 2 * close cells wide: about 2.4 km in Kerala's grid,
+  // 1.2 km in a grid built from tiles), still inside the outline. The sea, the wide backwaters and
+  // estuaries and the neighbouring states stay out. The app wears this mask down by the body box at
+  // each zoom, so no animal hangs over the coast or the border.
+  const CLOSE = m.close;
+  const territory = boxFilter(boxFilter(land, m.w, m.h, CLOSE, false), m.w, m.h, CLOSE, true);
   let filled = 0;
   for (let i = 0; i < territory.length; i++) {
     territory[i] = (territory[i] | land[i]) & inside[i];
     filled += territory[i] - land[i];
   }
   const out = {
-    note: `${m.note} Cut to public/geo/kerala-outline.geojson by scripts/vendor-characters.mjs: ${before - after} of ${before} land cells fell outside it. territory: land with gaps up to ${2 * CLOSE} cells wide closed (${filled} cells), same encoding.`,
+    note: `${m.note} Cut to public/${state.outline} by scripts/vendor-characters.mjs: ${before - after} of ${before} land cells fell outside it. territory: land with gaps up to ${2 * CLOSE} cells wide closed (${filled} cells), same encoding.`,
     west: m.west,
     north: m.north,
     res: m.res,
@@ -209,9 +318,11 @@ for (const f of dataFiles) {
     forest: rle(forest),
     territory: rle(territory),
   };
-  put(join(OUT, 'roam', 'masks.json'), JSON.stringify(out));
-  console.log(`masks: ${before - after} of ${before} land cells were outside the app's outline and are now off.`);
+  put(join(OUT, 'roam', `masks-${state.slug}.json`), JSON.stringify(out));
+  console.log(`masks ${state.slug}: ${m.w} x ${m.h} cells; ${before - after} of ${before} land cells were outside the app's outline and are now off.`);
 }
+
+for (const state of STATES) cutMasks(state, state.slug === 'kerala' ? keralaSource() : await tileSource(state));
 
 // ---------------------------------------------------------------- drawn extents at map size
 // How far the drawing reaches from the feet point: forward, back, up and down, in screen pixels at the
