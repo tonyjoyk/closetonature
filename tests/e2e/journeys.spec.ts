@@ -126,7 +126,6 @@ test.describe('J3 and J4', () => {
   test('focus on a tile rings exactly its parks, and focus elsewhere clears the rings', async ({ page }) => {
     await ready(page);
     await page.getByRole('button', { name: 'Got it' }).click();
-    await page.getByRole('button', { name: 'Not now' }).click();
     const a = INDEX.animals.find((x) => x.parks.length >= 2)!;
     await tile(page, a.slug).focus();
     await expect(map(page).locator('[data-park][data-ring="true"]')).toHaveCount(a.parks.length);

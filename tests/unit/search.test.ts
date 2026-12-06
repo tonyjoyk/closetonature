@@ -1,7 +1,7 @@
 // Search matching (T09, CH-3), plus the small pure helpers of the list area.
 import { describe, expect, it } from 'vitest';
 import { list } from '../../src/copy/list';
-import { highlightParts, matchRank, matchesQuery, normalise, rankMatches, searchIndex } from '../../src/lib/search';
+import { highlightParts, matchesQuery, nearWord, normalise, rankMatches, searchIndex, searchScores } from '../../src/lib/search';
 import { addRecent, parseRecent } from '../../src/state/list';
 
 const animals = [
@@ -40,9 +40,20 @@ describe('matchesQuery', () => {
     expect(matchesQuery('Asian elephant', 'horn')).toBe(false);
   });
 
-  it('needs every word, in any order', () => {
+  it('matches any word, in any order (walkthrough item 5)', () => {
     expect(matchesQuery('Malabar grey hornbill', 'hornbill malabar')).toBe(true);
-    expect(matchesQuery('Malabar grey hornbill', 'malabar pied')).toBe(false);
+    expect(matchesQuery('Malabar grey hornbill', 'malabar pied')).toBe(true);
+    expect(matchesQuery('Asian elephant', 'malabar pied')).toBe(false);
+  });
+
+  it('tolerates one wrong letter in a word of four letters or more', () => {
+    expect(matchesQuery('Malabar giant squirrel', 'squirel')).toBe(true);
+    expect(matchesQuery('Great hornbill', 'hornbil')).toBe(true);
+    expect(matchesQuery('Asian elephant', 'elepahnt')).toBe(true);
+    expect(matchesQuery('Purple frog', 'frig')).toBe(true);
+    expect(matchesQuery('Purple frog', 'fro')).toBe(true); // part of a word, as before
+    expect(matchesQuery('Purple heron', 'hen')).toBe(false); // short words are not stretched
+    expect(matchesQuery('Malabar giant squirrel', 'sqirel')).toBe(false); // two letters off
   });
 
   it('ignores case, hyphens and spaces', () => {
@@ -69,20 +80,61 @@ describe('matchesQuery', () => {
 });
 
 describe('ranking', () => {
-  it('puts a name that starts with the query first, then word starts, then the rest', () => {
-    expect(matchRank('Purple frog', 'purple')).toBe(0);
-    expect(matchRank('Malabar gliding frog', 'frog')).toBe(1);
-    expect(matchRank('Indian bullfrog', 'frog')).toBe(2);
-    expect(matchRank('Asian elephant', 'frog')).toBe(-1);
-  });
-
-  it('orders results by rank, then A to Z', () => {
+  it('orders results by how well they match, then A to Z: a word start before the inside of a word', () => {
     expect(slugs(rankMatches(animals, 'frog'))).toEqual(['bicoloured-frog', 'malabar-gliding-frog', 'purple-frog', 'indian-bullfrog']);
     expect(slugs(rankMatches(animals, 'heron'))).toEqual(['black-crowned-night-heron', 'purple-heron']);
   });
 
+  it('puts an animal that matches more of the words first', () => {
+    expect(slugs(rankMatches(animals, 'malabar pied')).slice(0, 1)).toEqual(['malabar-pied-hornbill']);
+  });
+
   it('returns nothing for an empty query', () => {
     expect(rankMatches(animals, '')).toEqual([]);
+  });
+
+  it('nearWord allows one changed, missing, extra or swapped letter', () => {
+    expect(nearWord('squirel', 'squirrel')).toBe(true);
+    expect(nearWord('squirrrel', 'squirrel')).toBe(true);
+    expect(nearWord('sqiurrel', 'squirrel')).toBe(true);
+    expect(nearWord('squarrel', 'squirrel')).toBe(true);
+    expect(nearWord('sqarrel', 'squirrel')).toBe(false);
+  });
+});
+
+describe('search with the visitor\'s own words (walkthrough item 5)', () => {
+  const list = [
+    { slug: 'malabar-giant-squirrel', name: 'Malabar giant squirrel', look_for: null },
+    { slug: 'grizzled-giant-squirrel', name: 'Grizzled giant squirrel', look_for: null },
+    { slug: 'jungle-palm-squirrel', name: 'Jungle palm squirrel', look_for: 'A small, quick squirrel with pale stripes along its back.' },
+    { slug: 'black-crowned-night-heron', name: 'Black-crowned night heron', look_for: null },
+    { slug: 'black-coral-snake', name: 'Black coral snake', look_for: 'A thin, shiny black snake with a red belly.' },
+    { slug: 'indian-cobra', name: 'Indian cobra', look_for: 'A large snake, brown to black, that spreads a hood.' },
+    { slug: 'hill-myna', name: 'Southern hill myna', look_for: 'A glossy black bird with yellow wattles.' },
+    { slug: 'asian-elephant', name: 'Asian elephant', look_for: null },
+  ];
+
+  it('"black squirrel" finds the squirrels first, then black animals', () => {
+    const r = slugs(rankMatches(list, 'black squirrel'));
+    expect(r.slice(0, 3).sort()).toEqual(['grizzled-giant-squirrel', 'jungle-palm-squirrel', 'malabar-giant-squirrel']);
+    expect(r).toContain('black-coral-snake');
+    expect(r).not.toContain('asian-elephant');
+  });
+
+  it('"squirel" finds the squirrels', () => {
+    expect(slugs(rankMatches(list, 'squirel')).sort()).toEqual(['grizzled-giant-squirrel', 'jungle-palm-squirrel', 'malabar-giant-squirrel']);
+  });
+
+  it('reads the "look for" line of a light entry, more quietly than a name', () => {
+    const scores = searchScores(list, 'hood');
+    expect([...scores.keys()]).toEqual(['indian-cobra']);
+    const black = searchScores(list, 'black');
+    expect(black.get('black-coral-snake')!).toBeGreaterThan(black.get('hill-myna')!);
+  });
+
+  it('skips small words, and a long sentence still finds the animal', () => {
+    const r = slugs(rankMatches(list, 'a big black squirrel with a red-brown back'));
+    expect(r[0]).toMatch(/squirrel/);
   });
 });
 
@@ -100,7 +152,7 @@ describe('searchIndex', () => {
   });
 
   it('finds parks by full name, short name and part of a word', () => {
-    expect(slugs(searchIndex(animals, parks, 'bird sanctuary').parks)).toEqual(['kumarakom', 'thattekad']);
+    expect(slugs(searchIndex(animals, parks, 'bird sanctuary').parks).slice(0, 2)).toEqual(['kumarakom', 'thattekad']);
     expect(slugs(searchIndex(animals, parks, 'athira').parks)).toEqual(['vazhachal-athirappilly']);
     expect(slugs(searchIndex(animals, parks, 'peechi vazhani').parks)).toEqual(['peechi-vazhani']);
     expect(slugs(searchIndex(animals, parks, 'tiger').parks)).toEqual(['periyar']);

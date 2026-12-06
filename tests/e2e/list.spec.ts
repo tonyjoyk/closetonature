@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-type Animal = { slug: string; name: string; group: string; tier: 'featured' | 'more'; spot: number | null; risk: { number: number | null }; parks: string[] };
+type Animal = { slug: string; name: string; group: string; tier: 'featured' | 'more'; spot: number | null; risk: { number: number | null }; parks: string[]; look_for: string | null };
 type Park = { slug: string; name: string; shortName: string };
 const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };
 const ANIMALS = INDEX.animals;
@@ -15,6 +15,9 @@ const BIRDS = ANIMALS.filter((a) => a.group === 'birds');
 // The park with the most animals, so the scope tests do not depend on one park's data.
 const PARK = [...INDEX.parks].sort((a, b) => ANIMALS.filter((x) => x.parks.includes(b.slug)).length - ANIMALS.filter((x) => x.parks.includes(a.slug)).length)[0];
 const IN_PARK = ANIMALS.filter((a) => a.parks.includes(PARK.slug));
+
+/** The search rule for one plain word (walkthrough item 5): part of the name, or a word start in a light entry's "look for" line. */
+const finds = (a: Animal, w: string) => new RegExp(w, 'i').test(a.name) || new RegExp(`\\b${w}`, 'i').test(a.look_for ?? '');
 
 const tiles = (page: Page) => page.locator('[data-area="list"] a.tile');
 const heading = (page: Page) => page.locator('#list-heading');
@@ -77,8 +80,10 @@ test.describe('list', () => {
     const box = search(page);
     await box.fill('horn');
     await expect(box).toHaveAttribute('aria-expanded', 'true');
-    const hornbills = ANIMALS.filter((a) => /horn/i.test(a.name));
+    const hornbills = ANIMALS.filter((a) => finds(a, 'horn'));
     await expect(page.getByRole('listbox', { name: 'Animals' }).getByRole('option')).toHaveCount(Math.min(5, hornbills.length));
+    // Names first: the dropdown leads with an animal whose name has the word.
+    await expect(page.getByRole('listbox', { name: 'Animals' }).getByRole('option').first()).toContainText(/horn/i);
     await expect(page.getByText('No parks match "horn"')).toBeVisible();
     await expect(tiles(page)).toHaveCount(hornbills.length);
     await expect(heading(page)).toHaveText(`${hornbills.length} animals match "horn"`);
@@ -102,6 +107,29 @@ test.describe('list', () => {
     await box.press('Enter');
     await expect(page).toHaveURL(new RegExp(`in/kerala/${chosen}/`));
     await expect(page.locator('#panel-name')).toBeVisible();
+  });
+
+  test('search with the visitor\'s own words: any word, one slip, and a park found by name (walkthrough item 5)', async ({ page }) => {
+    await ready(page);
+    const squirrels = ANIMALS.filter((a) => /squirrel/i.test(a.name));
+    test.skip(squirrels.length === 0, 'no squirrel in the data');
+    // "black squirrel": the squirrels come first in the list, though no name has both words.
+    await search(page).fill('black squirrel');
+    await search(page).press('Escape');
+    const first = await tiles(page).evaluateAll((els, n) => els.slice(0, n).map((e) => e.getAttribute('data-slug')), squirrels.length);
+    expect(first.sort()).toEqual(squirrels.map((a) => a.slug).sort());
+    // "squirel": one letter missing still finds them, and only them.
+    await search(page).fill('squirel');
+    await search(page).press('Escape');
+    await expect(tiles(page)).toHaveCount(squirrels.length);
+    // A park's name: no "We couldn't find" above the park it found.
+    const park = INDEX.parks.find((p) => !ANIMALS.some((a) => finds(a, p.shortName.toLowerCase())))!;
+    await search(page).fill(park.shortName.toLowerCase());
+    await search(page).press('Escape');
+    await expect(page.locator('.list-empty')).not.toContainText("We couldn't find");
+    await expect(page.locator('.list-empty-title')).toHaveText(new RegExp(`^"${park.shortName.toLowerCase()}" is the name of (a park|some parks)\\. Choose one to see its animals\\.$`));
+    await page.locator('.list-empty').getByRole('button', { name: park.name }).click();
+    await expect(page).toHaveURL(new RegExp(`park=${park.slug}`));
   });
 
   test('Esc closes the results first, then empties the box', async ({ page }) => {
@@ -233,7 +261,7 @@ test.describe('list', () => {
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowUp');
     await page.keyboard.press('Escape');
-    await expect(tiles(page)).toHaveCount(ANIMALS.filter((a) => /frog/i.test(a.name)).length);
+    await expect(tiles(page)).toHaveCount(ANIMALS.filter((a) => finds(a, 'frog')).length);
 
     // Into the list: the search chip, then the sort menu, then the groups.
     await page.locator('[data-scope="search"]').focus();

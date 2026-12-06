@@ -37,51 +37,56 @@ export default function EmptyList() {
 
   if (q && inScope === 0) {
     // The search found nothing: suggest a shorter word, the groups, and any park with that name.
-    title = copy.emptySearch(q);
-    hint = copy.emptySearchHint;
     const parks = searchIndex([], data.value?.parks ?? [], q).parks;
-    extra = (
+    // A park's name found a park, not nothing (walkthrough item 5): say so, and offer the park first.
+    title = parks.length ? copy.emptySearchIsPark(q, parks.length) : copy.emptySearch(q);
+    hint = parks.length ? null : copy.emptySearchHint;
+    const groupRow = (
+      <div class="list-empty-row">
+        {GROUPS.filter((x) => x !== 'all').map((x) => (
+          <Button
+            key={x}
+            size="sm"
+            data-group={x}
+            onClick={act(() =>
+              batch(() => {
+                setQuery('');
+                setGroup(x);
+              }),
+            )}
+          >
+            {copy.groups[x]}
+          </Button>
+        ))}
+      </div>
+    );
+    const parkRow = (
+      <div class="list-empty-row">
+        {parks.map((p) => (
+          <Button
+            key={p.slug}
+            size="sm"
+            data-park={p.slug}
+            onClick={act(() =>
+              batch(() => {
+                setQuery('');
+                selectPark(p.slug);
+              }),
+            )}
+          >
+            {p.name}
+          </Button>
+        ))}
+      </div>
+    );
+    extra = parks.length ? (
       <>
-        <div class="list-empty-row">
-          {GROUPS.filter((x) => x !== 'all').map((x) => (
-            <Button
-              key={x}
-              size="sm"
-              data-group={x}
-              onClick={act(() =>
-                batch(() => {
-                  setQuery('');
-                  setGroup(x);
-                }),
-              )}
-            >
-              {copy.groups[x]}
-            </Button>
-          ))}
-        </div>
-        {parks.length > 0 && (
-          <>
-            <p class="list-empty-hint">{copy.emptySearchParks}</p>
-            <div class="list-empty-row">
-              {parks.map((p) => (
-                <Button
-                  key={p.slug}
-                  size="sm"
-                  data-park={p.slug}
-                  onClick={act(() =>
-                    batch(() => {
-                      setQuery('');
-                      selectPark(p.slug);
-                    }),
-                  )}
-                >
-                  {p.name}
-                </Button>
-              ))}
-            </div>
-          </>
-        )}
+        {parkRow}
+        <p class="list-empty-hint">{copy.emptySearchOrGroup}</p>
+        {groupRow}
       </>
+    ) : (
+      groupRow
     );
     action = (
       <Button variant="primary" onClick={act(showAll)}>

@@ -1,11 +1,14 @@
 // Search matching (T09). Pure functions, no DOM, so they are unit-tested without a browser.
-// The store calls matchesQuery(name, query) to filter the list; the header search calls searchIndex()
+// The store calls searchScores() to filter and order the list; the header search calls searchIndex()
 // for its two groups of results, Animals and Parks (CH-3).
 //
-// The rule: every word the visitor types must be found in the name, as part of a word ("horn" finds
-// "Great hornbill"). Case, accents, hyphens and spaces do not matter. A plural is matched by its
-// singular ("hornbills"), and the US spelling "gray" finds "grey". Names that start with the words
-// come first, then names with a word that starts with them, then the rest, then A to Z.
+// The rule (walkthrough item 5): any word the visitor types may match. A word matches a name as part of
+// a word ("horn" finds "Great hornbill"), or a whole word with one wrong, missing, extra or swapped letter
+// ("squirel" finds "squirrel") when the word as typed is found nowhere. A light entry's "look for" line counts too, more quietly. Case, accents,
+// hyphens and spaces do not matter; a plural is matched by its singular, and "gray" finds "grey". Small
+// words such as "a" and "with" are skipped. Each word counts for more when fewer animals have it, so in
+// "black squirrel" the squirrels come before the many black animals. Ties: a word start before the inside
+// of a word, then A to Z.
 
 /** Lower case, no accents, single spaces. */
 export function normalise(s: string): string {
@@ -36,28 +39,44 @@ export function queryWords(query: string): string[] {
   return q ? q.split(' ') : [];
 }
 
-/**
- * How well a name matches a query: 0 the name starts with the query, 1 every word starts a word in
- * the name, 2 every word is somewhere in the name. -1 means no match. An empty query scores 2.
- */
-export function matchRank(name: string, query: string): number {
-  const words = queryWords(query);
-  if (words.length === 0) return 2;
-  const n = normalise(name);
-  const nameWords = n.split(' ');
-  let rank = 1;
-  for (const w of words) {
-    const forms = variants(w);
-    if (!forms.some((f) => n.includes(f))) return -1;
-    if (!forms.some((f) => nameWords.some((nw) => nw.startsWith(f)))) rank = 2;
-  }
-  if (rank === 1 && n.startsWith(words.join(' '))) return 0;
-  return rank;
+/** Words too small to search on. Used only when the query has other words too. */
+const STOP = new Set(['a', 'an', 'the', 'and', 'or', 'with', 'of', 'in', 'on', 'at', 'to', 'its', 'it', 'is', 'that', 'very', 'some', 'has']);
+
+/** The words to search on: the query's words without the small ones, unless that leaves none. */
+export function searchWords(query: string): string[] {
+  const all = queryWords(query);
+  const kept = all.filter((w) => !STOP.has(w));
+  return kept.length ? kept : all;
 }
 
-/** True if every word of the query is found in the name. An empty query matches everything. */
-export function matchesQuery(name: string, query: string): boolean {
-  return matchRank(name, query) >= 0;
+/** True when a and b differ by at most one letter: one changed, missing, extra, or two side by side swapped. */
+export function nearWord(a: string, b: string): boolean {
+  if (a === b) return true;
+  const la = a.length;
+  const lb = b.length;
+  if (Math.abs(la - lb) > 1) return false;
+  let i = 0;
+  while (i < la && i < lb && a[i] === b[i]) i++;
+  if (la === lb) {
+    if (a.slice(i + 1) === b.slice(i + 1)) return true; // one changed
+    return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2); // two swapped
+  }
+  return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1); // one extra or missing
+}
+
+/** Typo tolerance starts at this word length, so short words do not match everything. */
+const NEAR_MIN = 4;
+
+/**
+ * How well one typed word matches a text: 3 starts a word, 2 inside a word or (with `near`) one letter
+ * off, 0 no match.
+ */
+function hit(word: string, text: string, words: readonly string[], near: boolean): number {
+  const forms = variants(word);
+  if (forms.some((f) => words.some((w) => w.startsWith(f)))) return 3;
+  if (text && forms.some((f) => text.includes(f))) return 2;
+  if (near && word.length >= NEAR_MIN && words.some((w) => nearWord(word, w))) return 2;
+  return 0;
 }
 
 export interface Searchable {
@@ -65,18 +84,75 @@ export interface Searchable {
   name: string;
   /** other names that also match, such as a park's short name; not shown */
   alsoKnownAs?: readonly string[];
+  /** a light entry's "look for" line: its words match too, with less weight than a name */
+  look_for?: string | null;
 }
 
-/** Ranks items by how well any of their names match, then by name. Items that do not match are left out. */
+interface Prepared {
+  names: { text: string; words: string[] }[];
+  look: { text: string; words: string[] } | null;
+}
+const prep = (s: string) => {
+  const text = normalise(s);
+  return { text, words: text.split(' ') };
+};
+function prepare(item: Searchable): Prepared {
+  return { names: [item.name, ...(item.alsoKnownAs ?? [])].map(prep), look: item.look_for ? prep(item.look_for) : null };
+}
+
+/** One typed word in one item: a name match as 2 or 3, a "look for" match as 1 (a word start or one letter off). */
+function wordHit(p: Prepared, word: string, near: boolean): number {
+  const name = Math.max(0, ...p.names.map((n) => hit(word, n.text, n.words, near)));
+  if (name) return name;
+  if (!p.look) return 0;
+  // Not inside a word of a sentence: too loose ("red" in "covered").
+  return hit(word, '', p.look.words, near) ? 1 : 0;
+}
+
+/** A word's hits in every item. One letter off is tried only when the word, as typed, is found nowhere ("back" is a word, "squirel" is a slip). */
+function hitsFor(prepared: readonly Prepared[], word: string): number[] {
+  const exact = prepared.map((p) => wordHit(p, word, false));
+  return exact.some((x) => x > 0) ? exact : prepared.map((p) => wordHit(p, word, true));
+}
+
+/**
+ * Scores every item for a query: higher is a better match, and items that match no word are left out.
+ * A word's weight grows as fewer items have it. A name that starts with the whole query gets a small lift.
+ */
+export function searchScores<T extends Searchable>(items: readonly T[], query: string): Map<string, number> {
+  const words = searchWords(query);
+  const out = new Map<string, number>();
+  if (words.length === 0) return out;
+  const prepared = items.map(prepare);
+  const hits = words.map((w) => hitsFor(prepared, w));
+  const weight = hits.map((h) => {
+    const df = h.filter((x) => x > 0).length;
+    return df ? Math.log(1 + items.length / df) : 0;
+  });
+  const whole = queryWords(query).join(' ');
+  items.forEach((item, i) => {
+    let score = 0;
+    for (let k = 0; k < words.length; k++) score += hits[k][i] * weight[k];
+    if (score <= 0) return;
+    if (prepared[i].names.some((n) => n.text.startsWith(whole))) score += 0.5;
+    out.set(item.slug, score);
+  });
+  return out;
+}
+
+/** True if any word of the query matches the name. An empty query matches everything. */
+export function matchesQuery(name: string, query: string): boolean {
+  if (searchWords(query).length === 0) return true;
+  return searchScores([{ slug: '', name }], query).has('');
+}
+
+/** Ranks items by score, then by name. Items that do not match are left out. */
 export function rankMatches<T extends Searchable>(items: readonly T[], query: string, limit = Infinity): T[] {
-  if (queryWords(query).length === 0) return [];
-  const scored: { item: T; rank: number }[] = [];
-  for (const item of items) {
-    const ranks = [item.name, ...(item.alsoKnownAs ?? [])].map((n) => matchRank(n, query)).filter((r) => r >= 0);
-    if (ranks.length) scored.push({ item, rank: Math.min(...ranks) });
-  }
-  scored.sort((a, b) => a.rank - b.rank || a.item.name.localeCompare(b.item.name, 'en'));
-  return scored.slice(0, limit).map((s) => s.item);
+  const scores = searchScores(items, query);
+  return items
+    .filter((x) => scores.has(x.slug))
+    .sort((a, b) => scores.get(b.slug)! - scores.get(a.slug)! || a.name.localeCompare(b.name, 'en'))
+    .slice(0, limit);
 }
 
 export const RESULTS_PER_GROUP = 5;

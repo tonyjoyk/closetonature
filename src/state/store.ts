@@ -5,7 +5,7 @@
 // query, focusAnimal, userLocation and ui never go into the URL. userLocation is never stored or sent.
 import { batch, computed, signal } from '@preact/signals';
 import { distanceKm } from '../lib/geo';
-import { matchesQuery } from '../lib/search';
+import { searchScores } from '../lib/search';
 import type { IndexAnimal, IndexPark, KeralaIndex } from '../lib/types';
 import { REGION_PATH, formatLocation, joinBase, parseLocation, type Group, type Sort } from '../lib/url';
 
@@ -47,11 +47,17 @@ export const ui = signal<UiState>({ keySeen: false, locationCard: 'waiting', fla
 
 const locationKnown = (loc: UserLocation): loc is { lon: number; lat: number } => typeof loc === 'object' && loc !== null;
 
+/** Search scores for the query, over every animal (names, and the "look for" line of light entries). Null with no query. */
+export const queryScores = computed<Map<string, number> | null>(() => {
+  const q = query.value;
+  return q.trim() ? searchScores(data.value?.animals ?? [], q) : null;
+});
+
 /** Animals in scope before the group filter: selected park and search query. */
 const scoped = computed(() => {
   const park = selectedPark.value;
-  const q = query.value;
-  return (data.value?.animals ?? []).filter((a) => (!park || livesIn(a, park)) && matchesQuery(a.name, q));
+  const scores = queryScores.value;
+  return (data.value?.animals ?? []).filter((a) => (!park || livesIn(a, park)) && (!scores || scores.has(a.slug)));
 });
 
 const byName = (x: IndexAnimal, y: IndexAnimal) => x.name.localeCompare(y.name, 'en');
@@ -72,13 +78,16 @@ export const visibleAnimals = computed<IndexAnimal[]>(() => {
   const list = scoped.value.filter((a) => g === 'all' || a.group === g);
   const s = sort.value;
   const loc = userLocation.value;
-  if (s === 'name') return list.sort(byName);
-  if (s === 'risk') return list.sort((x, y) => desc(x.risk.number, y.risk.number) || byName(x, y));
+  // With a search, the best matches come first (walkthrough item 5); the chosen sort orders the rest.
+  const scores = queryScores.value;
+  const byScore = (x: IndexAnimal, y: IndexAnimal) => (scores ? scores.get(y.slug)! - scores.get(x.slug)! : 0);
+  if (s === 'name') return list.sort((x, y) => byScore(x, y) || byName(x, y));
+  if (s === 'risk') return list.sort((x, y) => byScore(x, y) || desc(x.risk.number, y.risk.number) || byName(x, y));
   if (s === 'nearest' && locationKnown(loc)) {
     const d = new Map(list.map((a) => [a.slug, nearestKm(a, loc)]));
-    return list.sort((x, y) => d.get(x.slug)! - d.get(y.slug)! || byName(x, y));
+    return list.sort((x, y) => byScore(x, y) || d.get(x.slug)! - d.get(y.slug)! || byName(x, y));
   }
-  return list.sort((x, y) => desc(x.spot, y.spot) || byName(x, y));
+  return list.sort((x, y) => byScore(x, y) || desc(x.spot, y.spot) || byName(x, y));
 });
 
 /** Counts per group within the selected park and query. */

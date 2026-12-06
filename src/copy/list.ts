@@ -114,7 +114,9 @@ export const list = {
   /** CH-38 and S12: nothing to show */
   emptySearch: (q: string) => `We couldn't find ${quoted(q)}.`,
   emptySearchHint: 'Try a shorter word, or browse by group.',
-  emptySearchParks: 'Parks with that name:',
+  /** a park's name found a park (walkthrough item 5): never "We couldn't find" above the park it found */
+  emptySearchIsPark: (q: string, n: number) => `${quoted(q)} is the name of ${n === 1 ? 'a park' : 'some parks'}. Choose one to see its animals.`,
+  emptySearchOrGroup: 'Or browse by group.',
   emptyGroupAtPark: (g: AnimalGroup, park: string) => `No ${nouns[g][1]} at ${park}.`,
   emptyGroupAtParkHint: (g: AnimalGroup) => `See every ${nouns[g][0]} in Kerala.`,
   emptyGroupSearch: (g: AnimalGroup, q: string) => `No ${nouns[g][1]} match ${quoted(q)}.`,

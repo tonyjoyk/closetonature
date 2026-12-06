@@ -30,8 +30,8 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Dots | A small dot where a pin would not fit, or where a park has no animals | `components/ui/Dot.tsx`, `components/map/MapPane.tsx` |
 | Labels | Park, town, neighbour and sea names | `components/ui/MapLabel.tsx`, `components/map/MapPane.tsx` |
 | Declutter | Pins in rank order, dots when crowded | `lib/declutter.ts` (a pure function), `lib/geo.ts` |
-| Map key | A card that opens once on the first visit. One line explains the walking animals: they live in a park close by, show when you zoom in, and open when chosen | `components/map/MapKey.tsx`, `state/map.ts` (`ctn.map.keySeen`) |
-| Location card | "See which parks are near you?" after the key. Allowed: "Nearest to you" sort. Outside Kerala: a line at the top of the list | `components/map/LocationCard.tsx`, `state/map.ts`, `lib/geo.ts` (`distanceKm`) |
+| Map key | A card that opens once on the first visit, with "Use my location". It closes on a click on the map or in the list, and when a panel opens. One line explains the walking animals: they live in a park close by, show when you zoom in, and open when chosen | `components/map/MapKey.tsx`, `state/map.ts` (`ctn.map.keySeen`) |
+| Location card | "See which parks are near you?" on a return visit only (the key asks on the first visit, so there is one ask per visit). Allowed: "Nearest to you" sort. Outside Kerala: a line at the top of the list | `components/map/LocationCard.tsx`, `state/map.ts`, `lib/geo.ts` (`distanceKm`) |
 | Controls | Zoom in, zoom out, "All of Kerala", and "Pause animals" last | `components/map/MapPane.tsx`, `components/roam/index.tsx` |
 | Map failure | "The map did not load. The animal list still works." | `components/map/MapPane.tsx`, `components/map/map.css` |
 
@@ -50,7 +50,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Kind chips | With reptiles or amphibians chosen, a quieter second row: Snakes, Lizards, Turtles and tortoises; Frogs, Toads, with counts. Not in the URL | `components/list/ListPane.tsx`, `state/list.ts` (`KIND_CHIPS`, `kind`, `kindCounts`), `kindGroup()` in `scripts/data/schema.mjs` |
 | Filters | Chips for all, mammals, birds, reptiles, amphibians, with counts | `components/list/ListPane.tsx`, `components/ui/Chip.tsx` |
 | Sort | A menu: spotting, name, risk, nearest (only when location is known) | `components/list/ListPane.tsx`, `components/ui/Menu.tsx`, `state/list.ts` |
-| Search | A header box that finds animals and parks by part of a name, with a no-results state | `components/list/HeaderSearch.tsx`, `components/list/SearchBox.tsx`, `components/list/EmptyList.tsx`, `lib/search.ts` |
+| Search | A header box that finds animals and parks. Any word may match: part of a name, a whole word with one letter off when the word as typed is found nowhere ("squirel"), or a word in a light entry's "look for" line. Rarer words weigh more, and the best matches lead the list. A park's name with no animal says it is a park and offers it, never "We couldn't find" | `components/list/HeaderSearch.tsx`, `components/list/SearchBox.tsx`, `components/list/EmptyList.tsx`, `lib/search.ts` (`searchScores`), `state/store.ts` (`queryScores`) |
 | Scope chip | "N animals at Thattekad", with a clear button. Choosing a park adds a Back step (owner, 6 Dec 2026); clearing it, filters and sort replace the entry | `components/list/ListPane.tsx` (`list-scope`), `state/store.ts` (`selectPark`) |
 | Return-visit row | "You looked at" row, shown only on a return visit | `components/list/ListPane.tsx`, `state/list.ts` (`ctn.list.recent`) |
 | Hover and focus preview | Hovering or focusing a tile rings its parks on the map and fades the rest. It ends when the pointer leaves | `components/list/ListPane.tsx`, `state/store.ts` (`focusAnimal`) |

@@ -7,7 +7,7 @@ import { computed, effect, signal } from '@preact/signals';
 import { distanceKm } from '../lib/geo';
 import type { IndexAnimal } from '../lib/types';
 import type { Sort } from '../lib/url';
-import { getAnimal, getPark, group, openAnimal, query, selectedPark, sort, userLocation, visibleAnimals } from './store';
+import { getAnimal, getPark, group, openAnimal, query, queryScores, selectedPark, sort, userLocation, visibleAnimals } from './store';
 
 export const RECENT_KEY = 'ctn.list.recent';
 export const RECENT_MAX = 5;
@@ -108,10 +108,15 @@ const desc = (x: number | null, y: number | null) => (y ?? -1) - (x ?? -1);
 
 /**
  * Sorts as the store does, with one more rule: on a tie, a featured animal comes before a light one.
- * Pure, for tests. `distance` is used for the nearest sort only.
+ * Pure, for tests. `distance` is used for the nearest sort only. `score`: with a search, the best
+ * matches first (walkthrough item 5).
  */
-export function sortWithTiers(list: readonly IndexAnimal[], s: Sort, distance?: (a: IndexAnimal) => number): IndexAnimal[] {
+export function sortWithTiers(list: readonly IndexAnimal[], s: Sort, distance?: (a: IndexAnimal) => number, score?: (a: IndexAnimal) => number): IndexAnimal[] {
   const key = (x: IndexAnimal, y: IndexAnimal): number => {
+    if (score) {
+      const d = score(y) - score(x);
+      if (d) return d;
+    }
     if (s === 'name') return byName(x, y);
     if (s === 'risk') return desc(x.risk.number, y.risk.number);
     if (s === 'nearest' && distance) {
@@ -138,7 +143,8 @@ export const listAnimals = computed<IndexAnimal[]>(() => {
   const loc = userLocation.value;
   const filtered = visibleAnimals.value.filter((a) => k === 'all' || a.sub === k);
   const distance = typeof loc === 'object' && loc !== null ? (a: IndexAnimal) => nearestKm(a, loc) : undefined;
-  return sortWithTiers(filtered, sort.value, distance);
+  const scores = queryScores.value;
+  return sortWithTiers(filtered, sort.value, distance, scores ? (a) => scores.get(a.slug) ?? 0 : undefined);
 });
 
 /** Counts per kind chip, within the park, the search and the chosen group. */
