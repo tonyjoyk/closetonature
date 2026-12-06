@@ -4,5 +4,6 @@
   "short_name": {"value": "Athirappilly", "status": "draft", "basis": "Short name used on map pins in the design screens."},
   "kind": {"value": "forest-area", "status": "draft", "basis": "The Vazhachal forests are a forest division, not a sanctuary, from general knowledge."},
   "position": {"value": {"lon": 76.6, "lat": 10.29}, "status": "draft", "basis": "Approximate point between Athirappilly and Vazhachal falls, from the design example data; no Wikidata item for the forest area."},
-  "radius_km": {"value": 10, "status": "draft", "basis": "Rough radius for the GBIF evidence step, for a protected area of a forest division along the Chalakudy river, from general knowledge; kept within the plan's range of 10 to 25 km."}
+  "radius_km": {"value": 10, "status": "draft", "basis": "Rough radius for the GBIF evidence step, for a protected area of a forest division along the Chalakudy river, from general knowledge; kept within the plan's range of 10 to 25 km."},
+  "ebird_hotspots": ["Vazhachal", "Athirapilly", "Athirappilly"]
 }

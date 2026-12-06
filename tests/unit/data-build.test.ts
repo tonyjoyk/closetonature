@@ -118,6 +118,57 @@ describe('park links by the evidence ladder (owner, 5 Dec 2026)', () => {
     expect(warnings.join('\n')).toMatch(/x at wayanad: the evidence contradicts this link/);
   });
 
+  // eBird (step E1): read for the author's parks only, like GBIF.
+  const ebirdFile = (parks: Record<string, Record<string, [number, number]>>, checklists = 40) => ({
+    source: 'eBird',
+    retrieved: '2026-12-06',
+    licence: 'Counts of checklists only.',
+    citation: 'eBird. Available: https://www.ebird.org.',
+    url: 'https://ebird.org',
+    years: 10,
+    max_checklists: 40,
+    parks: Object.fromEntries(
+      Object.entries(parks).map(([park, birds]) => [
+        park,
+        {
+          read_on: '2026-12-06',
+          hotspots: [{ id: 'L1', name: `${park} hotspot`, lat: null, lon: null, km: null, species_all_time: null }],
+          checklists,
+          observers: 30,
+          from: '2025-01-01',
+          to: '2026-12-01',
+          birds: Object.fromEntries(Object.entries(birds).map(([b, [c, o]]) => [b, { checklists: c, observers: o, latest: '2026-12-01' }])),
+        },
+      ]),
+    ),
+  });
+  const runEbird = (author: string[], ebird: unknown, gbif: unknown = null) =>
+    ladderLinks({ slug: 'x', author, notes: {}, evidenceByPair: new Map(), gbif, ebird, catalogue, year: 2026, warnings: [] });
+
+  it('confirms a bird from eBird at a listed park, and never adds an unlisted one', () => {
+    const links = runEbird(['thattekad', 'periyar'], ebirdFile({ thattekad: { x: [39, 26] }, periyar: { x: [3, 1] }, chinnar: { x: [40, 30] } }));
+    expect(links.map((l: { park: string; status: string }) => [l.park, l.status])).toEqual([
+      ['periyar', 'likely'],
+      ['thattekad', 'confirmed'],
+    ]);
+    expect(links[1].evidence).toMatchObject({ kind: 'ebird', records: 39, observers: 26, sampled: 40, url: 'https://ebird.org/hotspot/L1' });
+  });
+
+  it('keeps a tier 3 eBird count and GBIF as one supporting source together', () => {
+    const links = runEbird(['periyar'], ebirdFile({ periyar: { x: [2, 2] } }), gbifFile({ x: { periyar: 30 } }));
+    expect(links[0].status).toBe('likely');
+  });
+
+  it('rejects an eBird snapshot with a bird on more checklists than the park, or with any extra field', () => {
+    const inputs = loadInputs();
+    inputs.ebird = ebirdFile({ periyar: { 'malabar-grey-hornbill': [50, 3] } });
+    expect(buildData(inputs).errors.join('\n')).toMatch(/ebird-evidence\.json: parks\.periyar: A bird cannot be on more checklists/);
+    const extra = ebirdFile({ periyar: { 'malabar-grey-hornbill': [5, 3] } }) as { parks: Record<string, Record<string, unknown>> };
+    extra.parks.periyar.observer_names = ['someone'];
+    inputs.ebird = extra;
+    expect(buildData(inputs).errors.join('\n')).toMatch(/ebird-evidence\.json/);
+  });
+
   it('carries a park note onto its link', () => {
     const { links } = run(['periyar'], {}, null, { periyar: 'You may hear it call.' });
     expect(links[0]).toMatchObject({ park: 'periyar', status: 'unconfirmed', note: 'You may hear it call.' });

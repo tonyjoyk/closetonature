@@ -192,6 +192,30 @@ describe('best chance (owner, 6 Dec 2026)', () => {
     expect(bestPark(links, null, name)?.park).toBe('eravikulam'); // no sizes: the name decides
     expect(bestPark(links, 'parambikulam', name, size)?.park).toBe('parambikulam'); // the editor's pick still wins
   });
+  it('ranks an eBird count by its checklists, beside GBIF records (step E1)', () => {
+    // eBird: records is the number of sampled checklists that include the bird; observers is never the count.
+    const ebird = (checklists: number, observers: number, sampled = 40) => ({ kind: 'ebird', records: checklists, observers, sampled });
+    // The peafowl: 39 of 68 checklists at Chulannur beat 25 of 40 at Parambikulam, both confirmed.
+    const peafowl = [
+      { park: 'parambikulam', status: 'confirmed' as const, evidence: ebird(25, 20), also: null },
+      { park: 'chulannur', status: 'confirmed' as const, evidence: ebird(39, 26, 68), also: null },
+      { park: 'chinnar', status: 'confirmed' as const, evidence: ebird(14, 11), also: null },
+    ];
+    expect(bestPark(peafowl, null, name)?.park).toBe('chulannur');
+    // Beside GBIF: the larger count wins, whichever source it comes from.
+    const mixed = (g: number, e: number) => [
+      { park: 'g', status: 'likely' as const, evidence: gbif(g), also: null },
+      { park: 'e', status: 'likely' as const, evidence: ebird(e, 2), also: null },
+    ];
+    expect(bestPark(mixed(12, 3), null, name)?.park).toBe('g');
+    expect(bestPark(mixed(2, 3), null, name)?.park).toBe('e');
+    // A confirmed link that rests on a report and eBird together counts eBird's checklists.
+    const both = [
+      { park: 'r', status: 'confirmed' as const, evidence: { records: null, observers: null }, also: ebird(4, 2) },
+      { park: 's', status: 'confirmed' as const, evidence: gbif(3), also: null },
+    ];
+    expect(bestPark(both, null, name)?.park).toBe('r');
+  });
   it('gives none when no park has a source, so the panel says "No best park yet"', () => {
     expect(bestPark([{ park: 'k', status: 'unconfirmed' as const, evidence: null, also: null }], 'k', name)).toBeNull();
     expect(bestPark([], null, name)).toBeNull();

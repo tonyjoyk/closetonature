@@ -13,10 +13,14 @@
 //      the park radius. At most 30 years old. Two independent ones confirm; one gives "likely".
 //   4  Never counts: blurred or obscured records, records of unknown precision, range statements,
 //      Wikipedia, Wikidata and anything not rated. Not used.
-// Independence: GBIF records come mostly from iNaturalist and eBird, so GBIF and iNaturalist count once
-// together. Sources from one body (the three NTCA reports) also count once.
+//   eBird (coordinator, 6 Dec 2026, by this ladder; owner confirmed eBird's terms): the recent checklists
+//      at the park's own hotspots. Tier 2 when the bird is on 5 or more of them, from 3 or more observers, in
+//      the last 10 years; tier 3 when it is on 1 to 4, or from fewer than 3 observers. A bird only on a
+//      hotspot's all-time list, with no sampled checklist, does not count.
+// Independence: GBIF records come mostly from iNaturalist and eBird, so GBIF, iNaturalist and eBird count
+// once together (group "community"). Sources from one body (the three NTCA reports) also count once.
 // Contradicted: only when the evidence file says so. The link is then not published.
-import { GBIF_MIN_RECORDS, LADDER } from './schema.mjs';
+import { EBIRD, GBIF_MIN_RECORDS, LADDER } from './schema.mjs';
 
 const QUOTE_MAX = 220;
 
@@ -116,10 +120,46 @@ export function gbifSource(gbif, year) {
   };
 }
 
+/**
+ * eBird checklists for one bird at one park as a source, or null when they do not count.
+ * @param {{ checklists: number, observers: number, latest: string } | null | undefined} bird the bird's counts
+ * @param {{ checklists: number, from: string | null, to: string | null, read_on: string,
+ *   hotspots: { id: string, name: string }[] } | null | undefined} park the park's sample
+ * @param {{ licence: string, citation: string }} meta the snapshot's licence and citation
+ * @param {number} year the year the ladder is applied in
+ */
+export function ebirdSource(bird, park, meta, year) {
+  if (!bird || !park || !(bird.checklists >= 1) || !(park.checklists >= bird.checklists) || !park.hotspots?.length) return null;
+  const latestYear = Number(String(bird.latest).slice(0, 4));
+  if (!Number.isFinite(latestYear) || year - latestYear > EBIRD.years) return null; // older than the sample window
+  const tier2 = bird.checklists >= LADDER.ebirdTier2MinChecklists && bird.observers >= LADDER.ebirdTier2MinObservers;
+  const first = park.hotspots[0];
+  const fromYear = park.from ? Number(park.from.slice(0, 4)) : latestYear;
+  const toYear = park.to ? Number(park.to.slice(0, 4)) : latestYear;
+  return {
+    tier: tier2 ? 2 : 3,
+    kind: 'ebird',
+    name: 'eBird',
+    title: `eBird checklists at ${park.hotspots.map((h) => h.name).join('; ')}`,
+    url: `https://ebird.org/hotspot/${first.id}`,
+    year: Number(park.read_on.slice(0, 4)),
+    quote: null,
+    checked_on: park.read_on,
+    licence: meta.licence,
+    records: bird.checklists,
+    observers: bird.observers,
+    since: fromYear,
+    sampled: park.checklists,
+    until: toYear,
+    group: 'community',
+  };
+}
+
 const newestFirst = (a, b) => b.year - a.year;
 const strongerCommunity = (a, b) => b.records - a.records || newestFirst(a, b);
-/** For a lone supporting source: a named report or paper first, then the newest. */
-const betterSupport = (a, b) => (a.kind === 'gbif') - (b.kind === 'gbif') || (a.kind === 'community') - (b.kind === 'community') || newestFirst(a, b);
+/** For a lone supporting source: a named report or paper first, then community records, eBird, GBIF; then the newest. */
+const SUPPORT_RANK = { community: 1, ebird: 2, gbif: 3 };
+const betterSupport = (a, b) => (SUPPORT_RANK[a.kind] ?? 0) - (SUPPORT_RANK[b.kind] ?? 0) || newestFirst(a, b);
 const strip = ({ group, ...s }) => s; // eslint-disable-line no-unused-vars
 
 /**
@@ -130,10 +170,11 @@ const strip = ({ group, ...s }) => s; // eslint-disable-line no-unused-vars
  *           title: string, url: string, year: number, checked_on: string, licence: string } | null,
  *   catalogue: any[],                        // data/evidence/sources.json "sources"
  *   year: number,                            // the year to measure ages from
+ *   ebird?: ReturnType<typeof ebirdSource>,  // the eBird source for this pair (ebirdSource), if any
  * }} p
  * @returns {{ status: 'confirmed'|'likely'|'unconfirmed'|'contradicted', evidence: any|null, also: any|null, unrated: string[] }}
  */
-export function parkLinkStatus({ entry, gbif, catalogue, year }) {
+export function parkLinkStatus({ entry, gbif, catalogue, year, ebird = null }) {
   const unrated = [];
   if (entry?.verdict === 'contradicted') return { status: 'contradicted', evidence: null, also: null, unrated };
 
@@ -151,6 +192,7 @@ export function parkLinkStatus({ entry, gbif, catalogue, year }) {
   }
   const g = gbifSource(gbif, year);
   if (g) found.push(g);
+  if (ebird) found.push(ebird);
 
   const t1 = found.filter((s) => s.tier === 1).sort(newestFirst);
   if (t1.length) return { status: 'confirmed', evidence: strip(t1[0]), also: null, unrated };

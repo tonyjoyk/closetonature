@@ -1,7 +1,7 @@
 // The evidence ladder for animal-to-park links (owner, 5 Dec 2026; species-locations README section 2).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { parkLinkStatus, parseCommunityCount, rateSource, shortQuote } from '../../scripts/data/evidence-ladder.mjs';
+import { ebirdSource, parkLinkStatus, parseCommunityCount, rateSource, shortQuote } from '../../scripts/data/evidence-ladder.mjs';
 
 const catalogue = JSON.parse(readFileSync('data/evidence/sources.json', 'utf8')).sources;
 const YEAR = 2026;
@@ -41,7 +41,19 @@ const gbif = (precise: number, extra: Record<string, number> = {}) => ({
 const inat = (records: number, observers: number, since = 2016) =>
   row(INAT, '2', 2026, `${records} research-grade records since ${since}; ${records} with true coordinates, from ${observers} observers`);
 type Gbif = Parameters<typeof parkLinkStatus>[0]['gbif'];
-const ladder = (e: unknown, g: Gbif = null, year = YEAR) => parkLinkStatus({ entry: e, gbif: g, catalogue, year });
+type Ebird = ReturnType<typeof ebirdSource>;
+const ladder = (e: unknown, g: Gbif = null, year = YEAR, eb: Ebird = null) => parkLinkStatus({ entry: e, gbif: g, catalogue, year, ebird: eb });
+// eBird (step E1): a park's sample of recent checklists at its own hotspots, and one bird's counts in it.
+const EB_META = { licence: 'Counts of checklists only.', citation: 'eBird. Available: https://www.ebird.org.' };
+const ebPark = (checklists = 40, from = '2024-03-01', to = '2026-11-30') => ({
+  read_on: '2026-12-06',
+  checklists,
+  from,
+  to,
+  hotspots: [{ id: 'L3789514', name: 'Thattekkad Bird Sanctuary--General Area' }, { id: 'L2726505', name: 'Thattekad Bird Sanctuary--Urulanthanni' }],
+});
+const eb = (checklists: number, observers: number, latest = '2026-11-30', park = ebPark()) =>
+  ebirdSource({ checklists, observers, latest }, park, EB_META, YEAR);
 
 describe('tier 1: an official report or paper that names the animal in the park', () => {
   it('confirms on its own, and names the source with its year', () => {
@@ -122,6 +134,67 @@ describe('tier 3: supporting sources', () => {
   it('never counts obscured or unknown-precision GBIF records', () => {
     expect(ladder(null, gbif(0, { obscured: 300, unknown_precision: 40 })).status).toBe('unconfirmed');
     expect(ladder(entry(row(NCF, '3', 2006)), gbif(0, { obscured: 300 })).status).toBe('likely');
+  });
+});
+
+describe('eBird checklists at the park\'s own hotspots (coordinator, 6 Dec 2026, by the owner\'s ladder)', () => {
+  it('confirms alone at 5 or more sampled checklists from 3 or more observers (tier 2)', () => {
+    const r = ladder(null, null, YEAR, eb(39, 26, '2026-11-14', ebPark(68, '2019-05-17', '2026-11-14')));
+    expect(r.status).toBe('confirmed');
+    expect(r.also).toBeNull();
+    expect(r.evidence).toMatchObject({ tier: 2, kind: 'ebird', name: 'eBird', records: 39, observers: 26, sampled: 68, since: 2019, until: 2026, url: 'https://ebird.org/hotspot/L3789514', checked_on: '2026-12-06', quote: null });
+    expect(r.evidence).not.toHaveProperty('group');
+  });
+
+  it('is only supporting (tier 3) with 1 to 4 checklists, or fewer than 3 observers', () => {
+    expect(eb(4, 4)?.tier).toBe(3);
+    expect(eb(5, 3)?.tier).toBe(2);
+    expect(eb(30, 2)?.tier).toBe(3);
+    expect(eb(1, 1)?.tier).toBe(3);
+    const r = ladder(null, null, YEAR, eb(3, 1));
+    expect(r.status).toBe('likely');
+    expect(r.evidence).toMatchObject({ kind: 'ebird', records: 3, observers: 1, sampled: 40 });
+  });
+
+  it('never counts a bird on no sampled checklist (an all-time hotspot list is not enough)', () => {
+    expect(ebirdSource({ checklists: 0, observers: 0, latest: '2026-11-30' }, ebPark(), EB_META, YEAR)).toBeNull();
+    expect(ebirdSource(undefined, ebPark(), EB_META, YEAR)).toBeNull();
+    expect(ebirdSource({ checklists: 3, observers: 2, latest: '2026-11-30' }, null, EB_META, YEAR)).toBeNull();
+    expect(ladder(null, null, YEAR, null).status).toBe('unconfirmed');
+  });
+
+  it('counts only checklists from the last 10 years', () => {
+    expect(eb(20, 10, '2016-06-01')?.tier).toBe(2);
+    expect(eb(20, 10, '2015-06-01')).toBeNull();
+  });
+
+  it('counts eBird, iNaturalist and GBIF once together: a tier 3 eBird count with GBIF stays likely', () => {
+    expect(ladder(null, gbif(40), YEAR, eb(3, 2)).status).toBe('likely');
+    expect(ladder(entry(inat(2, 2)), null, YEAR, eb(4, 3)).status).toBe('likely');
+    expect(ladder(entry(inat(2, 2)), gbif(9), YEAR, eb(4, 3)).status).toBe('likely');
+  });
+
+  it('confirms on its own at tier 2, whatever GBIF says', () => {
+    const r = ladder(null, gbif(3), YEAR, eb(12, 8));
+    expect(r.status).toBe('confirmed');
+    expect(r.evidence?.kind).toBe('ebird');
+    expect(r.also).toBeNull();
+  });
+
+  it('with an independent report, a tier 3 count confirms, the report named first', () => {
+    const r = ladder(entry(row(NCF, '3', 2006)), gbif(10), YEAR, eb(2, 2));
+    expect(r.status).toBe('confirmed');
+    expect(r.evidence?.kind).toBe('survey');
+    expect(r.also?.kind).toBe('ebird'); // eBird is named before GBIF as the second source
+  });
+
+  it('as a lone supporting source, is named after a report but before GBIF', () => {
+    expect(ladder(null, gbif(50), YEAR, eb(2, 1)).evidence?.kind).toBe('ebird');
+    expect(ladder(entry(row(NTCA, '3', 2023)), null, YEAR, eb(2, 1)).evidence?.kind).toBe('report');
+  });
+
+  it('a tier 1 report still decides over a tier 2 count', () => {
+    expect(ladder(entry(row(NTCA, '1', 2023)), null, YEAR, eb(30, 20)).evidence?.kind).toBe('report');
   });
 });
 

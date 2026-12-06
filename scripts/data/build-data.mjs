@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parkLinkStatus } from './evidence-ladder.mjs';
+import { ebirdSource, parkLinkStatus } from './evidence-ladder.mjs';
 import {
   EvidenceSources,
   PHOTO_SIZES,
@@ -75,6 +75,7 @@ export function loadInputs(root = DEFAULT_ROOT, opts = {}) {
     towns: opt(join(cur, 'towns.json')),
     snapshots: SNAPSHOT_FILES.filter((f) => existsSync(join(src, f))).map((f) => ({ file: `data/sources/${f}`, data: readJson(join(src, f)) })),
     gbif: opt(join(src, 'gbif-evidence.json')),
+    ebird: opt(join(src, 'ebird-evidence.json')),
     blind: opt(join(aud, 'blind.json')),
     disputes: opt(join(aud, 'disputes.json')),
     evidence: opt(join(evi, 'park-evidence.json')),
@@ -150,6 +151,9 @@ export function plainCredit(author) {
 }
 
 /** Disputed fields that the build hides, by their name in the published record (copy review M2). */
+/** Who makes eBird, for the Sources page. */
+const EBIRD_PUBLISHER = 'Cornell Lab of Ornithology';
+
 const HELD_FIELDS = { risk_category: 'risk', trend: 'trend', spotting: 'spotting', best_chance: 'best_chance' };
 
 /**
@@ -158,10 +162,11 @@ const HELD_FIELDS = { risk_category: 'risk', trend: 'trend', spotting: 'spotting
  * (with its source) or unconfirmed (no evidence yet, shown as "Park not confirmed yet"). A link the evidence
  * contradicts is left out. Parks the author did not list are never added, whatever the evidence: a person
  * adds them to the curated file.
+ * eBird counts (step E1) are read for the author's parks only, like GBIF's.
  * @param {{ slug: string, author: string[], notes: Record<string, string>, evidenceByPair: Map<string, any>,
- *   gbif: any | null, catalogue: any[], year: number, warnings: string[] }} p
+ *   gbif: any | null, ebird?: any | null, catalogue: any[], year: number, warnings: string[] }} p
  */
-export function ladderLinks({ slug, author, notes, evidenceByPair, gbif, catalogue, year, warnings }) {
+export function ladderLinks({ slug, author, notes, evidenceByPair, gbif, ebird = null, catalogue, year, warnings }) {
   const out = [];
   const gbifCite = gbif ? /https:\/\/\S+/.exec(gbif.citation ?? '')?.[0] ?? null : null;
   for (const park of [...new Set(author)].sort()) {
@@ -171,7 +176,8 @@ export function ladderLinks({ slug, author, notes, evidenceByPair, gbif, catalog
       gbif && gbifCite && typeof precise === 'number'
         ? { precise, since: gbif.since, title: gbif.citation ?? gbif.source, url: gbifCite, year: Number(gbif.retrieved.slice(0, 4)), checked_on: gbif.retrieved, licence: gbif.licence }
         : null;
-    const r = parkLinkStatus({ entry, gbif: g, catalogue, year });
+    const eb = ebird ? ebirdSource(ebird.parks[park]?.birds[slug], ebird.parks[park], ebird, year) : null;
+    const r = parkLinkStatus({ entry, gbif: g, catalogue, year, ebird: eb });
     for (const u of r.unrated) warnings.push(`${slug} at ${park}: evidence source ${u} is not in data/evidence/sources.json, so it was not counted.`);
     if (r.status === 'contradicted') {
       warnings.push(`${slug} at ${park}: the evidence contradicts this link; it is not published.`);
@@ -232,6 +238,7 @@ export function buildData(inputs) {
     CuratedTowns,
     Disputes,
     GbifEvidence,
+    EbirdEvidence,
     PublishedAnimal,
     StateIndex,
     Version,
@@ -252,6 +259,12 @@ export function buildData(inputs) {
     const r = GbifEvidence.safeParse(inputs.gbif);
     if (!r.success) errors.push(...fmtIssues('data/sources/gbif-evidence.json', r.error));
     else gbif = r.data;
+  }
+  let ebird = null;
+  if (inputs.ebird) {
+    const r = EbirdEvidence.safeParse(inputs.ebird);
+    if (!r.success) errors.push(...fmtIssues('data/sources/ebird-evidence.json', r.error));
+    else ebird = r.data;
   }
   let blind = null;
   if (inputs.blind) {
@@ -413,7 +426,7 @@ export function buildData(inputs) {
     for (const p of disputedParks) {
       if (a.parks.value.includes(p)) warnings.push(`${slug} at ${p}: the blind audit disputes this link; the evidence ladder decides how it is shown.`);
     }
-    const links = ladderLinks({ slug, author: a.parks.value.filter((p) => parks.has(p)), notes, evidenceByPair, gbif, catalogue, year, warnings });
+    const links = ladderLinks({ slug, author: a.parks.value.filter((p) => parks.has(p)), notes, evidenceByPair, gbif, ebird, catalogue, year, warnings });
     // A featured animal needs a park, or a place such as the coast (owner's Goa decision 1). A light one may
     // have none: the site then says so in words.
     if (links.length === 0 && tier === 'featured' && !a.place) errors.push(`${file}: no published park. Each animal needs at least one, or a place.`);
@@ -530,7 +543,7 @@ export function buildData(inputs) {
   // The worldwide facts taken from an owner state count too; a state that owns all its animals hashes as before.
   const owned = [...seen].sort().filter((slug) => inputs.owners?.has(slug)).map((slug) => [slug, inputs.owners.get(slug)]);
   const dataVersion = createHash('sha256')
-    .update(stable({ a: inputs.animals.map((x) => x.data), p: inputs.parks.map((x) => x.data), t: inputs.towns, s: inputs.snapshots.map((x) => x.data), g: inputs.gbif, b: inputs.blind, d: inputs.disputes, e: inputs.evidence, c: inputs.evidenceSources, y: year, ...(owned.length ? { o: owned } : {}) }))
+    .update(stable({ a: inputs.animals.map((x) => x.data), p: inputs.parks.map((x) => x.data), t: inputs.towns, s: inputs.snapshots.map((x) => x.data), g: inputs.gbif, ...(inputs.ebird ? { eb: inputs.ebird } : {}), b: inputs.blind, d: inputs.disputes, e: inputs.evidence, c: inputs.evidenceSources, y: year, ...(owned.length ? { o: owned } : {}) }))
     .digest('hex')
     .slice(0, 12);
   for (const a of animals) a.dataVersion = dataVersion;
@@ -586,6 +599,7 @@ export function buildData(inputs) {
   const sourceList = [
     ...snapshots.map((s) => ({ name: s.source, retrieved: s.retrieved, licence: s.licence })),
     ...(gbif ? [{ name: gbif.source, retrieved: gbif.retrieved, licence: gbif.licence }] : []),
+    ...(ebird ? [{ name: ebird.source, retrieved: ebird.retrieved, licence: ebird.licence }] : []),
   ];
   for (const [slug, n] of parkCount) if (n === 0) warnings.push(`Park ${slug} has no animals; the map shows it as a plain dot.`);
 
@@ -601,9 +615,10 @@ export function buildData(inputs) {
         const key = cat?.id ?? e.kind;
         const row = bySource.get(key) ?? {
           name: sentenceCase(cat ? cat.name.replace(/^(the|a) /, '') : e.name),
-          publisher: cat?.publisher ?? (e.kind === 'gbif' ? gbif?.source ?? 'GBIF.org' : e.name),
+          publisher: cat?.publisher ?? (e.kind === 'gbif' ? gbif?.source ?? 'GBIF.org' : e.kind === 'ebird' ? EBIRD_PUBLISHER : e.name),
           licence: e.licence,
-          url: e.url,
+          // eBird's row links to eBird itself, not to one park's hotspot.
+          url: e.kind === 'ebird' ? (ebird?.url ?? e.url) : e.url,
           links: 0,
         };
         row.links += 1;

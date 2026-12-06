@@ -1,0 +1,9 @@
+[
+  { "locId": "L2955671", "locName": "Kumarakom", "countryCode": "IN", "subnational1Code": "IN-KL", "lat": 9.6215, "lng": 76.4285, "latestObsDt": "2026-12-03 07:10", "numSpeciesAllTime": 144 },
+  { "locId": "L9000001", "locName": "Vembanad Wetlands--KTDC", "countryCode": "IN", "subnational1Code": "IN-KL", "lat": 9.6252, "lng": 76.4251, "latestObsDt": "2026-11-30 06:40", "numSpeciesAllTime": 131 },
+  { "locId": "L3066378", "locName": "Vembanad Wetlands--Kumarakom Paddy fields", "countryCode": "IN", "subnational1Code": "IN-KL", "lat": 9.6, "lng": 76.47, "latestObsDt": "2026-11-29 07:00", "numSpeciesAllTime": 124 },
+  { "locId": "L6174190", "locName": "Kumarakom--Cheepunkal", "countryCode": "IN", "subnational1Code": "IN-KL", "lat": 9.58, "lng": 76.44, "latestObsDt": "2026-11-20 07:00", "numSpeciesAllTime": 121 },
+  { "locId": "L9000002", "locName": "Kumarakom Bird Sanctuary--Tamil Nadu side", "countryCode": "IN", "subnational1Code": "IN-TN", "lat": 9.621, "lng": 76.431, "latestObsDt": "2026-11-20 07:00", "numSpeciesAllTime": 90 },
+  { "locId": "L9000003", "locName": "Outside Kumarakom Bird Sanctuary", "countryCode": "IN", "subnational1Code": "IN-KL", "lat": 9.622, "lng": 76.432, "latestObsDt": "2026-11-20 07:00", "numSpeciesAllTime": 80 },
+  { "locId": "L9000004", "locName": "Kottayam town", "countryCode": "IN", "subnational1Code": "IN-KL", "lat": 9.6201, "lng": 76.4301, "latestObsDt": "2026-11-20 07:00", "numSpeciesAllTime": 200 }
+]

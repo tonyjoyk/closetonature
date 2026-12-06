@@ -1,0 +1,13 @@
+{
+  "subId": "S1000005",
+  "locId": "L2955671",
+  "userDisplayName": "Observer A",
+  "obsDt": "2026-12-03 07:10",
+  "numSpecies": 4,
+  "obs": [
+    { "speciesCode": "purher2", "howManyStr": "2" },
+    { "speciesCode": "bcnher", "howManyStr": "X" },
+    { "speciesCode": "litcor1", "howManyStr": "12" },
+    { "speciesCode": "bcnher", "howManyStr": "3" }
+  ]
+}

@@ -66,7 +66,10 @@ export function orderParks<T extends { park: string; status: keyof typeof STATUS
 type Evidence = { records?: number | null; observers?: number | null } | null | undefined;
 type RankedLink = { park: string; status: keyof typeof STATUS_RANK; evidence?: Evidence; also?: Evidence };
 
-/** How many records a link rests on (GBIF or community records, else the people behind them), the larger of its two sources. */
+/**
+ * How many records a link rests on (GBIF or community records, or for eBird the sampled checklists that include
+ * the bird; else the people behind them), the larger of its two sources.
+ */
 export function recordsOf(l: RankedLink): number {
   const n = (e: Evidence) => (e ? (e.records ?? e.observers ?? 0) : 0);
   return Math.max(n(l.evidence), n(l.also));

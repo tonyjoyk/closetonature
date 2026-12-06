@@ -9,9 +9,9 @@ const esc = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 /**
  * Pure: the reports in, Markdown out. Missing reports are skipped with a line saying so.
- * @param {{ wikidata: any, commons: any, gbif: any, links: any, steps?: { name: string, ok: boolean, code: number }[] | null }} reports
+ * @param {{ wikidata: any, commons: any, gbif: any, links: any, ebird?: any, steps?: { name: string, ok: boolean, code: number }[] | null }} reports
  */
-export function summarise({ wikidata, commons, gbif, links, steps = null }) {
+export function summarise({ wikidata, commons, gbif, links, ebird = null, steps = null }) {
   const out = ['## Refresh data', ''];
   if (steps) {
     out.push('| Step | Result |', '| --- | --- |');
@@ -93,6 +93,28 @@ export function summarise({ wikidata, commons, gbif, links, steps = null }) {
     out.push('');
   }
 
+  // eBird (E1): shown only when its report exists, so a refresh without the step reads as before.
+  if (ebird) {
+    out.push('### eBird evidence', '');
+    if (ebird.imported) out.push(`Imported on ${ebird.imported.on} from ${esc(ebird.imported.from)}; no request made.`, '');
+    else out.push(`Read on ${ebird.retrieved}: ${ebird.requests ?? 0} requests.`, '');
+    const parks = Object.entries(ebird.parks ?? {});
+    const n = (a) => parks.filter(([, p]) => String(p.action).startsWith(a)).length;
+    out.push(
+      `- Birds matched to eBird: ${Object.keys(ebird.taxa ?? {}).length}; unmatched: ${(ebird.unmatched ?? []).length}`,
+      `- Parks read: ${n('fetched')}; counts kept (same hotspots, less than 30 days old): ${n('reused')}; imported: ${n('imported')}; no hotspot: ${n('none')}`,
+    );
+    for (const u of ebird.unmatched ?? []) out.push(`- Unmatched \`${typeof u === 'string' ? u : u.slug}\``);
+    const sug = Object.entries(ebird.suggestions ?? {});
+    if (sug.length) {
+      out.push('', 'Birds counted at parks their record does not list (for a person; never published):', '');
+      for (const [s, ps] of sug) out.push(`- \`${s}\`: ${ps.map((p) => `${p.park} (${p.checklists} of ${p.sampled}, tier ${p.tier})`).join(', ')}`);
+    }
+    if (ebird.refused) out.push('', `Refused: ${esc(ebird.refused)}`);
+    for (const e of ebird.errors ?? []) out.push(`- ${esc(e)}`);
+    out.push('');
+  }
+
   out.push('### Links');
   if (!links) out.push('', 'No report.', '');
   else {
@@ -116,6 +138,7 @@ export function loadReports(root) {
     commons: readJson(join(dir, 'commons-report.json')),
     gbif: readJson(join(dir, 'gbif-report.json')),
     links: readJson(join(dir, 'links-report.json')),
+    ebird: readJson(join(dir, 'ebird-report.json')),
   };
 }
 

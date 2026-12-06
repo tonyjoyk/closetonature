@@ -1,0 +1,8 @@
+[
+  { "sciName": "Pavo cristatus", "comName": "Indian Peafowl", "speciesCode": "inpeaf1", "category": "species" },
+  { "sciName": "Icthyophaga leucogaster", "comName": "White-bellied Sea-Eagle", "speciesCode": "wbseag1", "category": "species" },
+  { "sciName": "Ocyceros griseus", "comName": "Malabar Gray Hornbill", "speciesCode": "maghor2", "category": "species" },
+  { "sciName": "Ardea purpurea", "comName": "Purple Heron", "speciesCode": "purher1", "category": "species" },
+  { "sciName": "Ardea purpurea manilensis", "comName": "Purple Heron (Eastern)", "speciesCode": "purher2", "category": "issf", "reportAs": "purher1" },
+  { "sciName": "Nycticorax nycticorax", "comName": "Black-crowned Night Heron", "speciesCode": "bcnher", "category": "species" }
+]

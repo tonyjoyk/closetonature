@@ -40,6 +40,17 @@ export const PLACES = /** @type {const} */ (['estuary-river', 'coast', 'sea']);
 export const GBIF_SINCE = 2015;
 export const GBIF_MIN_RECORDS = 3;
 
+// eBird counts (data/sources/ebird-evidence.json, step E1, 6 Dec 2026): for each park, the most recent
+// checklists at the eBird hotspots named for the park, and how many of them include each curated bird.
+// A hotspot counts only if its name carries one of the park's `ebird_hotspots` names and it lies within
+// EBIRD.hotspotMinKm or the park's radius, whichever is larger. Counts, dates and hotspot ids only.
+export const EBIRD = Object.freeze({
+  years: 10, // checklists from the last 10 years only
+  maxChecklists: 40, // at most this many checklists read per park
+  hotspotMinKm: 3, // a hotspot may lie this far from the park's point even when the park is smaller
+  reuseDays: 30, // a park's counts are kept, with no checklist request, while this young and its hotspots unchanged
+});
+
 // The evidence ladder (docs/research/2026-12-05-species-locations/README.md, section 2; owner, 5 Dec 2026).
 // Implemented in scripts/data/evidence-ladder.mjs.
 export const LADDER = Object.freeze({
@@ -48,6 +59,10 @@ export const LADDER = Object.freeze({
   tier2MinRecords: 5, // research-grade records with true coordinates inside the park
   tier2MinObservers: 3,
   tier3MaxAge: 30, // years; older evidence is ignored
+  // eBird (coordinator, 6 Dec 2026, by the owner's ladder): a bird on this many sampled checklists at the
+  // park's own hotspots, from this many observers, in the last 10 years, is tier 2; fewer is tier 3.
+  ebirdTier2MinChecklists: 5,
+  ebirdTier2MinObservers: 3,
 });
 /** What a visitor is told about one animal-to-park link. A contradicted link is never published. */
 export const LINK_STATUSES = /** @type {const} */ (['confirmed', 'likely', 'unconfirmed']);
@@ -263,7 +278,7 @@ export const LinkStatus = z.enum(LINK_STATUSES);
 /** One source behind a park link, as the visitor sees it. */
 export const LinkSource = z.strictObject({
   tier: z.union([z.literal(1), z.literal(2), z.literal(3)]),
-  kind: z.enum(['report', 'paper', 'survey', 'community', 'gbif']),
+  kind: z.enum(['report', 'paper', 'survey', 'community', 'gbif', 'ebird']),
   name: Text, // short name for the screen
   title: Text, // the full title of the source
   url: HttpsUrl,
@@ -273,7 +288,11 @@ export const LinkSource = z.strictObject({
   licence: Text,
   records: z.number().int().nullable(), // community and GBIF sources: records with true coordinates
   observers: z.number().int().nullable(), // community sources: how many people made them
-  since: z.number().int().nullable(), // community and GBIF sources: counted from this year
+  since: z.number().int().nullable(), // community, GBIF and eBird sources: counted from this year
+  // eBird only: how many recent checklists were read at the park's hotspots (records is how many include the
+  // bird), and the year of the newest of them. Absent on every other kind.
+  sampled: z.number().int().min(1).optional(),
+  until: z.number().int().optional(),
 });
 
 /** Facts the build hides because the blind audit disputes them. The site says "Being checked". */
@@ -427,6 +446,10 @@ function buildSchemas(state) {
     radius_km: fact(z.number().min(0.2).max(40)),
     closed_months: fact(MonthList).optional(),
     official_url: linkFact().optional(),
+    // Names of the park's own eBird hotspots, for scripts/fetch/ebird.mjs: a hotspot counts when its name
+    // contains one of these (case ignored), or when an entry is its id ("L2955671"). Not a fact, like `kind`
+    // on an animal; never published.
+    ebird_hotspots: z.array(Text.max(80)).max(12).optional(),
   });
 
   const CuratedTowns = z.strictObject({
@@ -448,6 +471,47 @@ function buildSchemas(state) {
     doi: Text.optional(),
     since: z.number().int(),
     records: z.record(Slug, z.partialRecord(ParkSlug, z.number().int().min(0))),
+  });
+
+  /**
+   * data/sources/ebird-evidence.json (step E1): per park, the hotspots used, how many recent checklists were
+   * read there and, for each curated bird on at least one of them, on how many and by how many observers.
+   * No observer name, checklist id or position finer than a public hotspot is stored. The build reads only
+   * the parks in the author's list; other parks are suggestions in ebird-report.json.
+   */
+  const EbirdHotspot = z.strictObject({
+    id: z.string().regex(/^L\d+$/, 'eBird hotspot ids look like L1234567.'),
+    name: Text,
+    lat: z.number().nullable(), // the hotspot's public position; null until a run has read it
+    lon: z.number().nullable(),
+    km: z.number().min(0).nullable(), // distance from the park's point
+    species_all_time: z.number().int().min(0).nullable(),
+  });
+  const EbirdPark = z
+    .strictObject({
+      read_on: IsoDate, // when these counts were read
+      hotspots: z.array(EbirdHotspot).min(1).max(8),
+      checklists: z.number().int().min(0), // checklists read at those hotspots
+      observers: z.number().int().min(0), // distinct observers behind them (counted in memory, names never kept)
+      from: IsoDate.nullable(),
+      to: IsoDate.nullable(),
+      birds: z.record(
+        Slug,
+        z.strictObject({ checklists: z.number().int().min(1), observers: z.number().int().min(1), latest: IsoDate }),
+      ),
+    })
+    .refine((p) => Object.values(p.birds).every((b) => b.checklists <= p.checklists && b.observers <= p.observers), {
+      message: 'A bird cannot be on more checklists, or from more observers, than the park has.',
+    });
+  const EbirdEvidence = z.strictObject({
+    source: Text,
+    retrieved: IsoDate,
+    licence: Text,
+    citation: Text,
+    url: HttpsUrl,
+    years: z.number().int().min(1),
+    max_checklists: z.number().int().min(1),
+    parks: z.partialRecord(ParkSlug, EbirdPark),
   });
 
   /** data/audit/blind.json (T15). Only `parks` is used by the build; the rest feeds disputes.json. */
@@ -585,7 +649,7 @@ function buildSchemas(state) {
 
   return {
     ParkSlug, Position, BestChance, WayToSee, CuratedAnimal, CuratedLightAnimal, curatedAnimalSchema, CuratedPark, CuratedTowns,
-    GbifEvidence, BlindAudit, Disputes, ParkLink, PublishedAnimal, IndexAnimal, IndexPark, StateIndex, Version,
+    GbifEvidence, EbirdEvidence, BlindAudit, Disputes, ParkLink, PublishedAnimal, IndexAnimal, IndexPark, StateIndex, Version,
   };
 }
 
@@ -602,6 +666,7 @@ export const curatedAnimalSchema = loose.curatedAnimalSchema;
 export const CuratedPark = loose.CuratedPark;
 export const CuratedTowns = loose.CuratedTowns;
 export const GbifEvidence = loose.GbifEvidence;
+export const EbirdEvidence = loose.EbirdEvidence;
 export const BlindAudit = loose.BlindAudit;
 export const Disputes = loose.Disputes;
 export const ParkLink = loose.ParkLink;

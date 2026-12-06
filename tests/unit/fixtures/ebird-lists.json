@@ -1,0 +1,7 @@
+[
+  { "locId": "L2955671", "subId": "S1000005", "userDisplayName": "Observer A", "numSpecies": 40, "obsDt": "3 Dec 2026", "obsTime": "07:10", "isoObsDate": "2026-12-03 07:10" },
+  { "locId": "L2955671", "subId": "S1000004", "userDisplayName": "Observer B", "numSpecies": 31, "obsDt": "1 Dec 2026", "obsTime": "06:30", "isoObsDate": "2026-12-01 06:30" },
+  { "locId": "L2955671", "subId": "S1000003", "userDisplayName": "Observer A", "numSpecies": 22, "obsDt": "12 Mar 2025", "obsTime": "17:00", "isoObsDate": "2025-03-12 17:00" },
+  { "locId": "L2955671", "subId": "S1000002", "userDisplayName": "Observer C", "numSpecies": 18, "obsDt": "2 Jan 2017", "isoObsDate": "2017-01-02" },
+  { "locId": "L2955671", "subId": "S1000001", "userDisplayName": "Observer D", "numSpecies": 12, "obsDt": "5 Jan 2015", "isoObsDate": "2015-01-05" }
+]
