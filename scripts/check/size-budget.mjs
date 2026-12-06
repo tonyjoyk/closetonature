@@ -1,9 +1,9 @@
 // Performance budget on the built site (plan section 5). `npm run check:size`.
 // Gzip sizes: first-view script, map library, roam chunk, home HTML and CSS, index JSON, first-view tiles.
-// The first-view script line counts what the page loads by static import. The map library (MapLibre and
-// its worker) is loaded by a dynamic import after the list and is its own line (final review F14). The plan's
-// 330 KB was meant to include it; the real total is printed after the table and is over that. The gap is
-// recorded in docs/learnings.md for the owner, not hidden by a larger first-view budget.
+// The first-view script line counts all the script a desktop first view loads: what the page loads by static
+// import, plus the map library (MapLibre and its worker), which comes by a dynamic import after the list but
+// on every desktop first view. Its budget is the plan's 500 KB gzip with the map library counted (owner,
+// 6 Dec 2026; was 330 KB without it). The two parts are printed under the table so growth in either is seen.
 // --skip-if-unbuilt: exit 0 with a note when dist/ does not exist (used by `npm run check` before a build).
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -15,9 +15,8 @@ const BASE = process.env.SITE_BASE ?? '/closetonature/';
 const KB = 1024;
 
 export const BUDGETS = {
-  firstViewScript: 330 * KB,
-  /** Its own line so growth is seen (final review F14). Not part of the plan's budget table. */
-  mapLibrary: 500 * KB,
+  /** All first-view script, the map library counted (owner, 6 Dec 2026). */
+  firstViewScript: 500 * KB,
   roamChunk: 40 * KB,
   htmlAndCss: 60 * KB,
   indexJson: 60 * KB,
@@ -90,16 +89,19 @@ export function measure(root = ROOT) {
   const rows = [];
 
   const fv = firstViewScripts(dist, home);
-  rows.push({ name: 'First-view script', bytes: fv.bytes, budget: BUDGETS.firstViewScript, note: `${fv.files.length} files plus inline scripts` });
-
   // MapLibre: the engine chunk (dynamic import in MapPane) and its worker. Loaded on every desktop first view.
   const map = walk(join(dist, '_astro')).filter((f) => /^(engine\.|maplibre-gl-worker\.)/.test(f.split(/[\\/]/).pop()) && /\.m?js$/.test(f));
+  const mapBytes = map.reduce((n, f) => n + gz(readFileSync(f)), 0);
   rows.push({
-    name: 'Map library',
-    bytes: map.reduce((n, f) => n + gz(readFileSync(f)), 0),
-    budget: BUDGETS.mapLibrary,
-    note: map.length ? `${map.map((f) => relative(dist, f)).join(', ')}; loaded after the list` : 'not built yet',
+    name: 'First-view script',
+    bytes: fv.bytes + mapBytes,
+    budget: BUDGETS.firstViewScript,
+    note: 'map library counted',
     missing: map.length === 0,
+    parts: [
+      { name: 'page script', bytes: fv.bytes, note: `${fv.files.length} files plus inline scripts, by static import` },
+      { name: 'map library', bytes: mapBytes, note: map.length ? `${map.map((f) => relative(dist, f)).join(', ')}; loaded after the list` : 'not built yet' },
+    ],
   });
 
   const roam = walk(join(dist, '_astro')).filter((f) => /roam/i.test(f) && f.endsWith('.js'));
@@ -157,15 +159,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (over) failed++;
     console.log(`${over ? 'FAIL' : 'ok  '}  ${r.name.padEnd(20)} ${(r.bytes / KB).toFixed(1).padStart(7)} KB gzip  (budget ${(r.budget / KB).toFixed(0)} KB)  ${r.note}`);
   }
-  // The whole script on a desktop first view, against the plan's one budget (build plan section 5).
-  const fv = rows.find((r) => r.name === 'First-view script');
-  const map = rows.find((r) => r.name === 'Map library');
-  const total = fv.bytes + map.bytes;
-  const gap = total - BUDGETS.firstViewScript;
-  console.log(
-    `info  First view, all script ${(total / KB).toFixed(1).padStart(7)} KB gzip  (first-view script plus map library; the plan's ${(BUDGETS.firstViewScript / KB).toFixed(0)} KB ` +
-      (gap > 0 ? `is exceeded by ${(gap / KB).toFixed(1)} KB, see docs/learnings.md)` : 'holds)'),
-  );
+  // The two parts of the first-view script, so growth in either is seen (final review F14).
+  for (const part of rows.find((r) => r.name === 'First-view script').parts) {
+    console.log(`        ${('of which ' + part.name).padEnd(20)} ${(part.bytes / KB).toFixed(1).padStart(7)} KB gzip  ${part.note}`);
+  }
   if (failed) {
     console.error(`\nSize budget failed on ${failed} line(s).`);
     process.exit(1);

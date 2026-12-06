@@ -210,7 +210,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Visual | Screenshots of the kit and the main screens. Linux-only baselines, so local only | `npm run test:visual` | `tests/visual/` |
 | Performance | Largest paint and roam frame time | `npm run test:perf` | `tests/perf/` |
 
-`npm run check` runs, in order: `check:data` (build and validate the data), `check:copy` (`scripts/check/copy-lint.mjs`: em dashes, exclamation marks, US spellings, banned words), `check:external` (`scripts/check/no-external.mjs`: no request outside the base path or host), `check:types`, `test:unit`, and the size budget (`scripts/check/size-budget.mjs`, skipped if there is no `dist/`). Run `npm run check:size` after a build; it prints the map library on its own line and the real first-view total against the plan's 330 KB. Config: `playwright.config.ts`, `vitest.config.ts`. The test plan is in build plan section 5.
+`npm run check` runs, in order: `check:data` (build and validate the data), `check:copy` (`scripts/check/copy-lint.mjs`: em dashes, exclamation marks, US spellings, banned words), `check:external` (`scripts/check/no-external.mjs`: no request outside the base path or host), `check:types`, `test:unit`, and the size budget (`scripts/check/size-budget.mjs`, skipped if there is no `dist/`). Run `npm run check:size` after a build; the first-view script line counts the map library and fails above 500 KB gzip (owner, 6 Dec 2026), with the page script and the map library printed under it. Config: `playwright.config.ts`, `vitest.config.ts`. The test plan is in build plan section 5.
 
 ## 13. Deploy
 
@@ -282,6 +282,6 @@ From `docs/research/2026-12-05-launch-review/reports/integration.md`, `reports/t
 
 **Process and docs**
 
-- The size check counts the map library on its own line (438 KB gzip with its worker). The real first-view script is about 484 KB against the plan's 330 KB (final review F14, `docs/learnings.md`).
+- The first-view script is about 485 KB gzip against the 500 KB budget, 438 KB of it the map library. Little room is left (`docs/learnings.md`).
 - Kerala is hard-coded in the schema and scripts (park list, bounding box, routes, tile bounds). The multi-state step (G6) makes the state a setting.
 - The nature digest and Goa are planned and not built. "More to spot" animals never roam (OQ-1 in the more-animals plan).
