@@ -231,7 +231,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 
 ## 15. The Goa workspace
 
-- **What:** Goa is built under `states/goa/` with the same file shapes as Kerala, so the live Kerala site is never at risk. Since G6a the main build reads it (`node scripts/data/build-data.mjs --state goa` writes `data/published/goa/`); the app does not show it yet (G6b). Report: `states/goa/REPORT-G6a.md`.
+- **What:** Goa is built under `states/goa/` with the same file shapes as Kerala, so the live Kerala site is never at risk. Since G6a the main build reads it (`node scripts/data/build-data.mjs --state goa` writes `data/published/goa/`); the app does not show it yet (G6b).
 - **Where:** `states/goa/README.md` (plan G1 to G8 and rules), `states/goa/data/curated/` (animals, parks, towns, and the notes `NOTES-G1.md`, `NOTES-G2.md`), `states/goa/data/sources/`, `states/goa/public/` (tiles and outline), `states/goa/scripts/`.
 - **Requirements:** `_bmad-output/future/goa/prd-epic.md`, `_bmad-output/future/goa/research/inputs.md`.
 - **Next step:** G6 makes the app multi-state and waits for the Kerala demo to be final.
