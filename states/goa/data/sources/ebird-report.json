@@ -1,0 +1,485 @@
+{
+  "retrieved": "2026-12-06",
+  "state": "goa",
+  "imported": {
+    "from": "the scratch eBird run of 6 Dec 2026 (one file for every state)",
+    "on": "2026-12-06",
+    "notes": []
+  },
+  "taxa": {
+    "crested-serpent-eagle": {
+      "code": "crseag1",
+      "ebird_name": "Crested Serpent-Eagle",
+      "matched_by": "scientific name"
+    },
+    "flame-throated-bulbul": {
+      "code": "bkcbul1",
+      "ebird_name": "Flame-throated Bulbul",
+      "matched_by": "scientific name"
+    },
+    "great-hornbill": {
+      "code": "grehor1",
+      "ebird_name": "Great Hornbill",
+      "matched_by": "scientific name"
+    },
+    "grey-junglefowl": {
+      "code": "grejun2",
+      "ebird_name": "Gray Junglefowl",
+      "matched_by": "scientific name"
+    },
+    "lesser-whistling-duck": {
+      "code": "lewduc1",
+      "ebird_name": "Lesser Whistling-Duck",
+      "matched_by": "scientific name"
+    },
+    "malabar-grey-hornbill": {
+      "code": "maghor2",
+      "ebird_name": "Malabar Gray Hornbill",
+      "matched_by": "scientific name"
+    },
+    "malabar-parakeet": {
+      "code": "malpar1",
+      "ebird_name": "Malabar Parakeet",
+      "matched_by": "scientific name"
+    },
+    "malabar-pied-hornbill": {
+      "code": "maphor1",
+      "ebird_name": "Malabar Pied-Hornbill",
+      "matched_by": "scientific name"
+    },
+    "malabar-trogon": {
+      "code": "maltro1",
+      "ebird_name": "Malabar Trogon",
+      "matched_by": "scientific name"
+    },
+    "malabar-whistling-thrush": {
+      "code": "mawthr1",
+      "ebird_name": "Malabar Whistling-Thrush",
+      "matched_by": "scientific name"
+    },
+    "malayan-night-heron": {
+      "code": "manher1",
+      "ebird_name": "Malayan Night Heron",
+      "matched_by": "scientific name"
+    },
+    "oriental-darter": {
+      "code": "darter2",
+      "ebird_name": "Oriental Darter",
+      "matched_by": "scientific name"
+    },
+    "sri-lanka-frogmouth": {
+      "code": "ceyfro1",
+      "ebird_name": "Sri Lanka Frogmouth",
+      "matched_by": "scientific name"
+    }
+  },
+  "unmatched": [
+    "white-bellied-sea-eagle"
+  ],
+  "parks": {
+    "bhagwan-mahaveer-mollem": {
+      "action": "imported",
+      "hotspots": [
+        {
+          "id": "L2136709",
+          "name": "Bhagwan Mahaveer WLS & Mollem NP (IBA)",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 258
+        },
+        {
+          "id": "L13491035",
+          "name": "Bhagwan Mahaveer WLS and NP(IBA)",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 216
+        },
+        {
+          "id": "L4106105",
+          "name": "Bhagwan Mahavir WLS(IBA)--Dudhsagar Waterfalls",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 155
+        },
+        {
+          "id": "L39616013",
+          "name": "Biodiversity park--Mollem National Park",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 66
+        }
+      ],
+      "checklists": 40,
+      "observers": 27
+    },
+    "bondla": {
+      "action": "imported",
+      "hotspots": [
+        {
+          "id": "L1062323",
+          "name": "Bondla Wildlife Sanctuary",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 284
+        },
+        {
+          "id": "L4769979",
+          "name": "Outside Bondla Wildlife Sanctuary",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 192
+        },
+        {
+          "id": "L43641680",
+          "name": "Bondla Wildlife Sanctuary- Tourist Dormitory",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 164
+        }
+      ],
+      "checklists": 40,
+      "observers": 28
+    },
+    "cotigao": {
+      "action": "imported",
+      "hotspots": [
+        {
+          "id": "L2921366",
+          "name": "Cotigao Wildlife Sanctuary (IBA)",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 232
+        },
+        {
+          "id": "L2739857",
+          "name": "Cotigao WLS (IBA)--Bela Lake",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 183
+        },
+        {
+          "id": "L6466121",
+          "name": "Cotigao WLS(IBA)--Tree Top Rooad",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 169
+        },
+        {
+          "id": "L6435376",
+          "name": "Cotigao WLS(IBA)--Hattipaul Gate",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 159
+        }
+      ],
+      "checklists": 40,
+      "observers": 28
+    },
+    "mhadei": {
+      "action": "imported",
+      "hotspots": [
+        {
+          "id": "L2694836",
+          "name": "Mhadei Wildlife Sanctuary (IBA)",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 226
+        },
+        {
+          "id": "L2840025",
+          "name": "Mhadei WLS- Chorla Ghat Section (IBA)",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 162
+        },
+        {
+          "id": "L4419647",
+          "name": "Mhadei WLS--Kuntal-Krishnapur Trail",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 158
+        },
+        {
+          "id": "L3143365",
+          "name": "Mhadei WLS--Surla Plateau (IBA)",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 158
+        }
+      ],
+      "checklists": 40,
+      "observers": 21
+    },
+    "netravali": {
+      "action": "imported",
+      "hotspots": [
+        {
+          "id": "L3175340",
+          "name": "Netravali WLS",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 251
+        },
+        {
+          "id": "L6376235",
+          "name": "Netravali WLS(IBA)--Verle-Saljini Road",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 166
+        },
+        {
+          "id": "L8683800",
+          "name": "Netravali WLS(IBA)--Savri Waterfall",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 150
+        },
+        {
+          "id": "L27993438",
+          "name": "Netravali Bubbling Lake",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 118
+        }
+      ],
+      "checklists": 40,
+      "observers": 27
+    },
+    "salim-ali": {
+      "action": "imported",
+      "hotspots": [
+        {
+          "id": "L967292",
+          "name": "Salim Ali Bird Sanctuary,Chorao",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 271
+        }
+      ],
+      "checklists": 40,
+      "observers": 37
+    }
+  },
+  "suggestions": {
+    "crested-serpent-eagle": [
+      {
+        "park": "cotigao",
+        "tier": 2,
+        "checklists": 19,
+        "observers": 16,
+        "sampled": 40
+      },
+      {
+        "park": "netravali",
+        "tier": 2,
+        "checklists": 16,
+        "observers": 12,
+        "sampled": 40
+      },
+      {
+        "park": "salim-ali",
+        "tier": 3,
+        "checklists": 2,
+        "observers": 2,
+        "sampled": 40
+      }
+    ],
+    "flame-throated-bulbul": [
+      {
+        "park": "cotigao",
+        "tier": 2,
+        "checklists": 17,
+        "observers": 14,
+        "sampled": 40
+      },
+      {
+        "park": "mhadei",
+        "tier": 2,
+        "checklists": 10,
+        "observers": 9,
+        "sampled": 40
+      },
+      {
+        "park": "netravali",
+        "tier": 2,
+        "checklists": 12,
+        "observers": 10,
+        "sampled": 40
+      }
+    ],
+    "grey-junglefowl": [
+      {
+        "park": "cotigao",
+        "tier": 2,
+        "checklists": 13,
+        "observers": 11,
+        "sampled": 40
+      },
+      {
+        "park": "mhadei",
+        "tier": 2,
+        "checklists": 25,
+        "observers": 15,
+        "sampled": 40
+      },
+      {
+        "park": "netravali",
+        "tier": 2,
+        "checklists": 19,
+        "observers": 16,
+        "sampled": 40
+      },
+      {
+        "park": "salim-ali",
+        "tier": 3,
+        "checklists": 1,
+        "observers": 1,
+        "sampled": 40
+      }
+    ],
+    "lesser-whistling-duck": [
+      {
+        "park": "bondla",
+        "tier": 3,
+        "checklists": 2,
+        "observers": 2,
+        "sampled": 40
+      }
+    ],
+    "malabar-grey-hornbill": [
+      {
+        "park": "cotigao",
+        "tier": 2,
+        "checklists": 29,
+        "observers": 23,
+        "sampled": 40
+      },
+      {
+        "park": "netravali",
+        "tier": 2,
+        "checklists": 22,
+        "observers": 15,
+        "sampled": 40
+      }
+    ],
+    "malabar-parakeet": [
+      {
+        "park": "bondla",
+        "tier": 3,
+        "checklists": 2,
+        "observers": 2,
+        "sampled": 40
+      },
+      {
+        "park": "cotigao",
+        "tier": 3,
+        "checklists": 4,
+        "observers": 2,
+        "sampled": 40
+      },
+      {
+        "park": "netravali",
+        "tier": 3,
+        "checklists": 4,
+        "observers": 3,
+        "sampled": 40
+      }
+    ],
+    "malabar-pied-hornbill": [
+      {
+        "park": "cotigao",
+        "tier": 2,
+        "checklists": 6,
+        "observers": 6,
+        "sampled": 40
+      },
+      {
+        "park": "mhadei",
+        "tier": 2,
+        "checklists": 10,
+        "observers": 8,
+        "sampled": 40
+      },
+      {
+        "park": "netravali",
+        "tier": 2,
+        "checklists": 18,
+        "observers": 12,
+        "sampled": 40
+      }
+    ],
+    "malabar-trogon": [
+      {
+        "park": "mhadei",
+        "tier": 2,
+        "checklists": 10,
+        "observers": 9,
+        "sampled": 40
+      },
+      {
+        "park": "netravali",
+        "tier": 2,
+        "checklists": 10,
+        "observers": 8,
+        "sampled": 40
+      }
+    ],
+    "malabar-whistling-thrush": [
+      {
+        "park": "cotigao",
+        "tier": 2,
+        "checklists": 13,
+        "observers": 12,
+        "sampled": 40
+      },
+      {
+        "park": "mhadei",
+        "tier": 2,
+        "checklists": 15,
+        "observers": 12,
+        "sampled": 40
+      }
+    ],
+    "malayan-night-heron": [
+      {
+        "park": "cotigao",
+        "tier": 3,
+        "checklists": 4,
+        "observers": 4,
+        "sampled": 40
+      }
+    ],
+    "oriental-darter": [
+      {
+        "park": "bondla",
+        "tier": 3,
+        "checklists": 1,
+        "observers": 1,
+        "sampled": 40
+      }
+    ]
+  },
+  "errors": [],
+  "requests": 0,
+  "refused": null
+}

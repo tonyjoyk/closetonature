@@ -1,0 +1,507 @@
+{
+  "source": "eBird",
+  "licence": "Counts of checklists only, under the eBird API terms of use: non-commercial, credited, no lists republished.",
+  "url": "https://ebird.org",
+  "retrieved": "2026-12-06",
+  "citation": "eBird. An online database of bird distribution and abundance. eBird, Cornell Lab of Ornithology, Ithaca, New York. Available: https://www.ebird.org. (Accessed: 2026-12-06).",
+  "years": 10,
+  "max_checklists": 40,
+  "parks": {
+    "bhagwan-mahaveer-mollem": {
+      "read_on": "2026-12-06",
+      "hotspots": [
+        {
+          "id": "L2136709",
+          "name": "Bhagwan Mahaveer WLS & Mollem NP (IBA)",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 258
+        },
+        {
+          "id": "L13491035",
+          "name": "Bhagwan Mahaveer WLS and NP(IBA)",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 216
+        },
+        {
+          "id": "L4106105",
+          "name": "Bhagwan Mahavir WLS(IBA)--Dudhsagar Waterfalls",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 155
+        },
+        {
+          "id": "L39616013",
+          "name": "Biodiversity park--Mollem National Park",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 66
+        }
+      ],
+      "checklists": 40,
+      "observers": 27,
+      "from": "2026-02-05",
+      "to": "2026-11-27",
+      "birds": {
+        "crested-serpent-eagle": {
+          "checklists": 11,
+          "observers": 9,
+          "latest": "2026-11-14"
+        },
+        "flame-throated-bulbul": {
+          "checklists": 13,
+          "observers": 9,
+          "latest": "2026-11-22"
+        },
+        "grey-junglefowl": {
+          "checklists": 8,
+          "observers": 8,
+          "latest": "2026-11-27"
+        },
+        "malabar-grey-hornbill": {
+          "checklists": 25,
+          "observers": 13,
+          "latest": "2026-11-27"
+        },
+        "malabar-parakeet": {
+          "checklists": 13,
+          "observers": 8,
+          "latest": "2026-11-27"
+        },
+        "malabar-pied-hornbill": {
+          "checklists": 27,
+          "observers": 17,
+          "latest": "2026-11-27"
+        },
+        "malabar-trogon": {
+          "checklists": 8,
+          "observers": 5,
+          "latest": "2026-11-22"
+        },
+        "malabar-whistling-thrush": {
+          "checklists": 16,
+          "observers": 13,
+          "latest": "2026-11-25"
+        },
+        "malayan-night-heron": {
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-08-10"
+        },
+        "sri-lanka-frogmouth": {
+          "checklists": 3,
+          "observers": 2,
+          "latest": "2026-08-08"
+        }
+      }
+    },
+    "bondla": {
+      "read_on": "2026-12-06",
+      "hotspots": [
+        {
+          "id": "L1062323",
+          "name": "Bondla Wildlife Sanctuary",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 284
+        },
+        {
+          "id": "L4769979",
+          "name": "Outside Bondla Wildlife Sanctuary",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 192
+        },
+        {
+          "id": "L43641680",
+          "name": "Bondla Wildlife Sanctuary- Tourist Dormitory",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 164
+        }
+      ],
+      "checklists": 40,
+      "observers": 28,
+      "from": "2026-11-06",
+      "to": "2026-12-05",
+      "birds": {
+        "crested-serpent-eagle": {
+          "checklists": 7,
+          "observers": 6,
+          "latest": "2026-11-28"
+        },
+        "flame-throated-bulbul": {
+          "checklists": 27,
+          "observers": 21,
+          "latest": "2026-12-05"
+        },
+        "grey-junglefowl": {
+          "checklists": 9,
+          "observers": 7,
+          "latest": "2026-12-05"
+        },
+        "lesser-whistling-duck": {
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-11-10"
+        },
+        "malabar-grey-hornbill": {
+          "checklists": 20,
+          "observers": 12,
+          "latest": "2026-12-05"
+        },
+        "malabar-parakeet": {
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-11-10"
+        },
+        "malabar-pied-hornbill": {
+          "checklists": 17,
+          "observers": 13,
+          "latest": "2026-12-05"
+        },
+        "malabar-trogon": {
+          "checklists": 11,
+          "observers": 7,
+          "latest": "2026-12-05"
+        },
+        "malabar-whistling-thrush": {
+          "checklists": 30,
+          "observers": 24,
+          "latest": "2026-12-05"
+        },
+        "oriental-darter": {
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2026-11-07"
+        },
+        "sri-lanka-frogmouth": {
+          "checklists": 6,
+          "observers": 3,
+          "latest": "2026-12-05"
+        }
+      }
+    },
+    "cotigao": {
+      "read_on": "2026-12-06",
+      "hotspots": [
+        {
+          "id": "L2921366",
+          "name": "Cotigao Wildlife Sanctuary (IBA)",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 232
+        },
+        {
+          "id": "L2739857",
+          "name": "Cotigao WLS (IBA)--Bela Lake",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 183
+        },
+        {
+          "id": "L6466121",
+          "name": "Cotigao WLS(IBA)--Tree Top Rooad",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 169
+        },
+        {
+          "id": "L6435376",
+          "name": "Cotigao WLS(IBA)--Hattipaul Gate",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 159
+        }
+      ],
+      "checklists": 40,
+      "observers": 28,
+      "from": "2026-08-15",
+      "to": "2026-12-01",
+      "birds": {
+        "crested-serpent-eagle": {
+          "checklists": 19,
+          "observers": 16,
+          "latest": "2026-12-01"
+        },
+        "flame-throated-bulbul": {
+          "checklists": 17,
+          "observers": 14,
+          "latest": "2026-12-01"
+        },
+        "grey-junglefowl": {
+          "checklists": 13,
+          "observers": 11,
+          "latest": "2026-11-22"
+        },
+        "malabar-grey-hornbill": {
+          "checklists": 29,
+          "observers": 23,
+          "latest": "2026-12-01"
+        },
+        "malabar-parakeet": {
+          "checklists": 4,
+          "observers": 2,
+          "latest": "2026-11-09"
+        },
+        "malabar-pied-hornbill": {
+          "checklists": 6,
+          "observers": 6,
+          "latest": "2026-12-01"
+        },
+        "malabar-trogon": {
+          "checklists": 14,
+          "observers": 11,
+          "latest": "2026-12-01"
+        },
+        "malabar-whistling-thrush": {
+          "checklists": 13,
+          "observers": 12,
+          "latest": "2026-12-01"
+        },
+        "malayan-night-heron": {
+          "checklists": 4,
+          "observers": 4,
+          "latest": "2026-10-29"
+        },
+        "sri-lanka-frogmouth": {
+          "checklists": 4,
+          "observers": 3,
+          "latest": "2026-11-09"
+        }
+      }
+    },
+    "mhadei": {
+      "read_on": "2026-12-06",
+      "hotspots": [
+        {
+          "id": "L2694836",
+          "name": "Mhadei Wildlife Sanctuary (IBA)",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 226
+        },
+        {
+          "id": "L2840025",
+          "name": "Mhadei WLS- Chorla Ghat Section (IBA)",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 162
+        },
+        {
+          "id": "L4419647",
+          "name": "Mhadei WLS--Kuntal-Krishnapur Trail",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 158
+        },
+        {
+          "id": "L3143365",
+          "name": "Mhadei WLS--Surla Plateau (IBA)",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 158
+        }
+      ],
+      "checklists": 40,
+      "observers": 21,
+      "from": "2025-09-21",
+      "to": "2026-11-24",
+      "birds": {
+        "crested-serpent-eagle": {
+          "checklists": 9,
+          "observers": 9,
+          "latest": "2026-11-24"
+        },
+        "flame-throated-bulbul": {
+          "checklists": 10,
+          "observers": 9,
+          "latest": "2026-11-24"
+        },
+        "grey-junglefowl": {
+          "checklists": 25,
+          "observers": 15,
+          "latest": "2026-10-02"
+        },
+        "malabar-grey-hornbill": {
+          "checklists": 20,
+          "observers": 14,
+          "latest": "2026-11-24"
+        },
+        "malabar-parakeet": {
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-03-07"
+        },
+        "malabar-pied-hornbill": {
+          "checklists": 10,
+          "observers": 8,
+          "latest": "2026-03-07"
+        },
+        "malabar-trogon": {
+          "checklists": 10,
+          "observers": 9,
+          "latest": "2026-11-24"
+        },
+        "malabar-whistling-thrush": {
+          "checklists": 15,
+          "observers": 12,
+          "latest": "2026-10-02"
+        },
+        "sri-lanka-frogmouth": {
+          "checklists": 4,
+          "observers": 4,
+          "latest": "2026-04-29"
+        }
+      }
+    },
+    "netravali": {
+      "read_on": "2026-12-06",
+      "hotspots": [
+        {
+          "id": "L3175340",
+          "name": "Netravali WLS",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 251
+        },
+        {
+          "id": "L6376235",
+          "name": "Netravali WLS(IBA)--Verle-Saljini Road",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 166
+        },
+        {
+          "id": "L8683800",
+          "name": "Netravali WLS(IBA)--Savri Waterfall",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 150
+        },
+        {
+          "id": "L27993438",
+          "name": "Netravali Bubbling Lake",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 118
+        }
+      ],
+      "checklists": 40,
+      "observers": 27,
+      "from": "2026-04-18",
+      "to": "2026-11-29",
+      "birds": {
+        "crested-serpent-eagle": {
+          "checklists": 16,
+          "observers": 12,
+          "latest": "2026-11-13"
+        },
+        "flame-throated-bulbul": {
+          "checklists": 12,
+          "observers": 10,
+          "latest": "2026-11-29"
+        },
+        "grey-junglefowl": {
+          "checklists": 19,
+          "observers": 16,
+          "latest": "2026-11-21"
+        },
+        "malabar-grey-hornbill": {
+          "checklists": 22,
+          "observers": 15,
+          "latest": "2026-11-29"
+        },
+        "malabar-parakeet": {
+          "checklists": 4,
+          "observers": 3,
+          "latest": "2026-06-04"
+        },
+        "malabar-pied-hornbill": {
+          "checklists": 18,
+          "observers": 12,
+          "latest": "2026-11-21"
+        },
+        "malabar-trogon": {
+          "checklists": 10,
+          "observers": 8,
+          "latest": "2026-11-29"
+        },
+        "malabar-whistling-thrush": {
+          "checklists": 18,
+          "observers": 14,
+          "latest": "2026-11-29"
+        },
+        "malayan-night-heron": {
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2026-05-20"
+        },
+        "sri-lanka-frogmouth": {
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-11-29"
+        }
+      }
+    },
+    "salim-ali": {
+      "read_on": "2026-12-06",
+      "hotspots": [
+        {
+          "id": "L967292",
+          "name": "Salim Ali Bird Sanctuary,Chorao",
+          "lat": null,
+          "lon": null,
+          "km": null,
+          "species_all_time": 271
+        }
+      ],
+      "checklists": 40,
+      "observers": 37,
+      "from": "2025-12-06",
+      "to": "2026-12-05",
+      "birds": {
+        "crested-serpent-eagle": {
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2025-12-06"
+        },
+        "grey-junglefowl": {
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2026-02-12"
+        },
+        "lesser-whistling-duck": {
+          "checklists": 5,
+          "observers": 5,
+          "latest": "2026-03-01"
+        },
+        "oriental-darter": {
+          "checklists": 11,
+          "observers": 11,
+          "latest": "2026-11-14"
+        }
+      }
+    }
+  }
+}
