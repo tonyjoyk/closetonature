@@ -271,3 +271,8 @@
   width: 280px;
 }
 
+
+/* The roaming animals' line in the key: a small paw in ink. */
+.map-key-paw {
+  fill: var(--ink-soft);
+}

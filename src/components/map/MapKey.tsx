@@ -2,6 +2,7 @@
 // visitor's location state. Opens by itself once on the first visit; after that from the "Map key" button.
 import type { Ref } from 'preact';
 import { map as copy } from '../../copy/map';
+import { roamOn } from '../../state/roam';
 import { Button } from '../ui';
 
 export interface MapKeyProps {
@@ -62,6 +63,20 @@ export function MapKey({ id, open, location, locating, onUseLocation, onClose, c
           </span>
           <span>{copy.key.ring}</span>
         </li>
+        {import.meta.env.PUBLIC_ROAMERS !== 'off' && roamOn.value && (
+          <li data-key="roam">
+            <span class="map-key-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" class="map-key-paw">
+                <ellipse cx="12" cy="16" rx="5" ry="4.2" />
+                <circle cx="6" cy="9.5" r="2" />
+                <circle cx="10" cy="6.5" r="2" />
+                <circle cx="14" cy="6.5" r="2" />
+                <circle cx="18" cy="9.5" r="2" />
+              </svg>
+            </span>
+            <span>{copy.key.roam}</span>
+          </li>
+        )}
         {location === 'here' && (
           <li>
             <span class="map-key-icon" aria-hidden="true">

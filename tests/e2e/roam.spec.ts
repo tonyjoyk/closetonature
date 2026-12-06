@@ -114,6 +114,15 @@ async function zoomTo(page: Page, park: string): Promise<void> {
   await page.waitForTimeout(2500);
 }
 
+/**
+ * One step in with "Zoom in". The animals do not show at the view of the whole state (owner, 6 Dec 2026);
+ * they appear from the first zoom step in.
+ */
+async function stepIn(page: Page): Promise<void> {
+  await map(page).getByRole('button', { name: 'Zoom in' }).click();
+  await page.waitForTimeout(2500);
+}
+
 /** Boxes of everything a roamer must keep off, in map pixels. */
 async function uiBoxes(page: Page) {
   return page.evaluate(() => {
@@ -178,6 +187,7 @@ test.describe('roaming animals', () => {
     await expect(map(page)).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
     await page.waitForTimeout(3000);
     await expect(page.locator('.roam-pause')).toHaveCount(0);
+    await expect(page.locator('.map-key [data-key="roam"]')).toHaveCount(0);
     await expect(page.locator('.roam-canvas')).toHaveCount(0);
     expect(asked.filter((u) => /RoamLayer|masks\.[\w-]+\.json/.test(u))).toEqual([]);
   });
@@ -186,6 +196,7 @@ test.describe('roaming animals', () => {
     const asked: string[] = [];
     page.on('request', (r) => asked.push(r.url()));
     expect(await open(page)).toBe(true);
+    await stepIn(page);
     await waitForRoamers(page);
     const layer = asked.findIndex((u) => /RoamLayer/.test(u));
     const engine = asked.findIndex((u) => /engine\.[\w-]+\.js/.test(u));
@@ -213,23 +224,59 @@ test.describe('roaming animals', () => {
     expect(ratio).toBeLessThanOrEqual(2);
   });
 
-  test('never over a pin, label or control; always inside Kerala; only at parks the data links (state zoom)', async ({ page }) => {
+  test('never over a pin, label or control; always inside Kerala; only at parks the data links (one step in from the state view)', async ({ page }) => {
     expect(await open(page)).toBe(true);
+    await stepIn(page);
     await waitForRoamers(page);
     const { problems, seen } = await watch(page, 12_000);
     expect(problems).toEqual([]);
     expect(seen).toBeGreaterThan(0);
-    // BUD-1, BUD-2: at most 6 in view and 1 for each park at state zoom
+    // BUD-1, BUD-2: at most 6 in view and 1 for each park near state zoom
     const list = shown(await roamers(page));
     expect(list.length).toBeLessThanOrEqual(6);
     expect(new Set(list.map((r) => r.park)).size).toBe(list.length);
   });
 
+  test('no animal at the view of the whole state; one zoom step in shows them (owner, 6 Dec 2026)', async ({ page }, info) => {
+    expect(await open(page)).toBe(true);
+    // The state view: the runtime is there, but no animal shows in 6 s, and none has a button.
+    const end = Date.now() + 6000;
+    while (Date.now() < end) {
+      expect(shown(await roamers(page))).toEqual([]);
+      await page.waitForTimeout(300);
+    }
+    await expect(proxies(page)).toHaveCount(0);
+    // The Pause control stays in place at the state view, so the controls never shift and the choice can be made first.
+    await expect(page.locator('.roam-pause')).toBeVisible();
+
+    await stepIn(page);
+    await waitForRoamers(page);
+    // The most fully shown at once over 10 s, for the report.
+    let most = 0;
+    const until = Date.now() + 10_000;
+    while (Date.now() < until) {
+      most = Math.max(most, (await roamers(page)).filter((r) => r.state !== 'leave' && r.opacity > 0.9).length);
+      await page.waitForTimeout(250);
+    }
+    info.annotations.push({ type: 'animals one step in', description: String(most) });
+    console.log(`animals one step in (most at once, 10 s): ${most}`);
+    expect(most).toBeGreaterThanOrEqual(1);
+
+    // Back to the state view with "All of Kerala": the animals leave again.
+    await map(page).getByRole('button', { name: 'All of Kerala' }).click();
+    await page.waitForFunction(() => window.__ctnRoam!.roamers().filter((r) => r.state !== 'leave' && r.opacity > 0.05).length === 0, null, { timeout: 10_000 });
+  });
+
   test('first visit: no animal under the map key or the location card', async ({ page }) => {
     expect(await open(page, '', { closeHelp: false })).toBe(true);
-    // The key opens by itself on a first visit.
+    // The key opens by itself on a first visit, and says where the animals live and when they show.
     await expect(page.locator('.map-key')).toBeVisible();
-    await page.waitForTimeout(2500);
+    await expect(page.locator('.map-key [data-key="roam"]')).toHaveText(
+      'Animals that walk on the map live in a park close by. Zoom in to see them, and choose one to read about it.',
+    );
+    // One step in, where the animals show.
+    await stepIn(page);
+    await expect(page.locator('.map-key')).toBeVisible();
     const withKey = await watch(page, 3000);
     expect(withKey.problems).toEqual([]);
     // Closing the key brings the location card. An animal it lands on fades out (0.8 s); none walks in under it.

@@ -5,6 +5,7 @@
 // Rules: character study README (ROAM, BUD, CTX, INT, PERF, ACC), ADR "Integration with the MapLibre
 // map" and "Reduced motion and Pause", build plan 2.6. How each rule is met: README.md in this folder.
 import type { Map as MapLibreMap } from 'maplibre-gl';
+import { KERALA_VIEW } from '../../lib/geo';
 import type { IndexAnimal, IndexPark } from '../../lib/types';
 import type { Group } from '../../lib/url';
 import type { MapHandle } from '../../state/map';
@@ -41,6 +42,13 @@ const MIN_WALKABLE = 0.08;
  * beside it" (ROAM-3, NEV-6). */
 const ANCHOR_STATE = 80;
 const ANCHOR_PARK = 44;
+/**
+ * Owner, 6 Dec 2026: no animals at the view of the whole state, so the big parks keep their photo pins.
+ * They appear from the first zoom step in: any zoom at least this far past the zoom that fits Kerala
+ * (the "All of Kerala" view, padding 14 as in engine.ts), or whenever a park is chosen.
+ */
+const STATE_VIEW_SLACK = 0.5;
+const STATE_VIEW_PAD = 14;
 /** The part of a dot that can be seen, in px: a 10 px mark with a 2.5 px halo, or the faded mark with its outline. */
 const DOT_MARK = 16;
 const DOT_MARK_FADED = 20;
@@ -239,6 +247,10 @@ export class RoamRuntime {
   private viewKey = '';
   private mapMoving = false;
   private parksDirty = true;
+  /** the zoom that fits all of Kerala at this size, and the size it was worked out for */
+  private homeZoom = -Infinity;
+  private homeKey = '';
+  private stateView: boolean | null = null;
   private rectsKey = '';
   private contextAt = -Infinity;
   private focusId: string | null = null;
@@ -534,6 +546,8 @@ export class RoamRuntime {
     const still = this.still();
 
     this.viewChanged();
+    // Zoomed in from the state view, or back out to it: the parks are read again (owner, 6 Dec 2026).
+    if (!this.mapMoving && this.stateView !== null && this.atStateView() !== this.stateView) this.parksDirty = true;
     if (!this.mapMoving && (this.parksDirty || now - this.contextAt >= CONTEXT_MS)) this.readContext(now);
     const ctx = this.ctx;
     ctx.moving = this.mapMoving;
@@ -689,6 +703,19 @@ export class RoamRuntime {
     if (this.parksDirty) this.readParks();
   }
 
+  /** True at the view of the whole state with no park chosen: no animal shows there (owner, 6 Dec 2026). */
+  private atStateView(): boolean {
+    if (this.inputs?.selectedPark) return false;
+    const key = `${this.W}x${this.H}`;
+    if (key !== this.homeKey) {
+      this.homeKey = key;
+      const [w, s, e, n] = KERALA_VIEW;
+      const cam = this.map.cameraForBounds([[w, s], [e, n]], { padding: STATE_VIEW_PAD });
+      this.homeZoom = Math.max(cam?.zoom ?? this.map.getMinZoom(), this.map.getMinZoom());
+    }
+    return this.map.getZoom() < this.homeZoom + STATE_VIEW_SLACK;
+  }
+
   /** Parks in pin rank order, each with the roamer species the published data links to it (ROAM-1, BUD-4, BUD-5). */
   private readParks(): void {
     const inputs = this.inputs;
@@ -707,12 +734,14 @@ export class RoamRuntime {
 
     const list: RoamPark[] = [];
     let waiting = false;
+    const hide = this.atStateView();
+    this.stateView = hide;
     for (const slug of inputs.rank) {
       const p = bySlug.get(slug);
       if (!p) continue;
       const pt = this.map.project([p.lon, p.lat]);
       const inView = pt.x > -64 && pt.y > -64 && pt.x < this.W + 64 && pt.y < this.H + 64;
-      const species = (order.get(slug) ?? []).filter((s) => (inputs.group === 'all' || groupOf.get(s) === inputs.group) && inSeason(ROAMERS[s], month));
+      const species = hide ? [] : (order.get(slug) ?? []).filter((s) => (inputs.group === 'all' || groupOf.get(s) === inputs.group) && inSeason(ROAMERS[s], month));
       // A species shows once its file is here. Files are asked for only for parks in view.
       if (inView) for (const s of species) if (!this.ensureData(s)) waiting = true;
       // CTX-5: a roamer fades with its park's pin (the same rule as MapPane's faded pin).

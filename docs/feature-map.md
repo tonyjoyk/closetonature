@@ -30,7 +30,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Dots | A small dot where a pin would not fit, or where a park has no animals | `components/ui/Dot.tsx`, `components/map/MapPane.tsx` |
 | Labels | Park, town, neighbour and sea names | `components/ui/MapLabel.tsx`, `components/map/MapPane.tsx` |
 | Declutter | Pins in rank order, dots when crowded | `lib/declutter.ts` (a pure function), `lib/geo.ts` |
-| Map key | A card that opens once on the first visit | `components/map/MapKey.tsx`, `state/map.ts` (`ctn.map.keySeen`) |
+| Map key | A card that opens once on the first visit. One line explains the walking animals: they live in a park close by, show when you zoom in, and open when chosen | `components/map/MapKey.tsx`, `state/map.ts` (`ctn.map.keySeen`) |
 | Location card | "See which parks are near you?" after the key. Allowed: "Nearest to you" sort. Outside Kerala: a line at the top of the list | `components/map/LocationCard.tsx`, `state/map.ts`, `lib/geo.ts` (`distanceKm`) |
 | Controls | Zoom in, zoom out, "All of Kerala", and "Pause animals" last | `components/map/MapPane.tsx`, `components/roam/index.tsx` |
 | Map failure | "The map did not load. The animal list still works." | `components/map/MapPane.tsx`, `components/map/map.css` |
@@ -117,10 +117,10 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
-| Roam layer | Up to eight signature animals walking near the parks where they live, under the pins | `components/roam/RoamLayer.tsx`, `components/roam/roam.css` |
+| Roam layer | Up to eight signature animals walking near the parks where they live, under the pins. None at the view of the whole state; they appear from the first zoom step in, or whenever a park is chosen (owner, 6 Dec 2026; `atStateView` in `runtime.ts`) | `components/roam/RoamLayer.tsx`, `components/roam/roam.css` |
 | Runtime | One canvas, at most 30 frames a second, a budget that stops crowding | `components/roam/runtime.ts`, `components/roam/links.ts`, `components/roam/species.ts` |
 | Vendored engine and roam world | The character engine and the roam world, copied in, never edited by hand | `src/vendor/characters/` (written by `scripts/vendor-characters.mjs`, with `VENDOR.json` and `extents.json`) |
-| Pause | A "Pause animals" button, remembered. Reduced motion starts paused | `components/roam/index.tsx`, `state/store.ts` (`ctn.animals.paused`) |
+| Pause | A "Pause animals" button, remembered. Reduced motion starts paused. Shown at the state view too, so the controls never shift and the choice can be made before zooming in | `components/roam/index.tsx`, `state/store.ts` (`ctn.animals.paused`) |
 | Switches | `?animals=on` or `?animals=off` for one tab; `?month=7` shows the purple frog (June to September) in any month; `?month=now` resets | `state/roam.ts` (`ctn.animals.switch`, `ctn.animals.month`) |
 | Build switch | `PUBLIC_ROAMERS` is `on` (default), `query` or `off` | `state/roam.ts`, `components/roam/index.tsx`, `src/env.d.ts` |
 
@@ -269,8 +269,8 @@ From `docs/research/2026-12-05-launch-review/reports/integration.md`, `reports/t
 
 - Panel photos shown whole leave paper-coloured bands at the sides. A focal point per photo would be better.
 - No "(see trend)" chart until a count series is sourced.
-- Periyar (75 animals) and Thattekad (63) are plain dots at 1280 x 720: Periyar's pin would touch Idukki's dot by 1 px and the controls' box. Giving Periyar its pin covers the one patch where a roaming animal can stand at the first view, and the roam tests need one there (final-fixes.md, F5).
-- At the whole-state view only one or two roamers fit while staying on land and clear of pins. Zoomed in, four to six fit. This is an open design question.
+- Periyar (75 animals) has its photo pin at 1280 x 720 (F5 try 2, re-applied 6 Dec 2026). Thattekad (63) stays a dot there: its pin would cover another park's point, which the rule never allows.
+- No roamers at the whole-state view (owner, 6 Dec 2026). One zoom step in at 1280 x 720 shows about four at once (final-fixes-2.md).
 - There is no "Skip to map" link; only "Skip to the animal list".
 
 **Tests**

@@ -57,6 +57,8 @@ export const map = {
     count: 'The number is how many animals we list there.',
     dot: 'Small dots are parks too. Zoom in or choose one to see it.',
     ring: 'A dashed ring marks the parks of the animal you are looking at.',
+    /** the roaming animals (owner, 6 Dec 2026: they show from the first zoom step in) */
+    roam: 'Animals that walk on the map live in a park close by. Zoom in to see them, and choose one to read about it.',
     you: 'The dot with a white ring is you.',
     locationOff: 'Location is off.',
     outside: "You're outside Kerala.",
