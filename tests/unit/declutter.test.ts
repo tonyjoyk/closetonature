@@ -1,6 +1,6 @@
 // Crowding rule (plan 2.5, audit README section 3). Pure function, no browser.
 import { describe, expect, it } from 'vitest';
-import { DOT_CORE, PIN_PARTS, declutter, labelBox, overlaps, shift, type DeclutterPark } from '../../src/lib/declutter';
+import { DOT_CORE, PIN_GRAZE, PIN_PARTS, declutter, inset, labelBox, overlaps, shift, type DeclutterPark } from '../../src/lib/declutter';
 import { KERALA_VIEW, mercatorPx } from '../../src/lib/geo';
 
 // The 16 demo parks (plan 4.2) with their positions and animal counts on 5 Dec 2026.
@@ -84,9 +84,27 @@ describe('declutter', () => {
       for (const q of parks) {
         if (q.slug === p.slug) continue;
         const core = shift(DOT_CORE, q.x, q.y);
-        expect(parts.some((b) => overlaps(b, core)), `${p.slug} covers ${q.slug}`).toBe(false);
+        // A pin's halo (its outer PIN_GRAZE px) may graze a dot; the pin itself never covers it (review F5).
+        expect(parts.some((b) => overlaps(inset(b, PIN_GRAZE), core)), `${p.slug} covers ${q.slug}`).toBe(false);
       }
     }
+  });
+
+  it('gives Periyar its pin when its halo grazes Idukki\'s dot by 1 px, as at 1280 x 720 on 5 Dec 2026 (review F5)', () => {
+    // Positions read from the map pane at the first view, in rank order (most animals first).
+    const parks: DeclutterPark[] = [
+      { slug: 'periyar', x: 464.6, y: 472.2 },
+      { slug: 'idukki', x: 434.8, y: 443.4 },
+    ];
+    // The pin's body reaches 1 px into Idukki's dot core: the old rule turned Periyar into a dot.
+    const body = shift(PIN_PARTS[0], parks[0].x, parks[0].y);
+    expect(overlaps(body, shift(DOT_CORE, parks[1].x, parks[1].y))).toBe(true);
+    const r = declutter({ parks, width: 640, height: 668 });
+    expect(r.parks.periyar.mode).toBe('pin');
+    expect(r.parks.idukki.mode).toBe('dot');
+    // A real cover still makes a dot: move Idukki 6 px further under the pin.
+    const covered = declutter({ parks: [parks[0], { slug: 'idukki', x: 440.8, y: 443.4 }], width: 640, height: 668 });
+    expect(covered.parks.periyar.mode).toBe('dot');
   });
 
   it('keeps pins apart from each other', () => {
