@@ -391,6 +391,10 @@ export async function run({ root, only, client, state = null, log = console.log 
       }
       return false;
     };
+    // A photo chosen by hand from another source (an audit replaced a dead, captive or wrong animal with an
+    // iNaturalist photo) is kept: the Wikidata image that was rejected must not come back on the next run.
+    const prevSource = prevEntry?.photo?.source?.name;
+    if (prevSource && prevSource !== SNAPSHOT_META.source && keepPrevious(`chosen by hand from ${prevSource}; the fetch does not replace it`)) continue;
     if (candidates.length === 0) {
       report.animals[a.slug] = { status: 'none', reason: wd.animals?.[a.slug]?.status === 'resolved' ? 'no image on Wikidata and no free lead image on Wikipedia' : 'animal not resolved on Wikidata' };
       continue;

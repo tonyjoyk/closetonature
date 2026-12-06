@@ -74,13 +74,13 @@
     "value": [
       {
         "kind": "other",
-        "text": "Walk the paved path through the mangroves at Dr Salim Ali Bird Sanctuary, reached by ferry from Ribandar to Chorao",
+        "text": "The mangrove walk at Dr Salim Ali Bird Sanctuary",
         "park": "salim-ali",
         "risky": false
       }
     ],
     "status": "draft",
-    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+    "basis": "Changed on 6 Dec 2026 after the independent audit (states/goa/data/audit-g8.md). Places only, from the park pages read on 2026-12-05; no service, guide, vehicle, price or time is named."
   },
   "parks": {
     "value": [
@@ -89,13 +89,6 @@
     ],
     "status": "draft",
     "basis": "A freshwater bird; the lakes where it is best seen, such as Carambolim, are not in the park list, so the nearest park is used. Added 6 Dec 2026 on the owner's decision: Bhagwan Mahaveer (Mollem), confirmed in park-evidence.json."
-  },
-  "park_notes": {
-    "value": {
-      "salim-ali": "Weak link. The Wikipedia park page (read 2026-12-05) does not name it, and it prefers freshwater lakes, so this link needs evidence."
-    },
-    "status": "draft",
-    "basis": "Short plain notes on how sure each link is, written by the editor."
   },
   "favourite_food": {
     "value": "Water plants, seeds and small water animals.",

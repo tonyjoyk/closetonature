@@ -71,14 +71,6 @@
     "status": "draft",
     "basis": "Wet forest parks of the Goa Ghats, from general knowledge; no park page names it."
   },
-  "park_notes": {
-    "value": {
-      "bhagwan-mahaveer-mollem": "Listed from general knowledge only.",
-      "netravali": "Listed from general knowledge only."
-    },
-    "status": "draft",
-    "basis": "Short plain notes on how sure each link is, written by the editor."
-  },
   "favourite_food": {
     "value": "Insects and other small animals of the forest floor.",
     "status": "draft",

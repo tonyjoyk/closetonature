@@ -310,38 +310,38 @@
     "king-cobra": {
       "photo": {
         "value": {
-          "file_page": "https://commons.wikimedia.org/wiki/File:Ophiophagus_hannah_381373252.jpg",
-          "author": "Max Tibby",
-          "credit_short": "Max Tibby, CC0 1.0",
-          "licence": "CC0 1.0",
-          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          "file_page": "https://www.inaturalist.org/observations/197980487",
+          "author": "kalyanvarma",
+          "credit_short": "kalyanvarma, CC BY 4.0",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/"
         },
         "status": "sourced",
-        "basis": "Image on Wikidata item Q48186; author and licence read from the Commons file page.",
+        "basis": "Replaced on 2026-12-06 after the independent audit of the Goa records (the old photo showed a king cobra in Indonesia, a different species since the 2024 split); iNaturalist observation 197980487, photo 348836674. Author and licence read from the iNaturalist API on 2026-12-06; iNaturalist licences are version 4.0.",
         "source": {
-          "name": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:Ophiophagus_hannah_381373252.jpg",
-          "licence": "CC0 1.0",
-          "retrieved": "2026-12-05"
+          "name": "iNaturalist",
+          "url": "https://www.inaturalist.org/observations/197980487",
+          "licence": "CC BY 4.0",
+          "retrieved": "2026-12-06"
         }
       }
     },
     "leopard": {
       "photo": {
         "value": {
-          "file_page": "https://commons.wikimedia.org/wiki/File:Male_leopard_-_Mara.jpg",
-          "author": "Sumeet Moghe",
-          "credit_short": "Sumeet Moghe, CC BY-SA 4.0",
-          "licence": "CC BY-SA 4.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+          "file_page": "https://www.inaturalist.org/observations/287546283",
+          "author": "Aditya Rao",
+          "credit_short": "Aditya Rao, CC BY 4.0",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/"
         },
         "status": "sourced",
-        "basis": "Image on Wikidata item Q34706; author and licence read from the Commons file page.",
+        "basis": "Replaced on 2026-12-06 after the independent audit of the Goa records (the old photo was taken in the Maasai Mara, Africa); iNaturalist observation 287546283, photo 517036952. Author and licence read from the iNaturalist API on 2026-12-06; iNaturalist licences are version 4.0.",
         "source": {
-          "name": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:Male_leopard_-_Mara.jpg",
-          "licence": "CC BY-SA 4.0",
-          "retrieved": "2026-12-05"
+          "name": "iNaturalist",
+          "url": "https://www.inaturalist.org/observations/287546283",
+          "licence": "CC BY 4.0",
+          "retrieved": "2026-12-06"
         }
       }
     },
@@ -519,19 +519,19 @@
     "mugger-crocodile": {
       "photo": {
         "value": {
-          "file_page": "https://commons.wikimedia.org/wiki/File:Marsh_crocodile_-_Basking_in_the_sun.jpg",
-          "author": "Karunakar Rayker from India",
-          "credit_short": "Karunakar Rayker from India, CC BY-SA 2.0",
-          "licence": "CC BY-SA 2.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+          "file_page": "https://www.inaturalist.org/observations/104673941",
+          "author": "Jay Pruett",
+          "credit_short": "Jay Pruett, CC BY 4.0",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/"
         },
         "status": "sourced",
-        "basis": "Image on Wikidata item Q81207; author and licence read from the Commons file page.",
+        "basis": "Replaced on 2026-12-06 after the independent audit of the Goa records (the old photo looked like an enclosure); iNaturalist observation 104673941, photo 175443538. Author and licence read from the iNaturalist API on 2026-12-06; iNaturalist licences are version 4.0.",
         "source": {
-          "name": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:Marsh_crocodile_-_Basking_in_the_sun.jpg",
-          "licence": "CC BY-SA 2.0",
-          "retrieved": "2026-12-05"
+          "name": "iNaturalist",
+          "url": "https://www.inaturalist.org/observations/104673941",
+          "licence": "CC BY 4.0",
+          "retrieved": "2026-12-06"
         }
       }
     },

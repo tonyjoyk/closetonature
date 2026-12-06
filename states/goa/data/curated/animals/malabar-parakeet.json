@@ -57,24 +57,24 @@
     "value": [
       "Best time: Early morning, when flocks fly out to feed.",
       "Season: November to March.",
-      "Look for: A green parakeet with a bluish tinge on its wings and tail, in small flocks near fruiting trees.",
-      "Listen for: Thin, whistling calls as the flock flies past.",
+      "Look for: A long-tailed parakeet with a blue-grey head and body, blue-green wings and a yellow tip to its tail, in small flocks near fruiting trees. The male has a red bill.",
+      "Listen for: Harsh, screeching calls as the flock flies past.",
       "Bring: Binoculars."
     ],
     "status": "draft",
-    "basis": "General knowledge of the bird and its habits, written for Goa."
+    "basis": "Changed on 6 Dec 2026 after the independent audit (states/goa/data/audit-g8.md). General knowledge of the bird and its habits, written for Goa."
   },
   "ways_to_see": {
     "value": [
       {
-        "kind": "jeep-safari",
-        "text": "Jeep ride into the forest of Bhagwan Mahaveer Wildlife Sanctuary and Mollem National Park",
+        "kind": "other",
+        "text": "Forest roads and paths at Mollem",
         "park": "bhagwan-mahaveer-mollem",
         "risky": false
       }
     ],
     "status": "draft",
-    "basis": "Common ways to look for it in Goa, from general knowledge and the park pages read on 2026-12-05; no operator, price, hours or timing is implied."
+    "basis": "Changed on 6 Dec 2026 after the independent audit (states/goa/data/audit-g8.md). Places only, from the park pages read on 2026-12-05; no service, guide, vehicle, price or time is named."
   },
   "parks": {
     "value": [
@@ -83,13 +83,6 @@
     ],
     "status": "draft",
     "basis": "Mhadei lists it among its bird area species on its Wikipedia park page (read 2026-12-05); Mollem is added from general knowledge."
-  },
-  "park_notes": {
-    "value": {
-      "bhagwan-mahaveer-mollem": "Not named on the Mollem park page; listed from general knowledge, so it is less sure than Mhadei."
-    },
-    "status": "draft",
-    "basis": "Short plain notes on how sure each link is, written by the editor."
   },
   "favourite_food": {
     "value": "Seeds, fruit and flowers.",

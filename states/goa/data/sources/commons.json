@@ -158,19 +158,19 @@
     "four-horned-antelope": {
       "photo": {
         "value": {
-          "file_page": "https://commons.wikimedia.org/wiki/File:Four-horned_Antelope.JPG",
-          "author": "Mohan Raj",
-          "credit_short": "Mohan Raj, CC BY-SA 3.0",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+          "file_page": "https://www.inaturalist.org/observations/50642569",
+          "author": "Ramesh Shenai",
+          "credit_short": "Ramesh Shenai, CC BY 4.0",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/"
         },
         "status": "sourced",
-        "basis": "Image on Wikidata item Q273580; author and licence read from the Commons file page.",
+        "basis": "Replaced on 2026-12-06 after the independent audit of the Goa records (the old photo was only 390 px wide and its origin was unknown); iNaturalist observation 50642569, photo 80424295. Author and licence read from the iNaturalist API on 2026-12-06; iNaturalist licences are version 4.0.",
         "source": {
-          "name": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:Four-horned_Antelope.JPG",
-          "licence": "CC BY-SA 3.0",
-          "retrieved": "2026-12-05"
+          "name": "iNaturalist",
+          "url": "https://www.inaturalist.org/observations/50642569",
+          "licence": "CC BY 4.0",
+          "retrieved": "2026-12-06"
         }
       }
     },
@@ -347,19 +347,19 @@
     "lesser-whistling-duck": {
       "photo": {
         "value": {
-          "file_page": "https://commons.wikimedia.org/wiki/File:Dendrocygna_javanica_(Lesser_Whistling_Duck_-_Zwergpfeifgans)_Weltvogelpark_Walsrode_2012-009.jpg",
-          "author": "Olaf Oliviero Riemer",
-          "credit_short": "Olaf Oliviero Riemer, CC BY-SA 3.0",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+          "file_page": "https://www.inaturalist.org/observations/294258630",
+          "author": "Sunny Joseph",
+          "credit_short": "Sunny Joseph, CC BY 4.0",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/"
         },
         "status": "sourced",
-        "basis": "Image on Wikidata item Q244284; author and licence read from the Commons file page.",
+        "basis": "Replaced on 2026-12-06 after the independent audit of the Goa records (the old photo showed a captive bird in Germany); iNaturalist observation 294258630, photo 529640393. Author and licence read from the iNaturalist API on 2026-12-06; iNaturalist licences are version 4.0.",
         "source": {
-          "name": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:Dendrocygna_javanica_(Lesser_Whistling_Duck_-_Zwergpfeifgans)_Weltvogelpark_Walsrode_2012-009.jpg",
-          "licence": "CC BY-SA 3.0",
-          "retrieved": "2026-12-05"
+          "name": "iNaturalist",
+          "url": "https://www.inaturalist.org/observations/294258630",
+          "licence": "CC BY 4.0",
+          "retrieved": "2026-12-06"
         }
       }
     },
@@ -480,19 +480,19 @@
     "malabar-tree-toad": {
       "photo": {
         "value": {
-          "file_page": "https://commons.wikimedia.org/wiki/File:PedostibesTuberculosus2.jpg",
-          "author": "L. Shyamal Shyamal",
-          "credit_short": "L. Shyamal Shyamal, CC BY-SA 3.0",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+          "file_page": "https://www.inaturalist.org/observations/115863416",
+          "author": "madhavan a.p",
+          "credit_short": "madhavan a.p, CC BY 4.0",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/"
         },
         "status": "sourced",
-        "basis": "Image on Wikidata item Q2715878; author and licence read from the Commons file page.",
+        "basis": "Replaced on 2026-12-06 after the independent audit of the Goa records (the old photo showed the toad on a person's finger); iNaturalist observation 115863416, photo 195545582. Author and licence read from the iNaturalist API on 2026-12-06; iNaturalist licences are version 4.0.",
         "source": {
-          "name": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:PedostibesTuberculosus2.jpg",
-          "licence": "CC BY-SA 3.0",
-          "retrieved": "2026-12-05"
+          "name": "iNaturalist",
+          "url": "https://www.inaturalist.org/observations/115863416",
+          "licence": "CC BY 4.0",
+          "retrieved": "2026-12-06"
         }
       }
     },
@@ -575,19 +575,19 @@
     "olive-ridley-turtle": {
       "photo": {
         "value": {
-          "file_page": "https://commons.wikimedia.org/wiki/File:Lepidochelys_olivacea.jpg",
-          "author": "Bernard Gagnon",
-          "credit_short": "Bernard Gagnon, CC BY-SA 3.0",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+          "file_page": "https://www.inaturalist.org/observations/228769788",
+          "author": "Teja Yantrapalli",
+          "credit_short": "Teja Yantrapalli, CC BY 4.0",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/"
         },
         "status": "sourced",
-        "basis": "Image on Wikidata item Q282385; author and licence read from the Commons file page.",
+        "basis": "Replaced on 2026-12-06 after the independent audit of the Goa records (the old photo showed an injured or dead turtle); iNaturalist observation 228769788, photo 406007448. Author and licence read from the iNaturalist API on 2026-12-06; iNaturalist licences are version 4.0.",
         "source": {
-          "name": "Wikimedia Commons",
-          "url": "https://commons.wikimedia.org/wiki/File:Lepidochelys_olivacea.jpg",
-          "licence": "CC BY-SA 3.0",
-          "retrieved": "2026-12-05"
+          "name": "iNaturalist",
+          "url": "https://www.inaturalist.org/observations/228769788",
+          "licence": "CC BY 4.0",
+          "retrieved": "2026-12-06"
         }
       }
     },

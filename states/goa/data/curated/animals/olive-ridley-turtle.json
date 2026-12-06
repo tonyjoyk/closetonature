@@ -40,13 +40,12 @@
   },
   "how_to_spot": {
     "value": [
-      "Best time: Night or early morning on a nesting beach.",
+      "Best time: Early morning, when fresh tracks show on the sand.",
       "Season: The cooler months, from about November to March.",
-      "Look for: Flipper tracks in the sand running from the sea to a nest.",
-      "Bring: A red-light torch and a quiet manner."
+      "Look for: Flipper tracks in the sand running from the sea to a nest."
     ],
     "status": "draft",
-    "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
+    "basis": "Changed on 6 Dec 2026 after the independent audit (states/goa/data/audit-g8.md). General knowledge of watching this animal in Goa; not checked against a field guide."
   },
   "parks": {
     "value": [],

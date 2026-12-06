@@ -76,18 +76,6 @@
     "status": "draft",
     "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
   },
-  "ways_to_see": {
-    "value": [
-      {
-        "kind": "other",
-        "text": "Forest paths at Mollem; ask the entry staff which routes are open",
-        "park": "bhagwan-mahaveer-mollem",
-        "risky": false
-      }
-    ],
-    "status": "draft",
-    "basis": "General knowledge of how visitors see this animal in these parks. The trail, watchtower and walk were read on the parks' English Wikipedia articles on 5 Dec 2026, not on the parks' own pages. No operator, price, safari, boat ride or timing is stated."
-  },
   "parks": {
     "value": [
       "bhagwan-mahaveer-mollem",

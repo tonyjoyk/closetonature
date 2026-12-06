@@ -4,9 +4,9 @@
   "scientific_name": "Hypnale hypnale",
   "wikidata_id": "Q2715959",
   "common_name": {
-    "value": "Hump-nosed pit viper",
+    "value": "Hump-nosed viper",
     "status": "draft",
-    "basis": "Common English name used in the English Wikipedia articles of Cotigao and Mollem. The English label of the Wikidata item is the scientific name, so it is not sourced."
+    "basis": "The name on the Kerala record for the same animal, and the name iNaturalist uses. Sources also say hump-nosed pit viper."
   },
   "wikipedia": {
     "value": "https://en.wikipedia.org/wiki/Hypnale_hypnale",
@@ -59,28 +59,10 @@
       "Best time: Evening and after rain.",
       "Season: The monsoon and the months after it, June to November.",
       "Look for: A small, stout, brown snake with a raised, upturned snout, among dead leaves.",
-      "Bring: A torch for the forest shade, and binoculars."
+      "Bring: Binoculars."
     ],
     "status": "draft",
-    "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
-  },
-  "ways_to_see": {
-    "value": [
-      {
-        "kind": "viewpoint",
-        "text": "Treetop watchtower above a waterhole at Cotigao, best at dawn and dusk",
-        "park": "cotigao",
-        "risky": false
-      },
-      {
-        "kind": "other",
-        "text": "Forest paths at Mollem; ask the entry staff which routes are open",
-        "park": "bhagwan-mahaveer-mollem",
-        "risky": false
-      }
-    ],
-    "status": "draft",
-    "basis": "General knowledge of how visitors see this animal in these parks. The trail, watchtower and walk were read on the parks' English Wikipedia articles on 5 Dec 2026, not on the parks' own pages. No operator, price, safari, boat ride or timing is stated."
+    "basis": "Changed on 6 Dec 2026 after the independent audit (states/goa/data/audit-g8.md). General knowledge of watching this animal in Goa; not checked against a field guide."
   },
   "parks": {
     "value": [

@@ -4,9 +4,9 @@
   "scientific_name": "Muntiacus vaginalis",
   "wikidata_id": "Q3867231",
   "common_name": {
-    "value": "Indian muntjac",
+    "value": "Barking deer",
     "status": "draft",
-    "basis": "Common name from the Goa PRD and general knowledge (also called barking deer). The English label of Wikidata item Q3867231 is the scientific name, so it is not sourced. The research inputs list Muntiacus muntjak, but English Wikipedia (read 5 Dec 2026) says that name now covers only Southeast Asian populations and the Indian ones are Muntiacus vaginalis, so this file uses that item."
+    "basis": "The name visitors use, and the name on the Kerala record for the same animal. Sources also call it the Indian muntjac."
   },
   "wikipedia": {
     "value": "https://en.wikipedia.org/wiki/Northern_red_muntjac",
@@ -68,13 +68,13 @@
     "value": [
       {
         "kind": "other",
-        "text": "Forest paths at Mollem; ask the entry staff which routes are open",
+        "text": "Forest roads and paths at Mollem",
         "park": "bhagwan-mahaveer-mollem",
         "risky": false
       }
     ],
     "status": "draft",
-    "basis": "General knowledge of how visitors see this animal in these parks. The trail, watchtower and walk were read on the parks' English Wikipedia articles on 5 Dec 2026, not on the parks' own pages. No operator, price, safari, boat ride or timing is stated."
+    "basis": "Changed on 6 Dec 2026 after the independent audit (states/goa/data/audit-g8.md). Places only, from the park pages read on 2026-12-05; no service, guide, vehicle, price or time is named."
   },
   "parks": {
     "value": [
