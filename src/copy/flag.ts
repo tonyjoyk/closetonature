@@ -22,11 +22,13 @@ export const flag = {
   send: 'Send',
   sending: 'Sending',
   cancel: 'Cancel',
-  github: 'Continue on GitHub',
+  /** the button says the account too (owner, 6 Dec 2026) */
+  github: 'Continue on GitHub (needs an account)',
   pageNote: 'We add the page and section for you.',
   privacy:
     'Your note goes into a spreadsheet that only the project owner can open. Your email is optional and is deleted once the flag is closed.',
-  githubNote: 'This opens GitHub. You need a GitHub account.',
+  /** at the top of the form, before anything is typed (owner, 6 Dec 2026) */
+  githubNote: 'Needs a GitHub account. This form opens GitHub, where you send your flag.',
   githubPrivacy: 'Your note will be public on GitHub. Leave out anything personal.',
   failed: "We couldn't send your flag. Please try again.",
   limit: "You've already sent 5 flags in the last hour. Please try again later.",

@@ -164,6 +164,7 @@ export default function FlagDialog() {
           </>
         }
       >
+        {useGithub && <p class="flag-account ui-callout">{flag.githubNote}</p>}
         <p class="ui-quiet">{flag.intro}</p>
         <form id="flag-form" class="flag-form" noValidate onSubmit={onSubmit} data-area="flag">
           <fieldset class="flag-reasons">
@@ -241,7 +242,6 @@ export default function FlagDialog() {
             {alertText}
           </p>
           <p class="ui-small ui-quiet">{useGithub ? flag.githubPrivacy : flag.privacy}</p>
-          {useGithub && <p class="ui-small ui-quiet">{flag.githubNote}</p>}
         </form>
       </Dialog>
 

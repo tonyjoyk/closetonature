@@ -200,7 +200,15 @@ test.describe('flag for review', () => {
     await openForm(page);
     await expect(dialog(page).getByRole('button', { name: 'Continue on GitHub' })).toBeVisible();
     await expect(dialog(page).getByRole('button', { name: 'Send', exact: true })).toHaveCount(0);
-    await expect(dialog(page)).toContainText('This opens GitHub. You need a GitHub account.');
+    // The account is said at the top of the form, before the reasons, and on the button (owner, 6 Dec 2026).
+    await expect(dialog(page).locator('.flag-account')).toHaveText('Needs a GitHub account. This form opens GitHub, where you send your flag.');
+    const order = await dialog(page).evaluate((d) => {
+      const note = d.querySelector('.flag-account')!;
+      const reasons = d.querySelector('fieldset')!;
+      return note.compareDocumentPosition(reasons) & Node.DOCUMENT_POSITION_FOLLOWING;
+    });
+    expect(order).toBeTruthy();
+    await expect(dialog(page).getByRole('button', { name: 'Continue on GitHub (needs an account)' })).toBeVisible();
     await expect(dialog(page)).toContainText('Your note will be public on GitHub. Leave out anything personal.');
     await expect(dialog(page)).not.toContainText('spreadsheet');
     // Review F13: the GitHub version does not ask for an email it would leave out.
