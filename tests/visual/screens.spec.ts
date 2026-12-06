@@ -28,8 +28,8 @@ async function open(page: Page, path: string, { waitMap = true } = {}) {
   if (waitMap) await expect(map(page)).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
 }
 async function clearHelp(page: Page) {
+  // A first visit has one help card, the key, which also asks for the location (walkthrough item 2).
   await page.getByRole('button', { name: 'Got it' }).click();
-  await page.getByRole('button', { name: 'Not now' }).click();
 }
 const shot = (page: Page, name: string) =>
   expect(page).toHaveScreenshot(`${name}.png`, { animations: 'disabled', maxDiffPixelRatio: 0.015, caret: 'hide' });

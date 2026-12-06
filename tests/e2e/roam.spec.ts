@@ -90,9 +90,9 @@ async function open(page: Page, query = '', { closeHelp = true } = {}): Promise<
   await expect(map(page)).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
   if ((await page.locator('.roam-pause').count()) === 0) return false;
   if (closeHelp) {
-    // The key opens by itself on a first visit only; the location card follows it on every visit.
+    // A first visit has one help card, the key; a return visit has the location card instead (walkthrough item 2).
     if (await page.evaluate(() => localStorage.getItem('ctn.map.keySeen') !== '1')) await page.getByRole('button', { name: 'Got it' }).click();
-    await page.getByRole('button', { name: 'Not now' }).click();
+    else await page.getByRole('button', { name: 'Not now' }).click();
   }
   await page.waitForFunction(() => !!window.__ctnRoam, null, { timeout: 20_000 });
   return true;
@@ -267,7 +267,7 @@ test.describe('roaming animals', () => {
     await page.waitForFunction(() => window.__ctnRoam!.roamers().filter((r) => r.state !== 'leave' && r.opacity > 0.05).length === 0, null, { timeout: 10_000 });
   });
 
-  test('first visit: no animal under the map key or the location card', async ({ page }) => {
+  test('first visit: no animal under the map key, and none after it closes', async ({ page }) => {
     expect(await open(page, '', { closeHelp: false })).toBe(true);
     // The key opens by itself on a first visit, and says where the animals live and when they show.
     await expect(page.locator('.map-key')).toBeVisible();
@@ -279,13 +279,10 @@ test.describe('roaming animals', () => {
     await expect(page.locator('.map-key')).toBeVisible();
     const withKey = await watch(page, 3000);
     expect(withKey.problems).toEqual([]);
-    // Closing the key brings the location card. An animal it lands on fades out (0.8 s); none walks in under it.
+    // Closing the key brings no second card: the key asked for the location already.
     await page.getByRole('button', { name: 'Got it' }).click();
-    await expect(page.locator('.map-location')).toBeVisible();
     await page.waitForTimeout(1500);
-    const withCard = await watch(page, 4000);
-    expect(withCard.problems).toEqual([]);
-    await page.getByRole('button', { name: 'Not now' }).click();
+    await expect(page.locator('.map-location')).toHaveCount(0);
     await waitForRoamers(page);
     expect((await watch(page, 2000)).problems).toEqual([]);
   });

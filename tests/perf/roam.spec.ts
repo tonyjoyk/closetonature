@@ -28,8 +28,8 @@ async function open(page: Page): Promise<boolean> {
   await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
   await expect(page.locator('[data-area="map"]')).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
   if ((await page.locator('.roam-pause').count()) === 0) return false;
+  // A first visit has one help card, the key, which also asks for the location (walkthrough item 2).
   await page.getByRole('button', { name: 'Got it' }).click();
-  await page.getByRole('button', { name: 'Not now' }).click();
   await page.waitForFunction(() => !!(window as unknown as { __ctnRoam?: Debug }).__ctnRoam, null, { timeout: 20_000 });
   return true;
 }

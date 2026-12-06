@@ -21,10 +21,13 @@ async function ready(page: Page, path = 'in/kerala/', { closeHelp = true } = {})
   await page.goto(path);
   await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
   await expect(map(page)).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
-  if (closeHelp) {
-    await page.getByRole('button', { name: 'Got it' }).click();
-    await page.getByRole('button', { name: 'Not now' }).click();
-  }
+  // A first visit has one help card, the key, which also asks for the location (walkthrough item 2).
+  if (closeHelp) await page.getByRole('button', { name: 'Got it' }).click();
+}
+
+/** A return visit: the key was seen before, so it stays shut and the location card asks once instead. */
+async function returning(page: Page) {
+  await page.addInitScript(() => localStorage.setItem('ctn.map.keySeen', '1'));
 }
 
 test.describe('map', () => {
@@ -169,10 +172,33 @@ test.describe('map key', () => {
     expect(bad.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`)).toEqual([]);
   });
 
-  test('has no serious or critical axe violations with the location card open', async ({ page }) => {
+  test('a panel opening, or a click in the list, closes the key (walkthrough item 2)', async ({ page }) => {
+    const key = page.getByRole('group', { name: 'Map key' });
     await ready(page, 'in/kerala/', { closeHelp: false });
+    await expect(key).toBeVisible();
+    await page.locator('[data-area="list"] .list-groups [data-group="birds"]').click();
+    await expect(key).toBeHidden();
+
+    await page.getByRole('button', { name: 'Map key' }).click();
+    await expect(key).toBeVisible();
+    await page.locator('[data-area="list"] a.tile').first().focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#panel-name')).toBeFocused();
+    await expect(key).toBeHidden();
+  });
+
+  test('a first visit asks for the location once: in the key, with no second card after it', async ({ page }) => {
+    await ready(page, 'in/kerala/', { closeHelp: false });
+    await expect(page.getByRole('group', { name: 'Map key' }).getByRole('button', { name: 'Use my location' })).toBeVisible();
     await page.getByRole('button', { name: 'Got it' }).click();
-    await expect(page.getByRole('region', { name: 'See which parks are near you?' })).toBeVisible();
+    await page.waitForTimeout(4500);
+    await expect(page.getByRole('region', { name: 'See which parks are near you?' })).toHaveCount(0);
+  });
+
+  test('has no serious or critical axe violations with the location card open', async ({ page }) => {
+    await returning(page);
+    await ready(page, 'in/kerala/', { closeHelp: false });
+    await expect(page.getByRole('region', { name: 'See which parks are near you?' })).toBeVisible({ timeout: 15_000 });
     const results = await new AxeBuilder({ page }).analyze();
     const bad = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(bad.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`)).toEqual([]);
@@ -183,9 +209,9 @@ test.describe('location', () => {
   const card = (page: Page) => page.getByRole('region', { name: 'See which parks are near you?' });
 
   async function askLocation(page: Page) {
+    await returning(page);
     await ready(page, 'in/kerala/', { closeHelp: false });
-    await page.getByRole('button', { name: 'Got it' }).click();
-    await expect(card(page)).toBeVisible();
+    await expect(card(page)).toBeVisible({ timeout: 15_000 });
     await card(page).getByRole('button', { name: 'Use my location' }).click();
   }
 
@@ -229,9 +255,9 @@ test.describe('location', () => {
   });
 
   test('"Not now" closes the card for the visit', async ({ page }) => {
+    await returning(page);
     await ready(page, 'in/kerala/', { closeHelp: false });
-    await page.getByRole('button', { name: 'Got it' }).click();
-    await card(page).getByRole('button', { name: 'Not now' }).click();
+    await card(page).getByRole('button', { name: 'Not now' }).click({ timeout: 15_000 });
     await expect(card(page)).toBeHidden();
     await page.waitForTimeout(4500);
     await expect(card(page)).toBeHidden();

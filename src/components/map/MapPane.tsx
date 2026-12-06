@@ -323,9 +323,27 @@ export default function MapPane() {
 
   useEffect(() => {
     if (status !== 'ready' || open || u.locationCard !== 'waiting' || keyOpen.value || !u.keySeen) return;
-    const t = window.setTimeout(() => setUi({ locationCard: 'shown' }), keyAutoOpened.peek() ? 300 : CARD_DELAY_MS);
+    // One location ask per visit (walkthrough item 2): on a first visit the key asked already, with its
+    // "Use my location" button, so no second card follows it.
+    if (keyAutoOpened.peek()) {
+      setUi({ locationCard: 'done' });
+      return;
+    }
+    const t = window.setTimeout(() => setUi({ locationCard: 'shown' }), CARD_DELAY_MS);
     return () => window.clearTimeout(t);
   }, [status, open, u.locationCard, u.keySeen, keyOpen.value]);
+
+  // The key gives way (walkthrough item 2): it closes when a panel opens, and on the first click in the list.
+  useEffect(() => {
+    if (open) closeKey();
+  }, [open]);
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      if ((e.target as Element | null)?.closest?.('[data-area="list"]')) closeKey();
+    };
+    document.addEventListener('pointerdown', onDown, true);
+    return () => document.removeEventListener('pointerdown', onDown, true);
+  }, []);
 
   // ---------------------------------------------------------------- keyboard: one Tab stop, arrows inside
   const visibleOrder = layout ? order().filter((s) => layout.parks[s] && layout.parks[s].mode !== 'hidden') : [];

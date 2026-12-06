@@ -20,10 +20,10 @@ async function mapReady(page: Page, path = 'in/kerala/') {
   await hydrated(page);
   await expect(map(page)).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
 }
-/** Closes the key and the location card the way a visitor would, so the next state starts clean. */
+/** Closes the key the way a visitor would, so the next state starts clean. */
 async function clearHelp(page: Page) {
+  // A first visit has one help card, the key, which also asks for the location (walkthrough item 2).
   await page.getByRole('button', { name: 'Got it' }).click();
-  await page.getByRole('button', { name: 'Not now' }).click();
 }
 async function serious(page: Page): Promise<string[]> {
   const r = await new AxeBuilder({ page }).analyze();
