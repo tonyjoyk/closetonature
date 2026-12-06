@@ -22,9 +22,9 @@ type Detail = {
   wikipedia: { value: string } | null;
   photo: { value: { author: string; credit_short?: string; licence: string } } | null;
 };
-const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as { animals: Animal[] };
+const INDEX = JSON.parse(readFileSync('data/published/kerala/index.json', 'utf8')) as { animals: Animal[] };
 const ANIMALS = INDEX.animals;
-const DETAILS = readdirSync('data/published/animals').map((f) => JSON.parse(readFileSync(`data/published/animals/${f}`, 'utf8')) as Detail);
+const DETAILS = readdirSync('data/published/kerala/animals').map((f) => JSON.parse(readFileSync(`data/published/kerala/animals/${f}`, 'utf8')) as Detail);
 const detail = (slug: string) => DETAILS.find((d) => d.slug === slug)!;
 const FEATURED = ANIMALS.filter((a) => a.tier === 'featured');
 const MORE = ANIMALS.filter((a) => a.tier === 'more');

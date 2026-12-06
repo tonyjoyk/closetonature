@@ -5,7 +5,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
-const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as {
+const INDEX = JSON.parse(readFileSync('data/published/kerala/index.json', 'utf8')) as {
   animals: { slug: string; name: string; parks: string[] }[];
   parks: { slug: string; name: string }[];
 };

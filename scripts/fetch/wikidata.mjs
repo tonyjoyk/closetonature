@@ -2,7 +2,7 @@
 // For each animal: the one taxon whose taxon name (P225) equals the curated scientific name; its English
 // label, English Wikipedia sitelink, IUCN Red List status (P141) with the IUCN taxon ID (P627), and image (P18).
 // For each park and town: the item whose English label or alias equals the curated name, of the right kind
-// (protected area or human settlement) and inside Kerala; its coordinates (P625) and, for parks, official website (P856).
+// (protected area or human settlement) and inside the state (--state, default Kerala); its coordinates (P625) and, for parks, official website (P856).
 // Zero or several matches are recorded as unresolved, never guessed. A person resolves them by setting
 // `wikidata_id` in the curated file.
 //
@@ -11,9 +11,10 @@
 // Usage: node scripts/fetch/wikidata.mjs [--root <dir>] [--only slug,slug]
 import { join } from 'node:path';
 import { SourceSnapshot } from '../data/schema.mjs';
+import { getState } from '../data/states.mjs';
 import {
   exitUnreachable,
-  inKerala,
+  inState,
   isMain,
   loadCurated,
   loadOutline,
@@ -24,6 +25,7 @@ import {
   sourcesDir,
   today,
   writeJsonAtomic,
+  stateForRoot,
 } from './lib/common.mjs';
 import { NetworkError, createClient, ensureProxySupport } from './lib/http.mjs';
 
@@ -196,26 +198,27 @@ export function resolveTaxon(ids, curatedId) {
 
 /**
  * Picks the one place for a curated park or town. Tries the full name, then the short name.
- * A candidate counts only if one of its coordinates lies inside Kerala. If several remain, the one
+ * A candidate counts only if one of its coordinates lies inside the state. If several remain, the one
  * whose English label (not alias) equals the name wins; otherwise the place is unresolved.
  */
-export function resolvePlace({ curatedId, names, matches, entities, polygons }) {
-  const insideKerala = (id) => readPlace(entities[id]).coords.some((c) => inKerala(polygons, c.lon, c.lat));
+export function resolvePlace({ curatedId, names, matches, entities, polygons, state = null }) {
+  const st = state ?? getState();
+  const insideState = (id) => readPlace(entities[id]).coords.some((c) => inState(polygons, c.lon, c.lat, st));
   if (curatedId) {
     if (!entities[curatedId]) return { status: 'unresolved', reason: `the curated wikidata_id ${curatedId} was not found on Wikidata`, candidates: [] };
     return { status: 'resolved', id: curatedId, via: 'curated wikidata_id' };
   }
   for (const name of names.filter(Boolean)) {
     const ids = (matches.get(name) ?? []).filter((id) => entities[id]);
-    const inside = ids.filter(insideKerala);
+    const inside = ids.filter(insideState);
     if (inside.length === 1) return { status: 'resolved', id: inside[0], via: `name "${name}"` };
     if (inside.length > 1) {
       const byLabel = inside.filter((id) => sameName(entities[id]?.labels?.en?.value, name));
       if (byLabel.length === 1) return { status: 'resolved', id: byLabel[0], via: `label "${name}" (one of ${inside.length} matches)` };
-      return { status: 'unresolved', reason: `several items in Kerala match "${name}" (${inside.join(', ')}); set wikidata_id in the curated file`, candidates: inside };
+      return { status: 'unresolved', reason: `several items in ${st.name} match "${name}" (${inside.join(', ')}); set wikidata_id in the curated file`, candidates: inside };
     }
   }
-  return { status: 'unresolved', reason: 'no item of the right kind inside Kerala has this English name or alias; set wikidata_id in the curated file', candidates: [] };
+  return { status: 'unresolved', reason: `no item of the right kind inside ${st.name} has this English name or alias; set wikidata_id in the curated file`, candidates: [] };
 }
 
 // ---------------------------------------------------------------- snapshot
@@ -234,7 +237,8 @@ const sourced = (val, basis, id, retrieved, extra = {}) => ({
  *   suggestions?: Record<string, {id: string, label: string, description: string}[]>, enwikiFinal?: Map<string, string> }} input
  *   enwikiFinal: sitelink title -> final title after Wikipedia redirects
  */
-export function buildWikidataSnapshot({ curated, taxonMatches, parkMatches, townMatches, entities, iucnFormatter, polygons, retrieved, suggestions = {}, enwikiFinal = new Map() }) {
+export function buildWikidataSnapshot({ curated, taxonMatches, parkMatches, townMatches, entities, iucnFormatter, polygons, retrieved, suggestions = {}, enwikiFinal = new Map(), state = null }) {
+  const st = state ?? getState();
   /** @type {any} */
   const snapshot = { ...SNAPSHOT_META, retrieved, animals: {}, parks: {}, towns: {} };
   /** @type {any} */
@@ -292,7 +296,7 @@ export function buildWikidataSnapshot({ curated, taxonMatches, parkMatches, town
   for (const [kind, list, matches, withWebsite] of places) {
     for (const p of list) {
       const names = [p.name, kind === 'parks' ? p.short_name : null].filter((n, i, xs) => n && xs.indexOf(n) === i);
-      const r = resolvePlace({ curatedId: p.wikidata_id, names, matches, entities, polygons });
+      const r = resolvePlace({ curatedId: p.wikidata_id, names, matches, entities, polygons, state: st });
       const rep = { names, status: r.status, ...(r.status === 'resolved' ? { via: r.via } : { reason: r.reason, candidates: r.candidates }) };
       if (r.status !== 'resolved' && suggestions[p.slug]?.length) rep.suggestions = suggestions[p.slug];
       report[kind][p.slug] = rep;
@@ -304,7 +308,7 @@ export function buildWikidataSnapshot({ curated, taxonMatches, parkMatches, town
       if (pl.position) {
         const limit = POSITION_CONFLICT_KM;
         const apart = p.position ? distanceKm(p.position, pl.position) : 0;
-        if (!inKerala(polygons, pl.position.lon, pl.position.lat)) positionNote = `coordinates ${pl.position.lon}, ${pl.position.lat} are outside Kerala's outline`;
+        if (!inState(polygons, pl.position.lon, pl.position.lat, st)) positionNote = `coordinates ${pl.position.lon}, ${pl.position.lat} are outside ${st.name}'s outline`;
         else if (apart > limit) {
           // The two sources disagree: keep the curated value and ask a person. Never replace it silently.
           positionNote = `Wikidata puts it ${apart.toFixed(1)} km from the curated position (limit ${limit} km); kept the curated position for a person to check`;
@@ -383,18 +387,25 @@ async function getEntities(client, ids) {
   return out;
 }
 
-async function suggest(client, name) {
-  const params = new URLSearchParams({ action: 'wbsearchentities', format: 'json', search: name, language: 'en', type: 'item', limit: '10' });
-  const res = await client.json(`${WIKIDATA_API}?${params}`);
-  return (res.search ?? [])
-    .filter((s) => /kerala/i.test(s.description ?? ''))
+/** Wikidata search suggestions whose description names the state (a person picks one). */
+export function stateSuggestions(results, state) {
+  const named = new RegExp(state.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+  return (results ?? [])
+    .filter((s) => named.test(s.description ?? ''))
     .slice(0, 5)
     .map((s) => ({ id: s.id, label: s.label ?? '', description: s.description ?? '' }));
 }
 
-export async function run({ root, only, client, log = console.log }) {
-  const curated = loadCurated(root, only);
-  const polygons = loadOutline(root);
+async function suggest(client, name, state) {
+  const params = new URLSearchParams({ action: 'wbsearchentities', format: 'json', search: name, language: 'en', type: 'item', limit: '10' });
+  const res = await client.json(`${WIKIDATA_API}?${params}`);
+  return stateSuggestions(res.search, state);
+}
+
+export async function run({ root, only, client, state = null, log = console.log }) {
+  const st = state ?? stateForRoot(root);
+  const curated = loadCurated(root, only, st);
+  const polygons = loadOutline(st);
   const retrieved = today();
   log(`Wikidata: ${curated.animals.length} animals, ${curated.parks.length} parks, ${curated.towns.length} towns.`);
 
@@ -420,13 +431,13 @@ export async function run({ root, only, client, log = console.log }) {
     for (const [k, v] of parseRedirects(await client.json(`${WIKIPEDIA_API}?${params}`), part)) enwikiFinal.set(k, v);
   }
 
-  const args = { curated, taxonMatches, parkMatches, townMatches, entities, iucnFormatter, polygons, retrieved, enwikiFinal };
+  const args = { curated, taxonMatches, parkMatches, townMatches, entities, iucnFormatter, polygons, retrieved, enwikiFinal, state: st };
   let { snapshot, report } = buildWikidataSnapshot(args);
   // Suggestions help a person pick the right item for an unresolved park or town.
   const suggestions = {};
   for (const [kind, list] of [['parks', curated.parks], ['towns', curated.towns]]) {
     for (const p of list) {
-      if (report[kind][p.slug]?.status !== 'resolved' && !p.wikidata_id) suggestions[p.slug] = await suggest(client, kind === 'parks' ? (p.short_name ?? p.name) : p.name);
+      if (report[kind][p.slug]?.status !== 'resolved' && !p.wikidata_id) suggestions[p.slug] = await suggest(client, kind === 'parks' ? (p.short_name ?? p.name) : p.name, st);
     }
   }
   if (Object.keys(suggestions).length) {
@@ -449,12 +460,12 @@ export function mergeWithPrevious(previous, next, only) {
 
 if (isMain(import.meta.url)) {
   ensureProxySupport();
-  const { root, only } = parseArgs();
+  const { root, only, state } = parseArgs();
   const client = createClient({ minIntervalMs: { 'www.wikidata.org': 1000, 'query.wikidata.org': 2000, 'en.wikipedia.org': 1000, default: 1000 }, log: console.log });
   const dir = sourcesDir(root);
   let result;
   try {
-    result = await run({ root, only, client });
+    result = await run({ root, only, client, state });
   } catch (e) {
     if (e instanceof NetworkError) exitUnreachable(e, 'Wikidata step stopped');
     console.error(`Wikidata step failed: ${e.message}. Nothing in data/sources/ was changed.`);
@@ -468,7 +479,7 @@ if (isMain(import.meta.url)) {
     for (const i of parsed.error.issues) console.error(`  ${i.path.join('.')}: ${i.message}`);
     process.exit(1);
   }
-  const added = newBuildErrors(root, { snapshots: { 'wikidata.json': snapshot } });
+  const added = newBuildErrors(root, { snapshots: { 'wikidata.json': snapshot } }, state);
   if (added.length) {
     console.error('The new Wikidata snapshot would break the data build; the old one was kept:');
     for (const e of added) console.error(`  ${e}`);

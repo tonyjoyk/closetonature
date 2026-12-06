@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 type Animal = { slug: string; name: string; group: string; parks: string[] };
 type Park = { slug: string; name: string; shortName: string; lon: number; lat: number };
-const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };
+const INDEX = JSON.parse(readFileSync('data/published/kerala/index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };
 const countAt = (slug: string) => INDEX.animals.filter((a) => a.parks.includes(slug)).length;
 const PARKS_BY_COUNT = [...INDEX.parks].sort((a, b) => countAt(b.slug) - countAt(a.slug));
 const TOP = PARKS_BY_COUNT[0];

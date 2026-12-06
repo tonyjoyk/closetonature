@@ -1,7 +1,13 @@
 // Fetch step 3 (GBIF): species matching, the count rules and inclusion-exclusion, on recorded-shape fixtures.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { GbifEvidence, PARK_SLUGS } from '../../scripts/data/schema.mjs';
+import { schemasFor } from '../../scripts/data/schema.mjs';
+import { getState } from '../../scripts/data/states.mjs';
+
+// Kerala's schema: its parks are the files in data/curated/parks/ (states/registry.json).
+const KERALA = getState('kerala')!;
+const { GbifEvidence } = schemasFor(KERALA);
+const PARK_SLUGS = KERALA.parks;
 import { baseParams, countRecords, parkPositions, preciseLimitM, precisionParams, readSpeciesMatch, splitPrecision } from '../../scripts/fetch/gbif.mjs';
 
 const fixture = (name: string) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));

@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 type Animal = { slug: string; name: string; parks: string[]; parks_confirmed: number; park_status: ('confirmed' | 'likely' | 'unconfirmed')[] };
 type Park = { slug: string; name: string; shortName: string };
-const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };
+const INDEX = JSON.parse(readFileSync('data/published/kerala/index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };
 const BASE = process.env.SITE_BASE ?? '/closetonature/';
 
 const hydrated = (page: Page) => page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));

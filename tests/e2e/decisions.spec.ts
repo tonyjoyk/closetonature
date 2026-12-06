@@ -17,11 +17,11 @@ type Pub = {
   venomous: { value: true; status: string } | null;
   ways_to_see: { value: { park: string | null; link: unknown; risky: boolean; text: string }[] } | null;
 };
-const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as {
+const INDEX = JSON.parse(readFileSync('data/published/kerala/index.json', 'utf8')) as {
   animals: { slug: string; name: string; tier: 'featured' | 'more'; parks: string[]; park_status: Status[]; venomous: boolean }[];
   parks: { slug: string; name: string; shortName: string; radiusKm: number | null }[];
 };
-const PUB = (slug: string) => JSON.parse(readFileSync(`data/published/animals/${slug}.json`, 'utf8')) as Pub;
+const PUB = (slug: string) => JSON.parse(readFileSync(`data/published/kerala/animals/${slug}.json`, 'utf8')) as Pub;
 const ALL = INDEX.animals.map((a) => PUB(a.slug));
 const parkName = (slug: string) => INDEX.parks.find((p) => p.slug === slug)!;
 

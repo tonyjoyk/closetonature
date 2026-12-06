@@ -4,8 +4,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 const BASE = process.env.SITE_BASE ?? '/closetonature/';
-const VERSION = JSON.parse(readFileSync('data/published/version.json', 'utf8'));
-const ANIMALS = readdirSync('data/published/animals').map((f) => JSON.parse(readFileSync(`data/published/animals/${f}`, 'utf8')));
+const VERSION = JSON.parse(readFileSync('data/published/kerala/version.json', 'utf8'));
+const ANIMALS = readdirSync('data/published/kerala/animals').map((f) => JSON.parse(readFileSync(`data/published/kerala/animals/${f}`, 'utf8')));
 
 async function axeBad(page: Page) {
   const results = await new AxeBuilder({ page }).analyze();
@@ -172,7 +172,7 @@ test.describe('park evidence on the static pages', () => {
     for (const label of ['Listed in a source', 'Probably here, not confirmed yet', 'No source for this park yet']) await expect(parks).toContainText(label);
     await expect(parks.getByRole('link', { name: 'The sources we use for parks' })).toHaveAttribute('href', `${BASE}sources/#evidence`);
     // Review F2: records are counted within a distance of the park, read from the park data, not "inside" it.
-    const radii = (JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')).parks as { radiusKm: number }[]).map((p) => p.radiusKm);
+    const radii = (JSON.parse(readFileSync('data/published/kerala/index.json', 'utf8')).parks as { radiusKm: number }[]).map((p) => p.radiusKm);
     await expect(parks).not.toContainText('inside the park');
     await expect(parks).toContainText(`from ${Math.min(...radii)} km for the smallest parks to ${Math.max(...radii)} km for the largest`);
   });

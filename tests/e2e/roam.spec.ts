@@ -12,7 +12,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 type Animal = { slug: string; name: string; group: string; parks: string[] };
 type Park = { slug: string; name: string; lon: number; lat: number };
-const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };
+const INDEX = JSON.parse(readFileSync('data/published/kerala/index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };
 const OUTLINE = JSON.parse(readFileSync('public/geo/kerala-outline.geojson', 'utf8')) as {
   features: { properties: { part?: string }; geometry: { type: string; coordinates: number[][][][] } }[];
 };

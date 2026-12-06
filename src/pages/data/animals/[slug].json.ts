@@ -1,4 +1,4 @@
-// Serves data/published/animals/<slug>.json at <base>data/animals/<slug>.json (the panel's data).
+// Serves data/published/kerala/animals/<slug>.json at <base>data/animals/<slug>.json (the panel's data).
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { loadAnimal, loadAnimals } from '../../../lib/published';
 

@@ -1,4 +1,4 @@
-// Serves data/published/version.json at <base>data/version.json.
+// Serves data/published/kerala/version.json at <base>data/version.json.
 import type { APIRoute } from 'astro';
 import { loadVersion } from '../../lib/published';
 

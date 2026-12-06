@@ -20,9 +20,10 @@
 // --listed-parks counts only the parks each animal's record lists. It is about five times faster and is
 // meant for the light "More to spot" records, whose other parks were already counted when they were chosen
 // (data/candidates/). Without it every park is counted, which also gives the "gbif_only" suggestions.
-// Usage: node scripts/fetch/gbif.mjs [--root <dir>] [--only slug,slug] [--listed-parks]
+// The parks are the state's own (its park folder, states/registry.json); --state picks the state (default Kerala).
+// Usage: node scripts/fetch/gbif.mjs [--state <slug>] [--root <dir>] [--only slug,slug] [--listed-parks]
 import { join } from 'node:path';
-import { GBIF_MIN_RECORDS, GBIF_SINCE, GbifEvidence, PARK_SLUGS } from '../data/schema.mjs';
+import { GBIF_MIN_RECORDS, GBIF_SINCE, schemasFor } from '../data/schema.mjs';
 import {
   exitUnreachable,
   isMain,
@@ -31,6 +32,7 @@ import {
   parseArgs,
   readJson,
   sourcesDir,
+  stateForRoot,
   today,
   writeJsonAtomic,
 } from './lib/common.mjs';
@@ -142,10 +144,11 @@ export function parkPositions(curatedParks, wikidataSnapshot) {
   return out;
 }
 
-export async function run({ root, only, client, listedParksOnly = false, log = console.log }) {
+export async function run({ root, only, client, listedParksOnly = false, state = null, log = console.log }) {
+  const st = state ?? stateForRoot(root);
   const dir = sourcesDir(root);
-  const curated = loadCurated(root, only);
-  const allParks = loadCurated(root).parks; // every park, even with --only
+  const curated = loadCurated(root, only, st);
+  const allParks = loadCurated(root, null, st).parks; // every park, even with --only
   const parks = parkPositions(allParks, readJson(join(dir, 'wikidata.json')));
   const previous = readJson(join(dir, 'gbif-evidence.json'));
   const retrieved = today();
@@ -158,7 +161,7 @@ export async function run({ root, only, client, listedParksOnly = false, log = c
     if (match.status !== 'resolved') continue;
     records[a.slug] = {};
     report.counts[a.slug] = {};
-    for (const slug of PARK_SLUGS) {
+    for (const slug of st.parks) {
       if (listedParksOnly && !a.parks.includes(slug)) continue;
       const park = parks.get(slug);
       if (!park) {
@@ -194,12 +197,12 @@ export async function run({ root, only, client, listedParksOnly = false, log = c
 
 if (isMain(import.meta.url)) {
   ensureProxySupport();
-  const { root, only } = parseArgs();
+  const { root, only, state } = parseArgs();
   const dir = sourcesDir(root);
   const client = createClient({ minIntervalMs: { 'api.gbif.org': 300, default: 1000 }, log: console.log });
   let result;
   try {
-    result = await run({ root, only, client, listedParksOnly: process.argv.includes('--listed-parks') });
+    result = await run({ root, only, client, state, listedParksOnly: process.argv.includes('--listed-parks') });
   } catch (e) {
     if (e instanceof NetworkError) exitUnreachable(e, 'GBIF step stopped');
     console.error(`GBIF step failed: ${e.message}. Nothing in data/sources/ was changed.`);
@@ -213,13 +216,13 @@ if (isMain(import.meta.url)) {
     const prevReport = readJson(join(dir, 'gbif-report.json'));
     report = { ...report, taxa: { ...(prevReport?.taxa ?? {}), ...report.taxa }, counts: { ...(prevReport?.counts ?? {}), ...report.counts } };
   }
-  const parsed = GbifEvidence.safeParse(snapshot);
+  const parsed = schemasFor(state).GbifEvidence.safeParse(snapshot);
   if (!parsed.success) {
     console.error('The new GBIF snapshot does not match the schema; the old one was kept:');
     for (const i of parsed.error.issues) console.error(`  ${i.path.join('.')}: ${i.message}`);
     process.exit(1);
   }
-  const added = newBuildErrors(root, { gbif: snapshot });
+  const added = newBuildErrors(root, { gbif: snapshot }, state);
   if (added.length) {
     console.error('The new GBIF snapshot would break the data build; the old one was kept:');
     for (const e of added) console.error(`  ${e}`);

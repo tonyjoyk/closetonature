@@ -1,33 +1,30 @@
-// Builds data/published/ from data/curated/, data/sources/ and data/audit/ (build plan 2.4).
-// Usage: node scripts/data/build-data.mjs [--root <dir>]
-// Exits 1 and writes nothing if any rule fails.
+// Builds data/published/<state>/ from each state's data/curated/, data/sources/, data/evidence/ and
+// data/audit/ (build plan 2.4; G6 design section 2), and data/published/states.json for the state menu.
+// Usage: node scripts/data/build-data.mjs [--state <slug>] [--root <dir>]
+//   no --state: every state in states/registry.json, in its order (the first state with an animal owns its
+//   worldwide facts). --root: read one state's data from another folder and write under <dir>/data/published/.
+// Exits 1 and writes nothing for a state if any rule fails.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parkLinkStatus } from './evidence-ladder.mjs';
 import {
-  BlindAudit,
-  CuratedPark,
-  CuratedTowns,
-  Disputes,
   EvidenceSources,
-  GbifEvidence,
-  KeralaIndex,
   PHOTO_SIZES,
   ParkEvidenceFile,
-  PublishedAnimal,
-  REGION,
+  PublishedStates,
   RISK_NUMBER,
   SOURCEABLE_ANIMAL_FIELDS,
   SOURCEABLE_PARK_FIELDS,
   SourceSnapshot,
-  Version,
-  curatedAnimalSchema,
+  WORLDWIDE_ANIMAL_FIELDS,
   kindGroup,
+  schemasFor,
 } from './schema.mjs';
+import { REPO_ROOT, getState, loadRegistry, stateArg } from './states.mjs';
 
-export const DEFAULT_ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
+export const DEFAULT_ROOT = REPO_ROOT;
 
 // ---------------------------------------------------------------- loading
 
@@ -36,10 +33,29 @@ const listJson = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.en
 const SNAPSHOT_FILES = ['wikidata.json', 'commons.json'];
 
 /**
- * Reads every input file. Missing optional files become null.
+ * The state a data root belongs to: the registry entry whose root it is, else the default state with its
+ * data and park list read from `root` (fixtures and --root).
  * @param {string} root
+ * @param {string} repoRoot
  */
-export function loadInputs(root = DEFAULT_ROOT) {
+export function stateForRoot(root, repoRoot = REPO_ROOT) {
+  const reg = loadRegistry(repoRoot);
+  const hit = reg.states.find((s) => resolve(s.root) === resolve(root));
+  return hit ?? getState(reg.default, { repoRoot, root });
+}
+
+/**
+ * Reads every input file of one state. Missing optional files become null.
+ * @param {string} [root] the state's data root (Kerala: the repo; Goa: states/goa)
+ * @param {{ state?: ReturnType<typeof getState>, repoRoot?: string, owners?: Map<string, any> | null }} [opts]
+ *   state: the resolved state (default: found from root); owners: worldwide facts of animals an earlier
+ *   state in the registry owns (see ownersBefore)
+ */
+export function loadInputs(root = DEFAULT_ROOT, opts = {}) {
+  const repoRoot = opts.repoRoot ?? REPO_ROOT;
+  const state = opts.state ?? stateForRoot(root, repoRoot);
+  // A state's own photos live in <root>/public/photos until G6b moves them; shared ones in the repo's public/photos.
+  const photoDirs = [...new Set([join(root, 'public', 'photos'), join(repoRoot, 'public', 'photos')])];
   const cur = join(root, 'data', 'curated');
   const src = join(root, 'data', 'sources');
   const aud = join(root, 'data', 'audit');
@@ -47,6 +63,8 @@ export function loadInputs(root = DEFAULT_ROOT) {
   const opt = (file) => (existsSync(file) ? readJson(file) : null);
   return {
     root,
+    state,
+    owners: opts.owners ?? null,
     // Featured animals (full guides), then the light "More to spot" records.
     animals: [
       ...listJson(join(cur, 'animals')).map((f) => ({ file: `data/curated/animals/${f}`, data: readJson(join(cur, 'animals', f)) })),
@@ -62,7 +80,7 @@ export function loadInputs(root = DEFAULT_ROOT) {
     evidenceSources: opt(join(evi, 'sources.json')),
     // The ladder measures the age of evidence from this year.
     year: new Date().getUTCFullYear(),
-    photoExists: (slug, size) => existsSync(join(root, 'public', 'photos', `${slug}-${size}.webp`)),
+    photoExists: (slug, size) => photoDirs.some((d) => existsSync(join(d, `${slug}-${size}.webp`))),
   };
 }
 
@@ -191,6 +209,20 @@ const sentenceCase = (s) => (/^[a-z][a-z]/.test(s) ? s[0].toUpperCase() + s.slic
 export function buildData(inputs) {
   const errors = [];
   const warnings = [];
+  const state = inputs.state ?? stateForRoot(inputs.root ?? DEFAULT_ROOT);
+  const {
+    BlindAudit,
+    CuratedPark,
+    CuratedTowns,
+    Disputes,
+    GbifEvidence,
+    PublishedAnimal,
+    StateIndex,
+    Version,
+    curatedAnimalSchema,
+  } = schemasFor(state);
+  // Worldwide facts of this state's animals, for a later state in the registry (G6 design section 2).
+  const records = new Map();
 
   // Snapshots, evidence and audit files.
   const snapshots = [];
@@ -311,9 +343,30 @@ export function buildData(inputs) {
     }
     const a = /** @type {any} */ (r.data);
     const tier = a.tier ?? 'featured';
+    const mine = disputes.filter((d) => d.animal === slug);
+
+    // Shared animals: an earlier state in the registry owns the worldwide facts; this record keeps its state
+    // parts only. A disagreement is warned once per animal and the owner's value wins.
+    const owner = inputs.owners?.get(slug) ?? null;
+    if (owner) {
+      const differ = [];
+      for (const f of WORLDWIDE_ANIMAL_FIELDS) {
+        const theirs = owner.record[f];
+        if (theirs === undefined) continue;
+        if (a[f] !== undefined && !sameWorldwide(a[f], theirs)) differ.push(f);
+        a[f] = structuredClone(theirs);
+      }
+      if (differ.length) warnings.push(`${slug}: ${owner.name} owns this animal's worldwide facts; this record differs on ${differ.join(', ')}, so ${owner.name}'s values are used.`);
+    } else {
+      records.set(slug, {
+        name: state.name,
+        record: Object.fromEntries(WORLDWIDE_ANIMAL_FIELDS.filter((f) => a[f] !== undefined).map((f) => [f, structuredClone(a[f])])),
+        // Worldwide facts this state's audit holds back stay held wherever the animal is shown.
+        held: mine.filter((d) => !d.park && WORLDWIDE_ANIMAL_FIELDS.includes(d.field)).map((d) => d.field),
+      });
+    }
 
     // Disputed facts are not published (plan 2.4).
-    const mine = disputes.filter((d) => d.animal === slug);
     const disputedParks = new Set(mine.filter((d) => d.field === 'parks' && d.park).map((d) => d.park));
     // A hidden fact is "held": the site says it is being checked, not that nobody has assessed it.
     const held = [];
@@ -325,6 +378,10 @@ export function buildData(inputs) {
       }
       if (a[d.field] !== undefined && HELD_FIELDS[d.field] && !held.includes(HELD_FIELDS[d.field])) held.push(HELD_FIELDS[d.field]);
       delete a[d.field];
+    }
+    for (const field of owner?.held ?? []) {
+      if (a[field] !== undefined && HELD_FIELDS[field] && !held.includes(HELD_FIELDS[field])) held.push(HELD_FIELDS[field]);
+      delete a[field];
     }
     held.sort();
 
@@ -340,8 +397,9 @@ export function buildData(inputs) {
       if (a.parks.value.includes(p)) warnings.push(`${slug} at ${p}: the blind audit disputes this link; the evidence ladder decides how it is shown.`);
     }
     const links = ladderLinks({ slug, author: a.parks.value.filter((p) => parks.has(p)), notes, evidenceByPair, gbif, catalogue, year, warnings });
-    // A featured animal needs a park. A light one may have none: the site then says so in words.
-    if (links.length === 0 && tier === 'featured') errors.push(`${file}: no published park. Each animal needs at least one.`);
+    // A featured animal needs a park, or a place such as the coast (owner's Goa decision 1). A light one may
+    // have none: the site then says so in words.
+    if (links.length === 0 && tier === 'featured' && !a.place) errors.push(`${file}: no published park. Each animal needs at least one, or a place.`);
     if (links.length === 0 && tier === 'more' && a.parks.value.length > 0) warnings.push(`${slug}: every park link was left out, so it is published with no park.`);
     if (a.best_chance && !links.some((l) => l.park === a.best_chance.value.park)) {
       warnings.push(`${slug}: best_chance park "${a.best_chance.value.park}" is not a published park.`);
@@ -416,6 +474,7 @@ export function buildData(inputs) {
       how_to_spot: publishFact(a.how_to_spot, counts),
       ways_to_see: ways,
       parks: parkLinks,
+      ...(a.place ? { place: publishFact(a.place, counts) } : {}),
       look_for: publishFact(a.look_for, counts),
       venomous: publishFact(a.venomous, counts),
       favourite_food: publishFact(a.favourite_food, counts),
@@ -451,15 +510,17 @@ export function buildData(inputs) {
   const parkCount = new Map([...parks.keys()].map((p) => [p, 0]));
   for (const a of animals) for (const l of a.parks) parkCount.set(l.park, (parkCount.get(l.park) ?? 0) + 1);
 
+  // The worldwide facts taken from an owner state count too; a state that owns all its animals hashes as before.
+  const owned = [...seen].sort().filter((slug) => inputs.owners?.has(slug)).map((slug) => [slug, inputs.owners.get(slug)]);
   const dataVersion = createHash('sha256')
-    .update(stable({ a: inputs.animals.map((x) => x.data), p: inputs.parks.map((x) => x.data), t: inputs.towns, s: inputs.snapshots.map((x) => x.data), g: inputs.gbif, b: inputs.blind, d: inputs.disputes, e: inputs.evidence, c: inputs.evidenceSources, y: year }))
+    .update(stable({ a: inputs.animals.map((x) => x.data), p: inputs.parks.map((x) => x.data), t: inputs.towns, s: inputs.snapshots.map((x) => x.data), g: inputs.gbif, b: inputs.blind, d: inputs.disputes, e: inputs.evidence, c: inputs.evidenceSources, y: year, ...(owned.length ? { o: owned } : {}) }))
     .digest('hex')
     .slice(0, 12);
   for (const a of animals) a.dataVersion = dataVersion;
 
   const index = {
-    region: REGION.id,
-    name: REGION.name,
+    region: state.id,
+    name: state.name,
     dataVersion,
     animals: animals.map((a) => ({
       slug: a.slug,
@@ -473,6 +534,7 @@ export function buildData(inputs) {
       trend: a.trend?.value.direction ?? null,
       photo: a.photo ? { s128: a.photo.value.src.s128, s480: a.photo.value.src.s480, alt: a.photo.value.alt ?? a.name.value } : null,
       parks: a.parks.map((l) => l.park),
+      ...(a.place ? { place: a.place.value } : {}),
       parks_confirmed: a.parks.filter((l) => l.status === 'confirmed').length,
       park_status: a.parks.map((l) => l.status),
       venomous: a.venomous?.value === true,
@@ -533,7 +595,7 @@ export function buildData(inputs) {
 
   const version = {
     dataVersion,
-    region: REGION.id,
+    region: state.id,
     animals: animals.length,
     tiers: { featured: animals.filter((a) => a.tier === 'featured').length, more: animals.filter((a) => a.tier === 'more').length },
     unpublished: unpublished.sort((x, y) => x.slug.localeCompare(y.slug)),
@@ -551,44 +613,153 @@ export function buildData(inputs) {
       const r = PublishedAnimal.safeParse(a);
       if (!r.success) errors.push(...fmtIssues(`published animals/${a.slug}.json`, r.error));
     }
-    const ri = KeralaIndex.safeParse(index);
-    if (!ri.success) errors.push(...fmtIssues('published kerala.index.json', ri.error));
+    const ri = StateIndex.safeParse(index);
+    if (!ri.success) errors.push(...fmtIssues(`published ${state.slug}/index.json`, ri.error));
     const rv = Version.safeParse(version);
     if (!rv.success) errors.push(...fmtIssues('published version.json', rv.error));
   }
 
-  return { index, animals, version, errors, warnings, scientificNames };
+  return { state, index, animals, version, errors, warnings, scientificNames, records };
 }
 
-/** Writes the published files. Clears the folder first so removed animals disappear. */
-export function writePublished(root, { index, animals, version }) {
-  const out = join(root, 'data', 'published');
+/** Two values of one worldwide fact agree when their values agree (status and basis may differ). */
+function sameWorldwide(x, y) {
+  const v = (f) => (f && typeof f === 'object' && 'value' in f ? f.value : f);
+  return stable(v(x)) === stable(v(y));
+}
+
+/**
+ * The owners of shared animals for `slug`: every animal of an earlier state in the registry, with the
+ * worldwide facts of the first state that has it.
+ * @param {string} slug
+ * @param {{ repoRoot?: string }} [opts]
+ */
+export function ownersBefore(slug, opts = {}) {
+  const reg = loadRegistry(opts.repoRoot ?? REPO_ROOT);
+  const owners = new Map();
+  for (const s of reg.states) {
+    if (s.slug === slug) break;
+    const r = buildData(loadInputs(s.root, { state: s, repoRoot: reg.repoRoot, owners }));
+    for (const [k, v] of r.records) if (!owners.has(k)) owners.set(k, v);
+  }
+  return owners;
+}
+
+/**
+ * Writes one state's published files to <outRoot>/data/published/<state>/. Clears that folder first so
+ * removed animals disappear; other states' folders are left alone.
+ */
+export function writePublished(outRoot, { state, index, animals, version }) {
+  const out = join(outRoot, 'data', 'published', state.slug);
   rmSync(out, { recursive: true, force: true });
   mkdirSync(join(out, 'animals'), { recursive: true });
-  writeFileSync(join(out, 'kerala.index.json'), JSON.stringify(index));
+  writeFileSync(join(out, 'index.json'), JSON.stringify(index));
   for (const a of animals) writeFileSync(join(out, 'animals', `${a.slug}.json`), JSON.stringify(a));
   writeFileSync(join(out, 'version.json'), JSON.stringify(version, null, 2) + '\n');
+}
+
+/**
+ * Until G6b, src/components/panel/serverData.ts still reads data/published/animals/*.json (a path the G6a step
+ * may not edit). This keeps a copy of the default state's animal files there. G6b removes it.
+ */
+export function writeLegacyAnimals(outRoot, defaultSlug) {
+  const pub = join(outRoot, 'data', 'published');
+  const legacy = join(pub, 'animals');
+  rmSync(legacy, { recursive: true, force: true });
+  if (existsSync(join(pub, defaultSlug, 'animals'))) cpSync(join(pub, defaultSlug, 'animals'), legacy, { recursive: true });
+}
+
+/**
+ * data/published/states.json, for the state menu: every state in the registry that has published files,
+ * in registry order, with its counts, bounds and zoom range.
+ */
+export function statesSummary(outRoot, registry) {
+  const pub = join(outRoot, 'data', 'published');
+  const states = [];
+  for (const s of registry.states) {
+    const vf = join(pub, s.slug, 'version.json');
+    if (!existsSync(vf)) continue;
+    const v = JSON.parse(readFileSync(vf, 'utf8'));
+    states.push({ slug: s.slug, id: s.id, name: s.name, animals: v.animals, parks: v.parks, bounds: s.bounds, minzoom: s.minzoom, maxzoom: s.maxzoom, dataVersion: v.dataVersion });
+  }
+  return PublishedStates.parse({ default: registry.default, states });
+}
+
+export function writeStates(outRoot, registry) {
+  const summary = statesSummary(outRoot, registry);
+  writeFileSync(join(outRoot, 'data', 'published', 'states.json'), JSON.stringify(summary, null, 2) + '\n');
+  return summary;
+}
+
+/** One line for the log. */
+export function summaryLine(result) {
+  const f = result.version.facts;
+  return (
+    `Data build ok (${result.state.slug}): ${result.animals.length} animals (${result.version.tiers.featured} featured, ${result.version.tiers.more} more to spot, ` +
+    `${result.version.unpublished.length} not published), ${result.index.parks.length} parks, ${result.index.towns.length} towns. ` +
+    `Facts: ${f.draft} draft, ${f.sourced} sourced, ${f.checked} checked. ` +
+    `Park links: ${result.version.links.confirmed} confirmed, ${result.version.links.likely} likely, ${result.version.links.unconfirmed} unconfirmed. ` +
+    `Version ${result.version.dataVersion}.`
+  );
+}
+
+/**
+ * Builds the given states (default: all, in registry order) and writes each one that passes.
+ * @returns {{ results: any[], failed: string[] }}
+ */
+export function buildStates({ slugs = null, repoRoot = REPO_ROOT, outRoot = repoRoot, write = true, log = console.log, warn = console.warn, error = console.error } = {}) {
+  const registry = loadRegistry(repoRoot);
+  for (const s of slugs ?? []) if (!registry.states.some((x) => x.slug === s)) throw new Error(`Unknown state "${s}". States: ${registry.states.map((x) => x.slug).join(', ')}.`);
+  const owners = new Map();
+  const results = [];
+  const failed = [];
+  for (const s of registry.states) {
+    const wanted = !slugs || slugs.includes(s.slug);
+    const result = buildData(loadInputs(s.root, { state: s, repoRoot, owners }));
+    for (const [k, v] of result.records) if (!owners.has(k)) owners.set(k, v);
+    if (!wanted) continue;
+    for (const w of result.warnings) warn(`warning (${s.slug}): ${w}`);
+    if (result.errors.length) {
+      for (const e of result.errors) error(`error (${s.slug}): ${e}`);
+      error(`\nData build for ${s.slug} failed with ${result.errors.length} error(s). Nothing was written for ${s.slug}.`);
+      failed.push(s.slug);
+      continue;
+    }
+    if (write) writePublished(outRoot, result);
+    results.push(result);
+    log(summaryLine(result));
+    // The later states only need the owners; stop once every wanted state is built.
+    if (slugs && slugs.every((x) => results.some((r) => r.state.slug === x) || failed.includes(x))) break;
+  }
+  if (write) {
+    // The single-state layout before G6a: data/published/kerala.index.json and version.json. Gone now.
+    for (const f of ['kerala.index.json', 'version.json']) rmSync(join(outRoot, 'data', 'published', f), { force: true });
+    writeLegacyAnimals(outRoot, registry.default);
+    writeStates(outRoot, registry);
+  }
+  return { results, failed };
 }
 
 // ---------------------------------------------------------------- CLI
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const i = process.argv.indexOf('--root');
-  const root = i > 0 ? resolve(process.argv[i + 1]) : DEFAULT_ROOT;
-  const result = buildData(loadInputs(root));
-  for (const w of result.warnings) console.warn(`warning: ${w}`);
-  if (result.errors.length) {
-    for (const e of result.errors) console.error(`error: ${e}`);
-    console.error(`\nData build failed with ${result.errors.length} error(s). Nothing was written.`);
-    process.exit(1);
+  const slug = stateArg();
+  if (i > 0) {
+    // One state's data from another folder, written under <dir>/data/published/<state>/.
+    const root = resolve(process.argv[i + 1]);
+    const state = slug ? getState(slug, { root }) : stateForRoot(root);
+    const result = buildData(loadInputs(root, { state, owners: ownersBefore(state.slug) }));
+    for (const w of result.warnings) console.warn(`warning: ${w}`);
+    if (result.errors.length) {
+      for (const e of result.errors) console.error(`error: ${e}`);
+      console.error(`\nData build failed with ${result.errors.length} error(s). Nothing was written.`);
+      process.exit(1);
+    }
+    writePublished(root, result);
+    console.log(summaryLine(result));
+  } else {
+    const { failed } = buildStates({ slugs: slug ? [slug] : null });
+    if (failed.length) process.exit(1);
   }
-  writePublished(root, result);
-  const f = result.version.facts;
-  console.log(
-    `Data build ok: ${result.animals.length} animals (${result.version.tiers.featured} featured, ${result.version.tiers.more} more to spot, ` +
-      `${result.version.unpublished.length} not published), ${result.index.parks.length} parks, ${result.index.towns.length} towns. ` +
-      `Facts: ${f.draft} draft, ${f.sourced} sourced, ${f.checked} checked. ` +
-      `Park links: ${result.version.links.confirmed} confirmed, ${result.version.links.likely} likely, ${result.version.links.unconfirmed} unconfirmed. ` +
-      `Version ${result.version.dataVersion}.`,
-  );
 }

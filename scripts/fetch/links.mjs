@@ -10,10 +10,10 @@
 // an official website or Wikipedia link is dropped, a dead source link loses its URL, and a photo whose
 // Commons file page is gone is dropped. Dead links in curated files are listed for a person.
 // Writes data/sources/links-report.json.
-// Usage: node scripts/fetch/links.mjs [--root <dir>]
+// Usage: node scripts/fetch/links.mjs [--state <slug>] [--root <dir>]
 import { join } from 'node:path';
 import { SourceSnapshot } from '../data/schema.mjs';
-import { exitUnreachable, isMain, newBuildErrors, parseArgs, readJson, sourcesDir, today, writeJsonAtomic } from './lib/common.mjs';
+import { exitUnreachable, isMain, newBuildErrors, parseArgs, readJson, sourcesDir, stateForRoot, today, writeJsonAtomic } from './lib/common.mjs';
 import { loadInputs } from '../data/build-data.mjs';
 import { NetworkError, createClient, ensureProxySupport } from './lib/http.mjs';
 
@@ -96,14 +96,14 @@ export function pruneDead(snapshot, path) {
   return null;
 }
 
-export async function run({ root, client, log = console.log }) {
+export async function run({ root, client, state = null, log = console.log }) {
   const dir = sourcesDir(root);
   const snapshots = {};
   for (const f of ['wikidata.json', 'commons.json']) {
     const s = readJson(join(dir, f));
     if (s) snapshots[f] = s;
   }
-  const inputs = loadInputs(root);
+  const inputs = loadInputs(root, { state: state ?? stateForRoot(root) });
   const found = new Map(); // url -> [{ file, path }]
   const add = (file, links) => {
     for (const { url, path } of links) {
@@ -155,12 +155,12 @@ export async function run({ root, client, log = console.log }) {
 
 if (isMain(import.meta.url)) {
   ensureProxySupport();
-  const { root } = parseArgs();
+  const { root, state } = parseArgs();
   const dir = sourcesDir(root);
   const client = createClient({ minIntervalMs: { default: 1000 }, timeoutMs: 20_000, log: () => {} });
   let result;
   try {
-    result = await run({ root, client });
+    result = await run({ root, client, state });
   } catch (e) {
     if (e instanceof NetworkError) exitUnreachable(e, 'Link step stopped');
     console.error(`Link step failed: ${e.message}. Nothing in data/sources/ was changed.`);
@@ -175,7 +175,7 @@ if (isMain(import.meta.url)) {
         process.exit(1);
       }
     }
-    const added = newBuildErrors(root, { snapshots });
+    const added = newBuildErrors(root, { snapshots }, state);
     if (added.length) {
       console.error('Removing the dead links would break the data build; the snapshots were kept and the report lists them:');
       for (const e of added) console.error(`  ${e}`);

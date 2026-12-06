@@ -6,10 +6,10 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 const BASE = process.env.SITE_BASE ?? '/closetonature/';
-const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as {
+const INDEX = JSON.parse(readFileSync('data/published/kerala/index.json', 'utf8')) as {
   animals: { slug: string; name: string; tier: 'featured' | 'more'; trend: string | null }[];
 };
-const PUB = (slug: string) => JSON.parse(readFileSync(`data/published/animals/${slug}.json`, 'utf8'));
+const PUB = (slug: string) => JSON.parse(readFileSync(`data/published/kerala/animals/${slug}.json`, 'utf8'));
 const SCIENTIFIC = readdirSync('data/curated/animals').map((f) => JSON.parse(readFileSync(`data/curated/animals/${f}`, 'utf8')).scientific_name.toLowerCase() as string);
 
 const nameKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();

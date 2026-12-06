@@ -1,6 +1,6 @@
 // Refresh summary (build plan T06, item 6): what the fetch steps found, in Markdown.
 // Reads the reports in data/sources/ and writes to $GITHUB_STEP_SUMMARY when set, else to stdout.
-// Usage: node scripts/fetch/summary.mjs [--root <dir>] [--out <file>]
+// Usage: node scripts/fetch/summary.mjs [--state <slug>] [--root <dir>] [--out <file>]
 import { appendFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isMain, parseArgs, readJson, sourcesDir } from './lib/common.mjs';

@@ -1,0 +1,7 @@
+{
+  "default": "kerala",
+  "states": [
+    { "slug": "kerala", "id": "IN-KL", "name": "Kerala", "root": ".", "tiles": "tiles/kerala", "outline": "geo/kerala-outline.geojson" },
+    { "slug": "goa", "id": "IN-GA", "name": "Goa", "root": "states/goa", "tiles": "tiles/goa", "outline": "geo/goa-outline.geojson" }
+  ]
+}

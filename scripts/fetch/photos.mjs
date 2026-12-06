@@ -6,12 +6,14 @@
 //
 // A failed download keeps the previous photo and credit. New files are staged and copied into place only
 // after the data build accepts the new snapshot, so a photo and its credit never get out of step.
-// Usage: node scripts/fetch/photos.mjs [--root <dir>] [--only slug,slug]
+// Photos go to the state's public/photos/ (--state, default Kerala); an animal an earlier state in
+// states/registry.json owns is skipped: it keeps that state's photo.
+// Usage: node scripts/fetch/photos.mjs [--state <slug>] [--root <dir>] [--only slug,slug]
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { plainCredit } from '../data/build-data.mjs';
+import { DEFAULT_ROOT, ownersBefore, plainCredit } from '../data/build-data.mjs';
 import { PHOTO_LICENCE_PATTERN, PHOTO_SIZES, SourceSnapshot } from '../data/schema.mjs';
 import {
   exitUnreachable,
@@ -21,6 +23,7 @@ import {
   parseArgs,
   readJson,
   sourcesDir,
+  stateForRoot,
   today,
   writeJsonAtomic,
 } from './lib/common.mjs';
@@ -330,9 +333,13 @@ async function download(client, info, deadHosts) {
   throw last ?? new Error('no download address');
 }
 
-export async function run({ root, only, client, log = console.log }) {
+export async function run({ root, only, client, state = null, log = console.log }) {
+  const st = state ?? stateForRoot(root);
   const dir = sourcesDir(root);
-  const curated = loadCurated(root, only);
+  // An animal an earlier state in the registry owns keeps that state's photo (one slug, one photo): not fetched.
+  const owners = ownersBefore(st.slug);
+  const all = loadCurated(root, only, st);
+  const curated = { ...all, animals: all.animals.filter((a) => !owners.has(a.slug)) };
   const wd = readJson(join(dir, 'wikidata-report.json'));
   if (!wd) throw new Error('data/sources/wikidata-report.json is missing. Run scripts/fetch/wikidata.mjs first');
   const previous = readJson(join(dir, 'commons.json'));
@@ -356,7 +363,7 @@ export async function run({ root, only, client, log = console.log }) {
   }
   const infos = screenAuthors(
     await imageInfos(client, [...titlesFor.values()].flat().map((c) => c.title)),
-    loadCurated(root).animals.map((a) => a.scientific_name),
+    loadCurated(root, null, st).animals.map((a) => a.scientific_name),
   );
 
   const snapshot = { ...SNAPSHOT_META, retrieved, animals: {} };
@@ -445,12 +452,12 @@ function acceptedReport(chosen, sizes, rejected) {
 
 if (isMain(import.meta.url)) {
   ensureProxySupport();
-  const { root, only } = parseArgs();
+  const { root, only, state } = parseArgs();
   const dir = sourcesDir(root);
   const client = createClient({ minIntervalMs: { 'commons.wikimedia.org': 1000, 'en.wikipedia.org': 1000, 'upload.wikimedia.org': 2000, 'thumb.wikimedia.org': 2000, default: 1000 }, log: console.log });
   let result;
   try {
-    result = await run({ root, only, client });
+    result = await run({ root, only, client, state });
   } catch (e) {
     if (e instanceof NetworkError) exitUnreachable(e, 'Photo step stopped');
     console.error(`Photo step failed: ${e.message}. Nothing in data/sources/ or public/photos/ was changed.`);
@@ -475,8 +482,10 @@ if (isMain(import.meta.url)) {
     process.exit(1);
   }
   const stagedSet = new Set(staged);
-  const photoExists = (slug, size) => (stagedSet.has(slug) ? existsSync(join(staging, `${slug}-${size}.webp`)) : existsSync(join(photosDir, `${slug}-${size}.webp`)));
-  const added = newBuildErrors(root, { snapshots: { 'commons.json': snapshot }, photoExists });
+  const sharedDir = join(DEFAULT_ROOT, 'public', 'photos'); // photos of animals another state owns
+  const photoExists = (slug, size) =>
+    stagedSet.has(slug) ? existsSync(join(staging, `${slug}-${size}.webp`)) : existsSync(join(photosDir, `${slug}-${size}.webp`)) || existsSync(join(sharedDir, `${slug}-${size}.webp`));
+  const added = newBuildErrors(root, { snapshots: { 'commons.json': snapshot }, photoExists }, state);
   if (added.length) {
     cleanup();
     console.error('The new Commons snapshot would break the data build; the old one and the old photos were kept:');

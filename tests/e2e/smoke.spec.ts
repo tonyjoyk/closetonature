@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 const BASE = process.env.SITE_BASE ?? '/closetonature/';
 
 // The tile count follows the published data, so the test holds as the dataset grows.
-const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8'));
+const INDEX = JSON.parse(readFileSync('data/published/kerala/index.json', 'utf8'));
 const ANIMAL_COUNT: number = INDEX.animals.length;
 const AMPHIBIANS: { slug: string; name: string }[] = INDEX.animals.filter((a: { group: string }) => a.group === 'amphibians');
 

@@ -2,7 +2,8 @@
 // .github/workflows/data-refresh.yml). A failed step does not stop the next one: each step keeps its own
 // last good snapshot, so whatever succeeded can still be reviewed. Exits 1 if any step failed.
 // Steps: --steps a,b (from the workflow input), else "steps" in data/refresh-request.json, else all four.
-// Usage: node scripts/fetch/refresh.mjs [--root <dir>] [--steps wikidata,photos,gbif,links] [--summary-out <file>]
+// One state per run: --state <slug> (default Kerala); each step gets the same state and root.
+// Usage: node scripts/fetch/refresh.mjs [--state <slug>] [--root <dir>] [--steps wikidata,photos,gbif,links] [--summary-out <file>]
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -24,7 +25,7 @@ export function chooseSteps(fromArgs, fromRequest) {
 
 if (isMain(import.meta.url)) {
   ensureProxySupport();
-  const { root, steps: stepsArg } = parseArgs();
+  const { root, state, steps: stepsArg } = parseArgs();
   const request = readJson(join(root, 'data', 'refresh-request.json'));
   let steps;
   try {
@@ -37,7 +38,7 @@ if (isMain(import.meta.url)) {
   const results = [];
   for (const name of steps) {
     console.log(`\n=== ${name} ===`);
-    const r = spawnSync(process.execPath, [join(here, `${name}.mjs`), '--root', root], { stdio: 'inherit', env: process.env });
+    const r = spawnSync(process.execPath, [join(here, `${name}.mjs`), '--state', state.slug, '--root', root], { stdio: 'inherit', env: process.env });
     results.push({ name, ok: r.status === 0, code: r.status ?? 1 });
   }
   const md = summarise({ ...loadReports(root), steps: results });

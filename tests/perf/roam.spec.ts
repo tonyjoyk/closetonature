@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
 
 // The park with the most roamer species: choosing it shows the most animals at once.
-const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as { animals: { slug: string; parks: string[] }[]; parks: { slug: string }[] };
+const INDEX = JSON.parse(readFileSync('data/published/kerala/index.json', 'utf8')) as { animals: { slug: string; parks: string[] }[]; parks: { slug: string }[] };
 const ROAMER_SLUGS = ['asian-elephant', 'gaur', 'nilgiri-tahr', 'lion-tailed-macaque', 'malabar-giant-squirrel', 'indian-peafowl', 'great-hornbill'];
 const roamersAt = (park: string) => INDEX.animals.filter((a) => ROAMER_SLUGS.includes(a.slug) && a.parks.includes(park)).length;
 const BUSY = [...INDEX.parks].sort((x, y) => roamersAt(y.slug) - roamersAt(x.slug))[0].slug;

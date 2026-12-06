@@ -1,4 +1,4 @@
-// Serves data/published/kerala.index.json at <base>data/kerala.index.json.
+// Serves data/published/kerala/index.json at <base>data/kerala.index.json (the address stays as it was).
 import type { APIRoute } from 'astro';
 import { loadIndex } from '../../lib/published';
 

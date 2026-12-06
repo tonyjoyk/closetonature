@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 type Animal = { slug: string; name: string; group: string; tier: 'featured' | 'more'; spot: number | null; risk: { number: number | null }; parks: string[]; look_for: string | null };
 type Park = { slug: string; name: string; shortName: string };
-const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };
+const INDEX = JSON.parse(readFileSync('data/published/kerala/index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };
 const ANIMALS = INDEX.animals;
 const byName = (a: Animal, b: Animal) => a.name.localeCompare(b.name, 'en');
 // On a tie, a featured animal comes before a "More to spot" one (more-animals plan, section 3).
