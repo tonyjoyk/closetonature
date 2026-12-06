@@ -167,6 +167,19 @@ test.describe('J9 across the whole journey', () => {
 
 test.describe('phone', () => {
   test.use({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+  test('the animal page at 390 px: no "Show on map", stacked score cards, a one-line section bar (walkthrough item 12)', async ({ page }) => {
+    await page.goto('in/kerala/great-hornbill/');
+    await hydrated(page);
+    await expect(page.locator('#places .ap-showmap').first()).toBeHidden();
+    await expect(page.locator('.ap-best .ap-showmap')).toBeHidden();
+    const cards = await page.locator('.ap-scores .ui-score').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().left));
+    expect(new Set(cards.map((x) => Math.round(x))).size).toBe(1);
+    const bar = (await page.locator('.ap-bar').boundingBox())!;
+    expect(bar.height).toBeLessThan(80);
+    const links = await page.locator('.ap-bar .ui-sectionbar a').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+    expect(new Set(links).size).toBe(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
   test('a flag can be sent from the phone animal page without a map', async ({ page }) => {
     await page.addInitScript(() => {
       (window as unknown as { __CTN_FLAG_ENDPOINT__: string }).__CTN_FLAG_ENDPOINT__ = 'https://flags.test/exec';

@@ -65,7 +65,7 @@ function Heading({ id, children, level = 3, extra }: { id: string; children: Com
 
 function ShowOnMap({ park, name, onShowPark }: { park: string; name: string; onShowPark: (slug: string) => void }) {
   return (
-    <button type="button" class="ap-linkbtn" onClick={() => onShowPark(park)}>
+    <button type="button" class="ap-linkbtn ap-showmap" onClick={() => onShowPark(park)}>
       {placesCopy.showOnMap}
       <span class="sr-only">{placesCopy.showParkOnMap(name)}</span>
     </button>

@@ -104,6 +104,26 @@ test.describe('animal panel', () => {
     await expect(page).not.toHaveURL(new RegExp(`${MAIN.slug}/#`));
   });
 
+  test('an (i) box near the bottom of the window opens upward and fits (walkthrough item 8)', async ({ page }) => {
+    await page.goto(`in/kerala/${MAIN.slug}/`);
+    await hydrated(page);
+    const button = page.getByRole('button', { name: 'About the chance of spotting' });
+    // Put the button low in the window, as on a 720 px laptop screen.
+    await page.locator('#animal-panel').evaluate((el, y) => {
+      const b = el.querySelector('[aria-label="About the chance of spotting"]')!.getBoundingClientRect();
+      el.scrollTop += b.top - (y - 120);
+    }, 720);
+    expect((await button.boundingBox())!.y).toBeGreaterThan(450);
+    await button.click();
+    const box = page.getByRole('group', { name: 'About the chance of spotting' });
+    await expect(box).toBeVisible();
+    await expect(page.locator('.ui-pop', { has: box })).toHaveAttribute('data-side', 'top');
+    const r = (await box.boundingBox())!;
+    expect(r.y + r.height).toBeLessThanOrEqual(720);
+    expect(r.y).toBeGreaterThanOrEqual(0);
+    await expect(box.getByRole('link', { name: 'How we score' })).toBeInViewport();
+  });
+
   test('a deep link with a section hash shows that section', async ({ page }) => {
     await page.goto(`in/kerala/${MAIN.slug}/#how-to-spot`);
     await hydrated(page);

@@ -69,4 +69,30 @@
     padding: var(--space-4);
     min-width: 0;
   }
+
+  /* Walkthrough item 12. There is no map on a phone, so no "Show on map". */
+  body .app .ap-showmap {
+    display: none;
+  }
+  /* The three score cards stack, so each word has the card's full width. */
+  body .app .ap-scores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The section bar stays one line high and scrolls sideways. */
+  body .app .ap-bar {
+    margin-inline: calc(-1 * var(--space-4));
+    padding-inline: var(--space-4);
+  }
+  body .app .ap-bar .ui-sectionbar {
+    padding-right: 0;
+  }
+  body .app .ap-bar .ui-sectionbar nav {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  body .app .ap-bar .ui-sectionbar ul {
+    flex-wrap: nowrap;
+  }
 }
