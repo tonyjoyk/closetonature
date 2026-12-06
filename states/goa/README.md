@@ -11,7 +11,7 @@ Goa is built here, beside the Kerala demo, so nothing in the live Kerala site ch
 | G3 | Base map tiles and outline for Goa | Opus 5.5 | Done: 1,204 tiles, zoom 8 to 13, 2.2 MB (`scripts/tiles/README.md`) |
 | G4 | Fetch photos, Wikidata and GBIF snapshots for Goa | Sonnet 5.5 | Done: 40 of 40 photos; 13 of 80 park links have exact-record support (`data/sources/REPORT-G4.md`) |
 | G5 | Park evidence for threatened animals (evidence ladder) | Opus 5.5 | Done: 33 confirmed, 22 likely, 25 not found of 80 links; 17 extra links found (`data/evidence/README.md`, four owner decisions open) |
-| G6 | Make the app multi-state: `/in/goa/`, state config, per-state data and tiles | Opus 5.5, design check by Fable 5.2 | After the Kerala demo is final |
+| G6 | Make the app multi-state: `/in/goa/`, state config, per-state data and tiles. Design and order of work: [G6-design.md](G6-design.md) | Opus 5.5, design check by Fable 5.2 | Started 6 Dec 2026 (owner: "start Goa") |
 | G7 | Roaming animals for Goa: reuse gaur, peafowl, hornbill, giant squirrel; new art only if needed | Fable 5.2 for new art only | After G6 |
 | G8 | Blind data audit, tests, review | Fable 5.2 audit; Sonnet tests | After G6 |
 

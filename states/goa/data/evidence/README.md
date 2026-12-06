@@ -16,14 +16,14 @@ Research, 5 December 2026. Applies the Kerala evidence ladder to every Goa park 
 
 | Decision | Options | Recommendation | Owner's call |
 | --- | --- | --- | --- |
-| How to show animals that live on a coast or river, not in a sanctuary (otter, dolphin, olive ridley, mugger) | A) List them for Goa with no pin and a place type ("Found in estuaries and rivers", "Found off the coast") · B) Pin them to a sanctuary anyway · C) Drop them from Goa | A: true to the sources, and needs no new places | |
-| Add places such as an estuary or a turtle nesting beach alongside the six sanctuaries | A) Yes, once an official or peer-reviewed source names the place · B) No, sanctuaries only | A, later: no source of that kind could be read yet (see OQ-1) | |
-| Parks the evidence adds (leopard at Cotigao; sloth bear, Malabar trogon and Malabar gliding frog at Mollem; Sri Lanka frogmouth at Netravali, Cotigao and Mhadei) | A) Add these confirmed links · B) Leave the lists as they are | A: each rests on an official report, a peer-reviewed paper or two independent supporting sources | |
-| The Salim Ali Bird Sanctuary (no source for its duck, darter, sea eagle, otter or dolphin) | A) Keep it, with "Park not confirmed yet" on every link · B) Keep it, but also show the three birds at Mollem, where a 2020 checklist lists them · C) Remove it until its bird list can be read | B: honest now, and Mollem is a real record for all three | |
+| How to show animals that live on a coast or river, not in a sanctuary (otter, dolphin, olive ridley, mugger) | A) List them for Goa with no pin and a place type ("Found in estuaries and rivers", "Found off the coast") · B) Pin them to a sanctuary anyway · C) Drop them from Goa | A: true to the sources, and needs no new places | A (owner, 6 Dec 2026) |
+| Add places such as an estuary or a turtle nesting beach alongside the six sanctuaries | A) Yes, once an official or peer-reviewed source names the place · B) No, sanctuaries only | A, later: no source of that kind could be read yet (see OQ-1) | A, later (owner, 6 Dec 2026) |
+| Parks the evidence adds (leopard at Cotigao; sloth bear, Malabar trogon and Malabar gliding frog at Mollem; Sri Lanka frogmouth at Netravali, Cotigao and Mhadei) | A) Add these confirmed links · B) Leave the lists as they are | A: each rests on an official report, a peer-reviewed paper or two independent supporting sources | A (owner, 6 Dec 2026) |
+| The Salim Ali Bird Sanctuary (no source for its duck, darter, sea eagle, otter or dolphin) | A) Keep it, with "Park not confirmed yet" on every link · B) Keep it, but also show the three birds at Mollem, where a 2020 checklist lists them · C) Remove it until its bird list can be read | B: honest now, and Mollem is a real record for all three | B (owner, 6 Dec 2026) |
 
 ### What changed since last version
 
-- First version.
+- 6 Dec 2026: the owner chose the recommendation in all four decisions. They are applied in the G6-data step (`../../G6-design.md`).
 
 ### Open questions
 
