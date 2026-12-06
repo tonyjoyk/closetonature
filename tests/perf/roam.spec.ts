@@ -40,7 +40,9 @@ test.describe('roam performance', () => {
   test('one frame for 10 roamers: median under 4 ms', async ({ page }) => {
     test.setTimeout(120_000);
     test.skip(!(await open(page)), 'This build has PUBLIC_ROAMERS=off.');
-    // every species file that this view needs is in, so the bench mixes the species
+    // No animal at the state view (owner, 6 Dec 2026), so one step in, then every species file that
+    // view needs is in, so the bench mixes the species.
+    await page.getByRole('button', { name: 'Zoom in' }).click();
     await page.waitForFunction(() => (window as unknown as { __ctnRoam: Debug }).__ctnRoam.stats().loaded.length >= 5, null, { timeout: 30_000 });
     const d = await debug(page);
     await d.evaluate((d) => d.bench(10, 60)); // warm up
