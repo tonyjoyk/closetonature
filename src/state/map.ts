@@ -53,18 +53,32 @@ export const parkCounts = computed<Map<string, number>>(() => {
   return m;
 });
 
-/** The easiest animal to see at each park in the current filter (the photo on the pin, CH-8). */
-export const easiestAt = computed<Map<string, IndexAnimal>>(() => {
-  const m = new Map<string, IndexAnimal>();
+/**
+ * Order of the animals at a park: the easiest to see first; on a tie, a featured animal (full guide)
+ * before a light one, then the name.
+ */
+export function easierFirst(a: IndexAnimal, b: IndexAnimal): number {
+  return (b.spot ?? 0) - (a.spot ?? 0) || (a.tier !== b.tier ? (a.tier === 'featured' ? -1 : b.tier === 'featured' ? 1 : 0) : 0) || a.name.localeCompare(b.name, 'en');
+}
+
+/** Each park's animals in the current filter, easiest to see first (the candidates for its pin photo, G7). */
+export const rankedAt = computed<Map<string, IndexAnimal[]>>(() => {
+  const m = new Map<string, IndexAnimal[]>();
   for (const a of groupAnimals.value) {
     for (const p of a.parks) {
-      const best = m.get(p);
-      // On a tie, a featured animal (full guide) wins over a light one, then the name decides.
-      const tie = (a.spot ?? 0) === (best?.spot ?? 0);
-      const tierFirst = best && tie && a.tier !== best.tier ? a.tier === 'featured' : null;
-      if (!best || (a.spot ?? 0) > (best.spot ?? 0) || tierFirst === true || (tie && tierFirst === null && a.name.localeCompare(best.name, 'en') < 0)) m.set(p, a);
+      const list = m.get(p);
+      if (list) list.push(a);
+      else m.set(p, [a]);
     }
   }
+  for (const list of m.values()) list.sort(easierFirst);
+  return m;
+});
+
+/** The easiest animal to see at each park in the current filter (CH-8): the first of `rankedAt`. */
+export const easiestAt = computed<Map<string, IndexAnimal>>(() => {
+  const m = new Map<string, IndexAnimal>();
+  for (const [p, list] of rankedAt.value) m.set(p, list[0]);
   return m;
 });
 

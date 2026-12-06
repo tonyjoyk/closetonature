@@ -54,7 +54,7 @@ export const map = {
   key: {
     button: 'Map key',
     title: 'Map key',
-    pin: 'Each pin is a park or sanctuary. The photo shows the easiest animal to see there.',
+    pin: 'Each pin is a park or sanctuary. The photo shows one of the animals you can see there.',
     count: 'The number is how many animals we list there.',
     dot: 'Small dots are parks too. Zoom in or choose one to see it.',
     ring: 'A dashed ring marks the parks of the animal you are looking at.',

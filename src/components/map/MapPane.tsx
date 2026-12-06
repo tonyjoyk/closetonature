@@ -9,7 +9,7 @@
 // Enter or Space chooses one, Esc leaves the map for its controls.
 import './map.css';
 import { createPortal } from 'preact/compat';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { map as copy } from '../../copy/map';
 import { declutter, type DeclutterResult, type LabelWant } from '../../lib/declutter';
 import { distanceKm, type LonLat } from '../../lib/geo';
@@ -34,7 +34,7 @@ import {
 import {
   closeKey,
   dismissLocationCard,
-  easiestAt,
+  rankedAt,
   keyAutoOpened,
   keyOpen,
   locating,
@@ -50,6 +50,7 @@ import { PauseAnimals, Roamers } from '../roam';
 import { Button, Dot, IconButton, MapLabel, Pin } from '../ui';
 import { LocationCard } from './LocationCard';
 import { MapKey } from './MapKey';
+import { choosePinAnimals } from './pinPhotos';
 import type { Engine, Mark } from './engine';
 
 /** Labels on every pin from this zoom (park zoom), on Kerala's tiles; a state with deeper tiles adds zoomShift. */
@@ -122,7 +123,7 @@ export default function MapPane() {
   const open = openAnimal.value;
   const focus = focusAnimal.value;
   const counts = parkCounts.value;
-  const easiest = easiestAt.value;
+  const ranked = rankedAt.value;
   const loc = userLocation.value;
   const here = located(loc) ? loc : null;
   const u = ui.value;
@@ -439,6 +440,14 @@ export default function MapPane() {
   const noParksInView = ready && layout !== null && visibleOrder.length === 0;
 
   // ---------------------------------------------------------------- marks
+  // G7: the photo pins, in the map's rank order, each take their easiest animal whose photo no pin before
+  // them has taken (choosePinAnimals). Worked out without the open or focused animal, so hovering a tile
+  // changes only the ringed pins.
+  const pinAnimals = useMemo(
+    () => choosePinAnimals(rank.filter((slug) => layout?.parks[slug]?.mode === 'pin'), ranked),
+    [rank, layout, ranked],
+  );
+
   const renderPark = (p: IndexPark) => {
     const m = marks?.[p.slug];
     const place = layout?.parks[p.slug];
@@ -469,8 +478,9 @@ export default function MapPane() {
       onPointerLeave: () => setHover((h) => (h === p.slug ? null : h)),
     };
     if (place.mode === 'pin') {
-      // The photo is the open or focused animal on its own parks, else the easiest animal here (CH-8).
-      const animal = ring && ringAnimal ? ringAnimal : easiest.get(p.slug);
+      // The photo is the open or focused animal on its own parks (CH-8), else this pin's animal from
+      // choosePinAnimals: the easiest here whose photo no higher-ranked pin shows.
+      const animal = ring && ringAnimal ? ringAnimal : (pinAnimals.get(p.slug) ?? ranked.get(p.slug)?.[0]);
       const photo = animal?.photo ? url(animal.photo.s128) : undefined;
       return createPortal(
         <>
