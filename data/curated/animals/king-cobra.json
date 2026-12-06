@@ -16,5 +16,6 @@
   "parks": {"value": ["parambikulam", "vazhachal-athirappilly", "silent-valley"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},
   "favourite_food": {"value": "Other snakes.", "status": "draft", "basis": "General knowledge of its diet."},
   "relatives": {"value": ["Indian cobra", "Common krait", "Black mamba"], "status": "draft", "basis": "Other snakes in the cobra family, from general knowledge."},
-  "also_found_in": {"value": ["Karnataka", "Goa", "Odisha", "Thailand", "Malaysia"], "status": "draft", "basis": "Places within its wild range, from general knowledge."}
+  "also_found_in": {"value": ["Karnataka", "Goa", "Odisha", "Thailand", "Malaysia"], "status": "draft", "basis": "Places within its wild range, from general knowledge."},
+  "venomous": {"value": true, "status": "draft", "basis": "General knowledge, not checked."}
 }

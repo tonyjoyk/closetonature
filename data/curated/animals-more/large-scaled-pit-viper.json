@@ -63,5 +63,10 @@
       "licence": "CC BY-SA 3.0",
       "retrieved": "2026-12-05"
     }
+  },
+  "venomous": {
+    "value": true,
+    "status": "draft",
+    "basis": "General knowledge, not checked."
   }
 }

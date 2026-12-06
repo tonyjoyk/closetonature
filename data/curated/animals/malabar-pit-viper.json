@@ -15,5 +15,6 @@
   "parks": {"value": ["silent-valley", "aralam", "periyar"], "status": "draft", "basis": "From general knowledge, cross-checked against GBIF record counts within each park's radius since 2015, fetched on 5 Dec 2026 (still draft until the evidence step runs)."},
   "favourite_food": {"value": "Frogs, lizards and small rodents.", "status": "draft", "basis": "General knowledge of its diet."},
   "relatives": {"value": ["Bamboo pit viper", "Hump-nosed pit viper", "Large-scaled pit viper", "Horseshoe pit viper"], "status": "draft", "basis": "Other pit vipers of South India and Sri Lanka, from general knowledge."},
-  "also_found_in": {"value": ["Karnataka", "Tamil Nadu", "Goa", "Maharashtra"], "status": "draft", "basis": "Places within its wild range, from general knowledge."}
+  "also_found_in": {"value": ["Karnataka", "Tamil Nadu", "Goa", "Maharashtra"], "status": "draft", "basis": "Places within its wild range, from general knowledge."},
+  "venomous": {"value": true, "status": "draft", "basis": "General knowledge, not checked."}
 }

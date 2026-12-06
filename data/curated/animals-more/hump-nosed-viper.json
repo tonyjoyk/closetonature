@@ -69,5 +69,10 @@
       "licence": "Public domain",
       "retrieved": "2026-12-05"
     }
+  },
+  "venomous": {
+    "value": true,
+    "status": "draft",
+    "basis": "General knowledge, not checked."
   }
 }

@@ -213,6 +213,8 @@ export const CuratedAnimal = z.strictObject({
   favourite_food: fact(Text).optional(),
   relatives: fact(z.array(Text).min(1).max(MAX_RELATIVES)).optional(),
   also_found_in: fact(z.array(Text).min(1).max(MAX_ALSO_FOUND_IN)).optional(),
+  // Owner, 6 Dec 2026: venomous snakes carry the one word "Venomous" under their name, as a fact, no advice.
+  venomous: fact(z.literal(true)).optional(),
 });
 
 /**
@@ -236,6 +238,7 @@ export const CuratedLightAnimal = z.strictObject({
   parks: fact(z.array(ParkSlug)),
   park_notes: fact(z.partialRecord(ParkSlug, Text.max(300))).optional(),
   look_for: fact(Text.max(300)),
+  venomous: fact(z.literal(true)).optional(),
 });
 
 /** The schema for a curated animal file, by its tier. */
@@ -438,6 +441,7 @@ export const PublishedAnimal = z.strictObject({
   ).nullable(),
   parks: z.array(ParkLink), // a featured animal has at least one; a light one may have none
   look_for: pubFact(Text).nullable(), // light records only
+  venomous: pubFact(z.literal(true)).nullable(), // venomous snakes only (owner, 6 Dec 2026)
   favourite_food: pubFact(Text).nullable(),
   relatives: pubFact(z.array(Text).max(MAX_RELATIVES)).nullable(),
   also_found_in: pubFact(z.array(Text).max(MAX_ALSO_FOUND_IN)).nullable(),
@@ -461,6 +465,12 @@ export const IndexAnimal = z.strictObject({
   parks: z.array(ParkSlug),
   // How many of those parks are confirmed by the evidence ladder (the tile's short form).
   parks_confirmed: z.number().int().min(0),
+  // The evidence-ladder status of each park, in the order of `parks`: a tile says it for the chosen park.
+  park_status: z.array(LinkStatus),
+  // Venomous snakes: the tile shows the one word "Venomous" (owner, 6 Dec 2026).
+  venomous: z.boolean(),
+  // A light entry's "look for" line, so the search can find an animal by what it looks like.
+  look_for: Text.nullable(),
   held: HeldFields.optional(),
   draft: z.boolean(),
 });
