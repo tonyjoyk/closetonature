@@ -1,0 +1,104 @@
+{
+  "about": "Short names and licences for the evidence sources in Goa's park-evidence.json, matched by the start of each URL, in the shape of Kerala's data/evidence/sources.json. Added in step G6a so the main build's evidence ladder can rate Goa's sources. Names, kinds and licence lines repeat README.md section 2 (Sources that worked for Goa); the three shared sources repeat Kerala's entries. Sources with the same group are not independent of each other (ladder rule: independence). GBIF search rows are not listed: GBIF counts reach the ladder through data/sources/gbif-evidence.json, as in Kerala.",
+  "sources": [
+    {
+      "id": "ntca-tiger-status-2022",
+      "url_prefix": "https://ntca.gov.in/assets/uploads/Reports/AITM/status_of_tiger-copredators-2022.pdf",
+      "name": "the national tiger survey report",
+      "publisher": "National Tiger Conservation Authority and Wildlife Institute of India",
+      "kind": "report",
+      "group": "ntca",
+      "licence": "Free to reproduce with credit (NTCA website policy)"
+    },
+    {
+      "id": "ntca-leopard-status-2022",
+      "url_prefix": "https://ntca.gov.in/assets/uploads/Reports/AITM/Leopard_status_2022",
+      "name": "the national leopard survey report",
+      "publisher": "National Tiger Conservation Authority and Wildlife Institute of India",
+      "kind": "report",
+      "group": "ntca",
+      "licence": "Free to reproduce with credit (NTCA website policy)"
+    },
+    {
+      "id": "ntca-sloth-bear-habitat-2026",
+      "url_prefix": "https://ntca.gov.in/wp-content/uploads/2026/07/Habitat-Suitability-Assessment-for-Sloth-Bears",
+      "name": "the national sloth bear habitat report",
+      "publisher": "National Tiger Conservation Authority",
+      "kind": "report",
+      "group": "ntca",
+      "licence": "All rights reserved; one short quote with credit"
+    },
+    {
+      "id": "ncf-hornbill-survey-2006",
+      "url_prefix": "https://zenodo.org/records/3965815",
+      "name": "the records of a hornbill survey",
+      "publisher": "Nature Conservation Foundation, on Zenodo",
+      "kind": "survey",
+      "group": "ncf-hornbill-survey-2006",
+      "licence": "CC0 1.0"
+    },
+    {
+      "id": "jott-mollem-2020",
+      "url_prefix": "https://threatenedtaxa.org/index.php/JoTT/article/download/6650/",
+      "name": "a study of the wildlife of Mollem",
+      "publisher": "Journal of Threatened Taxa",
+      "kind": "paper",
+      "group": "jott-mollem-2020",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "jott-frogmouth-2016",
+      "url_prefix": "https://threatenedtaxa.org/index.php/JoTT/article/download/2775/",
+      "name": "a study of the Sri Lanka frogmouth in Goa",
+      "publisher": "Journal of Threatened Taxa",
+      "kind": "paper",
+      "group": "jott-frogmouth-2016",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "jott-goa-pit-vipers-2010",
+      "url_prefix": "https://threatenedtaxa.org/index.php/JoTT/article/download/544/",
+      "name": "a study of pit vipers in Goa's sanctuaries",
+      "publisher": "Journal of Threatened Taxa",
+      "kind": "paper",
+      "group": "jott-goa-pit-vipers-2010",
+      "licence": "JoTT open access"
+    },
+    {
+      "id": "jott-gaur-diet-2009",
+      "url_prefix": "https://threatenedtaxa.org/JoTT/article/download/323/",
+      "name": "a study of what gaur eat in two Goa parks",
+      "publisher": "Journal of Threatened Taxa",
+      "kind": "paper",
+      "group": "jott-gaur-diet-2009",
+      "licence": "CC BY"
+    },
+    {
+      "id": "jott-railway-eia-review-2026",
+      "url_prefix": "https://threatenedtaxa.org/index.php/JoTT/article/download/10255/",
+      "name": "a review of the railway impact study",
+      "publisher": "Journal of Threatened Taxa",
+      "kind": "paper",
+      "group": "jott-railway-eia-review-2026",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "openalex-mhadei-loris-2025",
+      "url_prefix": "https://api.openalex.org/works/W7111537594",
+      "name": "a study of slender lorises in Mhadei",
+      "publisher": "Abstract read from its OpenAlex record",
+      "kind": "paper",
+      "group": "openalex-mhadei-loris-2025",
+      "licence": "Abstract text only"
+    },
+    {
+      "id": "openalex-giant-squirrel-nests-2025",
+      "url_prefix": "https://api.openalex.org/works/doi:10.1007/s42991-025-00512-z",
+      "name": "a study of giant squirrel nests",
+      "publisher": "Abstract read from its OpenAlex record",
+      "kind": "paper",
+      "group": "openalex-giant-squirrel-nests-2025",
+      "licence": "Abstract text only"
+    }
+  ]
+}
