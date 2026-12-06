@@ -84,7 +84,7 @@ test.describe('animal panel', () => {
     await ctx.close();
   });
 
-  test('the section bar and "(how?)" jump to sections and update the hash', async ({ page }) => {
+  test('the section bar and "(how to spot it)" jump to sections and update the hash', async ({ page }) => {
     await page.goto(`in/kerala/${MAIN.slug}/`);
     await hydrated(page);
     const bar = page.getByRole('navigation', { name: 'Sections' });
@@ -94,7 +94,7 @@ test.describe('animal panel', () => {
     await expect(bar.getByRole('link', { name: 'Where' })).toHaveAttribute('aria-current', 'location');
 
     await bar.getByRole('link', { name: 'Overview' }).click();
-    await page.getByRole('link', { name: /\(how\?\)/ }).click();
+    await page.getByRole('link', { name: '(how to spot it)', exact: true }).click();
     await expect(page).toHaveURL(/#how-to-spot$/);
     await expect(page.locator('#how-to-spot-h')).toBeFocused();
     await expect(page.locator('#how-to-spot-h')).toBeInViewport();
@@ -312,6 +312,6 @@ test.describe('where in Kerala: link labels', () => {
     await expect(rows.first().locator('.ap-place-note')).toContainText('unlikely to see one');
     await page.goto('in/kerala/');
     await hydrated(page);
-    await expect(page.locator('a.tile[data-slug="purple-frog"] .tile-meta')).toContainText('1 park, not confirmed yet');
+    await expect(page.locator('a.tile[data-slug="purple-frog"] .tile-meta')).toHaveText('1 park');
   });
 });

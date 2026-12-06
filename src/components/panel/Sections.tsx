@@ -18,14 +18,16 @@ import { outOfTen, riskNumber, riskWord, spotWord, trendScopeWord, trendWord } f
 import type { IndexAnimal, IndexPark, PublishedAnimal } from '../../lib/types';
 import { animalUrl, url } from '../../lib/url';
 import { Popover, ScoreCard, Tag } from '../ui';
-import { anyDraft, lastCheck, monthsText, nameKey, orderParks, orderWays, sourcesOf, splitRow } from './format';
+import { anyDraft, bestPark, lastCheck, monthsText, nameKey, orderParks, orderWays, sourcesOf, splitRow } from './format';
 
 export interface SectionsProps {
   animal: PublishedAnimal;
   /** every animal in the guide, to link relatives */
   animals: readonly IndexAnimal[];
   park: (slug: string) => IndexPark | undefined;
-  /** "(how?)", "Overview" and the section links all go through this */
+  /** the park the visitor chose on the map, if any: its row comes first in Where in Kerala */
+  chosen?: string | null;
+  /** "(how to spot it)", "Overview" and the section links all go through this */
   onJump: (id: string, e: MouseEvent) => void;
   onShowPark: (slug: string) => void;
   onOpenAnimal: (slug: string, e: MouseEvent) => void;
@@ -121,7 +123,6 @@ function Scores({ animal, onJump }: Pick<SectionsProps, 'animal' | 'onJump'>) {
             {(animal.how_to_spot || animal.ways_to_see) && (
               <a class="ui-link" href="#how-to-spot" onClick={(e) => onJump('how-to-spot', e)}>
                 {scoreCards.spot.how}
-                <span class="sr-only"> {scoreCards.spot.howLabel}</span>
               </a>
             )}
             <DraftTag show={anyDraft(animal.spotting)} />
@@ -143,19 +144,35 @@ function Scores({ animal, onJump }: Pick<SectionsProps, 'animal' | 'onJump'>) {
   );
 }
 
+/** The best park by the owner's rule (6 Dec 2026): never one with no source. Null: "No best park yet". */
+function bestOf(animal: PublishedAnimal, park: SectionsProps['park']) {
+  const nameOf = (slug: string) => park(slug)?.name ?? slug;
+  const links = animal.parks.filter((l) => park(l.park));
+  return bestPark(links, animal.best_chance?.value.park ?? null, nameOf);
+}
+
 function BestChance({ animal, park, onShowPark }: Pick<SectionsProps, 'animal' | 'park' | 'onShowPark'>) {
+  const link = bestOf(animal, park);
+  const p = link ? park(link.park) : undefined;
+  if (!link || !p) {
+    return (
+      <div class="ui-callout ap-best" data-status="none">
+        <p>
+          <strong>{bestCopy.label}</strong> {bestCopy.none} {bestCopy.noneMore}
+        </p>
+      </div>
+    );
+  }
+  // The months and time of day are the editor's, for the animal; they are left out when that fact is held.
   const b = animal.best_chance;
-  if (!b) return null;
-  const p = park(b.value.park);
-  if (!p) return null;
-  const months = monthsText(b.value.months, bestCopy.allYear);
+  const months = b ? monthsText(b.value.months, bestCopy.allYear) : '';
+  const status = link.status;
   // A best park that no source confirms says so on the same line (copy review M8).
-  const status = animal.parks.find((l) => l.park === p.slug)?.status ?? 'unconfirmed';
-  const caveat = status === 'likely' ? bestCopy.likely : status === 'unconfirmed' ? bestCopy.unconfirmed : null;
+  const caveat = status === 'likely' ? bestCopy.likely : null;
   return (
-    <div class="ui-callout ap-best" data-status={status}>
+    <div class="ui-callout ap-best" data-status={status} data-park={p.slug}>
       <p>
-        <strong>{bestCopy.label}</strong> {bestCopy.line(p.shortName, months, b.value.time_of_day ?? null)}
+        <strong>{bestCopy.label}</strong> {months ? bestCopy.line(p.shortName, months, b?.value.time_of_day ?? null) : bestCopy.parkOnly(p.shortName)}
         {caveat && <> {caveat}</>}
       </p>
       <span class="ap-best-more">
@@ -214,7 +231,7 @@ function LinkEvidence({ link, radiusKm }: { link: ParkLink; radiusKm: number | n
   if (link.status === 'likely' && e) {
     return (
       <p class="ap-place-evidence" data-status="likely">
-        <span class="ap-place-status">{placesCopy.likely}</span> {placesCopy.basedOn}
+        <span class="ap-place-status">{placesCopy.likely}</span> {placesCopy.basedOnOne}
         <SourceText src={e} radiusKm={radiusKm} />
         {placesCopy.end}
       </p>
@@ -227,10 +244,11 @@ function LinkEvidence({ link, radiusKm }: { link: ParkLink; radiusKm: number | n
   );
 }
 
-function Places({ animal, park, onShowPark }: Pick<SectionsProps, 'animal' | 'park' | 'onShowPark'>) {
-  const best = animal.best_chance?.value.park ?? null;
+function Places({ animal, park, chosen = null, onShowPark }: Pick<SectionsProps, 'animal' | 'park' | 'chosen' | 'onShowPark'>) {
+  // Light entries have no Best chance line, so no row is marked as best.
+  const best = animal.tier === 'more' ? null : (bestOf(animal, park)?.park ?? null);
   const nameOf = (slug: string) => park(slug)?.name ?? slug;
-  const rows = orderParks(animal.parks, best, nameOf).filter((r) => park(r.park));
+  const rows = orderParks(animal.parks, best, nameOf, chosen).filter((r) => park(r.park));
   // No Draft tag here (copy review M14): each row says how sure we are.
   return (
     <section class="ap-section" id="places" aria-labelledby="places-h">
@@ -241,13 +259,15 @@ function Places({ animal, park, onShowPark }: Pick<SectionsProps, 'animal' | 'pa
       <ul class="ap-places">
         {rows.map((r) => {
           const p = park(r.park)!;
+          const isChosen = r.park === chosen;
           return (
-            <li key={r.park} data-place={r.park} data-status={r.status}>
+            <li key={r.park} data-place={r.park} data-status={r.status} data-chosen={isChosen ? 'true' : undefined}>
               <div class="ap-place-row">
                 <span class="ap-place-name">{p.name}</span>
                 <span class="ap-place-meta">
+                  {isChosen && <span class="ap-place-word ap-place-word--chosen">{placesCopy.chosen}</span>}
                   {r.park === best && <span class="ap-place-word">{placesCopy.bestChance}</span>}
-                  <ShowOnMap park={p.slug} name={p.name} onShowPark={onShowPark} />
+                  {!isChosen && <ShowOnMap park={p.slug} name={p.name} onShowPark={onShowPark} />}
                 </span>
               </div>
               <LinkEvidence link={r} radiusKm={p.radiusKm ?? null} />
@@ -269,7 +289,9 @@ function Places({ animal, park, onShowPark }: Pick<SectionsProps, 'animal' | 'pa
 
 function HowToSpot({ animal, park }: Pick<SectionsProps, 'animal' | 'park'>) {
   const rows = animal.how_to_spot?.value ?? [];
-  const ways = orderWays(animal.ways_to_see?.value ?? []);
+  // A way at a park with no source never comes first (owner, 6 Dec 2026).
+  const sure = new Map<string, string>(animal.parks.map((l) => [l.park, l.status]));
+  const ways = orderWays(animal.ways_to_see?.value ?? [], (slug) => (sure.get(slug) ?? 'unconfirmed') === 'unconfirmed');
   return (
     <section class="ap-section" id="how-to-spot" aria-labelledby="how-to-spot-h">
       <div class="ui-callout ap-spot">
@@ -305,7 +327,9 @@ function HowToSpot({ animal, park }: Pick<SectionsProps, 'animal' | 'park'>) {
               const p = w.park ? park(w.park) : undefined;
               const link = w.link?.value ?? null;
               return (
-                <li key={i} class={w.risky ? 'ui-risk-note ap-way ap-way--risky' : 'ui-card ap-way'}>
+                // One pattern (walkthrough item 6): the way, the park, then "Check the park is open" when there
+                // is a link. A way with no link is plain text, not a bordered card, so it never looks like a button.
+                <li key={i} class={w.risky ? 'ui-risk-note ap-way ap-way--risky' : link && p ? 'ui-card ap-way' : 'ap-way ap-way--plain'}>
                   {w.risky && (
                     <p class="ap-way-risk">
                       <svg viewBox="0 0 20 18" width="20" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
@@ -317,7 +341,7 @@ function HowToSpot({ animal, park }: Pick<SectionsProps, 'animal' | 'park'>) {
                     </p>
                   )}
                   <p class="ap-way-title">{w.text}</p>
-                  {p && !w.text.includes(p.shortName) && <p class="ap-way-park">{p.name}</p>}
+                  {p && <p class="ap-way-park">{p.name}</p>}
                   {w.risky && w.risk_note && <p class="ap-way-note">{w.risk_note}</p>}
                   {link && p && (
                     <a class="ui-link ap-way-link" href={link} target="_blank" rel="noopener noreferrer" aria-label={`${spotCopy.checkOpenLabel(p.name)} ${panelText.newTab}`}>
@@ -493,7 +517,7 @@ function LightSections(props: SectionsProps) {
           </div>
         )}
       </div>
-      <Places animal={animal} park={park} onShowPark={onShowPark} />
+      <Places animal={animal} park={park} chosen={props.chosen} onShowPark={onShowPark} />
       <LookFor animal={animal} />
       <Footer animal={animal} onFlag={props.onFlag} />
     </>
@@ -509,7 +533,7 @@ export function Sections(props: SectionsProps) {
         <Scores animal={animal} onJump={props.onJump} />
         <BestChance animal={animal} park={park} onShowPark={onShowPark} />
       </div>
-      <Places animal={animal} park={park} onShowPark={onShowPark} />
+      <Places animal={animal} park={park} chosen={props.chosen} onShowPark={onShowPark} />
       <HowToSpot animal={animal} park={park} />
       <Trend animal={animal} />
       <Relatives animal={animal} animals={props.animals} onOpenAnimal={props.onOpenAnimal} />

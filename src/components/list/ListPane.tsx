@@ -137,6 +137,16 @@ export default function ListPane() {
 
   const empty = animals.length === 0;
 
+  // The last line (owner, 6 Dec 2026): only the park count on the all-Kerala list; with a park chosen,
+  // how sure we are for that park, in the panel's words.
+  const tileMeta = (a: IndexAnimal) => {
+    if (parkSlug) {
+      const i = (a.parks as readonly string[]).indexOf(parkSlug);
+      if (i >= 0) return copy.here[a.park_status[i] ?? 'unconfirmed'];
+    }
+    return a.parks.length === 0 ? copy.noParkYet : copy.parkCount(a.parks.length);
+  };
+
   const tile = (a: IndexAnimal) => {
     const lightTile = a.tier === 'more';
     const showKind = lightTile && (a.group === 'reptiles' || a.group === 'amphibians');
@@ -147,7 +157,8 @@ export default function ListPane() {
           slug={a.slug}
           name={a.name}
           words={lightTile ? copy.lightWords(showKind ? a.kind : null, a.risk.category, !!a.held?.includes('risk')) : copy.tileWords(a.spot, a.risk.category, !!a.held?.includes('risk'))}
-          meta={a.parks.length === 0 ? copy.noParkYet : copy.livesIn(a.parks.length, a.parks_confirmed)}
+          note={a.venomous ? copy.venomous : undefined}
+          meta={tileMeta(a)}
           tag={a.draft && !allDraft ? <Tag>{copy.draft}</Tag> : undefined}
           photo={photoOf(a)}
           noPhotoLabel={copy.noPhoto}

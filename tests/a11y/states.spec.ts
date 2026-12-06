@@ -137,7 +137,7 @@ test.describe('keyboard only', () => {
     await page.keyboard.press('Tab');
     expect(await page.evaluate(() => document.activeElement !== document.body)).toBe(true);
 
-    // The (how?) link jumps to the section and Esc still closes the panel.
+    // Esc still closes the panel.
     await page.keyboard.press('Escape');
     await expect(page).toHaveURL(/in\/kerala\/$/);
     await expect(page.locator('#panel-name')).toHaveCount(0);

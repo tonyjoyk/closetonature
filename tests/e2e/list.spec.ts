@@ -35,7 +35,7 @@ test.describe('list', () => {
     await expect(heading(page)).toHaveText(`${ANIMALS.length} animals in Kerala`);
     const first = tiles(page).first();
     await expect(first.locator('.tile-words')).toHaveText(/^(Easy to spot|Fairly easy to spot|Hard to spot|Very hard to spot) · /);
-    await expect(first.locator('.tile-meta')).toHaveText(/^(Lives in \d+ parks?|\d+ parks?, (\d+ confirmed|none confirmed yet|not confirmed yet))(Draft)?$/);
+    await expect(first.locator('.tile-meta')).toHaveText(/^\d+ parks?(Draft)?$/);
     await expect(first.locator('.tile-words')).not.toHaveText(/\d/);
     await context.close();
   });

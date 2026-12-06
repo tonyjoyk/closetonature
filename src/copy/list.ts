@@ -86,19 +86,16 @@ export const list = {
    */
   demoLine: (allDraft: boolean) =>
     allDraft ? 'This is a demo. Every animal here is a draft. Nobody has checked the facts yet.' : 'This is a demo. Facts marked Draft are not checked yet.',
-  /**
-   * The tile's short form of the evidence ladder, honest in one breath (copy review M3):
-   * "Lives in 2 parks" only when a source confirms each one, else "5 parks, 4 confirmed" or
-   * "3 parks, none confirmed yet".
-   */
-  livesIn: (parks: number, confirmed: number = parks) =>
-    confirmed >= parks
-      ? `Lives in ${plural(parks, 'park', 'parks')}`
-      : confirmed === 0
-        ? parks === 1
-          ? '1 park, not confirmed yet'
-          : `${plural(parks, 'park', 'parks')}, none confirmed yet`
-        : `${plural(parks, 'park', 'parks')}, ${confirmed} confirmed`,
+  /** The all-Kerala tile, calmer (owner, 6 Dec 2026): only the park count. The status is said for a chosen park. */
+  parkCount: (parks: number) => plural(parks, 'park', 'parks'),
+  /** With a park chosen, the tile says how sure we are for that park, in the panel's words. */
+  here: {
+    confirmed: 'Here: confirmed',
+    likely: 'Here: probably',
+    unconfirmed: 'Here: no source yet',
+  },
+  /** under the name of a venomous snake (owner, 6 Dec 2026) */
+  venomous: 'Venomous',
   /** CH-20: tile words come from the one source the panel uses (src/lib/scores.ts, words in copy/panel.ts). */
   spotWord: (spot: number | null) => (spotBand(spot) ? spotWord(spot) : null),
   /** A tile has no label, so a held category names what is being checked. */

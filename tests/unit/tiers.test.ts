@@ -17,6 +17,9 @@ const animal = (slug: string, tier: 'featured' | 'more', spot: number | null, ri
   photo: null,
   parks: [],
   parks_confirmed: 0,
+  park_status: [],
+  venomous: false,
+  look_for: null,
   draft: true,
 });
 

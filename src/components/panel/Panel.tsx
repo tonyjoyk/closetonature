@@ -7,7 +7,7 @@ import { panelText } from '../../copy/panel';
 import type { PublishedAnimal } from '../../lib/types';
 import { animalUrl, url } from '../../lib/url';
 import { details, EMBED_ID, loadDetail, primeDetail, readEmbedded } from '../../state/panel';
-import { closePanel, data, focusAnimal, getAnimal, getPark, openAnimal, openAnimalBySlug, selectPark, setUi } from '../../state/store';
+import { closePanel, data, focusAnimal, getAnimal, getPark, openAnimal, openAnimalBySlug, selectPark, selectedPark, setUi } from '../../state/store';
 import { Button, Menu, NoPhoto, Popover, SectionBar, Tag } from '../ui';
 import { partsByStatus } from './format';
 import { NewTab, OutArrow, Sections } from './Sections';
@@ -76,6 +76,7 @@ function DraftNote({ animal }: { animal: PublishedAnimal }) {
         {draft.length > 0 && <p>{t.draftParts(draft.map((k) => t.parts[k]))}</p>}
         {sourced.length > 0 && <p>{t.sourcedParts(sourced.map((k) => t.parts[k]))}</p>}
         <p>{t.places}</p>
+        {animal.venomous && <p>{t.venomous}</p>}
       </Popover>
     </span>
   );
@@ -330,6 +331,7 @@ export default function Panel() {
             }}
           />
         </div>
+        {(animal ? !!animal.venomous : !!index.venomous) && <p class="ap-venom">{panelText.venomous}</p>}
         <p class="ap-copied" role="status">
           {copied === 'ok' ? panelText.linkCopied : copied === 'failed' ? panelText.copyFailed : ''}
         </p>
@@ -344,6 +346,7 @@ export default function Panel() {
           animal={animal}
           animals={data.value?.animals ?? []}
           park={getPark}
+          chosen={selectedPark.value}
           onJump={onJump}
           onShowPark={onShowPark}
           onOpenAnimal={onOpenAnimal}

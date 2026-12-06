@@ -62,6 +62,8 @@ export const panelText = {
   /** the short credit (author name and licence, already joined); the full credit is on the Sources page */
   photoCreditShort: (credit: string) => `Photo: ${credit}`,
   photoAlt: (name: string) => name,
+  /** under the name of a venomous snake: one word, a fact, no advice (owner, 6 Dec 2026) */
+  venomous: 'Venomous',
   noPhoto: 'No photo yet',
   morePhotos: 'More photos on Wikipedia',
   nameOnWikipedia: (name: string) => `${name} on Wikipedia`,
@@ -100,6 +102,7 @@ export const panelText = {
     draftParts: (parts: string[]) => `Draft on this page: ${monthWords.list(parts)}.`,
     sourcedParts: (parts: string[]) => `Read from a named source: ${monthWords.list(parts)}.`,
     places: 'Where in Kerala: each park says how sure we are.',
+    venomous: 'Venomous is a fact about the animal, not advice. Like the others, it is a draft from general knowledge.',
     parts: {
       name: 'the name',
       photo: 'the photo',
@@ -113,6 +116,7 @@ export const panelText = {
       relatives: 'close relatives',
       also_found_in: 'also found in',
       look_for: 'what to look for',
+      venomous: 'the word Venomous',
     },
   },
 };
@@ -121,7 +125,7 @@ export const panelText = {
 export const scoreCards = {
   spot: {
     label: 'Chance of spotting',
-    how: '(how?)',
+    how: '(how to spot it)',
     howLabel: 'How to spot it',
     infoLabel: 'About the chance of spotting',
     infoTitle: 'How we work out this score',
@@ -164,6 +168,11 @@ export const bestChance = {
   /** after the line, when the park itself is not confirmed by a source (copy review M8) */
   likely: 'This park is probably right, but not confirmed yet.',
   unconfirmed: 'We have no source for this park yet.',
+  /** "Periyar." when we have no months for it */
+  parkOnly: (park: string) => `${park}.`,
+  /** no park with a source: we never name a park with none (owner, 6 Dec 2026) */
+  none: 'No best park yet.',
+  noneMore: 'No source names a park for it so far.',
   allYear: 'all year',
   showOnMap: 'Show on map',
   showParkOnMap: (park: string) => ` (${park})`,
@@ -194,6 +203,10 @@ export const places = {
   andRecordedOn: 'recorded on ',
   likely: 'Probably here, not confirmed yet.',
   basedOn: 'Based on ',
+  /** a likely row: the ladder needs two independent sources to confirm, and this park has one (decision 5) */
+  basedOnOne: 'Based on one source only: ',
+  /** the park the visitor chose on the map comes first and says so */
+  chosen: 'Your chosen park',
   unconfirmed: 'No source for this park yet.',
   /** after the source's name: its year, or what the records are */
   sourceYear: (year: number) => `, ${year}`,

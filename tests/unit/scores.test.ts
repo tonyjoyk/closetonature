@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { RISK_NUMBER } from '../../scripts/data/schema.mjs';
 import { scoreWords } from '../../src/copy/panel';
 import { RISK_TABLE, outOfTen, riskNumber, riskWord, spotBand, spotWord, trendScopeWord, trendWord } from '../../src/lib/scores';
-import { monthsText, orderParks, orderWays, splitRow } from '../../src/components/panel/format';
+import { bestPark, monthsText, orderParks, orderWays, splitRow } from '../../src/components/panel/format';
 
 describe('risk table (LR-S6)', () => {
   it('gives one number per Red List category', () => {
@@ -129,5 +129,59 @@ describe('panel helpers', () => {
       { id: 4, risky: false, link: null },
     ];
     expect(orderWays(ways).map((w) => w.id)).toEqual([3, 1, 4, 2]);
+  });
+
+  it('never puts a way at a park with no source first (owner, 6 Dec 2026)', () => {
+    const ways = [
+      { id: 1, risky: false, link: { value: 'x' }, park: 'k' },
+      { id: 2, risky: false, link: null, park: 'p' },
+      { id: 3, risky: true, link: null, park: null },
+      { id: 4, risky: false, link: null, park: null },
+    ];
+    const unsourced = (park: string) => park === 'k';
+    expect(orderWays(ways, unsourced).map((w) => w.id)).toEqual([2, 4, 1, 3]);
+  });
+
+  it('puts the chosen park first, then the best chance (walkthrough item 3)', () => {
+    const names: Record<string, string> = { a: 'Aralam', p: 'Periyar', t: 'Thattekad' };
+    const rows = [
+      { park: 'a', status: 'unconfirmed' as const },
+      { park: 'p', status: 'likely' as const },
+      { park: 't', status: 'confirmed' as const },
+    ];
+    expect(orderParks(rows, 't', (s) => names[s], 'a').map((r) => r.park)).toEqual(['a', 't', 'p']);
+  });
+});
+
+describe('best chance (owner, 6 Dec 2026)', () => {
+  const name = (s: string) => s;
+  const gbif = (records: number) => ({ records, observers: null });
+  it('picks a confirmed park first, the editor\'s pick if it is confirmed', () => {
+    const links = [
+      { park: 'b', status: 'confirmed' as const, evidence: gbif(2), also: null },
+      { park: 'c', status: 'confirmed' as const, evidence: gbif(50), also: null },
+      { park: 'd', status: 'likely' as const, evidence: gbif(200), also: null },
+    ];
+    expect(bestPark(links, 'b', name)?.park).toBe('b');
+    expect(bestPark(links, 'd', name)?.park).toBe('c');
+    expect(bestPark(links, null, name)?.park).toBe('c');
+  });
+  it('then the "probably here" park with the most records, never one with no source', () => {
+    const links = [
+      { park: 'k', status: 'unconfirmed' as const, evidence: null, also: null },
+      { park: 'p', status: 'likely' as const, evidence: gbif(4), also: null },
+      { park: 't', status: 'likely' as const, evidence: gbif(9), also: null },
+      { park: 's', status: 'likely' as const, evidence: { records: null, observers: null }, also: null },
+    ];
+    // The Indian bullfrog case: the editor named a park with no source.
+    expect(bestPark(links, 'k', name)?.park).toBe('t');
+    // A tie goes to the editor's pick.
+    expect(bestPark([links[1], { ...links[2], evidence: gbif(4) }], 't', name)?.park).toBe('t');
+    // Community records count by their records, like GBIF.
+    expect(bestPark([links[1], { park: 'x', status: 'likely' as const, evidence: { records: 3, observers: 3 }, also: null }], null, name)?.park).toBe('p');
+  });
+  it('gives none when no park has a source, so the panel says "No best park yet"', () => {
+    expect(bestPark([{ park: 'k', status: 'unconfirmed' as const, evidence: null, also: null }], 'k', name)).toBeNull();
+    expect(bestPark([], null, name)).toBeNull();
   });
 });

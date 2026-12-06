@@ -44,23 +44,63 @@ export function splitRow(row: string): { label: string | null; text: string } {
 
 const STATUS_RANK = { confirmed: 0, likely: 1, unconfirmed: 2 } as const;
 
-/** Parks best first (CH-30): the best-chance park, then confirmed, likely and unconfirmed, then by name. */
+/**
+ * Parks best first (CH-30): the chosen park (the one the visitor picked on the map), then the best-chance
+ * park, then confirmed, likely and unconfirmed, then by name.
+ */
 export function orderParks<T extends { park: string; status: keyof typeof STATUS_RANK }>(
   parks: readonly T[],
   best: string | null,
   nameOf: (slug: string) => string,
+  chosen: string | null = null,
 ): T[] {
   return [...parks].sort(
     (a, b) =>
+      Number(b.park === chosen) - Number(a.park === chosen) ||
       Number(b.park === best) - Number(a.park === best) ||
       STATUS_RANK[a.status] - STATUS_RANK[b.status] ||
       nameOf(a.park).localeCompare(nameOf(b.park), 'en'),
   );
 }
 
-/** Ways to see it: official options (those with the park's own page) first, riskier ways last. Stable otherwise. */
-export function orderWays<T extends { risky: boolean; link: unknown }>(ways: readonly T[]): T[] {
-  const rank = (w: T) => (w.risky ? 2 : w.link ? 0 : 1);
+type Evidence = { records?: number | null; observers?: number | null } | null | undefined;
+type RankedLink = { park: string; status: keyof typeof STATUS_RANK; evidence?: Evidence; also?: Evidence };
+
+/** How many records a link rests on (GBIF or community records, else the people behind them), the larger of its two sources. */
+export function recordsOf(l: RankedLink): number {
+  const n = (e: Evidence) => (e ? (e.records ?? e.observers ?? 0) : 0);
+  return Math.max(n(l.evidence), n(l.also));
+}
+
+/**
+ * The "Best chance" park (owner, 6 Dec 2026): never a park with no source. A confirmed park first (the
+ * editor's pick if it is confirmed, else the one with the most records); then the "probably here" park
+ * with the most records (the editor's pick wins a tie); else null, and the panel says "No best park yet".
+ */
+export function bestPark<T extends RankedLink>(links: readonly T[], editorsPick: string | null, nameOf: (slug: string) => string): T | null {
+  for (const status of ['confirmed', 'likely'] as const) {
+    const pool = links.filter((l) => l.status === status);
+    if (pool.length === 0) continue;
+    return [...pool].sort(
+      (a, b) =>
+        (status === 'confirmed' ? Number(b.park === editorsPick) - Number(a.park === editorsPick) : 0) ||
+        recordsOf(b) - recordsOf(a) ||
+        Number(b.park === editorsPick) - Number(a.park === editorsPick) ||
+        nameOf(a.park).localeCompare(nameOf(b.park), 'en'),
+    )[0];
+  }
+  return null;
+}
+
+/**
+ * Ways to see it: official options (those with the park's own page) first, riskier ways last. A way at a
+ * park with no source (`unsourced` says which) never comes first (owner, 6 Dec 2026). Stable otherwise.
+ */
+export function orderWays<T extends { risky: boolean; link: unknown; park?: string | null }>(
+  ways: readonly T[],
+  unsourced: (park: string) => boolean = () => false,
+): T[] {
+  const rank = (w: T) => (w.risky ? 3 : w.park && unsourced(w.park) ? 2 : w.link ? 0 : 1);
   return ways.map((w, i) => ({ w, i })).sort((a, b) => rank(a.w) - rank(b.w) || a.i - b.i).map((x) => x.w);
 }
 
@@ -80,6 +120,7 @@ function facts(a: PublishedAnimal): Fact[] {
     a.relatives,
     a.also_found_in,
     a.look_for,
+    a.venomous,
     // A park link counts as sourced once the evidence ladder confirms it; its source is named in the section.
     ...a.parks.map((l): Fact => ({ status: l.status === 'confirmed' ? 'sourced' : 'draft' })),
   ];
@@ -128,6 +169,7 @@ export const PART_KEYS = [
   'relatives',
   'also_found_in',
   'look_for',
+  'venomous',
 ] as const;
 export type PartKey = (typeof PART_KEYS)[number];
 

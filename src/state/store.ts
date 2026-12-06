@@ -220,10 +220,18 @@ export function closePanel(): void {
   else writeUrl('push'); // came in on the animal's page: go to the home page
 }
 
+/**
+ * Chooses a park. It adds a history step (owner, 6 Dec 2026), so Back returns to the view before the park
+ * was chosen; filters, sort and tabs still replace the entry. With the panel open, the step counts as one of
+ * the panel's steps, so Close still returns to where the panel was opened.
+ */
 export function selectPark(slug: string): void {
   if (!parksBySlug.value.has(slug)) return;
+  if (selectedPark.value === slug) return;
   selectedPark.value = slug;
-  writeUrl('replace');
+  const st = (hasWindow() ? history.state : null) as HistoryMark;
+  const inPanel = openAnimal.value !== null && st?.mark === HISTORY_MARK;
+  writeUrl('push', inPanel ? { mark: HISTORY_MARK, depth: (st.depth ?? 1) + 1 } : null);
 }
 
 export function clearPark(): void {

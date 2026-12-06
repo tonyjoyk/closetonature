@@ -268,6 +268,21 @@
 .ap-place-word {
   color: var(--ink-soft);
 }
+.ap-place-word--chosen {
+  color: var(--ink);
+  font-weight: 700;
+}
+.ap-places li[data-chosen='true'] {
+  box-shadow: inset 3px 0 0 var(--accent);
+  padding-left: var(--space-3);
+}
+/* One word under a venomous snake's name: a fact, no warning colour (owner, 6 Dec 2026). */
+.ap-venom {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
 
 /* How to spot it (CH-31) */
 .ap-spot {
@@ -312,6 +327,11 @@
 }
 .ap-way--risky {
   grid-column: 1 / -1;
+}
+/* A way with no link: plain text with a quiet rule, not a bordered card (walkthrough item 6). */
+.ap-way--plain {
+  padding: var(--space-1) var(--space-3);
+  border-left: 2px solid var(--line-strong);
 }
 .ap-way-title {
   font-weight: 700;

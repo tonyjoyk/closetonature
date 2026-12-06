@@ -154,11 +154,10 @@ describe('list words (CH-20)', () => {
     expect(list.tileWords(1, 'VU', true)).toBe('Very hard to spot · Risk being checked');
   });
 
-  it('says how many parks are confirmed in one honest phrase (copy review M3)', () => {
-    expect(list.livesIn(2, 2)).toBe('Lives in 2 parks');
-    expect(list.livesIn(5, 4)).toBe('5 parks, 4 confirmed');
-    expect(list.livesIn(3, 0)).toBe('3 parks, none confirmed yet');
-    expect(list.livesIn(1, 0)).toBe('1 park, not confirmed yet');
+  it('says only the park count on the all-Kerala tile, and the status for a chosen park (owner, 6 Dec 2026)', () => {
+    expect(list.parkCount(5)).toBe('5 parks');
+    expect(list.parkCount(1)).toBe('1 park');
+    expect(list.here).toEqual({ confirmed: 'Here: confirmed', likely: 'Here: probably', unconfirmed: 'Here: no source yet' });
   });
 
   it('writes the heading by scope', () => {

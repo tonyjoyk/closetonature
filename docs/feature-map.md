@@ -45,13 +45,13 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
-| Tiles | A photo, name, group, and words for risk and spotting, with one "Draft" line. A light tile has the kind word (reptiles, amphibians), the risk word and the parks line, or "No park source yet" | `components/ui/Tile.tsx`, `components/list/ListPane.tsx`, `lib/scores.ts`, `copy/list.ts` (`lightWords`) |
+| Tiles | A photo, name, group, and words for risk and spotting, with one "Draft" line. Venomous snakes carry the one word "Venomous" under the name (owner, 6 Dec 2026). The last line on the all-Kerala list is only the park count ("5 parks", "1 park", or "No park source yet"); with a park chosen it says how sure we are for that park: "Here: confirmed", "Here: probably", "Here: no source yet" (index `park_status`). A light tile has the kind word (reptiles, amphibians) and the risk word | `components/ui/Tile.tsx` (`note`), `components/list/ListPane.tsx` (`tileMeta`), `lib/scores.ts`, `copy/list.ts` (`parkCount`, `here`, `venomous`, `lightWords`) |
 | More to spot | In the default view, the 40 featured animals, then a real heading "More to spot" with its count and the light tiles, painted as they near the view, photos lazy. Any group, other sort, search or park merges both tiers, featured first on ties | `components/list/ListPane.tsx`, `state/list.ts` (`tiersApart`, `listAnimals`, `sortWithTiers`), `components/list/list.css` |
 | Kind chips | With reptiles or amphibians chosen, a quieter second row: Snakes, Lizards, Turtles and tortoises; Frogs, Toads, with counts. Not in the URL | `components/list/ListPane.tsx`, `state/list.ts` (`KIND_CHIPS`, `kind`, `kindCounts`), `kindGroup()` in `scripts/data/schema.mjs` |
 | Filters | Chips for all, mammals, birds, reptiles, amphibians, with counts | `components/list/ListPane.tsx`, `components/ui/Chip.tsx` |
 | Sort | A menu: spotting, name, risk, nearest (only when location is known) | `components/list/ListPane.tsx`, `components/ui/Menu.tsx`, `state/list.ts` |
 | Search | A header box that finds animals and parks by part of a name, with a no-results state | `components/list/HeaderSearch.tsx`, `components/list/SearchBox.tsx`, `components/list/EmptyList.tsx`, `lib/search.ts` |
-| Scope chip | "N animals at Thattekad", with a clear button | `components/list/ListPane.tsx` (`list-scope`) |
+| Scope chip | "N animals at Thattekad", with a clear button. Choosing a park adds a Back step (owner, 6 Dec 2026); clearing it, filters and sort replace the entry | `components/list/ListPane.tsx` (`list-scope`), `state/store.ts` (`selectPark`) |
 | Return-visit row | "You looked at" row, shown only on a return visit | `components/list/ListPane.tsx`, `state/list.ts` (`ctn.list.recent`) |
 | Hover and focus preview | Hovering or focusing a tile rings its parks on the map and fades the rest. It ends when the pointer leaves | `components/list/ListPane.tsx`, `state/store.ts` (`focusAnimal`) |
 | Loading and error | A skeleton list, then the list or a retry | `components/states/ListLoading.tsx`, `components/states/LoadError.tsx`, `components/ui/SkeletonTile.tsx` |
@@ -68,26 +68,26 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | --- | --- | --- |
 | Photo and credit | One photo with the short credit (`credit_short`, else author and licence); the author and licence in full are on the Sources page (a photographer's notice such as "This Photo was taken by X. ..." is cut to the name by `plainCredit` in `scripts/data/build-data.mjs`, final review F8). Tall photos are shown whole, over a soft blurred copy of the same photo (no grey box) | `components/panel/Panel.tsx` (`fitPhoto`), `components/panel/panel.css`, `components/ui/NoPhoto.tsx` |
 | Light entry ("More to spot") | The same panel with only what it has: a short-entry line, the risk card alone, Where in Kerala (or "Lives in Kerala. No source names a park for it yet."), What to look for with a Wikipedia link, the footer. Section bar: Overview, Where, Look for | `components/panel/Sections.tsx` (`LightSections`, `LookFor`, `RiskCard`), `components/panel/Panel.tsx` (`LIGHT_IDS`), `copy/panel.ts` (`lightEntry`) |
-| Score cards | Risk, chance of spotting and trend, each as a word, with an (i) popover | `components/panel/Sections.tsx` (`Scores`), `components/ui/ScoreCard.tsx`, `components/ui/Popover.tsx`, `lib/scores.ts` |
-| Draft note and tag | One note under the name, one "Draft" tag, and a draft footer | `components/panel/Panel.tsx` (`DraftNote`), `components/ui/Tag.tsx`, `components/panel/Sections.tsx` (`Footer`) |
-| Where in Kerala | Best chance line, then parks with evidence labels: the park's source for confirmed, "Probably here, not confirmed yet." with what it rests on (for GBIF counts: "N records within X km of the park since 2015", X from the park's `radiusKm`), "No source for this park yet." | `components/panel/Sections.tsx` (`BestChance`, `Places`, `LinkEvidence`) |
-| How to spot | Guided visits first, riskier ways last with a short risk note, and a park-page link. Draft ways carry a line under their heading (`copy/panel.ts`, `waysDraft`) | `components/panel/Sections.tsx` (`HowToSpot`) |
+| Score cards | Risk, chance of spotting and trend, each as a word, with an (i) popover. "(how to spot it)" under the spotting score jumps to How to spot | `components/panel/Sections.tsx` (`Scores`), `components/ui/ScoreCard.tsx`, `components/ui/Popover.tsx`, `lib/scores.ts` |
+| Draft note and tag | One note under the name, one "Draft" tag, and a draft footer. On a venomous snake the note explains that "Venomous" is a fact, marked draft | `components/panel/Panel.tsx` (`DraftNote`), `components/ui/Tag.tsx`, `components/panel/Sections.tsx` (`Footer`) |
+| Where in Kerala | Best chance line by the owner's rule (6 Dec 2026): a confirmed park first (the editor's pick if confirmed), then the "probably here" park with the most records, else "No best park yet"; never a park with no source. The editor's months and time of day are kept when that fact is published. Then parks with evidence labels: the park's source for confirmed, "Probably here, not confirmed yet. Based on one source only:" with what it rests on (for GBIF counts: "N records within X km of the park since 2015", X from the park's `radiusKm`), "No source for this park yet." With a park chosen on the map, its row comes first, marked "Your chosen park" | `components/panel/Sections.tsx` (`BestChance`, `Places`, `LinkEvidence`), `components/panel/format.ts` (`bestPark`, `orderParks`) |
+| How to spot | Guided visits first, riskier ways last with a short risk note; a way at a park with no source never comes first (`orderWays`). One card pattern: the way, the park, and "Check the park is open" when there is a link; a way with no link is plain text, not a card. Draft ways carry a line under their heading (`copy/panel.ts`, `waysDraft`) | `components/panel/Sections.tsx` (`HowToSpot`), `components/panel/format.ts` |
 | Trend | The trend as a word. No chart yet, so no "(see trend)" link | `components/panel/Sections.tsx` (`Trend`) |
-| Relatives | Up to five relatives and up to five other places. A relative's link adds a history step (Back returns to the animal you were reading); Close still goes back to where the panel was opened (`state/store.ts`, `openAnimalBySlug(slug, { step: true })`, the entry's `depth`) | `components/panel/Sections.tsx` (`Relatives`) |
+| Relatives | Up to five relatives and up to five other places. A relative's link adds a history step (Back returns to the animal you were reading); Close still goes back to where the panel was opened (`state/store.ts`, `openAnimalBySlug(slug, { step: true })`, the entry's `depth`). Choosing a park also adds a step (`selectPark`); with the panel open it counts in the same `depth`, so Close still works | `components/panel/Sections.tsx` (`Relatives`) |
 | Section bar and menu | Overview, Where, How to spot, Trend, Relatives, and a menu with "Flag for review" and "View sources" | `components/ui/SectionBar.tsx`, `components/ui/Menu.tsx`, `components/panel/Panel.tsx` |
 | Panel pages | Each animal has its own page, so a shared link reads before any script runs | `pages/in/kerala/[animal]/`, `components/panel/serverData.ts`, `pages/data/animals/[slug].json.ts` |
 
 - **Copy:** `copy/panel.ts`. **Styles:** `components/panel/panel.css`. **Helpers:** `components/panel/format.ts`, `state/panel.ts`.
 - **Data it reads:** `data/published/animals/<slug>.json`, `data/published/version.json`, `public/photos/`.
 - **Built by:** `scripts/data/build-data.mjs`, with `scripts/data/evidence-ladder.mjs` for the park labels; photos by `scripts/fetch/photos.mjs`.
-- **Tests:** `tests/e2e/panel.spec.ts`, `tests/e2e/more.spec.ts` (light page, no-park page, short credit), `tests/e2e/journeys.spec.ts`, `tests/unit/scores.test.ts`, `tests/a11y/states.spec.ts`.
+- **Tests:** `tests/e2e/panel.spec.ts`, `tests/e2e/decisions.spec.ts` (best chance, chosen park, Venomous, one source only, way cards), `tests/e2e/more.spec.ts` (light page, no-park page, short credit), `tests/e2e/journeys.spec.ts`, `tests/unit/scores.test.ts`, `tests/a11y/states.spec.ts`.
 - **Rules:** the "How we score" page; `docs/research/2026-12-05-species-locations/README.md` (park labels); build plan section 2.4 (what each fact status shows); screens S05 to S08.
 
 ## 4. Flag for review
 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
-| Form | A dialog with a reason and a note, an optional email (only when an endpoint is set; the GitHub version asks for none), and the privacy line | `components/flag/FlagDialog.tsx`, `components/flag/flagState.ts`, `components/ui/Dialog.tsx` |
+| Form | A dialog with a reason and a note, an optional email (only when an endpoint is set; the GitHub version asks for none), and the privacy line. The GitHub version says "Needs a GitHub account" at the top of the form and on its button (owner, 6 Dec 2026) | `components/flag/FlagDialog.tsx`, `components/flag/flagState.ts`, `components/ui/Dialog.tsx` |
 | Send | A post to the endpoint. Success says "Thanks. We got your note." only if the send worked. A limit of 5 flags an hour per browser | `components/flag/send.ts` (`ctn.flags.sent`) |
 | Endpoint script | The Google Apps Script the owner pastes. It adds one spreadsheet row per flag and drops spam | `tools/flag-endpoint/Code.gs`, `tools/flag-endpoint/README.md` |
 | Fallback | With no endpoint set, the button reads "Continue on GitHub" and opens a pre-filled issue | `components/flag/send.ts` |
@@ -151,7 +151,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 
 | Part | What it is | Where |
 | --- | --- | --- |
-| Curated files | One JSON file per animal and per park, plus towns. Every fact has a status (draft, sourced, checked) and a basis. Featured animals in `animals/`, light "More to spot" records (`tier: "more"`) in `animals-more/` | `data/curated/animals/`, `data/curated/animals-more/` (notes `NOTES-M3a.md`, `NOTES-M3b.md`, `NOTES-M5-photos.md`), `data/curated/parks/`, `data/curated/towns.json` |
+| Curated files | One JSON file per animal and per park, plus towns. Every fact has a status (draft, sourced, checked) and a basis. Optional `venomous` (value `true`, draft, "General knowledge, not checked.") on the nine venomous snakes. Featured animals in `animals/`, light "More to spot" records (`tier: "more"`) in `animals-more/` | `data/curated/animals/`, `data/curated/animals-more/` (notes `NOTES-M3a.md`, `NOTES-M3b.md`, `NOTES-M5-photos.md`), `data/curated/parks/`, `data/curated/towns.json` |
 | Schema | The one schema for build, tests and fetchers. `CuratedLightAnimal` is the lighter record: name, risk, parks (may be empty), one "look for" line, photo. `kindGroup()` maps a kind word to a kind chip | `scripts/data/schema.mjs` |
 | Tiers and the photo rule | The folder sets the tier. An animal with no photo is not published and is listed in `version.json` (`unpublished`). A light animal with no park counts on no pin | `scripts/data/build-data.mjs` |
 | Build | Merges curated, source snapshots, evidence and audit into the published files | `scripts/data/build-data.mjs` |
@@ -259,7 +259,7 @@ From `docs/research/2026-12-05-launch-review/reports/integration.md`, `reports/t
 
 - Nothing is "checked" by a person. Every fact is draft or sourced. Who checks facts after the demo is open (OQ-L3 in the launch review).
 - Neyyar (5 light animals) and Shendurney (1) have few animals and are dots at the first view. A person should review the `gbif_only` suggestions in `data/sources/gbif-report.json` and the `parks_missing` entries in `data/audit/disputes.json`.
-- The great hornbill's "Best chance" line is hidden because the blind audit disputes it.
+- The great hornbill's curated "Best chance" (Thattekad, with months) is held because the blind audit disputes the park. The panel now names a park by the owner's rule (Periyar, confirmed), without months.
 - The king cobra's risk category is hidden after the 2024 species split.
 - The four small bird sanctuaries count GBIF records within 0.2 to 1.1 km. The round 10 km circle is still used for Thattekad, Aralam, Chinnar, Eravikulam, Silent Valley and Idukki, about 12 times the area of Thattekad (final review F2, decision 1C at the next refresh). The panel and "How we score" now say the distance. Wikidata coordinates are wrong for Thattekad, Kumarakom and Neyyar (curated values are kept).
 - The flag endpoint is not set on the live site, so flags go to GitHub (owner decision 7).
@@ -269,7 +269,6 @@ From `docs/research/2026-12-05-launch-review/reports/integration.md`, `reports/t
 
 - Panel photos shown whole leave paper-coloured bands at the sides. A focal point per photo would be better.
 - No "(see trend)" chart until a count series is sourced.
-- Choosing a park, group or sort replaces the history entry, so Back leaves the page. Decide if Back should undo a park (owner decision 3, final review).
 - Periyar (75 animals) and Thattekad (63) are plain dots at 1280 x 720: Periyar's pin would touch Idukki's dot by 1 px and the controls' box. Giving Periyar its pin covers the one patch where a roaming animal can stand at the first view, and the roam tests need one there (final-fixes.md, F5).
 - At the whole-state view only one or two roamers fit while staying on land and clear of pins. Zoomed in, four to six fit. This is an open design question.
 - There is no "Skip to map" link; only "Skip to the animal list".

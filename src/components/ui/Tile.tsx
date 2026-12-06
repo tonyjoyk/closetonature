@@ -7,6 +7,8 @@ export interface TileProps {
   href: string;
   slug: string;
   name: string;
+  /** one word under the name, for example "Venomous" (a fact, no advice) */
+  note?: string;
   /** one line of words, for example "Easy to spot · Endangered" */
   words?: string;
   /** one quiet line, for example "Lives in 4 parks" */
@@ -29,7 +31,7 @@ export interface TileProps {
   onPointerLeave?: (e: PointerEvent) => void;
 }
 
-export function Tile({ href, slug, name, words, meta, tag, photo, noPhotoLabel, current, active, compact, ...handlers }: TileProps) {
+export function Tile({ href, slug, name, note, words, meta, tag, photo, noPhotoLabel, current, active, compact, ...handlers }: TileProps) {
   return (
     <a
       class="tile"
@@ -48,6 +50,7 @@ export function Tile({ href, slug, name, words, meta, tag, photo, noPhotoLabel, 
         )}
       </span>
       <span class="tile-name">{name}</span>
+      {!compact && note && <span class="tile-note">{note}</span>}
       {!compact && words && <span class="tile-words">{words}</span>}
       {!compact && (meta || tag) && (
         <span class="tile-meta">

@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
-type Animal = { slug: string; name: string; parks: string[]; parks_confirmed: number };
+type Animal = { slug: string; name: string; parks: string[]; parks_confirmed: number; park_status: ('confirmed' | 'likely' | 'unconfirmed')[] };
 type Park = { slug: string; name: string; shortName: string };
 const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };
 const BASE = process.env.SITE_BASE ?? '/closetonature/';
@@ -18,31 +18,41 @@ async function ready(page: Page, path = 'in/kerala/') {
   await expect(map(page)).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
 }
 
-/** The words the tile must carry, from the published counts. */
-function livesIn(parks: number, confirmed: number): string {
-  const n = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : many}`;
+/** The words the tile must carry on the all-Kerala list, from the published counts (owner, 6 Dec 2026: only the count). */
+function parkLine(parks: number): string {
   // A light ("More to spot") animal with no park source yet says so in words.
   if (parks === 0) return 'No park source yet';
-  if (confirmed >= parks) return `Lives in ${n(parks, 'park', 'parks')}`;
-  if (confirmed === 0) return parks === 1 ? '1 park, not confirmed yet' : `${n(parks, 'park', 'parks')}, none confirmed yet`;
-  return `${n(parks, 'park', 'parks')}, ${confirmed} confirmed`;
+  return `${parks} ${parks === 1 ? 'park' : 'parks'}`;
 }
 
+const HERE = { confirmed: 'Here: confirmed', likely: 'Here: probably', unconfirmed: 'Here: no source yet' } as const;
+
 test.describe('park labels on tiles', () => {
-  test('every tile says how many of its parks a source confirms, in the server HTML', async ({ browser, baseURL }) => {
+  test('on the all-Kerala list every tile says only its park count, in the server HTML', async ({ browser, baseURL }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto(`${baseURL}in/kerala/`);
     for (const a of INDEX.animals) {
-      await expect(tile(page, a.slug).locator('.tile-meta'), a.slug).toContainText(livesIn(a.parks.length, a.parks_confirmed));
+      await expect(tile(page, a.slug).locator('.tile-meta'), a.slug).toHaveText(parkLine(a.parks.length));
     }
     await context.close();
   });
 
-  test('the data holds all three kinds of label, so the words above are all exercised', () => {
-    const kinds = new Set(INDEX.animals.map((a) => (a.parks_confirmed >= a.parks.length ? 'all' : a.parks_confirmed === 0 ? 'none' : 'some')));
-    expect([...kinds].sort()).toEqual(expect.arrayContaining(['none']));
-    expect(kinds.size).toBeGreaterThanOrEqual(2);
+  test('with a park chosen, each tile says how sure we are for that park', async ({ page }) => {
+    // The park with links of all three kinds, read from the published data.
+    const parkOf = (slug: string) => INDEX.animals.filter((a) => a.parks.includes(slug)).map((a) => a.park_status[a.parks.indexOf(slug)]);
+    const park = INDEX.parks.map((p) => p.slug).find((slug) => new Set(parkOf(slug)).size === 3);
+    expect(park, 'a park with confirmed, likely and unconfirmed links').toBeTruthy();
+    await page.goto(`in/kerala/?park=${park}`);
+    await hydrated(page);
+    for (const a of INDEX.animals.filter((x) => x.parks.includes(park!))) {
+      await expect(tile(page, a.slug).locator('.tile-meta'), a.slug).toHaveText(HERE[a.park_status[a.parks.indexOf(park!)]]);
+    }
+  });
+
+  test('the data holds every kind of park line, so the words above are all exercised', () => {
+    const kinds = new Set(INDEX.animals.map((a) => (a.parks.length === 0 ? 'none' : a.parks.length === 1 ? 'one' : 'many')));
+    expect([...kinds].sort()).toEqual(['many', 'none', 'one']);
   });
 });
 
@@ -70,7 +80,40 @@ test.describe('the 17th park, Idukki', () => {
 });
 
 test.describe('J3 and J4', () => {
-  test('a park in the link opens scoped, and the chip clears it (choosing a park replaces the history entry, so Back leaves the page)', async ({ page }) => {
+  test('choosing a park adds a Back step; filters and sort add none (owner, 6 Dec 2026)', async ({ page }) => {
+    await ready(page, 'in/kerala/?group=birds');
+    const park = INDEX.parks.find((p) => INDEX.animals.some((a) => a.parks.includes(p.slug)))!;
+    const box = page.getByRole('combobox', { name: 'Search animals or parks' });
+    await box.fill(park.name);
+    await page.getByRole('listbox', { name: 'Parks' }).getByRole('option', { name: new RegExp(park.name) }).first().click();
+    await expect(page).toHaveURL(new RegExp(`park=${park.slug}`));
+    // A filter after the park replaces the entry, so one Back undoes the park and keeps the view before it.
+    await page.locator('[data-group="mammals"]').click();
+    await expect(page).toHaveURL(/group=mammals/);
+    await page.goBack();
+    await expect(page).not.toHaveURL(/park=/);
+    await expect(page).toHaveURL(/group=birds/);
+    await expect(page.locator('#list-heading')).toContainText('in Kerala');
+  });
+
+  test('a park chosen from the panel: Back undoes the park, Close still returns to the list', async ({ page }) => {
+    await ready(page);
+    const a = INDEX.animals.find((x) => x.parks.length >= 2)!;
+    await tile(page, a.slug).click();
+    await expect(page.locator('#panel-name')).toBeVisible();
+    await page.locator(`#places li[data-place="${a.parks[1]}"]`).getByRole('button', { name: /Show on map/ }).click();
+    await expect(page).toHaveURL(new RegExp(`${a.slug}/\\?park=${a.parks[1]}$`));
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${a.slug}/$`));
+    await expect(page.locator('#panel-name')).toBeVisible();
+    await page.goForward();
+    await expect(page).toHaveURL(new RegExp(`park=${a.parks[1]}$`));
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${BASE}in/kerala/$`));
+    await expect(page.locator('#panel-name')).toHaveCount(0);
+  });
+
+  test('a park in the link opens scoped, and the chip clears it', async ({ page }) => {
     await ready(page, 'in/kerala/?park=periyar');
     await expect(map(page).locator('[data-park="periyar"]')).toHaveAttribute('aria-pressed', 'true');
     const n = INDEX.animals.filter((a) => a.parks.includes('periyar')).length;
