@@ -20,7 +20,9 @@ const states = loadStates().states.map((s) => {
       .filter((d): d is string => !!d)
       .sort()
       .at(-1) ?? null;
-  return { slug: s.slug, name: s.name, version, animals, evidenceChecked };
+  // eBird (step E1): the date its counts were read for this state, if the state has them.
+  const ebird = version.sources.find((x) => x.name === 'eBird')?.retrieved ?? null;
+  return { slug: s.slug, name: s.name, version, animals, evidenceChecked, ebird };
 });
 const version = loadVersion(defaultState());
 
@@ -120,6 +122,11 @@ const withoutPhoto = animals.length - withPhoto.length;
     </tbody>
   </table>
   {s.evidenceChecked && <p class="doc-small">{t.evidenceChecked(formatDate(s.evidenceChecked))}</p>}
+  {s.ebird && (
+    <p class="doc-small" data-testid="ebird-credit" data-state={s.slug}>
+      {t.ebirdTook(formatDate(s.ebird))} {t.ebirdCredit(formatDate(s.ebird))}
+    </p>
+  )}
   </>
   ))}
 

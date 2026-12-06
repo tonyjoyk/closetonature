@@ -221,4 +221,33 @@ test.describe('park evidence on the static pages', () => {
       expect(likely + unconfirmed).toBeGreaterThan(0);
     }
   });
+
+  test('credits eBird for every state that uses it: counts only, the date read, and its credit line (E1)', async ({ page }) => {
+    await page.goto('sources/');
+    let seen = 0;
+    for (const st of STATES) {
+      const ebird = versionOf(st.slug).sources.find((s: { name: string }) => s.name === 'eBird');
+      const line = page.locator(`[data-testid="ebird-credit"][data-state="${st.slug}"]`);
+      if (!ebird) {
+        await expect(line).toHaveCount(0);
+        continue;
+      }
+      seen++;
+      const [y, m, d] = ebird.retrieved.split('-').map(Number);
+      const date = `${d} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${y}`;
+      await expect(line).toContainText('we took counts only');
+      await expect(line).toContainText(`Read on ${date}.`);
+      await expect(line).toContainText(
+        `eBird. An online database of bird distribution and abundance. eBird, Cornell Lab of Ornithology, Ithaca, New York. Available: https://www.ebird.org. (Accessed: ${date}).`,
+      );
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  test('How we score explains the eBird rule, and that it counts once with GBIF and iNaturalist (E1)', async ({ page }) => {
+    await page.goto('how-we-score/');
+    const rule = page.locator('#ebird');
+    await expect(rule).toContainText('5 or more of them, from 3 or more people, in the last 10 years');
+    await expect(rule).toContainText('the three count as one source together, never as two');
+  });
 });

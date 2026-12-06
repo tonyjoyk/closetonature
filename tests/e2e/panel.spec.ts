@@ -323,6 +323,35 @@ test.describe('where in Kerala: link labels', () => {
     await expect(page.locator(`#places li[data-place="${l.park}"] .ap-place-evidence`)).toContainText(new RegExp(`records? within ${radius} km of the park`));
   });
 
+  test('a park eBird confirms says what the count is, and links eBird to the park\'s hotspot in a new tab (E1)', async ({ page }) => {
+    type Eb = { kind: string; records: number; sampled: number; observers: number; since: number; until: number; url: string };
+    const found = ALL.flatMap((a) => a.parks.map((l) => ({ a, l: l as unknown as Link & { evidence: Eb | null; also: Eb | null } }))).find(
+      ({ l }) => l.status === 'confirmed' && l.evidence?.kind === 'ebird' && !l.also,
+    );
+    test.skip(!found, 'no park rests on eBird alone in this build');
+    const { a, l } = found!;
+    const e = l.evidence!;
+    await page.goto(`in/kerala/${a.slug}/#places`);
+    const line = page.locator(`#places li[data-place="${l.park}"] .ap-place-evidence`);
+    const years = e.since === e.until ? `in ${e.until}` : `${e.since} to ${e.until}`;
+    const people = `${e.observers} ${e.observers === 1 ? 'observer' : 'observers'}`;
+    await expect(line).toHaveText(`Recorded here. On ${e.records} of the ${e.sampled} most recent eBird (opens in a new tab) checklists at the park's hotspots, by ${people}, ${years}.`);
+    const link = line.getByRole('link', { name: /^eBird/ });
+    await expect(link).toHaveAttribute('href', /^https:\/\/ebird\.org\/hotspot\/L\d+$/);
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  test('a park eBird only supports says so, with its count (E1)', async ({ page }) => {
+    const found = ALL.flatMap((a) => a.parks.map((l) => ({ a, l }))).find(({ l }) => l.status === 'likely' && l.evidence?.kind === 'ebird');
+    test.skip(!found, 'no likely park rests on eBird in this build');
+    const { a, l } = found!;
+    await page.goto(`in/kerala/${a.slug}/#places`);
+    await expect(page.locator(`#places li[data-place="${l.park}"] .ap-place-evidence`)).toContainText(
+      /^Probably here, not confirmed yet\. Based on one source only: on \d+ of the \d+ most recent eBird.* checklists at the park's hotspots, by \d+ observers?/,
+    );
+  });
+
   test('the purple frog is at Idukki Wildlife Sanctuary, probably, with an honest note', async ({ page }) => {
     await page.goto('in/kerala/purple-frog/#places');
     const rows = page.locator('#places li[data-place]');

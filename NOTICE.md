@@ -56,6 +56,13 @@ not ours. It keeps its own licence. Checked on 5 December 2026.
 - Red List category: IUCN assessment, read through Wikidata (CC0), or for a few animals through iNaturalist's taxon page. "IUCN Red List category, read from Wikidata on [date]" or "read from iNaturalist". No IUCN files are kept.
 - Sighting counts: GBIF (records CC0, CC BY or CC BY-NC). Counts only, cited with the date.
 
+## eBird
+
+- Files: `data/sources/ebird-evidence.json` (Kerala) and `states/goa/data/sources/ebird-evidence.json` (Goa), written by `scripts/fetch/ebird.mjs` through the eBird API 2.0.
+- What we took: counts only. For each park, how many of the most recent checklists at the park's own eBird hotspots include each bird, and how many different observers made them, with the dates and the public hotspot ids and names. No checklist, observer name or finer place is kept, and no species list is republished.
+- Terms: used under the eBird API terms of use, non-commercial and credited. The owner confirmed on 6 December 2026 that these terms allow this use.
+- Credit line: "eBird. An online database of bird distribution and abundance. eBird, Cornell Lab of Ornithology, Ithaca, New York. Available: https://www.ebird.org. (Accessed: 6 December 2026)." The site's Sources page gives the line for each state with the date its counts were read.
+
 ## Code and fonts used
 
 - Walking for Nothing: character engine code (`docs/design/characters/engine/`) is adapted from Tony Joy's own project. It is covered by LICENSE.

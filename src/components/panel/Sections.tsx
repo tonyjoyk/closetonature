@@ -191,6 +191,23 @@ type LinkSource = NonNullable<ParkLink['evidence']>;
 
 /** One source: its name as a link, then its year, or what its records are. */
 function SourceText({ src, radiusKm = null }: { src: LinkSource; radiusKm?: number | null }) {
+  const link = (
+    <a class="ui-link" href={src.url} target="_blank" rel="noopener noreferrer">
+      {src.name}
+      <span class="sr-only"> {panelText.newTab}</span>
+    </a>
+  );
+  // eBird: "39 of the 68 most recent eBird checklists at the park's hotspots, by 26 observers, 2019 to 2026".
+  // The link goes to the park's first hotspot page; nothing more precise is shown.
+  if (src.kind === 'ebird') {
+    return (
+      <>
+        {placesCopy.ebirdCount(src.records ?? 0, src.sampled ?? src.records ?? 0)}
+        {link}
+        {placesCopy.ebirdTail(src.observers ?? 0, src.since, src.until ?? null)}
+      </>
+    );
+  }
   const tail =
     src.kind === 'community'
       ? placesCopy.communityRecords(src.observers ?? 0, src.since)
@@ -199,16 +216,13 @@ function SourceText({ src, radiusKm = null }: { src: LinkSource; radiusKm?: numb
         : placesCopy.sourceYear(src.year);
   return (
     <>
-      <a class="ui-link" href={src.url} target="_blank" rel="noopener noreferrer">
-        {src.name}
-        <span class="sr-only"> {panelText.newTab}</span>
-      </a>
+      {link}
       {tail}
     </>
   );
 }
 
-const isRecords = (src: LinkSource) => src.kind === 'community' || src.kind === 'gbif';
+const isRecords = (src: LinkSource) => src.kind === 'community' || src.kind === 'gbif' || src.kind === 'ebird';
 
 /** How sure we are of one park, in words, with the source (evidence ladder). */
 /** radiusKm: the park's GBIF counting distance, so a count says how far it reaches (review F3). */
@@ -216,8 +230,8 @@ function LinkEvidence({ link, radiusKm }: { link: ParkLink; radiusKm: number | n
   const e = link.evidence;
   if (link.status === 'confirmed' && e) {
     return (
-      <p class="ap-place-evidence" data-status="confirmed">
-        {isRecords(e) ? placesCopy.recordedOn : placesCopy.listedIn}
+      <p class="ap-place-evidence" data-status="confirmed" data-source={e.kind}>
+        {e.kind === 'ebird' && !link.also ? placesCopy.ebirdHere : isRecords(e) ? placesCopy.recordedOn : placesCopy.listedIn}
         <SourceText src={e} radiusKm={radiusKm} />
         {link.also && (
           <>
@@ -232,8 +246,9 @@ function LinkEvidence({ link, radiusKm }: { link: ParkLink; radiusKm: number | n
   }
   if (link.status === 'likely' && e) {
     return (
-      <p class="ap-place-evidence" data-status="likely">
+      <p class="ap-place-evidence" data-status="likely" data-source={e.kind}>
         <span class="ap-place-status">{placesCopy.likely}</span> {placesCopy.basedOnOne}
+        {e.kind === 'ebird' && placesCopy.ebirdOn}
         <SourceText src={e} radiusKm={radiusKm} />
         {placesCopy.end}
       </p>

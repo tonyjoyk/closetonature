@@ -92,7 +92,7 @@ export const howWeScore = {
     lead: 'We show where an animal lives by park only. We never show a more exact place. Each park on an animal says how sure we are.',
     labels: [
       [
-        'Listed in a source, or Recorded on a source',
+        'Listed in a source, Recorded on a source, or Recorded here',
         'An official report or a study names the animal in this park, or several people have recorded it there. Two weaker sources that agree also count. We name each source and its year.',
       ],
       [
@@ -105,6 +105,9 @@ export const howWeScore = {
     /** smallest and largest counting distance, read from the parks in the data */
     gbif: (smallestKm: string, largestKm: string) =>
       `GBIF is a worldwide database of wildlife records. We count records within a set distance of each park, from ${smallestKm} km for the smallest parks to ${largestKm} km for the largest. So a record we count may lie outside the park.`,
+    /** eBird (step E1): the rule in plain words; counts come from the data */
+    ebird: (usual: number) =>
+      `For birds we also use eBird, an online database of bird checklists. For each park we read recent checklists, usually the ${usual} most recent, at the eBird hotspots named for that park, within the park's counting distance or 3 km for the smallest parks. A bird on 5 or more of them, from 3 or more people, in the last 10 years, counts as recorded here. Fewer counts as one weaker source. A bird only on a hotspot's long-term list does not count. Many GBIF records come from eBird and iNaturalist, so the three count as one source together, never as two.`,
     note: 'Records with hidden or rough locations never count. If a source says the animal is not in a park, we leave that park out.',
     checked: 'A research pass matched the sources to the parks. A person has not checked the matches yet. We opened every source on 5 Dec 2026.',
     sourcesLink: 'The sources we use for parks',
@@ -158,6 +161,11 @@ export const sources = {
   evidenceColumns: { source: 'Source', publisher: 'Who made it', licence: 'Licence', links: 'Pairs it backs' },
   evidenceLinks: (n: number) => plural(n, 'animal and park pair', 'animal and park pairs'),
   evidenceChecked: (date: string) => `We opened every source on ${date}.`,
+  /** eBird, per state (step E1): what we took and the date read, then eBird's own credit line */
+  ebirdTook: (date: string) =>
+    `eBird: we took counts only. For each park, how many of the most recent checklists at the park's own eBird hotspots include each bird, and how many people made them. We keep no checklist, no name and no place finer than the park. Read on ${date}.`,
+  ebirdCredit: (date: string) =>
+    `eBird. An online database of bird distribution and abundance. eBird, Cornell Lab of Ornithology, Ithaca, New York. Available: https://www.ebird.org. (Accessed: ${date}).`,
   howWeConfirm: 'How we confirm a park',
   mapHeading: 'Map credits',
   mapCredits: [

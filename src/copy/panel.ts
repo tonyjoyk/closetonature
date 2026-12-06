@@ -214,6 +214,18 @@ export const places = {
   /** the park's counting distance comes from the data (review F3); without it, "near the park" */
   gbifRecords: (records: number, since: number | null, radiusKm: number | null) =>
     `, ${plural(records, 'record', 'records')} ${radiusKm ? `within ${radiusKm} km of` : 'near'} the park${since ? ` since ${since}` : ''}`,
+  /**
+   * eBird (step E1): the recent checklists at the park's own hotspots. Alone and confirmed: "Recorded here. On 39
+   * of the 68 most recent eBird checklists at the park's hotspots, by 26 observers, 2019 to 2026." Likely:
+   * "... Based on one source only: on 3 of the 40 most recent eBird checklists ...". Park level only.
+   */
+  ebirdHere: 'Recorded here. On ',
+  ebirdOn: 'on ',
+  ebirdCount: (records: number, sampled: number) => `${records} of the ${sampled} most recent `,
+  ebirdTail: (observers: number, from: number | null, until: number | null) =>
+    ` checklists at the park's hotspots, by ${plural(observers, 'observer', 'observers')}${
+      from && until ? (from === until ? `, in ${from}` : `, ${from} to ${until}`) : ''
+    }`,
   end: '.',
   howWeConfirm: 'How we confirm a park',
   /** a light entry with no park link: sightings are blurred and no source names a park yet */

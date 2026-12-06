@@ -5,6 +5,7 @@ import { howWeScore as t } from '../copy/pages';
 import { titles } from '../copy/site';
 import { url } from '../lib/url';
 import { loadIndex, stateSlugs } from '../lib/published';
+import { EBIRD } from '../../scripts/data/schema.mjs';
 
 // The GBIF counting distance, smallest and largest, read from the parks of every state (review F2, G6b).
 const radii = stateSlugs().flatMap((s) => loadIndex(s).parks.map((p) => p.radiusKm));
@@ -58,6 +59,7 @@ const km = (n: number) => String(Math.round(n * 10) / 10);
     </ul>
     <p>{t.parks.about}</p>
     <p class="doc-small">{t.parks.gbif(km(Math.min(...radii)), km(Math.max(...radii)))} {t.parks.note} {t.parks.checked} <a class="ui-link" href={url('sources/#evidence')}>{t.parks.sourcesLink}</a></p>
+    <p class="doc-small" id="ebird">{t.parks.ebird(EBIRD.maxChecklists)}</p>
   </section>
 
   <p class="doc-small">{t.footer} <a class="ui-link" href={url('sources/')}>{t.sourcesLink}</a></p>
