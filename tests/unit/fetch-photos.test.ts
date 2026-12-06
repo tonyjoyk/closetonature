@@ -187,6 +187,8 @@ describe('Commons answers', () => {
     expect(urls[1]).toMatch(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\//);
     expect(urls.at(-1)).toBe('https://upload.wikimedia.org/wikipedia/commons/9/98/Elephas_maximus_%28Bandipur%29.jpg');
     expect(urls.every((u: string) => !u.includes('?'))).toBe(true);
+    // Large thumbnails come before the original, which Wikimedia sometimes refuses with HTTP 429.
+    expect(urls.at(-2)).toBe('https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Elephas_maximus_%28Bandipur%29.jpg/500px-Elephas_maximus_%28Bandipur%29.jpg');
   });
 
   it('reads free lead images from Wikipedia', () => {

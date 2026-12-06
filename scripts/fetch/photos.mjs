@@ -221,7 +221,13 @@ export function downloadUrls(info) {
   const thumb = clean(info.thumburl);
   const urls = [thumb];
   if (thumb && thumb.startsWith('https://thumb.wikimedia.org/')) urls.push(thumb.replace('https://thumb.wikimedia.org/', 'https://upload.wikimedia.org/'));
-  urls.push(clean(info.url));
+  // Wikimedia can refuse an original (HTTP 429) while it serves standard-width thumbnails, and a file narrower
+  // than the thumbnail width gets the original as its "thumb". So large thumbnails come before the original
+  // (merged from the Goa copy of this script, step G4; docs/learnings.md).
+  const orig = clean(info.url);
+  const m = orig && /^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons)\/([0-9a-f]\/[0-9a-f]{2})\/([^/]+)$/.exec(orig);
+  if (m && !/\.(png|tiff?)$/i.test(m[3])) for (const w of [1280, 960, 500]) urls.push(`${m[1]}/thumb/${m[2]}/${m[3]}/${w}px-${m[3]}`);
+  urls.push(orig);
   return [...new Set(urls.filter(Boolean))];
 }
 
