@@ -15,7 +15,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 KERALA_JSON = os.path.join(REPO, 'docs', 'ideation', 'geo', 'kerala.json')
-OUT_TILES = os.environ.get('TILES_OUT', os.path.join(REPO, 'public', 'tiles'))
+OUT_TILES = os.environ.get('TILES_OUT', os.path.join(REPO, 'public', 'tiles', 'kerala'))
 OUT_GEO = os.environ.get('TILES_GEO_OUT', os.path.join(REPO, 'public', 'geo'))
 CACHE = os.environ.get('TILES_CACHE', os.path.join(os.path.expanduser('~'), '.cache', 'closetonature-tiles'))
 WORK = os.environ.get('TILES_WORK', os.path.join(CACHE, 'work'))

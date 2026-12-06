@@ -8,6 +8,6 @@ cd "$(dirname "$0")"
 python3 fetch.py          # Terrain Tiles + WorldCover overviews -> coarse and fine master grids
 python3 rivers.py         # rivers traced from the elevation data
 python3 outline.py        # public/geo/kerala-outline.geojson
-python3 render.py         # public/tiles/{z}/{x}/{y}.webp and public/tiles/meta.json
+python3 render.py         # public/tiles/kerala/{z}/{x}/{y}.webp and public/tiles/kerala/meta.json
 python3 check.py          # gates: complete, size, park positions, pictures
 node maplibre-shot.mjs    # the tiles and outline in MapLibre, as the app loads them

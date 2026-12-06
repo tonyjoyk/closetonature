@@ -11,7 +11,7 @@ import { chromium } from '@playwright/test';
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const OUT = process.argv[2] ?? process.env.TILES_CHECK ?? join(homedir(), '.cache', 'closetonature-tiles', 'check');
 mkdirSync(OUT, { recursive: true });
-const meta = JSON.parse(readFileSync(join(ROOT, 'public', 'tiles', 'meta.json'), 'utf8'));
+const meta = JSON.parse(readFileSync(join(ROOT, 'public', 'tiles', 'kerala', 'meta.json'), 'utf8'));
 const TYPES = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.geojson': 'application/json', '.webp': 'image/webp' };
 
 const page = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/maplibre/maplibre-gl.css">
@@ -24,7 +24,7 @@ const map = new maplibregl.Map({
   container: 'map', attributionControl: false, minZoom: 5, maxZoom: 11, maxBounds: [[b[0], b[1]], [b[2], b[3]]],
   bounds: [[74.86, 8.29], [77.42, 12.8]], fitBoundsOptions: { padding: 14 },
   style: { version: 8, sources: {
-      base: { type: 'raster', tiles: [location.origin + '/closetonature/tiles/{z}/{x}/{y}.webp'], tileSize: 256, minzoom: 6, maxzoom: 11, bounds: b },
+      base: { type: 'raster', tiles: [location.origin + '/closetonature/tiles/kerala/{z}/{x}/{y}.webp'], tileSize: 256, minzoom: 6, maxzoom: 11, bounds: b },
       outline: { type: 'geojson', data: '/closetonature/geo/kerala-outline.geojson' } },
     layers: [ { id: 'base', type: 'raster', source: 'base' },
       { id: 'border', type: 'line', source: 'outline', filter: ['==', ['get', 'part'], 'land-border'], paint: { 'line-color': '#1E2B2F', 'line-width': 1.1 } } ] },

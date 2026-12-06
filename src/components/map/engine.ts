@@ -5,7 +5,7 @@ import * as maplibregl from 'maplibre-gl';
 import type { LngLatBoundsLike, Map as MapLibreMap, PointLike } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import meta from '../../../public/tiles/meta.json';
+import meta from '../../../public/tiles/kerala/meta.json';
 import { KERALA_VIEW, bboxOf, type Bbox, type LonLat } from '../../lib/geo';
 import { url } from '../../lib/url';
 
@@ -59,7 +59,7 @@ export function createEngine(container: HTMLElement, opts: { motionMs: () => num
   maplibregl.setWorkerUrl(workerUrl);
   const tileBounds = meta.bounds as Bbox;
   // Tile URLs must be absolute for the worker. The base path comes from url() (rule C-4).
-  const tiles = `${location.origin}${url('tiles/')}{z}/{x}/{y}.webp`;
+  const tiles = `${location.origin}${url('tiles/kerala/')}{z}/{x}/{y}.webp`;
   // Colours come from the tokens (DESIGN.md DS-1).
   const css = getComputedStyle(container);
   const paper = css.getPropertyValue('--paper').trim() || 'white';

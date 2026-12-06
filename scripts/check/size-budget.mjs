@@ -132,7 +132,7 @@ export function measure(root = ROOT) {
     missing: !existsSync(indexJson),
   });
 
-  const tiles = walk(join(dist, 'tiles', String(FIRST_VIEW_TILE_ZOOM))).filter((f) => f.endsWith('.webp'));
+  const tiles = walk(join(dist, 'tiles', 'kerala', String(FIRST_VIEW_TILE_ZOOM))).filter((f) => f.endsWith('.webp'));
   rows.push({
     name: 'First-view tiles',
     bytes: tiles.reduce((n, f) => n + gz(readFileSync(f)), 0),

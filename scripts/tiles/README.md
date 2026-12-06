@@ -1,6 +1,6 @@
 # Base map tiles
 
-Builds `public/tiles/{z}/{x}/{y}.webp` (the Contour V1 Full relief look, the `relief-natural` style, natural colour) and `public/geo/kerala-outline.geojson`. Adapted from `docs/design/branding/basemaps/build/`, which is left unchanged.
+Builds `public/tiles/kerala/{z}/{x}/{y}.webp` (the Contour V1 Full relief look, the `relief-natural` style, natural colour) and `public/geo/kerala-outline.geojson`. Adapted from `docs/design/branding/basemaps/build/`, which is left unchanged.
 
 ## Rebuild
 
@@ -17,7 +17,7 @@ Steps: `fetch.py` (source grids) → `rivers.py` → `outline.py` → `render.py
 
 | | |
 | --- | --- |
-| Tiles | 256 px WebP, tile zoom 6 to 11. 1,312 tiles, about 2.7 MB. `public/tiles/meta.json` holds the bounds, zooms, count and credit line. |
+| Tiles | 256 px WebP, tile zoom 6 to 11. 1,312 tiles, about 2.7 MB. `public/tiles/kerala/meta.json` holds the bounds, zooms, count and credit line. |
 | Bounds | Kerala's bounding box plus 0.5° north and south, and 1.2° east and west (73.67, 7.79, 78.61, 13.30). The plan asked for 0.5° all round. The wider east and west margin lets the whole state fit a 640 × 668 pane with `maxBounds` set to these bounds. |
 | Data per zoom | Zoom 6 to 9: WorldCover 1/32 overview (about 300 m) and Terrarium zoom 9. Zoom 10 and 11: WorldCover 1/8 overview (about 75 m) and Terrarium zoom 11. |
 | Look | The colours and blending of `relief-natural`. The neighbouring states fade 80% towards paper, with a soft edge (0.35 km). The sea comes from the land-cover data, and Kerala's colour reaches the coast the data shows. Rivers are traced from the elevation data. They show inside Kerala only, and not on the flat coastal plain or over lakes. No border line is baked into the tiles. |
