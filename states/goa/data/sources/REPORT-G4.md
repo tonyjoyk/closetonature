@@ -22,7 +22,7 @@ Run on 5 Dec 2026 with the Goa copies of the fetch scripts in `states/goa/script
 - Not resolved: nothing. Notes for a person:
   - `malabar-pit-viper` (Q109232820) has no Red List status (P141) on Wikidata, so no sourced risk category is written; the curated draft (LC) stays a draft.
   - `salim-ali`: Wikidata's website is http only (goatourism.gov.in), so no `official_url` is written. The Wikidata label has a stray full stop, so the park name is not marked sourced.
-  - Names that differ from the Wikidata English label (curated name stays a draft or keeps its earlier status): `bengal-monitor` ("Varanus bengalensis"), `bicoloured-frog` ("Bicolored frog"), `black-footed-grey-langur` ("Semnopithecus hypoleucos"), `four-horned-antelope` ("Tetracerus quadricornis"), `gaur` ("Bos gaurus"), `grey-slender-loris` ("Loris lydekkerianus"), `hump-nosed-pit-viper` ("Hypnale hypnale"), `indian-muntjac` ("Muntiacus vaginalis"), `indian-rock-python` ("Python molurus"), `malabar-giant-squirrel` ("Indian giant squirrel"), `malabar-gliding-frog` ("Rhacophorus malabaricus"), `malabar-parakeet` ("Blue-winged Parakeet"), `malabar-pied-hornbill` ("Indian Pied Hornbill"), `malabar-tree-toad` ("Pedostibes tuberculosus"), `mugger-crocodile` ("Indus Crocodile"), `olive-ridley-turtle` ("Lepidochelys olivacea"), `spotted-deer` ("Chital").
+  - Names that differ from the Wikidata English label (curated name stays a draft or keeps its earlier status): `bengal-monitor` ("Varanus bengalensis"), `bicoloured-frog` ("Bicolored frog"), `black-footed-grey-langur` ("Semnopithecus hypoleucos"), `four-horned-antelope` ("Tetracerus quadricornis"), `gaur` ("Bos gaurus"), `grey-slender-loris` ("Loris lydekkerianus"), `hump-nosed-viper` ("Hypnale hypnale"), `barking-deer` ("Muntiacus vaginalis"), `indian-rock-python` ("Python molurus"), `malabar-giant-squirrel` ("Indian giant squirrel"), `malabar-gliding-frog` ("Rhacophorus malabaricus"), `malabar-parakeet` ("Blue-winged Parakeet"), `malabar-pied-hornbill` ("Indian Pied Hornbill"), `malabar-tree-toad` ("Pedostibes tuberculosus"), `mugger-crocodile` ("Indus Crocodile"), `olive-ridley-turtle` ("Lepidochelys olivacea"), `spotted-deer` ("Chital").
   - Red List category mismatches against the drafts: none.
 
 ## Photos
@@ -37,8 +37,8 @@ The 27 shared animals keep Kerala's files in `public/photos/` (by slug); their p
 | flame-throated-bulbul | Shino jacob koottanad | Shino jacob koottanad, CC BY-SA 4.0 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Flame-throated_bulbul_(Rubigula_gularis).jpg | 128, 480, 1200 px wide |
 | four-horned-antelope | Mohan Raj | Mohan Raj, CC BY-SA 3.0 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Four-horned_Antelope.JPG | 128, 390, 390 px wide |
 | grey-slender-loris | Kalyan Varma (Kalyanvarma) | Kalyan Varma (Kalyanvarma), CC BY-SA 4.0 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Slender_Loris.jpg | 128, 480, 1200 px wide |
-| hump-nosed-pit-viper | Vssekm at en.wikipedia | Vssekm at en.wikipedia, Public domain | Public domain | https://commons.wikimedia.org/wiki/File:Babysnake800pix.jpg | 128, 480, 800 px wide |
-| indian-muntjac | Cks3976 | Cks3976, CC BY-SA 3.0 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:MUNTJAC_NHOLE.jpg | 128, 480, 1200 px wide |
+| hump-nosed-viper | Vssekm at en.wikipedia | Vssekm at en.wikipedia, Public domain | Public domain | https://commons.wikimedia.org/wiki/File:Babysnake800pix.jpg | 128, 480, 800 px wide |
+| barking-deer | Cks3976 | Cks3976, CC BY-SA 3.0 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:MUNTJAC_NHOLE.jpg | 128, 480, 1200 px wide |
 | indian-ocean-humpback-dolphin | Mandy | Mandy, CC BY 2.0 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Dolphin-Musandam_2.jpg | 128, 480, 744 px wide |
 | indian-pangolin | Dushy Ranetunge | Dushy Ranetunge, CC BY-SA 3.0 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Scaly_ant_eater_by_Dushy_Ranetunge_2.jpg | 128, 480, 600 px wide |
 | lesser-whistling-duck | Olaf Oliviero Riemer | Olaf Oliviero Riemer, CC BY-SA 3.0 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Dendrocygna_javanica_(Lesser_Whistling_Duck_-_Zwergpfeifgans)_Weltvogelpark_Walsrode_2012-009.jpg | 128, 480, 1200 px wide |
@@ -75,8 +75,8 @@ Table: for each animal, its curated parks as `park: exact / obscured / unknown`.
 | great-hornbill | mollem: 0 / 0 / 0 -; mhadei: 0 / 0 / 0 -; netravali: 1 / 0 / 0 weak |
 | grey-junglefowl | mollem: 0 / 0 / 582 -; bondla: 0 / 0 / 16 - |
 | grey-slender-loris | mollem: 0 / 0 / 0 -; cotigao: 1 / 0 / 0 weak; mhadei: 0 / 1 / 0 - |
-| hump-nosed-pit-viper | mollem: 38 / 7 / 19 Y; cotigao: 5 / 2 / 0 Y; mhadei: 0 / 0 / 0 - |
-| indian-muntjac | mollem: 0 / 0 / 0 - |
+| hump-nosed-viper | mollem: 38 / 7 / 19 Y; cotigao: 5 / 2 / 0 Y; mhadei: 0 / 0 / 0 - |
+| barking-deer | mollem: 0 / 0 / 0 - |
 | indian-ocean-humpback-dolphin | salim-ali: 0 / 0 / 0 - |
 | indian-pangolin | mollem: 0 / 0 / 0 -; cotigao: 0 / 0 / 0 -; mhadei: 0 / 0 / 0 - |
 | indian-rock-python | mollem: 0 / 2 / 0 -; mhadei: 0 / 0 / 0 - |
@@ -103,7 +103,7 @@ Table: for each animal, its curated parks as `park: exact / obscured / unknown`.
 | sri-lanka-frogmouth | mollem: 8 / 0 / 387 Y; bondla: 0 / 0 / 2 - |
 | white-bellied-sea-eagle | salim-ali: 0 / 0 / 77 - |
 
-- Links with exact-record support (3 or more): 13 of 80: black-footed-grey-langur at mollem (3); black-footed-grey-langur at bondla (3); bonnet-macaque at mollem (24); flame-throated-bulbul at mollem (10); hump-nosed-pit-viper at mollem (38); hump-nosed-pit-viper at cotigao (5); malabar-giant-squirrel at mollem (15); malabar-grey-hornbill at mollem (13); malabar-parakeet at mollem (5); malabar-pit-viper at mollem (11); malabar-pit-viper at mhadei (5); malabar-whistling-thrush at mollem (4); sri-lanka-frogmouth at mollem (8).
+- Links with exact-record support (3 or more): 13 of 80: black-footed-grey-langur at mollem (3); black-footed-grey-langur at bondla (3); bonnet-macaque at mollem (24); flame-throated-bulbul at mollem (10); hump-nosed-viper at mollem (38); hump-nosed-viper at cotigao (5); malabar-giant-squirrel at mollem (15); malabar-grey-hornbill at mollem (13); malabar-parakeet at mollem (5); malabar-pit-viper at mollem (11); malabar-pit-viper at mhadei (5); malabar-whistling-thrush at mollem (4); sri-lanka-frogmouth at mollem (8).
 - 30 of 40 animals have no park with 3 or more exact records. GBIF alone confirms little in Goa: the parks are small, records are few, and threatened animals are obscured. The evidence ladder (G5) has to rely on park checklists and reports, as in Kerala.
 - Suggestions in parks the author did not list (3 or more exact records; reported, never published as links): bonnet-macaque at bondla; malabar-gliding-frog at bhagwan-mahaveer-mollem; malabar-trogon at bhagwan-mahaveer-mollem.
 - Total records seen but not counted as evidence in curated pairs: 47 obscured, 7674 unknown precision.

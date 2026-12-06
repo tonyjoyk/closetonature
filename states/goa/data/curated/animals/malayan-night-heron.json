@@ -55,10 +55,11 @@
   },
   "parks": {
     "value": [
-      "netravali"
+      "netravali",
+      "bhagwan-mahaveer-mollem"
     ],
     "status": "draft",
-    "basis": "Netravali names it as a rare bird on its Wikipedia park page (read 2026-12-05)."
+    "basis": "Netravali names it as a rare bird on its Wikipedia park page (read 2026-12-05). Added 6 Dec 2026 on the owner's decision: Bhagwan Mahaveer (Mollem), confirmed in park-evidence.json."
   },
   "favourite_food": {
     "value": "Worms, insects, small frogs and other small animals of the forest floor.",

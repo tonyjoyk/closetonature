@@ -5,7 +5,7 @@ const out = root + 'states/goa/data/sources/g1/';
 const shared = ['bengal-tiger','leopard','gaur','sloth-bear','dhole','sambar','spotted-deer','malabar-giant-squirrel','bonnet-macaque','smooth-coated-otter','king-cobra','indian-rock-python','bengal-monitor','mugger-crocodile','malabar-pit-viper'];
 const ids = {};
 for (const s of shared) ids[s] = JSON.parse(readFileSync(`${root}data/curated/animals/${s}.json`)).wikidata_id;
-Object.assign(ids, { muntjac:'Q533451','four-horned-antelope':'Q273580','indian-pangolin':'Q752467','grey-slender-loris':'Q262590','black-footed-grey-langur':'Q980085','humpback-dolphin':'Q3017051','hump-nosed-pit-viper':'Q2715959','olive-ridley-turtle':'Q282385' });
+Object.assign(ids, { muntjac:'Q533451','four-horned-antelope':'Q273580','indian-pangolin':'Q752467','grey-slender-loris':'Q262590','black-footed-grey-langur':'Q980085','humpback-dolphin':'Q3017051','hump-nosed-viper':'Q2715959','olive-ridley-turtle':'Q282385' });
 const snap = {};
 for (const [slug, q] of Object.entries(ids)) {
   const j = JSON.parse(await politeGet(`https://www.wikidata.org/wiki/Special:EntityData/${q}.json`));

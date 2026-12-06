@@ -49,18 +49,14 @@
     "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
   },
   "parks": {
-    "value": [
-      "cotigao"
-    ],
+    "value": [],
     "status": "draft",
-    "basis": "PLACEHOLDER, NEEDS THE OWNER'S DECISION. Olive ridleys nest on beaches, outside all six core parks (PRD option C covers coastal sites). The schema needs at least one park, so Cotigao, the southernmost sanctuary, stands in. Not verified."
+    "basis": "No sanctuary is named by a source yet, because it nests on beaches outside the sanctuaries."
   },
-  "park_notes": {
-    "value": {
-      "cotigao": "Nests on beaches, not inside the sanctuary. Park link not confirmed."
-    },
+  "place": {
+    "value": "coast",
     "status": "draft",
-    "basis": "A short note written for Goa from general knowledge and the Wikipedia reading named above; not checked."
+    "basis": "The notes in park-evidence.json say it nests on beaches, and a 2026 article names two South Goa beaches, but peer review is not confirmed, so no beach is named."
   },
   "favourite_food": {
     "value": "Crabs, shrimp, jellyfish and algae.",

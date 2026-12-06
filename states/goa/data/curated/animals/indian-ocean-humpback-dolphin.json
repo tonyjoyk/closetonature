@@ -63,18 +63,14 @@
     "basis": "General knowledge of watching this animal in Goa; not checked against a field guide."
   },
   "parks": {
-    "value": [
-      "salim-ali"
-    ],
+    "value": [],
     "status": "draft",
-    "basis": "PLACEHOLDER, NEEDS THE OWNER'S DECISION. The animal lives off the coast, outside all six core parks (PRD option C covers coastal sites). The schema needs at least one park, so Salim Ali on the Mandovi estuary stands in. Not verified."
+    "basis": "No sanctuary is named by a source yet, because it lives off the coast outside the sanctuaries."
   },
-  "park_notes": {
-    "value": {
-      "salim-ali": "Seen at sea or in the estuary mouth, not inside the sanctuary. Park link not confirmed."
-    },
+  "place": {
+    "value": "coast",
     "status": "draft",
-    "basis": "A short note written for Goa from general knowledge and the Wikipedia reading named above; not checked."
+    "basis": "The notes in park-evidence.json cite a 2025 paper on dolphin surveys along the coast of Goa and G4 records only on the coast and at river mouths, so coast fits better than open sea."
   },
   "favourite_food": {
     "value": "Fish and squid.",

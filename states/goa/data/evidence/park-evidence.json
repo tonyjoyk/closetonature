@@ -630,7 +630,7 @@
    "link_type": "curated"
   },
   {
-   "animal": "indian-muntjac",
+   "animal": "barking-deer",
    "park": "bhagwan-mahaveer-mollem",
    "verdict": "likely",
    "tier": "3",
@@ -1243,7 +1243,7 @@
    "note": "No source names this bird in the Salim Ali Bird Sanctuary. The sanctuary's own bird list (Goa Forest Department) and eBird hotspot lists could not be reached; GBIF holds hundreds of eBird records near the sanctuary but without a coordinate uncertainty, which never count. The Mollem bird checklist lists it (recorded separately). The 2005 NCF survey saw it at Mhadei."
   },
   {
-   "animal": "hump-nosed-pit-viper",
+   "animal": "hump-nosed-viper",
    "park": "cotigao",
    "verdict": "confirmed",
    "tier": "3",
@@ -1265,7 +1265,7 @@
    "note": "The 2010 survey is older than 15 years (tier 3); with 5 exact records from 5 recorders, two independent tier 3 sources."
   },
   {
-   "animal": "hump-nosed-pit-viper",
+   "animal": "hump-nosed-viper",
    "park": "bhagwan-mahaveer-mollem",
    "verdict": "confirmed",
    "tier": "3",
@@ -1293,7 +1293,7 @@
    ]
   },
   {
-   "animal": "hump-nosed-pit-viper",
+   "animal": "hump-nosed-viper",
    "park": "mhadei",
    "verdict": "likely",
    "tier": "3",

@@ -84,10 +84,13 @@
   "parks": {
     "value": [
       "bondla",
-      "bhagwan-mahaveer-mollem"
+      "bhagwan-mahaveer-mollem",
+      "netravali",
+      "cotigao",
+      "mhadei"
     ],
     "status": "draft",
-    "basis": "Named for this bird on the Wikipedia park pages of Bondla and Mollem, read on 2026-12-05."
+    "basis": "Named for this bird on the Wikipedia park pages of Bondla and Mollem, read on 2026-12-05. Added 6 Dec 2026 on the owner's decision: Netravali, confirmed in park-evidence.json. Added 6 Dec 2026 on the owner's decision: Cotigao, confirmed in park-evidence.json. Added 6 Dec 2026 on the owner's decision: Mhadei, confirmed in park-evidence.json."
   },
   "favourite_food": {
     "value": "Insects, such as moths and beetles, caught at night.",

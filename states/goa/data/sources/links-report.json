@@ -49,8 +49,8 @@
       "result": "ok",
       "status": 200,
       "found_in": [
-        "data/sources/commons.json: animals.hump-nosed-pit-viper.photo.value.file_page",
-        "data/sources/commons.json: animals.hump-nosed-pit-viper.photo.source.url"
+        "data/sources/commons.json: animals.hump-nosed-viper.photo.value.file_page",
+        "data/sources/commons.json: animals.hump-nosed-viper.photo.source.url"
       ]
     },
     {
@@ -247,8 +247,8 @@
       "result": "ok",
       "status": 200,
       "found_in": [
-        "data/sources/commons.json: animals.indian-muntjac.photo.value.file_page",
-        "data/sources/commons.json: animals.indian-muntjac.photo.source.url"
+        "data/sources/commons.json: animals.barking-deer.photo.value.file_page",
+        "data/sources/commons.json: animals.barking-deer.photo.source.url"
       ]
     },
     {
@@ -397,7 +397,7 @@
         "data/sources/commons.json: animals.olive-ridley-turtle.photo.value.licence_url",
         "data/sources/commons.json: animals.oriental-darter.photo.value.licence_url",
         "data/sources/commons.json: animals.smooth-coated-otter.photo.value.licence_url",
-        "data/sources/commons.json: animals.indian-muntjac.photo.value.licence_url"
+        "data/sources/commons.json: animals.barking-deer.photo.value.licence_url"
       ]
     },
     {
@@ -636,8 +636,8 @@
       "result": "ok",
       "status": 200,
       "found_in": [
-        "data/sources/wikidata.json: animals.hump-nosed-pit-viper.wikipedia.value",
-        "data/curated/animals/hump-nosed-pit-viper.json: wikipedia.value"
+        "data/sources/wikidata.json: animals.hump-nosed-viper.wikipedia.value",
+        "data/curated/animals/hump-nosed-viper.json: wikipedia.value"
       ]
     },
     {
@@ -796,8 +796,8 @@
       "result": "ok",
       "status": 200,
       "found_in": [
-        "data/sources/wikidata.json: animals.indian-muntjac.wikipedia.value",
-        "data/curated/animals/indian-muntjac.json: wikipedia.value"
+        "data/sources/wikidata.json: animals.barking-deer.wikipedia.value",
+        "data/curated/animals/barking-deer.json: wikipedia.value"
       ]
     },
     {
@@ -924,7 +924,7 @@
       "result": "blocked",
       "status": 403,
       "found_in": [
-        "data/sources/wikidata.json: animals.indian-muntjac.risk_category.source.url"
+        "data/sources/wikidata.json: animals.barking-deer.risk_category.source.url"
       ]
     },
     {
@@ -964,7 +964,7 @@
       "result": "blocked",
       "status": 403,
       "found_in": [
-        "data/sources/wikidata.json: animals.hump-nosed-pit-viper.risk_category.source.url"
+        "data/sources/wikidata.json: animals.hump-nosed-viper.risk_category.source.url"
       ]
     },
     {
@@ -1435,7 +1435,7 @@
       "result": "ok",
       "status": 200,
       "found_in": [
-        "data/sources/wikidata.json: animals.hump-nosed-pit-viper.wikipedia.source.url"
+        "data/sources/wikidata.json: animals.hump-nosed-viper.wikipedia.source.url"
       ]
     },
     {
@@ -1513,7 +1513,7 @@
       "result": "ok",
       "status": 200,
       "found_in": [
-        "data/sources/wikidata.json: animals.indian-muntjac.wikipedia.source.url"
+        "data/sources/wikidata.json: animals.barking-deer.wikipedia.source.url"
       ]
     },
     {
@@ -1835,8 +1835,8 @@
       "result": "ok",
       "status": 200,
       "found_in": [
-        "data/curated/animals/hump-nosed-pit-viper.json: wikipedia.source.url",
-        "data/curated/animals/hump-nosed-pit-viper.json: risk_category.source.url"
+        "data/curated/animals/hump-nosed-viper.json: wikipedia.source.url",
+        "data/curated/animals/hump-nosed-viper.json: risk_category.source.url"
       ]
     },
     {
@@ -1881,8 +1881,8 @@
       "result": "ok",
       "status": 200,
       "found_in": [
-        "data/curated/animals/indian-muntjac.json: wikipedia.source.url",
-        "data/curated/animals/indian-muntjac.json: risk_category.source.url"
+        "data/curated/animals/barking-deer.json: wikipedia.source.url",
+        "data/curated/animals/barking-deer.json: risk_category.source.url"
       ]
     },
     {

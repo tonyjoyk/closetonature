@@ -120,7 +120,7 @@ Full table. Every source, quote and note is in `park-evidence.json`.
 | grey-slender-loris | mhadei | curated | likely | 3 | CWU thesis 2025 (abstract) | 2025 |
 | grey-slender-loris | bhagwan-mahaveer-mollem | curated | likely | 3 | Punjabi et al. 2020 | 2020 |
 | grey-slender-loris | cotigao | curated | likely | 3 | GBIF 1 exact | 2026 |
-| indian-muntjac | bhagwan-mahaveer-mollem | curated | likely | 3 | Punjabi et al. 2020 | 2020 |
+| barking-deer | bhagwan-mahaveer-mollem | curated | likely | 3 | Punjabi et al. 2020 | 2020 |
 | spotted-deer | bhagwan-mahaveer-mollem | curated | confirmed | 3 | Punjabi et al. 2020 + GBIF 1 exact | 2020 |
 | spotted-deer | bondla | curated | likely | 3 | NCF survey 2005 | 2005 |
 | malabar-giant-squirrel | bhagwan-mahaveer-mollem | curated | confirmed | 3 | Punjabi et al. 2020 + NCF + GBIF 15 exact | 2020 |
@@ -154,9 +154,9 @@ Full table. Every source, quote and note is in `park-evidence.json`.
 | lesser-whistling-duck | salim-ali | curated | not found | - | None | - |
 | oriental-darter | salim-ali | curated | not found | - | None | - |
 | white-bellied-sea-eagle | salim-ali | curated | not found | - | None | - |
-| hump-nosed-pit-viper | cotigao | curated | confirmed | 3 | Sawant et al. 2010 + GBIF 5 exact | 2010 |
-| hump-nosed-pit-viper | bhagwan-mahaveer-mollem | curated | confirmed | 3 | Sawant et al. 2010 + GBIF 38 exact | 2010 |
-| hump-nosed-pit-viper | mhadei | curated | likely | 3 | Sawant et al. 2010 | 2010 |
+| hump-nosed-viper | cotigao | curated | confirmed | 3 | Sawant et al. 2010 + GBIF 5 exact | 2010 |
+| hump-nosed-viper | bhagwan-mahaveer-mollem | curated | confirmed | 3 | Sawant et al. 2010 + GBIF 38 exact | 2010 |
+| hump-nosed-viper | mhadei | curated | likely | 3 | Sawant et al. 2010 | 2010 |
 | malabar-pit-viper | cotigao | curated | confirmed | 3 | Sawant et al. 2010 + GBIF 1 exact | 2010 |
 | malabar-pit-viper | bhagwan-mahaveer-mollem | curated | confirmed | 3 | Sawant et al. 2010 + GBIF 11 exact | 2010 |
 | malabar-pit-viper | mhadei | curated | confirmed | 3 | Sawant et al. 2010 + GBIF 5 exact (1 recorder) | 2010 |

@@ -65,17 +65,16 @@
   },
   "parks": {
     "value": [
-      "salim-ali"
+      "bhagwan-mahaveer-mollem",
+      "mhadei"
     ],
     "status": "draft",
-    "basis": "PLACE NOT VERIFIED. No park article read on 5 Dec 2026 mentions the otter, and the Goa research inputs say \"unverified\". Salim Ali is the closest fit (Mandovi river estuary, mangroves) and is a guess to be tested by the evidence step."
+    "basis": "No sanctuary is named by a source yet for the place where it lives. Added 6 Dec 2026 on the owner's decision: Bhagwan Mahaveer (Mollem), likely in park-evidence.json. Added 6 Dec 2026 on the owner's decision: Mhadei, likely in park-evidence.json."
   },
-  "park_notes": {
-    "value": {
-      "salim-ali": "Park link not confirmed yet."
-    },
+  "place": {
+    "value": "estuary-river",
     "status": "draft",
-    "basis": "A short note written for Goa from the same general knowledge and Wikipedia reading as the park list; not checked."
+    "basis": "Three papers in park-evidence.json (2022, 2025, 2026, abstracts read) study it in the estuaries and brackish-water fields of the Mandovi and Zuari rivers."
   },
   "favourite_food": {
     "value": "Fish.",

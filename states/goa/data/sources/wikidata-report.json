@@ -287,7 +287,7 @@
         "Slender Loris.jpg"
       ]
     },
-    "hump-nosed-pit-viper": {
+    "hump-nosed-viper": {
       "scientific_name": "Hypnale hypnale",
       "status": "resolved",
       "via": "curated wikidata_id (taxon name matches)",
@@ -308,7 +308,7 @@
         "Babysnake800pix.jpg"
       ]
     },
-    "indian-muntjac": {
+    "barking-deer": {
       "scientific_name": "Muntiacus vaginalis",
       "status": "resolved",
       "via": "curated wikidata_id (taxon name matches)",

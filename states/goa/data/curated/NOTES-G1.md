@@ -8,7 +8,7 @@ Written 5 Dec 2026. Files: `parks/` (6), `animals/` (23). Rebuild with `node sta
 
 Mollem National Park is not a separate park: it sits inside `bhagwan-mahaveer-mollem` (short name "Mollem"). Nanda Lake and Carambolim Lake are not included (PRD option A).
 
-Animal slugs: 15 shared with Kerala keep the Kerala slug (tiger is `bengal-tiger`, chital is `spotted-deer`). 8 new: `indian-muntjac`, `four-horned-antelope`, `indian-pangolin`, `grey-slender-loris`, `black-footed-grey-langur`, `indian-ocean-humpback-dolphin`, `hump-nosed-pit-viper`, `olive-ridley-turtle`.
+Animal slugs: 15 shared with Kerala keep the Kerala slug (tiger is `bengal-tiger`, chital is `spotted-deer`). 8 new: `barking-deer`, `four-horned-antelope`, `indian-pangolin`, `grey-slender-loris`, `black-footed-grey-langur`, `indian-ocean-humpback-dolphin`, `hump-nosed-viper`, `olive-ridley-turtle`.
 
 ## Parks: sourced and draft
 

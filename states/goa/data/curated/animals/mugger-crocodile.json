@@ -50,17 +50,15 @@
   },
   "parks": {
     "value": [
-      "netravali"
+      "bhagwan-mahaveer-mollem"
     ],
     "status": "draft",
-    "basis": "PLACE NOT VERIFIED. No park article read on 5 Dec 2026 mentions wild muggers (the Bondla article lists one only in the zoo), and the Goa research inputs say \"unverified\". Netravali, which has perennial streams, is a guess to be tested by the evidence step."
+    "basis": "No sanctuary is named by a source yet for the place where it lives. Added 6 Dec 2026 on the owner's decision: Bhagwan Mahaveer (Mollem), likely in park-evidence.json."
   },
-  "park_notes": {
-    "value": {
-      "netravali": "Park link not confirmed yet."
-    },
+  "place": {
+    "value": "estuary-river",
     "status": "draft",
-    "basis": "A short note written for Goa from the same general knowledge and Wikipedia reading as the park list; not checked."
+    "basis": "The G4 sighting records in park-evidence.json lie almost all along the Mandovi and Zuari river system."
   },
   "favourite_food": {
     "value": "Fish, plus birds and mammals that come to drink.",

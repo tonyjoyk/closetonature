@@ -148,7 +148,7 @@ for (const s of sharedOrder) save(OUT + `animals/${s}.json`, sharedAnimal(s));
 
 // ---- new for Goa
 const newDefs = [
-  { slug: 'indian-muntjac', group: 'mammals', sci: 'Muntiacus vaginalis', q: mv.id, snap: { label: mv.label, p141: mv.p141, enwiki: mv.enwiki },
+  { slug: 'barking-deer', group: 'mammals', sci: 'Muntiacus vaginalis', q: mv.id, snap: { label: mv.label, p141: mv.p141, enwiki: mv.enwiki },
     name: ['Indian muntjac', `Common name from the Goa PRD and general knowledge (also called barking deer). The English label of Wikidata item ${mv.id} is the scientific name, so it is not sourced. The research inputs list Muntiacus muntjak, but English Wikipedia (read 5 Dec 2026) says that name now covers only Southeast Asian populations and the Indian ones are Muntiacus vaginalis, so this file uses that item.`],
     trend: null, spot: [2, 'Editor\'s estimate: the Goa research inputs count 0 GBIF records since 2015 (under the older name), so the score is capped (proposed REQ-06 cap of 4). A shy deer of the forest floor.'],
     best: [MOLLEM, DRY, 'dawn or dusk'], parks: [[MOLLEM], 'Listed for Mollem in the English Wikipedia article (read 5 Dec 2026) as barking deer, and in the Goa research inputs. Not checked on a park page.'],
@@ -180,7 +180,7 @@ const newDefs = [
     noteMap: { 'salim-ali': 'Seen at sea or in the estuary mouth, not inside the sanctuary. Park link not confirmed.' },
     how: ['Best time: Calm mornings at sea.', 'Season: October to March, the calmer months at sea.', 'Look for: A grey back with a hump and a long beak, rolling at the surface.', 'Bring: Binoculars and a hat.'],
     food: 'Fish and squid.', rel: ['Indo-Pacific humpback dolphin', 'Atlantic humpback dolphin', 'Australian humpback dolphin', 'Bottlenose dolphin'], also: ['Kerala', 'Karnataka', 'Gujarat', 'Oman', 'South Africa'] },
-  { slug: 'hump-nosed-pit-viper', group: 'reptiles', sci: 'Hypnale hypnale', name: ['Hump-nosed pit viper', 'Common English name used in the English Wikipedia articles of Cotigao and Mollem. The English label of the Wikidata item is the scientific name, so it is not sourced.'],
+  { slug: 'hump-nosed-viper', group: 'reptiles', sci: 'Hypnale hypnale', name: ['Hump-nosed pit viper', 'Common English name used in the English Wikipedia articles of Cotigao and Mollem. The English label of the Wikidata item is the scientific name, so it is not sourced.'],
     trend: null, spot: [2, 'Editor\'s estimate: the Goa research inputs count 93 GBIF records since 2015; a small snake that rests among leaf litter and is hard to see.'],
     best: ['cotigao', [6, 7, 8, 9, 10, 11], 'evening'], parks: [['cotigao', MOLLEM, 'mhadei'], SUP],
     how: ['Best time: Evening and after rain.', 'Season: The monsoon and the months after it, June to November.', 'Look for: A small, stout, brown snake with a raised, upturned snout, among dead leaves.', 'Bring: A torch for the forest shade, and binoculars.'],

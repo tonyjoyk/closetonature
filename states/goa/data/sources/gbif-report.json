@@ -107,7 +107,7 @@
       "rank": "SPECIES",
       "matchStatus": "ACCEPTED"
     },
-    "hump-nosed-pit-viper": {
+    "hump-nosed-viper": {
       "scientific_name": "Hypnale hypnale",
       "status": "resolved",
       "key": 2443917,
@@ -115,7 +115,7 @@
       "rank": "SPECIES",
       "matchStatus": "ACCEPTED"
     },
-    "indian-muntjac": {
+    "barking-deer": {
       "scientific_name": "Muntiacus vaginalis",
       "status": "resolved",
       "key": 4262429,
@@ -1365,7 +1365,7 @@
         "radius_km": 0.8
       }
     },
-    "hump-nosed-pit-viper": {
+    "hump-nosed-viper": {
       "bhagwan-mahaveer-mollem": {
         "total": 64,
         "captive": 0,
@@ -1445,7 +1445,7 @@
         "radius_km": 0.8
       }
     },
-    "indian-muntjac": {
+    "barking-deer": {
       "bhagwan-mahaveer-mollem": {
         "total": 0,
         "captive": 0,
