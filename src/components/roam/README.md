@@ -1,6 +1,6 @@
 # Roaming animals on the map
 
-Task T13. Eight animals walk near the parks where the published data says they live. A roamer is a picture of "lives in this park". It is never a sighting, and nothing depends on it: every animal is also in the list.
+Task T13. Eight animals walk near the parks where the published data says they live, in every state whose registry entry has `"roam": true` (Kerala; Goa since G7). A roamer is a picture of "lives in this park". It is never a sighting, and nothing depends on it: every animal is also in the list.
 
 Rules: [character study](../../../docs/research/2026-12-05-character-study/README.md) (ROAM, BUD, CTX, INT, PERF, ACC, NEV), [engine record](../../../docs/research/2026-12-05-character-study/adr-character-engine.md), [build plan 2.6](../../../docs/research/2026-12-05-launch-review/build-plan.md).
 
@@ -28,8 +28,8 @@ Both `?animals=` and `?month=` are remembered for the browser tab (session stora
 | `RoamLayer.tsx` | One real button for each animal, the name tag, the arrow keys. |
 | `runtime.ts` | The overlay canvas, the frame loop, the context for the roam world, and the adapter to the engine. |
 | `species.ts` | Which published animal is which engine file; idle lengths; the clearance box. |
-| `links.ts` | Which species each park may show, and in what order, from the published data. |
-| `../../vendor/characters/` | The engine, the roam world, the species files, the masks and the measured extents. Written by `node scripts/vendor-characters.mjs`; never edited by hand. |
+| `links.ts` | Which species each park may show, and in what order, from the published data. A state's `roamLinks` (Goa: confirmed and likely) leaves out links of other statuses. |
+| `../../vendor/characters/` | The engine, the roam world, the species files, one mask set per state (`roam/masks-<state>.json`) and the measured extents. Written by `node scripts/vendor-characters.mjs`; never edited by hand. |
 | `../../state/roam.ts`, `../../copy/roam.ts` | The switch and the words. |
 
 ## How the rules are met
@@ -60,6 +60,13 @@ These are for whoever owns `docs/design/characters/`. None of them changes a ven
 7. **Only the feet must be on land.** The roam world tests one point. The adapter swaps in a land mask worn down by the body box (`masks.land`), so the whole body is on Kerala's ground.
 5. **Config changed while running.** `config.boxW`, `boxH`, `spacing` and `anchorMax` follow the zoom, so that at park zoom an animal that cannot stand within about 110 px of its park does not show.
 6. **Rebuild after a view change.** The roam world rebuilds its grid in one frame of 30 to 60 ms, half a second after the map settles.
+
+## More than one state (G7)
+
+- **Mask.** The runtime fetches `masks-<state>.json` for the state shown, and no other. Kerala's grid is the roam world's own (1/375 degree); Goa's is read from its tiles (1/750 degree). The runtime reads the cell size from the file.
+- **Zooms.** Every zoom here (the size ramp, the roam world's `zoomState` and `zoomPark`) is written for Kerala's tiles and moves up by `zoomShift` (Goa +2). Pixel values (gap, spacing, rings, anchors, walkable share) are the same in every state.
+- **Links.** Goa's animals roam only at parks whose link is confirmed or likely (`roamLinks` in the registry). Kerala's entry has no `roamLinks`, so every link counts, as before G7.
+- **Goa today:** gaur (Mollem), great hornbill (Mollem), Malabar giant squirrel (Mollem, Bondla, Mhadei). One step in at 1280 x 720 shows two squirrels (Mhadei, Bondla); Mollem is off screen at that zoom. Choosing Mollem shows one of its three at a time.
 
 ## What to know about the state view
 

@@ -23,7 +23,7 @@ How to read the tables: "Source" is under `src/` unless a path says otherwise. C
 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
-| State registry | Nothing directly: which states exist, their names, slugs, data folder, tiles, outline, first view (`view`), neighbour and sea labels (`labels`) and whether animals roam (`roam`) | `states/registry.json`; read by scripts (`scripts/data/states.mjs`) and by the app at build time (`src/lib/published.ts`, `loadRegion`) |
+| State registry | Nothing directly: which states exist, their names, slugs, data folder, tiles, outline, first view (`view`), neighbour and sea labels (`labels`), whether animals roam (`roam`; Kerala and Goa since G7) and which park links they may roam at (`roamLinks`; Goa: confirmed and likely only; absent means every link) | `states/registry.json`; read by scripts (`scripts/data/states.mjs`) and by the app at build time (`src/lib/published.ts`, `loadRegion`) |
 | Routes | `in/<state>/` and `in/<state>/<animal>/` for every state; the base address shows the default state (Kerala). Data: `data/<state>.index.json`; animal records `data/animals/<slug>.json` for the default state (Kerala's old address) and `data/<state>/animals/<slug>.json` for the others | `pages/in/[state]/index.astro`, `pages/in/[state]/[animal]/index.astro`, `pages/index.astro`, `pages/data/[state].index.json.ts`, `pages/data/animals/[slug].json.ts`, `pages/data/[state]/animals/[slug].json.ts`; addresses only through `lib/url.ts` (`regionPath`, `animalPath`, `animalDataPath`) |
 | State in the island | The page passes the state (a `Region`: slug, name, view, tile bounds and zooms, labels, roam, all states) as a prop; the store keeps it in `region`. Storage keys of one state take its slug (`ctn.list.recent.goa`); the default state keeps the old key; the paused choice is shared | `components/app/StateApp.astro`, `lib/region.ts` (`stateKey`, `otherStateAt`, `zoomShift`), `state/region.ts` |
 | State menu | The state's name in the header is a menu button (Kerala, Goa, the current one ticked); choosing one goes to that state's home. Without script, plain links | `components/app/StateMenu.tsx` (a small island in `components/app/BaseLayout.astro`), `components/ui/Menu.tsx`, `copy/site.ts` (`stateMenu`) |
@@ -40,7 +40,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
 | Tiles and outline | The coloured relief map and a thin land-border line | `components/map/engine.ts` (MapLibre, loaded by dynamic import), `public/tiles/<state>/`, `public/geo/<state>-outline.geojson`; bounds and zoom range from the state's `meta.json` (`zoomLimits`, `parkZoom`) |
-| Pins | A round photo of the easiest animal to see at that park, with the count | `components/ui/Pin.tsx`, `components/map/MapPane.tsx`, `state/map.ts` (`parkCounts`, `easiestAt`) |
+| Pins | A round photo of an animal at that park, with the count. G7: the photo pins in the map's rank order each take their easiest animal whose photo no pin before them shows; a park whose animals are all taken keeps its top one. The open or focused animal on its own parks still wins | `components/ui/Pin.tsx`, `components/map/MapPane.tsx`, `components/map/pinPhotos.ts` (`choosePinAnimals`, pure), `state/map.ts` (`parkCounts`, `rankedAt`, `easiestAt`) |
 | Dots | A small dot where a pin would not fit, or where a park has no animals | `components/ui/Dot.tsx`, `components/map/MapPane.tsx` |
 | Labels | Park, town, neighbour and sea names | `components/ui/MapLabel.tsx`, `components/map/MapPane.tsx` |
 | Declutter | Pins in rank order, dots when crowded | `lib/declutter.ts` (a pure function), `lib/geo.ts` |
@@ -52,7 +52,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 - **Copy:** `copy/map.ts`. **Styles:** `components/map/map.css`, `styles/ui.css`.
 - **Data it reads:** `data/published/<state>/index.json` (parks, animals, towns), served as `data/<state>.index.json` by `pages/data/[state].index.json.ts`; tile bounds from `public/tiles/<state>/meta.json`. A park's `statusNote` (Mhadei) shows in the panel's park row and under the list heading when the park is chosen.
 - **Built by:** `scripts/data/build-data.mjs` (the index); `scripts/tiles/` (tiles and outline).
-- **Tests:** `tests/unit/declutter.test.ts`, `tests/e2e/map.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/a11y/states.spec.ts`.
+- **Tests:** `tests/unit/declutter.test.ts`, `tests/unit/pin-photos.test.ts`, `tests/e2e/map.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/a11y/states.spec.ts`.
 - **Rules:** the pin and dot rule in `docs/research/2026-12-04-mvp-audit/README.md` section 3; marks and contrast in `DESIGN.md` sections 4 and 6; screens in `docs/design/README.md`; the first-visit order (key, then card) in the launch review, item LR-S4.
 
 ## 2. The animal list
@@ -131,17 +131,17 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
-| Roam layer | Up to eight signature animals walking near the parks where they live, under the pins. None at the view of the whole state; they appear from the first zoom step in, or whenever a park is chosen (owner, 6 Dec 2026; `atStateView` in `runtime.ts`) | `components/roam/RoamLayer.tsx`, `components/roam/roam.css` |
-| Runtime | One canvas, at most 30 frames a second, a budget that stops crowding | `components/roam/runtime.ts`, `components/roam/links.ts`, `components/roam/species.ts` |
-| Vendored engine and roam world | The character engine and the roam world, copied in, never edited by hand | `src/vendor/characters/` (written by `scripts/vendor-characters.mjs`, with `VENDOR.json` and `extents.json`) |
+| Roam layer | Up to eight signature animals walking near the parks where they live, under the pins, in every state whose registry entry has `roam: true` (Kerala; Goa since G7: gaur, great hornbill and Malabar giant squirrel, at confirmed and likely parks only). None at the view of the whole state; they appear from the first zoom step in, or whenever a park is chosen (owner, 6 Dec 2026; `atStateView` in `runtime.ts`) | `components/roam/RoamLayer.tsx`, `components/roam/roam.css` |
+| Runtime | One canvas, at most 30 frames a second, a budget that stops crowding. Zooms are written for Kerala's tiles and move up by `zoomShift` in a deeper state (Goa +2); pixel values are the same in every state. It fetches only the shown state's land mask | `components/roam/runtime.ts`, `components/roam/links.ts` (`linkedParks` with statuses), `components/roam/species.ts` |
+| Vendored engine and roam world | The character engine and the roam world, copied in, never edited by hand. One land mask per state: `roam/masks-<state>.json` (Kerala's from the roam world's own grid, unchanged; Goa's read from its tiles at tile zoom 12, 1/750 degree cells) | `src/vendor/characters/` (written by `scripts/vendor-characters.mjs`, with `VENDOR.json` and `extents.json`) |
 | Pause | A "Pause animals" button, remembered. Reduced motion starts paused. Shown at the state view too, so the controls never shift and the choice can be made before zooming in | `components/roam/index.tsx`, `state/store.ts` (`ctn.animals.paused`) |
 | Switches | `?animals=on` or `?animals=off` for one tab; `?month=7` shows the purple frog (June to September) in any month; `?month=now` resets | `state/roam.ts` (`ctn.animals.switch`, `ctn.animals.month`) |
 | Build switch | `PUBLIC_ROAMERS` is `on` (default), `query` or `off` | `state/roam.ts`, `components/roam/index.tsx`, `src/env.d.ts` |
 
 - **Copy:** `copy/roam.ts`. **Overview of the adapter:** `components/roam/README.md`.
-- **Data it reads:** the published index (parks and which animals live there), `src/vendor/characters/data/`, `src/vendor/characters/roam/masks.json`.
-- **Built by:** `scripts/vendor-characters.mjs`; the masks by `docs/design/characters/roam/data/build_data.py`.
-- **Tests:** `tests/e2e/roam.spec.ts`, `tests/perf/roam.spec.ts`; the roam world has its own simulation in `docs/design/characters/roam/sim/run.mjs`.
+- **Data it reads:** the published index (parks, which animals live there and each link's status), `src/vendor/characters/data/`, `src/vendor/characters/roam/masks-<state>.json`.
+- **Built by:** `scripts/vendor-characters.mjs`; Kerala's source grid by `docs/design/characters/roam/data/build_data.py`, Goa's from `public/tiles/goa/`.
+- **Tests:** `tests/e2e/roam.spec.ts` and `tests/perf/roam.spec.ts` (each runs for every roaming state), `tests/unit/roam-links.test.ts`; the roam world has its own simulation in `docs/design/characters/roam/sim/run.mjs`.
 - **Rules:** `docs/research/2026-12-05-character-study/README.md` (ROAM, BUD, CTX, ACC rules), `docs/research/2026-12-05-character-study/adr-character-engine.md`, build plan section 2.6 (the gate to turn roamers on).
 
 ## 7. The character engine and art
