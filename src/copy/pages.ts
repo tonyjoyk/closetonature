@@ -163,7 +163,7 @@ export const sources = {
   evidenceChecked: (date: string) => `We opened every source on ${date}.`,
   /** eBird, per state (step E1): what we took and the date read, then eBird's own credit line */
   ebirdTook: (date: string) =>
-    `eBird: we took counts only. For each park, how many of the most recent checklists at the park's own eBird hotspots include each bird, and how many people made them. We keep no checklist, no name and no place finer than the park. Read on ${date}.`,
+    `eBird: we took counts only. For each park, how many of the most recent checklists at the park's own eBird hotspots include each bird, and how many people made them. We keep no checklist and no person's name. The only places we keep are the names and positions of those public hotspots, so anyone can see which ones we counted. Read on ${date}.`,
   ebirdCredit: (date: string) =>
     `eBird. An online database of bird distribution and abundance. eBird, Cornell Lab of Ornithology, Ithaca, New York. Available: https://www.ebird.org. (Accessed: ${date}).`,
   howWeConfirm: 'How we confirm a park',

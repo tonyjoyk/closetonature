@@ -59,7 +59,7 @@ not ours. It keeps its own licence. Checked on 5 December 2026.
 ## eBird
 
 - Files: `data/sources/ebird-evidence.json` (Kerala) and `states/goa/data/sources/ebird-evidence.json` (Goa), written by `scripts/fetch/ebird.mjs` through the eBird API 2.0.
-- What we took: counts only. For each park, how many of the most recent checklists at the park's own eBird hotspots include each bird, and how many different observers made them, with the dates and the public hotspot ids and names. No checklist, observer name or finer place is kept, and no species list is republished.
+- What we took: counts only. For each park, how many of the most recent checklists at the park's own eBird hotspots include each bird, and how many different observers made them, with the dates and the public hotspot ids, names and positions. No checklist, no observer's name and no place finer than a hotspot is kept, and no species list is republished.
 - Terms: used under the eBird API terms of use, non-commercial and credited. The owner confirmed on 6 December 2026 that these terms allow this use.
 - Credit line: "eBird. An online database of bird distribution and abundance. eBird, Cornell Lab of Ornithology, Ithaca, New York. Available: https://www.ebird.org. (Accessed: 6 December 2026)." The site's Sources page gives the line for each state with the date its counts were read.
 
