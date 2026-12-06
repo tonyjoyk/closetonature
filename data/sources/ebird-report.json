@@ -1,17 +1,6 @@
 {
   "retrieved": "2026-12-06",
   "state": "kerala",
-  "imported": {
-    "from": "the scratch eBird run of 6 Dec 2026 (one file for every state)",
-    "on": "2026-12-06",
-    "notes": [
-      "aralam: 120 checklists read (the scratch run read up to 120 for its first parks); kept as read.",
-      "chulannur: 68 checklists read (the scratch run read up to 120 for its first parks); kept as read.",
-      "eravikulam: 120 checklists read (the scratch run read up to 120 for its first parks); kept as read.",
-      "idukki: 51 checklists read (the scratch run read up to 120 for its first parks); kept as read.",
-      "kumarakom: left out; its scratch hotspots are not the park's own."
-    ]
-  },
   "taxa": {
     "black-crowned-night-heron": {
       "code": "bcnher",
@@ -222,570 +211,1736 @@
   "unmatched": [],
   "parks": {
     "aralam": {
-      "action": "imported",
+      "limit_km": 10,
       "hotspots": [
         {
           "id": "L2572732",
           "name": "Aralam WLS",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.9493188,
+          "lon": 75.860836,
+          "km": 8.4,
           "species_all_time": 217
-        },
-        {
-          "id": "L14025885",
-          "name": "Aralam WLS--Paripputhodu",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 152
         },
         {
           "id": "L3875486",
           "name": "Aralam WLS--Chavachi",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.9531283,
+          "lon": 75.8651018,
+          "km": 8.65,
           "species_all_time": 137
         },
         {
-          "id": "L57762931",
-          "name": "Valayamchal, Aralam Wildlife Sanctuary Entrance",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 119
+          "id": "L6502188",
+          "name": "Aralam WLS--Valayanchal",
+          "lat": 11.9384024,
+          "lon": 75.8664751,
+          "km": 7.05,
+          "species_all_time": 108
+        },
+        {
+          "id": "L3670817",
+          "name": "Aralam WLS--Ambalappara",
+          "lat": 11.9388759,
+          "lon": 75.9323443,
+          "km": 8.2,
+          "species_all_time": 95
         }
       ],
-      "checklists": 120,
-      "observers": 22
-    },
-    "chulannur": {
-      "action": "imported",
-      "hotspots": [
-        {
-          "id": "L8378519",
-          "name": "Chulanur Peafowl Sanctuary (Entrance)",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 102
-        },
-        {
-          "id": "L3822351",
-          "name": "Chulannur",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 63
-        }
-      ],
-      "checklists": 68,
-      "observers": 30
-    },
-    "eravikulam": {
-      "action": "imported",
-      "hotspots": [
-        {
-          "id": "L2505459",
-          "name": "Eravikulam NP--Rajamala",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 205
-        },
-        {
-          "id": "L1366429",
-          "name": "Eravikulam NP--General Area",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 203
-        },
-        {
-          "id": "L4074630",
-          "name": "Eravikulam NP--Parking",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 189
-        },
-        {
-          "id": "L7094552",
-          "name": "Eravikulam NP--Checkpost",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 138
-        }
-      ],
-      "checklists": 120,
-      "observers": 93
-    },
-    "idukki": {
-      "action": "imported",
-      "hotspots": [
-        {
-          "id": "L3087785",
-          "name": "Idukki WLS--Vakavanam",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 143
-        },
-        {
-          "id": "L3087783",
-          "name": "Idukki WLS--Kizhukanam",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 132
-        },
-        {
-          "id": "L3087786",
-          "name": "Idukki WLS--Vellakkamaly",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 129
-        },
-        {
-          "id": "L3087784",
-          "name": "Idukki WLS--Chambakassery thodu",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 122
-        }
-      ],
-      "checklists": 51,
-      "observers": 31
+      "left_out": [],
+      "action": "fetched",
+      "checklists": 40,
+      "observers": 7
     },
     "chinnar": {
-      "action": "imported",
+      "limit_km": 10,
       "hotspots": [
         {
           "id": "L3594611",
           "name": "Chinnar WLS--General Area",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.32147,
+          "lon": 77.20553,
+          "km": 4.11,
           "species_all_time": 248
         },
         {
           "id": "L3027183",
           "name": "Chinnar WLS--Chinnar",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.3505313,
+          "lon": 77.2212589,
+          "km": 7.56,
           "species_all_time": 247
         },
         {
           "id": "L4795061",
           "name": "Chinnar WLS--Thoovanam Viewpoint",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.2927204,
+          "lon": 77.1776944,
+          "km": 0.86,
           "species_all_time": 158
         },
         {
           "id": "L3027181",
           "name": "Chinnar WLS--Karimutty",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.313948,
+          "lon": 77.183383,
+          "km": 1.8,
           "species_all_time": 151
         }
       ],
+      "left_out": [
+        {
+          "id": "L3852894",
+          "name": "Chinnar WLS - Tamil Nadu side",
+          "lat": 10.3607429,
+          "lon": 77.2209243,
+          "km": 8.42,
+          "species_all_time": 188,
+          "reason": "its name says it is outside the park"
+        },
+        {
+          "id": "L58263445",
+          "name": "Chinnar--Anamalai Tiger Reserve",
+          "lat": 10.3878336,
+          "lon": 77.2042102,
+          "km": 10.28,
+          "species_all_time": 64,
+          "reason": "10.28 km from the park's point, more than 10 km"
+        },
+        {
+          "id": "L2733800",
+          "name": "Chinnar WLS -- Churulippetty",
+          "lat": 10.3080054,
+          "lon": 77.2048357,
+          "km": 3.38,
+          "species_all_time": 143,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3027186",
+          "name": "Chinnar WLS--Alampatty",
+          "lat": 10.3292744,
+          "lon": 77.2105408,
+          "km": 5.07,
+          "species_all_time": 143,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L5659319",
+          "name": "Chinnar WLS--Champakkadu",
+          "lat": 10.3227218,
+          "lon": 77.2088113,
+          "km": 4.48,
+          "species_all_time": 134,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L5292093",
+          "name": "Chinnar WLS--Thayannankudy Road",
+          "lat": 10.3407889,
+          "lon": 77.2061205,
+          "km": 5.67,
+          "species_all_time": 127,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3027185",
+          "name": "Chinnar WLS--Palappetty",
+          "lat": 10.284068,
+          "lon": 77.20432,
+          "km": 3.66,
+          "species_all_time": 116,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L2899720",
+          "name": "Chinnar WLS--Vannamthura",
+          "lat": 10.2539452,
+          "lon": 77.1796632,
+          "km": 5.15,
+          "species_all_time": 113,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3305542",
+          "name": "Chinnar WLS--Thoovanam Falls",
+          "lat": 10.2846111,
+          "lon": 77.1876667,
+          "km": 2.2,
+          "species_all_time": 98,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3027182",
+          "name": "Chinnar WLS--Olikkudi",
+          "lat": 10.3278389,
+          "lon": 77.1457386,
+          "km": 4.45,
+          "species_all_time": 78,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L7308154",
+          "name": "Chinnar WLS--Aanakkunnu",
+          "lat": 10.2965734,
+          "lon": 77.1988507,
+          "km": 2.64,
+          "species_all_time": 1,
+          "reason": "more than 4 hotspots; fewer species"
+        }
+      ],
+      "action": "reused",
+      "read_on": "2026-12-06",
       "checklists": 40,
       "observers": 19
     },
+    "chulannur": {
+      "limit_km": 3,
+      "hotspots": [
+        {
+          "id": "L8378519",
+          "name": "Chulanur Peafowl Sanctuary (Entrance)",
+          "lat": 10.7146489,
+          "lon": 76.4724012,
+          "km": 0.04,
+          "species_all_time": 102
+        },
+        {
+          "id": "L3822351",
+          "name": "Chulannur",
+          "lat": 10.7360068,
+          "lon": 76.480701,
+          "km": 2.58,
+          "species_all_time": 63
+        }
+      ],
+      "left_out": [],
+      "action": "reused",
+      "read_on": "2026-12-06",
+      "checklists": 68,
+      "observers": 30
+    },
+    "eravikulam": {
+      "limit_km": 10,
+      "hotspots": [
+        {
+          "id": "L2505459",
+          "name": "Eravikulam NP--Rajamala",
+          "lat": 10.143094,
+          "lon": 77.03995,
+          "km": 7.89,
+          "species_all_time": 205
+        },
+        {
+          "id": "L1366429",
+          "name": "Eravikulam NP--General Area",
+          "lat": 10.1466631,
+          "lon": 77.0351028,
+          "km": 7.92,
+          "species_all_time": 203
+        },
+        {
+          "id": "L4074630",
+          "name": "Eravikulam NP--Parking",
+          "lat": 10.1366709,
+          "lon": 77.0573607,
+          "km": 7.58,
+          "species_all_time": 189
+        },
+        {
+          "id": "L7094552",
+          "name": "Eravikulam NP--Checkpost",
+          "lat": 10.1430934,
+          "lon": 77.0479077,
+          "km": 7.4,
+          "species_all_time": 138
+        }
+      ],
+      "left_out": [
+        {
+          "id": "L2817093",
+          "name": "Eravikulam NP -- Eravikulam Hut",
+          "lat": 10.1851874,
+          "lon": 77.071209,
+          "km": 2.09,
+          "species_all_time": 78,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L8437803",
+          "name": "Eravikulam NP -- Waterfalls",
+          "lat": 10.1451687,
+          "lon": 77.0430583,
+          "km": 7.5,
+          "species_all_time": 76,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L2505460",
+          "name": "Eravikulam NP--Varattukulam",
+          "lat": 10.217983,
+          "lon": 77.101811,
+          "km": 2.87,
+          "species_all_time": 72,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L2505420",
+          "name": "Eravikulam NP--Eravikulam Hut",
+          "lat": 10.2277446,
+          "lon": 77.0776749,
+          "km": 3.14,
+          "species_all_time": 58,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L2817120",
+          "name": "Eravikulam NP--Kolukkan",
+          "lat": 10.2008366,
+          "lon": 77.0120823,
+          "km": 7.76,
+          "species_all_time": 46,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L2505452",
+          "name": "Eravikulam NP--Poovar Campshed",
+          "lat": 10.285506,
+          "lon": 77.089135,
+          "km": 9.53,
+          "species_all_time": 40,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L2505402",
+          "name": "Eravikulam NP--Kolukkan",
+          "lat": 10.23,
+          "lon": 77.041,
+          "km": 5.68,
+          "species_all_time": 34,
+          "reason": "more than 4 hotspots; fewer species"
+        }
+      ],
+      "action": "reused",
+      "read_on": "2026-12-06",
+      "checklists": 120,
+      "observers": 93
+    },
+    "idukki": {
+      "limit_km": 10,
+      "hotspots": [
+        {
+          "id": "L3087785",
+          "name": "Idukki WLS--Vakavanam",
+          "lat": 9.728947,
+          "lon": 76.939507,
+          "km": 6.53,
+          "species_all_time": 143
+        },
+        {
+          "id": "L3087783",
+          "name": "Idukki WLS--Kizhukanam",
+          "lat": 9.758008,
+          "lon": 76.981547,
+          "km": 3.01,
+          "species_all_time": 132
+        },
+        {
+          "id": "L3087786",
+          "name": "Idukki WLS--Vellakkamaly",
+          "lat": 9.788474,
+          "lon": 76.966105,
+          "km": 0.84,
+          "species_all_time": 129
+        },
+        {
+          "id": "L3087784",
+          "name": "Idukki WLS--Chambakassery thodu",
+          "lat": 9.810919,
+          "lon": 76.989026,
+          "km": 4.11,
+          "species_all_time": 122
+        }
+      ],
+      "left_out": [
+        {
+          "id": "L3087787",
+          "name": "Idukki WLS--Kettuchira",
+          "lat": 9.730243,
+          "lon": 77.013233,
+          "km": 7.58,
+          "species_all_time": 97,
+          "reason": "more than 4 hotspots; fewer species"
+        }
+      ],
+      "action": "reused",
+      "read_on": "2026-12-06",
+      "checklists": 51,
+      "observers": 31
+    },
     "kadalundi": {
-      "action": "imported",
+      "limit_km": 3,
       "hotspots": [
         {
           "id": "L2514935",
           "name": "Kadalundy Estuary (Kadalundi Bird Sanctuary)",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.1265264,
+          "lon": 75.8298497,
+          "km": 0.51,
           "species_all_time": 183
         },
         {
           "id": "L19500143",
           "name": "Kadalundi Bird Sanctuary-Kozhikode",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.1309237,
+          "lon": 75.8290958,
+          "km": 0.01,
           "species_all_time": 124
         }
       ],
+      "left_out": [],
+      "action": "reused",
+      "read_on": "2026-12-06",
       "checklists": 40,
       "observers": 24
     },
+    "kumarakom": {
+      "limit_km": 3,
+      "hotspots": [
+        {
+          "id": "L8454577",
+          "name": "Vembanad Wetlands--KTDC",
+          "lat": 9.6274069,
+          "lon": 76.4285588,
+          "km": 0.84,
+          "species_all_time": 145
+        },
+        {
+          "id": "L2955671",
+          "name": "Kumarakom",
+          "lat": 9.6156442,
+          "lon": 76.4330864,
+          "km": 0.59,
+          "species_all_time": 144
+        },
+        {
+          "id": "L8219658",
+          "name": "Kumarakom Bird Sanctuary",
+          "lat": 9.6307297,
+          "lon": 76.4233363,
+          "km": 1.4,
+          "species_all_time": 93
+        }
+      ],
+      "left_out": [],
+      "action": "fetched",
+      "checklists": 40,
+      "observers": 22
+    },
     "mangalavanam": {
-      "action": "imported",
+      "limit_km": 3,
       "hotspots": [
         {
           "id": "L9241863",
           "name": "Mangalavanam Bird Sanctuary",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 9.9882613,
+          "lon": 76.2727761,
+          "km": 0.07,
           "species_all_time": 116
         }
       ],
+      "left_out": [],
+      "action": "reused",
+      "read_on": "2026-12-06",
       "checklists": 40,
       "observers": 23
     },
     "neyyar": {
-      "action": "imported",
+      "limit_km": 10,
       "hotspots": [
         {
           "id": "L4066435",
           "name": "Neyyar WLS--Kappukadu",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 8.5578198,
+          "lon": 77.1648106,
+          "km": 5.04,
           "species_all_time": 143
         },
         {
           "id": "L3108522",
           "name": "Neyyar WLS--Kombai",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 8.5444,
+          "lon": 77.2,
+          "km": 1.26,
           "species_all_time": 101
         },
         {
           "id": "L3108531",
           "name": "Neyyar WLS--Aananirathy",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 8.5473264,
+          "lon": 77.2142744,
+          "km": 0.56,
           "species_all_time": 95
         },
         {
           "id": "L3108541",
           "name": "Neyyar WLS--Nariyappu",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 8.570674,
+          "lon": 77.21179,
+          "km": 2.31,
           "species_all_time": 74
         }
       ],
+      "left_out": [
+        {
+          "id": "L3108518",
+          "name": "Neyyar WLS--Athirumala",
+          "lat": 8.6265936,
+          "lon": 77.2332859,
+          "km": 8.89,
+          "species_all_time": 73,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3108534",
+          "name": "Neyyar WLS--Kappukadu",
+          "lat": 8.5308598,
+          "lon": 77.2135448,
+          "km": 2.16,
+          "species_all_time": 72,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3108538",
+          "name": "Neyyar WLS--Theerthumkara",
+          "lat": 8.5812167,
+          "lon": 77.22,
+          "km": 3.64,
+          "species_all_time": 69,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3108539",
+          "name": "Neyyar WLS--Meenmutty",
+          "lat": 8.5669333,
+          "lon": 77.2,
+          "km": 2.18,
+          "species_all_time": 59,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3108524",
+          "name": "Neyyar WLS--Varyattumudi",
+          "lat": 8.5545409,
+          "lon": 77.2048759,
+          "km": 0.76,
+          "species_all_time": 35,
+          "reason": "more than 4 hotspots; fewer species"
+        }
+      ],
+      "action": "reused",
+      "read_on": "2026-12-06",
       "checklists": 40,
       "observers": 17
     },
     "parambikulam": {
-      "action": "imported",
+      "limit_km": 14,
       "hotspots": [
         {
           "id": "L3093304",
           "name": "Parambikulam Tiger Reserve--General Area",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.3928791,
+          "lon": 76.7756903,
+          "km": 7.45,
           "species_all_time": 225
-        },
-        {
-          "id": "L3122601",
-          "name": "Parambikulam Tiger Reserve--Anapaddy",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 190
         },
         {
           "id": "L3122603",
           "name": "Parambikulam Tiger Reserve--Parambikulam",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.376353,
+          "lon": 76.765498,
+          "km": 6.3,
           "species_all_time": 189
         },
         {
           "id": "L5585238",
           "name": "Parambikulam Tiger Reserve- HQ-Anappadi",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.4438169,
+          "lon": 76.8131393,
+          "km": 13.29,
           "species_all_time": 183
+        },
+        {
+          "id": "L3923181",
+          "name": "Parambikulam Tiger Reserve--Thunakkadavu",
+          "lat": 10.4342575,
+          "lon": 76.7814946,
+          "km": 9.81,
+          "species_all_time": 167
         }
       ],
+      "left_out": [
+        {
+          "id": "L3122601",
+          "name": "Parambikulam Tiger Reserve--Anapaddy",
+          "lat": 10.4457794,
+          "lon": 76.8204403,
+          "km": 14.1,
+          "species_all_time": 190,
+          "reason": "14.1 km from the park's point, more than 14 km"
+        },
+        {
+          "id": "L2514936",
+          "name": "Paramibikulam Tiger Reserve--Parambikulam Reservoir",
+          "lat": 10.3833333,
+          "lon": 76.7833333,
+          "km": 8.21,
+          "species_all_time": 144,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L5590769",
+          "name": "Parambikulam-Anappady-Office complex",
+          "lat": 10.4455262,
+          "lon": 76.8123186,
+          "km": 13.31,
+          "species_all_time": 144,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L4986431",
+          "name": "Parambikulam Tiger Reserve--Peruvaripallam",
+          "lat": 10.4465207,
+          "lon": 76.7679431,
+          "km": 9.59,
+          "species_all_time": 143,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3122607",
+          "name": "Parambikulam Tiger Reserve--Kuriyarkutty",
+          "lat": 10.406998,
+          "lon": 76.718614,
+          "km": 2.87,
+          "species_all_time": 134,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3122606",
+          "name": "Parambikulam Tiger Reserve--Thellikkal",
+          "lat": 10.4534605,
+          "lon": 76.7410469,
+          "km": 8.58,
+          "species_all_time": 104,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3122602",
+          "name": "Parambikulam Tiger Reserve--Muthuvarachal",
+          "lat": 10.3795119,
+          "lon": 76.6544437,
+          "km": 5.91,
+          "species_all_time": 101,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3122605",
+          "name": "Parambikulam Tiger Reserve--Poopara",
+          "lat": 10.356602,
+          "lon": 76.813624,
+          "km": 11.9,
+          "species_all_time": 93,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3122611",
+          "name": "Parambikulam Tiger Reserve--Kothala",
+          "lat": 10.3666667,
+          "lon": 76.6833333,
+          "km": 3.3,
+          "species_all_time": 92,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3122609",
+          "name": "Parambikulam Tiger Reserve--Bagapallam",
+          "lat": 10.4673028,
+          "lon": 76.7192459,
+          "km": 9.42,
+          "species_all_time": 88,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L52633519",
+          "name": "Parambikulam Tented Niche",
+          "lat": 10.4447032,
+          "lon": 76.8131232,
+          "km": 13.34,
+          "species_all_time": 87,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L9754933",
+          "name": "Parambikulam Tiger Reserve- Pulikkal SO",
+          "lat": 10.4118072,
+          "lon": 76.7176037,
+          "km": 3.33,
+          "species_all_time": 70,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L4929283",
+          "name": "Parambikulam Tiger Reserve--Orukkombankutti",
+          "lat": 10.3859516,
+          "lon": 76.6578162,
+          "km": 5.53,
+          "species_all_time": 69,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L9754898",
+          "name": "Parambikulam Tiger Reserve- Pulikkal SO",
+          "lat": 10.419878,
+          "lon": 76.6871,
+          "km": 4.68,
+          "species_all_time": 56,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L9756164",
+          "name": "Parambikulam Tiger Reserve- Tramway - Pulikkal SO",
+          "lat": 10.4016812,
+          "lon": 76.6894201,
+          "km": 2.91,
+          "species_all_time": 8,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L9754884",
+          "name": "PulikkalSO, Parambikulam Tiger Reserve- HQ-Anappadi",
+          "lat": 10.408366,
+          "lon": 76.719979,
+          "km": 3.07,
+          "species_all_time": 4,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L9756069",
+          "name": "Parambikulam Tiger Reserve- Tramway",
+          "lat": 10.3999344,
+          "lon": 76.6872301,
+          "km": 2.95,
+          "species_all_time": null,
+          "reason": "more than 4 hotspots; fewer species"
+        }
+      ],
+      "action": "fetched",
       "checklists": 40,
-      "observers": 31
+      "observers": 35
     },
     "peechi-vazhani": {
-      "action": "imported",
+      "limit_km": 10,
       "hotspots": [
         {
           "id": "L3527567",
           "name": "Peechi WLS--Vellikkayam",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.5308512,
+          "lon": 76.372683,
+          "km": 9.75,
           "species_all_time": 177
-        },
-        {
-          "id": "L3527569",
-          "name": "Peechi WLS--Vazhani",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 140
         },
         {
           "id": "L3527564",
           "name": "Peechi WLS--Mampara",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.4903438,
+          "lon": 76.4102125,
+          "km": 4.05,
           "species_all_time": 138
         },
         {
-          "id": "L2515009",
-          "name": "Vazhani Reservoir",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 133
+          "id": "L3221399",
+          "name": "Peechi WLS--Karadipara",
+          "lat": 10.4856176,
+          "lon": 76.3911152,
+          "km": 6.02,
+          "species_all_time": 120
+        },
+        {
+          "id": "L3168337",
+          "name": "Peechi-Vazhani WLS -- General Area",
+          "lat": 10.514767,
+          "lon": 76.3849182,
+          "km": 7.66,
+          "species_all_time": 107
         }
       ],
+      "left_out": [
+        {
+          "id": "L3221394",
+          "name": "Peechi WLS--Moodal",
+          "lat": 10.5279821,
+          "lon": 76.3686275,
+          "km": 9.94,
+          "species_all_time": 107,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3527559",
+          "name": "Peechi WLS--Olakara",
+          "lat": 10.510345,
+          "lon": 76.4436007,
+          "km": 3.27,
+          "species_all_time": 106,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3221384",
+          "name": "Peechi WLS--Palakkuzhy",
+          "lat": 10.5013995,
+          "lon": 76.4669466,
+          "km": 3.22,
+          "species_all_time": 98,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L4830273",
+          "name": "Peechi WLS--Mambara East",
+          "lat": 10.503904,
+          "lon": 76.421597,
+          "km": 3.69,
+          "species_all_time": 11,
+          "reason": "more than 4 hotspots; fewer species"
+        }
+      ],
+      "action": "fetched",
       "checklists": 40,
-      "observers": 20
+      "observers": 18
     },
     "periyar": {
-      "action": "imported",
+      "limit_km": 17,
       "hotspots": [
         {
           "id": "L3204730",
           "name": "Periyar Tiger Reserve--General Area",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 9.5835508,
+          "lon": 77.183079,
+          "km": 0.75,
           "species_all_time": 255
         },
         {
           "id": "L2514984",
           "name": "Periyar Tiger Reserve--Boat Landing",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 9.576376,
+          "lon": 77.1803284,
+          "km": 0.13,
           "species_all_time": 234
         },
         {
           "id": "L4199766",
           "name": "Periyar Tiger Reserve--Thekkady",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 9.5788939,
+          "lon": 77.1806878,
+          "km": 0.17,
           "species_all_time": 230
         },
         {
           "id": "L4865459",
           "name": "Periyar Tiger Reserve--Green Walk",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 9.6000864,
+          "lon": 77.1686792,
+          "km": 2.8,
           "species_all_time": 224
         }
       ],
+      "left_out": [
+        {
+          "id": "L3120203",
+          "name": "Periyar Tiger Reserve--Upper Manalar",
+          "lat": 9.5732849,
+          "lon": 77.3350542,
+          "km": 17.01,
+          "species_all_time": 122,
+          "reason": "17.01 km from the park's point, more than 17 km"
+        },
+        {
+          "id": "L8096272",
+          "name": "Periyar Tiger Reserve--Kokkara",
+          "lat": 9.5969397,
+          "lon": 77.1757538,
+          "km": 2.21,
+          "species_all_time": 208,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L5704225",
+          "name": "Periyar Tiger Reserve--Periyar Lake",
+          "lat": 9.5662367,
+          "lon": 77.1763523,
+          "km": 1.31,
+          "species_all_time": 205,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L4431253",
+          "name": "Periyar Tiger Reserve--Anjuruli",
+          "lat": 9.5658,
+          "lon": 77.1927,
+          "km": 1.91,
+          "species_all_time": 188,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3120209",
+          "name": "Periyar Tiger Reserve--Vallakkadavu Range",
+          "lat": 9.5187,
+          "lon": 77.1483,
+          "km": 7.4,
+          "species_all_time": 186,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L6872701",
+          "name": "Periyar Tiger Reserve--Interpretation Centre and Dormitory",
+          "lat": 9.6015433,
+          "lon": 77.1674109,
+          "km": 3.01,
+          "species_all_time": 185,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3120198",
+          "name": "Periyar Tiger Reserve--Thannikkudy",
+          "lat": 9.4810288,
+          "lon": 77.2773478,
+          "km": 15.13,
+          "species_all_time": 179,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3120192",
+          "name": "Periyar Tiger Reserve--Edapalayam",
+          "lat": 9.5550474,
+          "lon": 77.1464252,
+          "km": 4.45,
+          "species_all_time": 174,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L38841016",
+          "name": "Periyar Tiger Reserve- Nature walk trial",
+          "lat": 9.5741029,
+          "lon": 77.1829956,
+          "km": 0.5,
+          "species_all_time": 173,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L5292022",
+          "name": "Periyar Tiger Reserve--Anchuruli Rd.",
+          "lat": 9.5697209,
+          "lon": 77.1695566,
+          "km": 1.44,
+          "species_all_time": 171,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L57991449",
+          "name": "Periyar Tiger Reserve -- Bamboo Raft Trail",
+          "lat": 9.5782694,
+          "lon": 77.1609477,
+          "km": 2.09,
+          "species_all_time": 167,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L6203934",
+          "name": "Periyar Tiger Reserve--Thamarakandam",
+          "lat": 9.5889187,
+          "lon": 77.1837552,
+          "km": 1.33,
+          "species_all_time": 164,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L8005535",
+          "name": "Periyar Tiger Reserve--Pugmark Trail",
+          "lat": 9.5945479,
+          "lon": 77.1790157,
+          "km": 1.9,
+          "species_all_time": 163,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3120215",
+          "name": "Periyar Tiger Reserve--Aruviyoda",
+          "lat": 9.4933,
+          "lon": 77.2353,
+          "km": 11.15,
+          "species_all_time": 163,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3120199",
+          "name": "Periyar Tiger Reserve--Mullakudi",
+          "lat": 9.5243833,
+          "lon": 77.2555833,
+          "km": 10.18,
+          "species_all_time": 161,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3120221",
+          "name": "Periyar Tiger Reserve--Brandipara",
+          "lat": 9.5999228,
+          "lon": 77.1911617,
+          "km": 2.78,
+          "species_all_time": 155,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3120212",
+          "name": "Periyar Tiger Reserve--Sathram",
+          "lat": 9.5099444,
+          "lon": 77.0854722,
+          "km": 12.8,
+          "species_all_time": 152,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L8096278",
+          "name": "Periyar Tiger Reserve--Meenar",
+          "lat": 9.427,
+          "lon": 77.183,
+          "km": 16.74,
+          "species_all_time": 148,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L8518354",
+          "name": "Periyar Tiger Reserve--Aruvipalam",
+          "lat": 9.49902,
+          "lon": 77.1831,
+          "km": 8.73,
+          "species_all_time": 144,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3992963",
+          "name": "Periyar Tiger Reserve--Manammuttimala",
+          "lat": 9.524872,
+          "lon": 77.1351814,
+          "km": 7.64,
+          "species_all_time": 142,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3120205",
+          "name": "Periyar Tiger Reserve--Eravangalar",
+          "lat": 9.5909974,
+          "lon": 77.299792,
+          "km": 13.22,
+          "species_all_time": 140,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L8096271",
+          "name": "Periyar Tiger Reserve--Kalaradichan",
+          "lat": 9.4596944,
+          "lon": 77.1436111,
+          "km": 13.69,
+          "species_all_time": 135,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L8096276",
+          "name": "Periyar Tiger Reserve--Manakavala",
+          "lat": 9.5331545,
+          "lon": 77.2316956,
+          "km": 7.51,
+          "species_all_time": 125,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3120218",
+          "name": "Periyar Tiger Reserve--Azhutha",
+          "lat": 9.5154337,
+          "lon": 77.1024799,
+          "km": 10.95,
+          "species_all_time": 109,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L8896618",
+          "name": "Periyar Tiger Reserve--Mangaladevi Trail",
+          "lat": 9.5915546,
+          "lon": 77.1904462,
+          "km": 1.94,
+          "species_all_time": 107,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L8096299",
+          "name": "Periyar Tiger Reserve--Uppuppaara",
+          "lat": 9.4630382,
+          "lon": 77.0917708,
+          "km": 15.99,
+          "species_all_time": 101,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L8510898",
+          "name": "Periyar Tiger Reserve--Medakanam",
+          "lat": 9.5691734,
+          "lon": 77.2677096,
+          "km": 9.66,
+          "species_all_time": 94,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L8511176",
+          "name": "Periyar Tiger Reserve--Paalkkachimala",
+          "lat": 9.546141,
+          "lon": 77.246482,
+          "km": 8.08,
+          "species_all_time": 23,
+          "reason": "more than 4 hotspots; fewer species"
+        }
+      ],
+      "action": "reused",
+      "read_on": "2026-12-06",
       "checklists": 40,
       "observers": 17
     },
     "shendurney": {
-      "action": "imported",
+      "limit_km": 10,
       "hotspots": [
-        {
-          "id": "L3739849",
-          "name": "Shendurney Wildlife Sanctuary--Kattilappara",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 160
-        },
         {
           "id": "L3482151",
           "name": "Shendurney WLS--General Area",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 8.8575775,
+          "lon": 77.2175401,
+          "km": 8.99,
           "species_all_time": 124
-        },
-        {
-          "id": "L5090646",
-          "name": "Shendurney WLS--Kattilappara-Reservoir Trek Path",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 116
         },
         {
           "id": "L3903357",
           "name": "Shendurny Wildlife Sanctuary--Pandimotta",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 8.823586,
+          "lon": 77.2286081,
+          "km": 8.73,
           "species_all_time": 98
+        },
+        {
+          "id": "L8683010",
+          "name": "Shendurney WLS--Umayar",
+          "lat": 8.8771753,
+          "lon": 77.1914749,
+          "km": 8.56,
+          "species_all_time": 34
         }
       ],
-      "checklists": 40,
-      "observers": 17
+      "left_out": [],
+      "action": "fetched",
+      "checklists": 25,
+      "observers": 10
     },
     "silent-valley": {
-      "action": "imported",
+      "limit_km": 10,
       "hotspots": [
         {
           "id": "L76451041",
           "name": "Silent Valley National Park",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.0945178,
+          "lon": 76.4443185,
+          "km": 4.96,
           "species_all_time": 246
-        },
-        {
-          "id": "L3080944",
-          "name": "Silent Valley National Park--Mukkali",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 191
         },
         {
           "id": "L3221877",
           "name": "Silent Valley NP--Sairandhry",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.0946506,
+          "lon": 76.4480639,
+          "km": 4.75,
           "species_all_time": 155
         },
         {
           "id": "L3221873",
           "name": "Silent Valley NP--Neelikkal",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.0910288,
+          "lon": 76.4246321,
+          "km": 6.57,
           "species_all_time": 142
+        },
+        {
+          "id": "L3287362",
+          "name": "Silent Valley NP--Panthamthode towrds Mukkali",
+          "lat": 11.08347,
+          "lon": 76.48011,
+          "km": 5.73,
+          "species_all_time": 131
         }
       ],
+      "left_out": [
+        {
+          "id": "L8857570",
+          "name": "Silent valley Mukkali gate",
+          "lat": 11.0641389,
+          "lon": 76.5374632,
+          "km": 10.9,
+          "species_all_time": 136,
+          "reason": "10.9 km from the park's point, more than 10 km"
+        },
+        {
+          "id": "L3221870",
+          "name": "Silent Valley NP--Walakkad",
+          "lat": 11.17793,
+          "lon": 76.4156,
+          "km": 7.46,
+          "species_all_time": 128,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3287357",
+          "name": "Silent Valley NP--Anavai towards Thodukki",
+          "lat": 11.13344,
+          "lon": 76.52311,
+          "km": 6.15,
+          "species_all_time": 102,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3221874",
+          "name": "Silent Valley NP--Poochappara",
+          "lat": 11.1140642,
+          "lon": 76.419611,
+          "km": 5.57,
+          "species_all_time": 98,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L9673279",
+          "name": "Silent Valley NP--Neelikkal Hut",
+          "lat": 11.0705841,
+          "lon": 76.4267014,
+          "km": 8.23,
+          "species_all_time": 98,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3221881",
+          "name": "Silent Valley NP--Sispara",
+          "lat": 11.1952419,
+          "lon": 76.4487076,
+          "km": 7.16,
+          "species_all_time": 93,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3221882",
+          "name": "Silent Valley NP--Koomban",
+          "lat": 11.1757074,
+          "lon": 76.4708519,
+          "km": 4.74,
+          "species_all_time": 87,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L9429586",
+          "name": "Silent Valley NP--Koombanmala",
+          "lat": 11.1052921,
+          "lon": 76.4020707,
+          "km": 7.71,
+          "species_all_time": 83,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3221883",
+          "name": "Silent Valley NP--Poonchola",
+          "lat": 11.148719,
+          "lon": 76.4204264,
+          "km": 5.33,
+          "species_all_time": 82,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3287358",
+          "name": "Silent Valley NP--Sispara towards Bankithapal",
+          "lat": 11.202,
+          "lon": 76.44022,
+          "km": 8.17,
+          "species_all_time": 81,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L4949548",
+          "name": "Silent Valley-Mukkali Road",
+          "lat": 11.0879334,
+          "lon": 76.4663136,
+          "km": 5.04,
+          "species_all_time": 79,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L4960538",
+          "name": "Silent Valley NP - Karuvara",
+          "lat": 11.0686655,
+          "lon": 76.524362,
+          "km": 9.55,
+          "species_all_time": 79,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3287356",
+          "name": "Silent Valley NP--Anavai - Hawlock",
+          "lat": 11.12433,
+          "lon": 76.51325,
+          "km": 5.18,
+          "species_all_time": 74,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L2504933",
+          "name": "Silent Valley National Park--General Area",
+          "lat": 11.1324817,
+          "lon": 76.4294037,
+          "km": 4.07,
+          "species_all_time": 68,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L9673109",
+          "name": "Silent Valley NP--Neelikkal",
+          "lat": 11.0749,
+          "lon": 76.4167,
+          "km": 8.48,
+          "species_all_time": 67,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L5420951",
+          "name": "Silent Valley-Panthanthode stream",
+          "lat": 11.0819742,
+          "lon": 76.4770639,
+          "km": 5.82,
+          "species_all_time": 66,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3287361",
+          "name": "Silent Valley NP--Sairandhri towards Punnamala",
+          "lat": 11.09261,
+          "lon": 76.44675,
+          "km": 5.02,
+          "species_all_time": 60,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3221879",
+          "name": "Silent Valley NP--Punnamala",
+          "lat": 11.1106953,
+          "lon": 76.4698219,
+          "km": 2.54,
+          "species_all_time": 58,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3287360",
+          "name": "Silent Valley NP--Poochippara towards Sairandhri",
+          "lat": 11.11103,
+          "lon": 76.42089,
+          "km": 5.58,
+          "species_all_time": 49,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3287351",
+          "name": "Silent Valley NP--Poochippara towards Neelikkal",
+          "lat": 11.11131,
+          "lon": 76.42242,
+          "km": 5.41,
+          "species_all_time": 46,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L17577638",
+          "name": "Silent Valley, Chindakki-Treetop Resort",
+          "lat": 11.0881057,
+          "lon": 76.5247162,
+          "km": 8.08,
+          "species_all_time": 6,
+          "reason": "more than 4 hotspots; fewer species"
+        }
+      ],
+      "action": "fetched",
       "checklists": 40,
       "observers": 33
     },
     "thattekad": {
-      "action": "imported",
+      "limit_km": 10,
       "hotspots": [
         {
           "id": "L3789514",
           "name": "Thattekkad Bird Sanctuary--General Area",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.1299765,
+          "lon": 76.6880089,
+          "km": 0.88,
           "species_all_time": 277
         },
         {
           "id": "L2726505",
           "name": "Thattekad Bird Sanctuary--Urulanthanni",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.1273569,
+          "lon": 76.7545867,
+          "km": 8.17,
           "species_all_time": 250
         },
         {
           "id": "L58738189",
           "name": "Thattekad bird sanctuary",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.1298495,
+          "lon": 76.6870594,
+          "km": 0.77,
           "species_all_time": 163
         },
         {
           "id": "L40064063",
           "name": "Thattekkad Bird Sanctuary--Kolumba",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.116383,
+          "lon": 76.708648,
+          "km": 3.48,
           "species_all_time": 143
         }
       ],
+      "left_out": [],
+      "action": "reused",
+      "read_on": "2026-12-06",
       "checklists": 40,
       "observers": 26
     },
     "vazhachal-athirappilly": {
-      "action": "imported",
+      "limit_km": 10,
       "hotspots": [
         {
           "id": "L3112727",
           "name": "Vazhachal Forest Division--Athirapilly",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.293356,
+          "lon": 76.561552,
+          "km": 4.22,
           "species_all_time": 167
         },
         {
           "id": "L3112729",
           "name": "Vazhachal Forest Division--Vazhachal",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.304142,
+          "lon": 76.586134,
+          "km": 2.18,
           "species_all_time": 164
         },
         {
           "id": "L3893668",
           "name": "Vazhachal Waterfalls",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.3031392,
+          "lon": 76.5930587,
+          "km": 1.65,
           "species_all_time": 162
         },
         {
-          "id": "L3112718",
-          "name": "Vazhachal Forest Division--Sholayar",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 160
+          "id": "L3112717",
+          "name": "Vazhachal Forest Division--Karanthodu",
+          "lat": 10.348837,
+          "lon": 76.620324,
+          "km": 6.91,
+          "species_all_time": 140
         }
       ],
+      "left_out": [
+        {
+          "id": "L4174639",
+          "name": "Pillappara, Athirappilly Water falls",
+          "lat": 10.291612,
+          "lon": 76.5306973,
+          "km": 7.58,
+          "species_all_time": 133,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L6959089",
+          "name": "Athirappilly--Water Falls",
+          "lat": 10.2841153,
+          "lon": 76.5682137,
+          "km": 3.54,
+          "species_all_time": 131,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3112716",
+          "name": "Vazhachal Forest Division--Poringal",
+          "lat": 10.314588,
+          "lon": 76.630955,
+          "km": 4.35,
+          "species_all_time": 128,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L4913055",
+          "name": "Vazhachal Forest Divison--General Area",
+          "lat": 10.3134357,
+          "lon": 76.6230869,
+          "km": 3.63,
+          "species_all_time": 127,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L7080435",
+          "name": "Vazhachal Riparian Forest",
+          "lat": 10.3008591,
+          "lon": 76.6065288,
+          "km": 1.4,
+          "species_all_time": 123,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3086766",
+          "name": "Vazhachal Forest Division - Pukalappara",
+          "lat": 10.3035095,
+          "lon": 76.6342092,
+          "km": 4.03,
+          "species_all_time": 119,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L4228933",
+          "name": "Iron Bridge Vazhachal",
+          "lat": 10.3016403,
+          "lon": 76.6034737,
+          "km": 1.35,
+          "species_all_time": 102,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3112736",
+          "name": "Vazhachal Forest Division--Kundur Medu",
+          "lat": 10.332131,
+          "lon": 76.602925,
+          "km": 4.7,
+          "species_all_time": 86,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3112731",
+          "name": "Vazhachal Forest Division--Vachumaram",
+          "lat": 10.273661,
+          "lon": 76.673267,
+          "km": 8.22,
+          "species_all_time": 68,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L5433356",
+          "name": "Vazhachal RF--Konnakuzhi Plantation Rd",
+          "lat": 10.3076571,
+          "lon": 76.5533781,
+          "km": 5.47,
+          "species_all_time": 46,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L61766298",
+          "name": "Oaru Camp--Athirappilly Forest Range",
+          "lat": 10.288837,
+          "lon": 76.611982,
+          "km": 1.32,
+          "species_all_time": 37,
+          "reason": "more than 4 hotspots; fewer species"
+        }
+      ],
+      "action": "fetched",
       "checklists": 40,
-      "observers": 29
+      "observers": 28
     },
     "wayanad": {
-      "action": "imported",
+      "limit_km": 15,
       "hotspots": [
         {
           "id": "L3171966",
           "name": "Wayanad WLS--Muthanga",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.6711917,
+          "lon": 76.3718247,
+          "km": 2.93,
           "species_all_time": 232
         },
         {
           "id": "L4058787",
           "name": "Wayanad WLS--Kuppadi",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.6776,
+          "lon": 76.2466,
+          "km": 13.26,
           "species_all_time": 166
         },
         {
           "id": "L5297724",
           "name": "Wayanad WLS--Kallumukku",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.6907568,
+          "lon": 76.3415093,
+          "km": 5.55,
           "species_all_time": 151
         },
         {
           "id": "L4058784",
           "name": "Wayanad WLS--Mangalamkunnu",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.63,
+          "lon": 76.3667,
+          "km": 1.8,
           "species_all_time": 137
         }
       ],
+      "left_out": [
+        {
+          "id": "L3287265",
+          "name": "Wayanad WLS--Towards Thenkuzhi",
+          "lat": 11.72508,
+          "lon": 76.24844,
+          "km": 15.35,
+          "species_all_time": 63,
+          "reason": "15.35 km from the park's point, more than 15 km"
+        },
+        {
+          "id": "L3287270",
+          "name": "Wayanad WLS--Muthanga towards Nalloorvayal",
+          "lat": 11.66944,
+          "lon": 76.36994,
+          "km": 2.69,
+          "species_all_time": 135,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L4058785",
+          "name": "Wayanad WLS--Ottipara",
+          "lat": 11.71667,
+          "lon": 76.35,
+          "km": 8,
+          "species_all_time": 133,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L4058788",
+          "name": "Wayanad WLS--Doddakolassi",
+          "lat": 11.7569,
+          "lon": 76.3011,
+          "km": 14.11,
+          "species_all_time": 130,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L4058786",
+          "name": "Wayanad WLS--Odappallam",
+          "lat": 11.7108,
+          "lon": 76.2445,
+          "km": 14.87,
+          "species_all_time": 116,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L4199671",
+          "name": "Wayanad WLS--General Area",
+          "lat": 11.6636671,
+          "lon": 76.3820093,
+          "km": 2.78,
+          "species_all_time": 109,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3287268",
+          "name": "Wayanad WLS--Ottippara - Kaithallam",
+          "lat": 11.72147,
+          "lon": 76.38014,
+          "km": 8.57,
+          "species_all_time": 109,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L4042335",
+          "name": "Wayanad WLS--Nallathanny",
+          "lat": 11.7086806,
+          "lon": 76.3340222,
+          "km": 7.7,
+          "species_all_time": 103,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3287272",
+          "name": "Wayanad WLS--Border - Nalloorvayal",
+          "lat": 11.70528,
+          "lon": 76.40772,
+          "km": 8.13,
+          "species_all_time": 101,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3287271",
+          "name": "Wayanad WLS--Mudumala - Nalloorvayal",
+          "lat": 11.63539,
+          "lon": 76.40319,
+          "km": 4.43,
+          "species_all_time": 95,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3563410",
+          "name": "Wayanad WLS--Ottippara",
+          "lat": 11.7426379,
+          "lon": 76.3651407,
+          "km": 10.75,
+          "species_all_time": 95,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3140760",
+          "name": "Wayanad WLS--Sulthan Bathery Range",
+          "lat": 11.7154437,
+          "lon": 76.3968658,
+          "km": 8.51,
+          "species_all_time": 88,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3287269",
+          "name": "Wayanad WLS--Ottippara - Manjaal vayal",
+          "lat": 11.71997,
+          "lon": 76.37875,
+          "km": 8.38,
+          "species_all_time": 85,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3287267",
+          "name": "Wayanad WLS--Ottippara - Ethanamudi",
+          "lat": 11.7225,
+          "lon": 76.37944,
+          "km": 8.67,
+          "species_all_time": 80,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L8295387",
+          "name": "Wayanad WLS--Sulthan Bathery",
+          "lat": 11.7097663,
+          "lon": 76.2870927,
+          "km": 10.97,
+          "species_all_time": 68,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L3287264",
+          "name": "Wayanad WLS--Kurichithodu - Mangalam kunnu",
+          "lat": 11.63353,
+          "lon": 76.38111,
+          "km": 2.32,
+          "species_all_time": 67,
+          "reason": "more than 4 hotspots; fewer species"
+        }
+      ],
+      "action": "reused",
+      "read_on": "2026-12-06",
       "checklists": 40,
       "observers": 33
     }
@@ -810,10 +1965,17 @@
     "crested-serpent-eagle": [
       {
         "park": "aralam",
-        "tier": 2,
-        "checklists": 14,
-        "observers": 13,
-        "sampled": 120
+        "tier": 3,
+        "checklists": 3,
+        "observers": 3,
+        "sampled": 40
+      },
+      {
+        "park": "chinnar",
+        "tier": 3,
+        "checklists": 2,
+        "observers": 2,
+        "sampled": 40
       },
       {
         "park": "chulannur",
@@ -837,13 +1999,6 @@
         "sampled": 51
       },
       {
-        "park": "chinnar",
-        "tier": 3,
-        "checklists": 2,
-        "observers": 2,
-        "sampled": 40
-      },
-      {
         "park": "neyyar",
         "tier": 2,
         "checklists": 16,
@@ -858,13 +2013,6 @@
         "sampled": 40
       },
       {
-        "park": "shendurney",
-        "tier": 2,
-        "checklists": 11,
-        "observers": 9,
-        "sampled": 40
-      },
-      {
         "park": "vazhachal-athirappilly",
         "tier": 3,
         "checklists": 4,
@@ -876,9 +2024,9 @@
       {
         "park": "aralam",
         "tier": 2,
-        "checklists": 17,
-        "observers": 9,
-        "sampled": 120
+        "checklists": 11,
+        "observers": 7,
+        "sampled": 40
       },
       {
         "park": "eravikulam",
@@ -911,33 +2059,26 @@
       {
         "park": "shendurney",
         "tier": 2,
-        "checklists": 17,
-        "observers": 11,
-        "sampled": 40
+        "checklists": 5,
+        "observers": 3,
+        "sampled": 25
       },
       {
         "park": "silent-valley",
         "tier": 2,
-        "checklists": 7,
-        "observers": 6,
+        "checklists": 20,
+        "observers": 18,
         "sampled": 40
       },
       {
         "park": "vazhachal-athirappilly",
         "tier": 2,
-        "checklists": 5,
-        "observers": 5,
+        "checklists": 6,
+        "observers": 6,
         "sampled": 40
       }
     ],
     "indian-peafowl": [
-      {
-        "park": "aralam",
-        "tier": 3,
-        "checklists": 1,
-        "observers": 1,
-        "sampled": 120
-      },
       {
         "park": "eravikulam",
         "tier": 3,
@@ -955,15 +2096,15 @@
       {
         "park": "shendurney",
         "tier": 2,
-        "checklists": 8,
+        "checklists": 9,
         "observers": 5,
-        "sampled": 40
+        "sampled": 25
       },
       {
         "park": "silent-valley",
-        "tier": 2,
-        "checklists": 15,
-        "observers": 15,
+        "tier": 3,
+        "checklists": 2,
+        "observers": 2,
         "sampled": 40
       },
       {
@@ -1005,13 +2146,20 @@
       },
       {
         "park": "shendurney",
-        "tier": 2,
-        "checklists": 9,
+        "tier": 3,
+        "checklists": 3,
         "observers": 3,
-        "sampled": 40
+        "sampled": 25
       }
     ],
     "malabar-parakeet": [
+      {
+        "park": "chinnar",
+        "tier": 2,
+        "checklists": 11,
+        "observers": 9,
+        "sampled": 40
+      },
       {
         "park": "eravikulam",
         "tier": 3,
@@ -1027,13 +2175,6 @@
         "sampled": 51
       },
       {
-        "park": "chinnar",
-        "tier": 2,
-        "checklists": 11,
-        "observers": 9,
-        "sampled": 40
-      },
-      {
         "park": "neyyar",
         "tier": 3,
         "checklists": 4,
@@ -1042,10 +2183,10 @@
       },
       {
         "park": "shendurney",
-        "tier": 2,
-        "checklists": 9,
-        "observers": 4,
-        "sampled": 40
+        "tier": 3,
+        "checklists": 4,
+        "observers": 2,
+        "sampled": 25
       },
       {
         "park": "vazhachal-athirappilly",
@@ -1079,10 +2220,10 @@
       },
       {
         "park": "shendurney",
-        "tier": 2,
-        "checklists": 9,
-        "observers": 9,
-        "sampled": 40
+        "tier": 3,
+        "checklists": 1,
+        "observers": 1,
+        "sampled": 25
       },
       {
         "park": "vazhachal-athirappilly",
@@ -1102,10 +2243,10 @@
     "malabar-whistling-thrush": [
       {
         "park": "aralam",
-        "tier": 2,
-        "checklists": 39,
-        "observers": 16,
-        "sampled": 120
+        "tier": 3,
+        "checklists": 4,
+        "observers": 4,
+        "sampled": 40
       },
       {
         "park": "idukki",
@@ -1124,9 +2265,9 @@
       {
         "park": "shendurney",
         "tier": 2,
-        "checklists": 21,
-        "observers": 10,
-        "sampled": 40
+        "checklists": 9,
+        "observers": 5,
+        "sampled": 25
       },
       {
         "park": "vazhachal-athirappilly",
@@ -1153,9 +2294,9 @@
       },
       {
         "park": "parambikulam",
-        "tier": 3,
-        "checklists": 2,
-        "observers": 2,
+        "tier": 2,
+        "checklists": 12,
+        "observers": 12,
         "sampled": 40
       },
       {
@@ -1163,7 +2304,7 @@
         "tier": 3,
         "checklists": 1,
         "observers": 1,
-        "sampled": 40
+        "sampled": 25
       },
       {
         "park": "vazhachal-athirappilly",
@@ -1184,15 +2325,8 @@
       {
         "park": "parambikulam",
         "tier": 3,
-        "checklists": 1,
-        "observers": 1,
-        "sampled": 40
-      },
-      {
-        "park": "peechi-vazhani",
-        "tier": 3,
-        "checklists": 1,
-        "observers": 1,
+        "checklists": 2,
+        "observers": 2,
         "sampled": 40
       },
       {
@@ -1201,15 +2335,6 @@
         "checklists": 3,
         "observers": 1,
         "sampled": 40
-      }
-    ],
-    "sri-lanka-frogmouth": [
-      {
-        "park": "aralam",
-        "tier": 3,
-        "checklists": 1,
-        "observers": 1,
-        "sampled": 120
       }
     ],
     "white-bellied-treepie": [
@@ -1222,10 +2347,10 @@
       },
       {
         "park": "shendurney",
-        "tier": 2,
-        "checklists": 7,
-        "observers": 6,
-        "sampled": 40
+        "tier": 3,
+        "checklists": 3,
+        "observers": 3,
+        "sampled": 25
       },
       {
         "park": "vazhachal-athirappilly",
@@ -1238,10 +2363,10 @@
     "asian-fairy-bluebird": [
       {
         "park": "aralam",
-        "tier": 2,
-        "checklists": 7,
-        "observers": 7,
-        "sampled": 120
+        "tier": 3,
+        "checklists": 1,
+        "observers": 1,
+        "sampled": 40
       },
       {
         "park": "chinnar",
@@ -1258,35 +2383,21 @@
         "sampled": 40
       },
       {
-        "park": "shendurney",
-        "tier": 3,
-        "checklists": 2,
-        "observers": 2,
-        "sampled": 40
-      },
-      {
         "park": "silent-valley",
         "tier": 2,
-        "checklists": 8,
-        "observers": 8,
+        "checklists": 11,
+        "observers": 11,
         "sampled": 40
       },
       {
         "park": "vazhachal-athirappilly",
         "tier": 3,
-        "checklists": 3,
-        "observers": 3,
+        "checklists": 4,
+        "observers": 4,
         "sampled": 40
       }
     ],
     "black-hooded-oriole": [
-      {
-        "park": "aralam",
-        "tier": 3,
-        "checklists": 1,
-        "observers": 1,
-        "sampled": 120
-      },
       {
         "park": "chulannur",
         "tier": 2,
@@ -1309,6 +2420,13 @@
         "sampled": 51
       },
       {
+        "park": "kumarakom",
+        "tier": 3,
+        "checklists": 4,
+        "observers": 4,
+        "sampled": 40
+      },
+      {
         "park": "neyyar",
         "tier": 2,
         "checklists": 8,
@@ -1318,28 +2436,21 @@
       {
         "park": "parambikulam",
         "tier": 2,
-        "checklists": 23,
-        "observers": 21,
+        "checklists": 11,
+        "observers": 11,
         "sampled": 40
       },
       {
         "park": "peechi-vazhani",
         "tier": 2,
-        "checklists": 11,
-        "observers": 8,
-        "sampled": 40
-      },
-      {
-        "park": "shendurney",
-        "tier": 2,
-        "checklists": 9,
-        "observers": 3,
+        "checklists": 13,
+        "observers": 10,
         "sampled": 40
       },
       {
         "park": "silent-valley",
         "tier": 2,
-        "checklists": 7,
+        "checklists": 8,
         "observers": 6,
         "sampled": 40
       },
@@ -1360,11 +2471,11 @@
     ],
     "black-rumped-flameback": [
       {
-        "park": "aralam",
+        "park": "chinnar",
         "tier": 2,
-        "checklists": 7,
-        "observers": 3,
-        "sampled": 120
+        "checklists": 10,
+        "observers": 10,
+        "sampled": 40
       },
       {
         "park": "chulannur",
@@ -1388,17 +2499,17 @@
         "sampled": 51
       },
       {
-        "park": "chinnar",
-        "tier": 2,
-        "checklists": 10,
-        "observers": 10,
-        "sampled": 40
-      },
-      {
         "park": "kadalundi",
         "tier": 2,
         "checklists": 7,
         "observers": 4,
+        "sampled": 40
+      },
+      {
+        "park": "kumarakom",
+        "tier": 2,
+        "checklists": 11,
+        "observers": 9,
         "sampled": 40
       },
       {
@@ -1418,16 +2529,16 @@
       {
         "park": "peechi-vazhani",
         "tier": 2,
-        "checklists": 10,
-        "observers": 8,
+        "checklists": 9,
+        "observers": 7,
         "sampled": 40
       },
       {
         "park": "shendurney",
-        "tier": 2,
-        "checklists": 6,
-        "observers": 4,
-        "sampled": 40
+        "tier": 3,
+        "checklists": 1,
+        "observers": 1,
+        "sampled": 25
       },
       {
         "park": "silent-valley",
@@ -1446,13 +2557,6 @@
     ],
     "blue-tailed-bee-eater": [
       {
-        "park": "aralam",
-        "tier": 2,
-        "checklists": 9,
-        "observers": 7,
-        "sampled": 120
-      },
-      {
         "park": "chulannur",
         "tier": 3,
         "checklists": 1,
@@ -1464,6 +2568,13 @@
         "tier": 2,
         "checklists": 10,
         "observers": 3,
+        "sampled": 40
+      },
+      {
+        "park": "kumarakom",
+        "tier": 2,
+        "checklists": 22,
+        "observers": 12,
         "sampled": 40
       },
       {
@@ -1483,22 +2594,8 @@
       {
         "park": "parambikulam",
         "tier": 3,
-        "checklists": 1,
-        "observers": 1,
-        "sampled": 40
-      },
-      {
-        "park": "peechi-vazhani",
-        "tier": 3,
-        "checklists": 1,
-        "observers": 1,
-        "sampled": 40
-      },
-      {
-        "park": "shendurney",
-        "tier": 3,
-        "checklists": 3,
-        "observers": 3,
+        "checklists": 2,
+        "observers": 2,
         "sampled": 40
       },
       {
@@ -1513,9 +2610,9 @@
       {
         "park": "aralam",
         "tier": 3,
-        "checklists": 2,
-        "observers": 2,
-        "sampled": 120
+        "checklists": 4,
+        "observers": 4,
+        "sampled": 40
       },
       {
         "park": "chulannur",
@@ -1539,6 +2636,13 @@
         "sampled": 51
       },
       {
+        "park": "kumarakom",
+        "tier": 2,
+        "checklists": 30,
+        "observers": 19,
+        "sampled": 40
+      },
+      {
         "park": "mangalavanam",
         "tier": 2,
         "checklists": 26,
@@ -1547,30 +2651,16 @@
       },
       {
         "park": "parambikulam",
-        "tier": 3,
-        "checklists": 3,
-        "observers": 3,
-        "sampled": 40
-      },
-      {
-        "park": "peechi-vazhani",
-        "tier": 3,
-        "checklists": 2,
-        "observers": 2,
-        "sampled": 40
-      },
-      {
-        "park": "shendurney",
         "tier": 2,
-        "checklists": 11,
-        "observers": 7,
+        "checklists": 16,
+        "observers": 16,
         "sampled": 40
       },
       {
         "park": "silent-valley",
         "tier": 3,
-        "checklists": 3,
-        "observers": 3,
+        "checklists": 2,
+        "observers": 2,
         "sampled": 40
       },
       {
@@ -1584,10 +2674,10 @@
     "brown-fish-owl": [
       {
         "park": "aralam",
-        "tier": 2,
-        "checklists": 7,
-        "observers": 5,
-        "sampled": 120
+        "tier": 3,
+        "checklists": 4,
+        "observers": 4,
+        "sampled": 40
       },
       {
         "park": "chulannur",
@@ -1620,13 +2710,6 @@
     ],
     "changeable-hawk-eagle": [
       {
-        "park": "aralam",
-        "tier": 3,
-        "checklists": 2,
-        "observers": 2,
-        "sampled": 120
-      },
-      {
         "park": "chulannur",
         "tier": 2,
         "checklists": 15,
@@ -1635,9 +2718,9 @@
       },
       {
         "park": "peechi-vazhani",
-        "tier": 2,
-        "checklists": 5,
-        "observers": 5,
+        "tier": 3,
+        "checklists": 3,
+        "observers": 3,
         "sampled": 40
       },
       {
@@ -1645,17 +2728,10 @@
         "tier": 3,
         "checklists": 2,
         "observers": 2,
-        "sampled": 40
+        "sampled": 25
       },
       {
         "park": "silent-valley",
-        "tier": 3,
-        "checklists": 4,
-        "observers": 4,
-        "sampled": 40
-      },
-      {
-        "park": "vazhachal-athirappilly",
         "tier": 3,
         "checklists": 2,
         "observers": 2,
@@ -1671,18 +2747,25 @@
         "sampled": 120
       },
       {
+        "park": "parambikulam",
+        "tier": 3,
+        "checklists": 2,
+        "observers": 2,
+        "sampled": 40
+      },
+      {
         "park": "peechi-vazhani",
         "tier": 3,
-        "checklists": 4,
-        "observers": 4,
+        "checklists": 3,
+        "observers": 3,
         "sampled": 40
       },
       {
         "park": "shendurney",
         "tier": 3,
-        "checklists": 3,
-        "observers": 3,
-        "sampled": 40
+        "checklists": 1,
+        "observers": 1,
+        "sampled": 25
       },
       {
         "park": "silent-valley",
@@ -1702,10 +2785,10 @@
     "common-kingfisher": [
       {
         "park": "aralam",
-        "tier": 3,
-        "checklists": 6,
-        "observers": 2,
-        "sampled": 120
+        "tier": 2,
+        "checklists": 8,
+        "observers": 4,
+        "sampled": 40
       },
       {
         "park": "chulannur",
@@ -1722,6 +2805,13 @@
         "sampled": 51
       },
       {
+        "park": "kumarakom",
+        "tier": 3,
+        "checklists": 4,
+        "observers": 4,
+        "sampled": 40
+      },
+      {
         "park": "neyyar",
         "tier": 2,
         "checklists": 6,
@@ -1731,8 +2821,8 @@
       {
         "park": "parambikulam",
         "tier": 3,
-        "checklists": 3,
-        "observers": 3,
+        "checklists": 2,
+        "observers": 2,
         "sampled": 40
       },
       {
@@ -1741,9 +2831,23 @@
         "checklists": 2,
         "observers": 2,
         "sampled": 40
+      },
+      {
+        "park": "shendurney",
+        "tier": 3,
+        "checklists": 3,
+        "observers": 2,
+        "sampled": 25
       }
     ],
     "crested-honey-buzzard": [
+      {
+        "park": "aralam",
+        "tier": 3,
+        "checklists": 3,
+        "observers": 3,
+        "sampled": 40
+      },
       {
         "park": "chulannur",
         "tier": 3,
@@ -1767,40 +2871,33 @@
       },
       {
         "park": "parambikulam",
-        "tier": 2,
-        "checklists": 10,
-        "observers": 10,
+        "tier": 3,
+        "checklists": 2,
+        "observers": 2,
         "sampled": 40
       },
       {
         "park": "peechi-vazhani",
         "tier": 3,
-        "checklists": 4,
-        "observers": 4,
-        "sampled": 40
-      },
-      {
-        "park": "shendurney",
-        "tier": 3,
-        "checklists": 2,
-        "observers": 2,
+        "checklists": 3,
+        "observers": 3,
         "sampled": 40
       }
     ],
     "crimson-backed-sunbird": [
-      {
-        "park": "eravikulam",
-        "tier": 2,
-        "checklists": 10,
-        "observers": 10,
-        "sampled": 120
-      },
       {
         "park": "chinnar",
         "tier": 3,
         "checklists": 1,
         "observers": 1,
         "sampled": 40
+      },
+      {
+        "park": "eravikulam",
+        "tier": 2,
+        "checklists": 10,
+        "observers": 10,
+        "sampled": 120
       },
       {
         "park": "neyyar",
@@ -1811,23 +2908,23 @@
       },
       {
         "park": "parambikulam",
-        "tier": 2,
-        "checklists": 12,
-        "observers": 12,
+        "tier": 3,
+        "checklists": 1,
+        "observers": 1,
         "sampled": 40
       },
       {
         "park": "shendurney",
-        "tier": 2,
-        "checklists": 12,
-        "observers": 7,
-        "sampled": 40
+        "tier": 3,
+        "checklists": 1,
+        "observers": 1,
+        "sampled": 25
       },
       {
         "park": "silent-valley",
         "tier": 2,
-        "checklists": 6,
-        "observers": 5,
+        "checklists": 22,
+        "observers": 18,
         "sampled": 40
       },
       {
@@ -1848,10 +2945,10 @@
     "flame-throated-bulbul": [
       {
         "park": "aralam",
-        "tier": 2,
-        "checklists": 24,
-        "observers": 11,
-        "sampled": 120
+        "tier": 3,
+        "checklists": 3,
+        "observers": 3,
+        "sampled": 40
       },
       {
         "park": "eravikulam",
@@ -1868,13 +2965,6 @@
         "sampled": 40
       },
       {
-        "park": "shendurney",
-        "tier": 3,
-        "checklists": 1,
-        "observers": 1,
-        "sampled": 40
-      },
-      {
         "park": "vazhachal-athirappilly",
         "tier": 2,
         "checklists": 11,
@@ -1884,11 +2974,11 @@
     ],
     "golden-fronted-leafbird": [
       {
-        "park": "aralam",
-        "tier": 3,
-        "checklists": 2,
-        "observers": 2,
-        "sampled": 120
+        "park": "chinnar",
+        "tier": 2,
+        "checklists": 12,
+        "observers": 7,
+        "sampled": 40
       },
       {
         "park": "chulannur",
@@ -1905,13 +2995,6 @@
         "sampled": 120
       },
       {
-        "park": "chinnar",
-        "tier": 2,
-        "checklists": 12,
-        "observers": 7,
-        "sampled": 40
-      },
-      {
         "park": "neyyar",
         "tier": 2,
         "checklists": 13,
@@ -1921,22 +3004,15 @@
       {
         "park": "peechi-vazhani",
         "tier": 3,
-        "checklists": 4,
-        "observers": 4,
-        "sampled": 40
-      },
-      {
-        "park": "shendurney",
-        "tier": 3,
-        "checklists": 2,
-        "observers": 2,
+        "checklists": 3,
+        "observers": 3,
         "sampled": 40
       },
       {
         "park": "silent-valley",
         "tier": 3,
-        "checklists": 1,
-        "observers": 1,
+        "checklists": 2,
+        "observers": 2,
         "sampled": 40
       },
       {
@@ -1951,9 +3027,16 @@
       {
         "park": "aralam",
         "tier": 2,
-        "checklists": 35,
-        "observers": 14,
-        "sampled": 120
+        "checklists": 15,
+        "observers": 4,
+        "sampled": 40
+      },
+      {
+        "park": "chinnar",
+        "tier": 3,
+        "checklists": 3,
+        "observers": 2,
+        "sampled": 40
       },
       {
         "park": "chulannur",
@@ -1970,10 +3053,10 @@
         "sampled": 51
       },
       {
-        "park": "chinnar",
-        "tier": 3,
-        "checklists": 3,
-        "observers": 2,
+        "park": "kumarakom",
+        "tier": 2,
+        "checklists": 17,
+        "observers": 12,
         "sampled": 40
       },
       {
@@ -1986,22 +3069,22 @@
       {
         "park": "peechi-vazhani",
         "tier": 2,
-        "checklists": 14,
-        "observers": 12,
+        "checklists": 12,
+        "observers": 10,
         "sampled": 40
       },
       {
         "park": "shendurney",
         "tier": 2,
-        "checklists": 30,
-        "observers": 11,
-        "sampled": 40
+        "checklists": 5,
+        "observers": 5,
+        "sampled": 25
       },
       {
         "park": "silent-valley",
         "tier": 2,
         "checklists": 10,
-        "observers": 10,
+        "observers": 8,
         "sampled": 40
       },
       {
@@ -2014,13 +3097,6 @@
     ],
     "grey-fronted-green-pigeon": [
       {
-        "park": "aralam",
-        "tier": 2,
-        "checklists": 30,
-        "observers": 7,
-        "sampled": 120
-      },
-      {
         "park": "idukki",
         "tier": 2,
         "checklists": 5,
@@ -2032,13 +3108,6 @@
         "tier": 3,
         "checklists": 1,
         "observers": 1,
-        "sampled": 40
-      },
-      {
-        "park": "shendurney",
-        "tier": 2,
-        "checklists": 5,
-        "observers": 4,
         "sampled": 40
       },
       {
@@ -2060,9 +3129,9 @@
       {
         "park": "aralam",
         "tier": 2,
-        "checklists": 14,
-        "observers": 10,
-        "sampled": 120
+        "checklists": 5,
+        "observers": 5,
+        "sampled": 40
       },
       {
         "park": "chulannur",
@@ -2079,6 +3148,13 @@
         "sampled": 120
       },
       {
+        "park": "kumarakom",
+        "tier": 2,
+        "checklists": 5,
+        "observers": 5,
+        "sampled": 40
+      },
+      {
         "park": "neyyar",
         "tier": 2,
         "checklists": 10,
@@ -2088,33 +3164,26 @@
       {
         "park": "parambikulam",
         "tier": 3,
-        "checklists": 3,
-        "observers": 3,
+        "checklists": 1,
+        "observers": 1,
         "sampled": 40
       },
       {
         "park": "shendurney",
-        "tier": 2,
-        "checklists": 6,
-        "observers": 6,
-        "sampled": 40
+        "tier": 3,
+        "checklists": 1,
+        "observers": 1,
+        "sampled": 25
       },
       {
         "park": "silent-valley",
-        "tier": 3,
-        "checklists": 2,
-        "observers": 2,
+        "tier": 2,
+        "checklists": 16,
+        "observers": 16,
         "sampled": 40
       }
     ],
     "jungle-owlet": [
-      {
-        "park": "aralam",
-        "tier": 3,
-        "checklists": 4,
-        "observers": 2,
-        "sampled": 120
-      },
       {
         "park": "chulannur",
         "tier": 2,
@@ -2145,30 +3214,23 @@
       },
       {
         "park": "parambikulam",
-        "tier": 2,
-        "checklists": 25,
-        "observers": 23,
-        "sampled": 40
-      },
-      {
-        "park": "peechi-vazhani",
         "tier": 3,
-        "checklists": 1,
-        "observers": 1,
-        "sampled": 40
-      },
-      {
-        "park": "shendurney",
-        "tier": 2,
-        "checklists": 5,
+        "checklists": 4,
         "observers": 4,
         "sampled": 40
       },
       {
-        "park": "silent-valley",
+        "park": "shendurney",
         "tier": 3,
         "checklists": 1,
         "observers": 1,
+        "sampled": 25
+      },
+      {
+        "park": "silent-valley",
+        "tier": 3,
+        "checklists": 2,
+        "observers": 2,
         "sampled": 40
       },
       {
@@ -2183,9 +3245,9 @@
       {
         "park": "aralam",
         "tier": 2,
-        "checklists": 15,
-        "observers": 11,
-        "sampled": 120
+        "checklists": 8,
+        "observers": 4,
+        "sampled": 40
       },
       {
         "park": "eravikulam",
@@ -2204,29 +3266,29 @@
       {
         "park": "parambikulam",
         "tier": 3,
-        "checklists": 2,
-        "observers": 2,
-        "sampled": 40
-      },
-      {
-        "park": "shendurney",
-        "tier": 3,
-        "checklists": 2,
-        "observers": 2,
-        "sampled": 40
-      },
-      {
-        "park": "silent-valley",
-        "tier": 3,
         "checklists": 3,
         "observers": 3,
         "sampled": 40
       },
       {
-        "park": "vazhachal-athirappilly",
+        "park": "shendurney",
         "tier": 3,
-        "checklists": 4,
-        "observers": 3,
+        "checklists": 1,
+        "observers": 1,
+        "sampled": 25
+      },
+      {
+        "park": "silent-valley",
+        "tier": 2,
+        "checklists": 7,
+        "observers": 7,
+        "sampled": 40
+      },
+      {
+        "park": "vazhachal-athirappilly",
+        "tier": 2,
+        "checklists": 5,
+        "observers": 4,
         "sampled": 40
       },
       {
@@ -2238,13 +3300,6 @@
       }
     ],
     "nilgiri-flowerpecker": [
-      {
-        "park": "aralam",
-        "tier": 2,
-        "checklists": 17,
-        "observers": 8,
-        "sampled": 120
-      },
       {
         "park": "idukki",
         "tier": 2,
@@ -2261,30 +3316,30 @@
       },
       {
         "park": "parambikulam",
-        "tier": 2,
-        "checklists": 10,
-        "observers": 10,
+        "tier": 3,
+        "checklists": 2,
+        "observers": 2,
         "sampled": 40
       },
       {
         "park": "shendurney",
         "tier": 2,
-        "checklists": 10,
-        "observers": 7,
-        "sampled": 40
+        "checklists": 5,
+        "observers": 3,
+        "sampled": 25
       },
       {
         "park": "silent-valley",
         "tier": 3,
-        "checklists": 3,
-        "observers": 3,
+        "checklists": 4,
+        "observers": 4,
         "sampled": 40
       },
       {
         "park": "vazhachal-athirappilly",
         "tier": 3,
-        "checklists": 2,
-        "observers": 2,
+        "checklists": 3,
+        "observers": 3,
         "sampled": 40
       },
       {
@@ -2299,9 +3354,9 @@
       {
         "park": "aralam",
         "tier": 2,
-        "checklists": 19,
-        "observers": 12,
-        "sampled": 120
+        "checklists": 8,
+        "observers": 5,
+        "sampled": 40
       },
       {
         "park": "chulannur",
@@ -2332,27 +3387,20 @@
         "sampled": 40
       },
       {
-        "park": "shendurney",
-        "tier": 2,
-        "checklists": 5,
-        "observers": 5,
-        "sampled": 40
-      },
-      {
         "park": "silent-valley",
-        "tier": 3,
-        "checklists": 4,
-        "observers": 3,
+        "tier": 2,
+        "checklists": 10,
+        "observers": 8,
         "sampled": 40
       }
     ],
     "plum-headed-parakeet": [
       {
-        "park": "aralam",
-        "tier": 3,
-        "checklists": 2,
-        "observers": 2,
-        "sampled": 120
+        "park": "chinnar",
+        "tier": 2,
+        "checklists": 6,
+        "observers": 5,
+        "sampled": 40
       },
       {
         "park": "chulannur",
@@ -2376,13 +3424,6 @@
         "sampled": 51
       },
       {
-        "park": "chinnar",
-        "tier": 2,
-        "checklists": 6,
-        "observers": 5,
-        "sampled": 40
-      },
-      {
         "park": "neyyar",
         "tier": 3,
         "checklists": 9,
@@ -2392,39 +3433,32 @@
       {
         "park": "parambikulam",
         "tier": 2,
-        "checklists": 14,
-        "observers": 11,
+        "checklists": 12,
+        "observers": 12,
         "sampled": 40
       },
       {
         "park": "peechi-vazhani",
         "tier": 3,
-        "checklists": 1,
-        "observers": 1,
-        "sampled": 40
-      },
-      {
-        "park": "shendurney",
-        "tier": 2,
-        "checklists": 24,
-        "observers": 10,
+        "checklists": 4,
+        "observers": 4,
         "sampled": 40
       },
       {
         "park": "silent-valley",
-        "tier": 2,
-        "checklists": 14,
-        "observers": 14,
+        "tier": 3,
+        "checklists": 4,
+        "observers": 3,
         "sampled": 40
       }
     ],
     "red-whiskered-bulbul": [
       {
         "park": "aralam",
-        "tier": 2,
-        "checklists": 20,
-        "observers": 11,
-        "sampled": 120
+        "tier": 3,
+        "checklists": 4,
+        "observers": 4,
+        "sampled": 40
       },
       {
         "park": "chulannur",
@@ -2441,6 +3475,13 @@
         "sampled": 40
       },
       {
+        "park": "kumarakom",
+        "tier": 3,
+        "checklists": 4,
+        "observers": 4,
+        "sampled": 40
+      },
+      {
         "park": "neyyar",
         "tier": 2,
         "checklists": 7,
@@ -2449,27 +3490,20 @@
       },
       {
         "park": "shendurney",
-        "tier": 2,
-        "checklists": 11,
-        "observers": 5,
-        "sampled": 40
+        "tier": 3,
+        "checklists": 4,
+        "observers": 3,
+        "sampled": 25
       },
       {
         "park": "silent-valley",
         "tier": 2,
-        "checklists": 6,
-        "observers": 4,
+        "checklists": 15,
+        "observers": 14,
         "sampled": 40
       }
     ],
     "vernal-hanging-parrot": [
-      {
-        "park": "aralam",
-        "tier": 2,
-        "checklists": 36,
-        "observers": 10,
-        "sampled": 120
-      },
       {
         "park": "chulannur",
         "tier": 2,
@@ -2507,23 +3541,23 @@
       },
       {
         "park": "shendurney",
-        "tier": 2,
-        "checklists": 23,
-        "observers": 14,
-        "sampled": 40
+        "tier": 3,
+        "checklists": 3,
+        "observers": 3,
+        "sampled": 25
       },
       {
         "park": "silent-valley",
         "tier": 2,
-        "checklists": 10,
-        "observers": 8,
+        "checklists": 8,
+        "observers": 5,
         "sampled": 40
       },
       {
         "park": "vazhachal-athirappilly",
         "tier": 2,
-        "checklists": 11,
-        "observers": 9,
+        "checklists": 13,
+        "observers": 10,
         "sampled": 40
       }
     ],
@@ -2531,9 +3565,9 @@
       {
         "park": "aralam",
         "tier": 2,
-        "checklists": 57,
-        "observers": 16,
-        "sampled": 120
+        "checklists": 15,
+        "observers": 7,
+        "sampled": 40
       },
       {
         "park": "chulannur",
@@ -2547,6 +3581,13 @@
         "tier": 3,
         "checklists": 3,
         "observers": 3,
+        "sampled": 40
+      },
+      {
+        "park": "kumarakom",
+        "tier": 2,
+        "checklists": 18,
+        "observers": 13,
         "sampled": 40
       },
       {
@@ -2566,29 +3607,29 @@
       {
         "park": "parambikulam",
         "tier": 2,
-        "checklists": 29,
-        "observers": 24,
+        "checklists": 17,
+        "observers": 16,
         "sampled": 40
       },
       {
         "park": "peechi-vazhani",
         "tier": 2,
-        "checklists": 16,
-        "observers": 14,
+        "checklists": 15,
+        "observers": 13,
         "sampled": 40
       },
       {
         "park": "shendurney",
         "tier": 2,
-        "checklists": 26,
-        "observers": 10,
-        "sampled": 40
+        "checklists": 5,
+        "observers": 5,
+        "sampled": 25
       },
       {
         "park": "silent-valley",
         "tier": 2,
-        "checklists": 32,
-        "observers": 27,
+        "checklists": 20,
+        "observers": 18,
         "sampled": 40
       },
       {
@@ -2600,13 +3641,6 @@
       }
     ],
     "white-throated-kingfisher": [
-      {
-        "park": "aralam",
-        "tier": 2,
-        "checklists": 20,
-        "observers": 13,
-        "sampled": 120
-      },
       {
         "park": "chulannur",
         "tier": 2,
@@ -2629,6 +3663,13 @@
         "sampled": 51
       },
       {
+        "park": "kumarakom",
+        "tier": 2,
+        "checklists": 22,
+        "observers": 15,
+        "sampled": 40
+      },
+      {
         "park": "mangalavanam",
         "tier": 2,
         "checklists": 8,
@@ -2645,40 +3686,33 @@
       {
         "park": "parambikulam",
         "tier": 2,
-        "checklists": 20,
-        "observers": 16,
+        "checklists": 21,
+        "observers": 20,
         "sampled": 40
       },
       {
         "park": "peechi-vazhani",
         "tier": 2,
-        "checklists": 5,
-        "observers": 5,
-        "sampled": 40
-      },
-      {
-        "park": "shendurney",
-        "tier": 2,
-        "checklists": 16,
+        "checklists": 7,
         "observers": 7,
         "sampled": 40
       },
       {
+        "park": "shendurney",
+        "tier": 3,
+        "checklists": 3,
+        "observers": 2,
+        "sampled": 25
+      },
+      {
         "park": "silent-valley",
-        "tier": 2,
-        "checklists": 16,
-        "observers": 16,
+        "tier": 3,
+        "checklists": 3,
+        "observers": 3,
         "sampled": 40
       }
     ],
     "yellow-browed-bulbul": [
-      {
-        "park": "aralam",
-        "tier": 2,
-        "checklists": 41,
-        "observers": 17,
-        "sampled": 120
-      },
       {
         "park": "neyyar",
         "tier": 2,
@@ -2689,15 +3723,15 @@
       {
         "park": "shendurney",
         "tier": 2,
-        "checklists": 11,
-        "observers": 9,
-        "sampled": 40
+        "checklists": 5,
+        "observers": 5,
+        "sampled": 25
       },
       {
         "park": "silent-valley",
         "tier": 2,
-        "checklists": 8,
-        "observers": 8,
+        "checklists": 19,
+        "observers": 17,
         "sampled": 40
       },
       {
@@ -2710,6 +3744,7 @@
     ]
   },
   "errors": [],
-  "requests": 0,
-  "refused": null
+  "requests": 320,
+  "refused": null,
+  "imported": null
 }

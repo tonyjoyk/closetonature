@@ -13,215 +13,293 @@
         {
           "id": "L2572732",
           "name": "Aralam WLS",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.9493188,
+          "lon": 75.860836,
+          "km": 8.4,
           "species_all_time": 217
-        },
-        {
-          "id": "L14025885",
-          "name": "Aralam WLS--Paripputhodu",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 152
         },
         {
           "id": "L3875486",
           "name": "Aralam WLS--Chavachi",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.9531283,
+          "lon": 75.8651018,
+          "km": 8.65,
           "species_all_time": 137
         },
         {
-          "id": "L57762931",
-          "name": "Valayamchal, Aralam Wildlife Sanctuary Entrance",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 119
+          "id": "L6502188",
+          "name": "Aralam WLS--Valayanchal",
+          "lat": 11.9384024,
+          "lon": 75.8664751,
+          "km": 7.05,
+          "species_all_time": 108
+        },
+        {
+          "id": "L3670817",
+          "name": "Aralam WLS--Ambalappara",
+          "lat": 11.9388759,
+          "lon": 75.9323443,
+          "km": 8.2,
+          "species_all_time": 95
         }
       ],
-      "checklists": 120,
-      "observers": 22,
-      "from": "2026-01-26",
-      "to": "2026-11-21",
+      "checklists": 40,
+      "observers": 7,
+      "from": "2026-03-15",
+      "to": "2026-03-15",
       "birds": {
         "asian-fairy-bluebird": {
-          "checklists": 7,
-          "observers": 7,
-          "latest": "2026-05-03"
-        },
-        "black-hooded-oriole": {
           "checklists": 1,
           "observers": 1,
-          "latest": "2026-04-03"
-        },
-        "black-rumped-flameback": {
-          "checklists": 7,
-          "observers": 3,
-          "latest": "2026-11-21"
-        },
-        "blue-tailed-bee-eater": {
-          "checklists": 9,
-          "observers": 7,
-          "latest": "2026-11-21"
+          "latest": "2026-03-15"
         },
         "brahminy-kite": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2026-11-21"
+          "checklists": 4,
+          "observers": 4,
+          "latest": "2026-03-15"
         },
         "brown-fish-owl": {
-          "checklists": 7,
-          "observers": 5,
-          "latest": "2026-07-12"
-        },
-        "changeable-hawk-eagle": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2026-07-12"
+          "checklists": 4,
+          "observers": 4,
+          "latest": "2026-03-15"
         },
         "chestnut-headed-bee-eater": {
-          "checklists": 6,
-          "observers": 2,
-          "latest": "2026-11-21"
+          "checklists": 4,
+          "observers": 4,
+          "latest": "2026-03-15"
         },
         "common-kingfisher": {
-          "checklists": 6,
-          "observers": 2,
-          "latest": "2026-11-21"
+          "checklists": 8,
+          "observers": 4,
+          "latest": "2026-03-15"
+        },
+        "crested-honey-buzzard": {
+          "checklists": 3,
+          "observers": 3,
+          "latest": "2026-03-15"
         },
         "crested-serpent-eagle": {
-          "checklists": 14,
-          "observers": 13,
-          "latest": "2026-11-21"
+          "checklists": 3,
+          "observers": 3,
+          "latest": "2026-03-15"
         },
         "crimson-backed-sunbird": {
-          "checklists": 40,
-          "observers": 12,
-          "latest": "2026-11-21"
+          "checklists": 23,
+          "observers": 6,
+          "latest": "2026-03-15"
         },
         "flame-throated-bulbul": {
-          "checklists": 24,
-          "observers": 11,
-          "latest": "2026-11-20"
-        },
-        "golden-fronted-leafbird": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2026-11-21"
+          "checklists": 3,
+          "observers": 3,
+          "latest": "2026-03-15"
         },
         "greater-racket-tailed-drongo": {
-          "checklists": 35,
-          "observers": 14,
-          "latest": "2026-11-21"
-        },
-        "grey-fronted-green-pigeon": {
-          "checklists": 30,
-          "observers": 7,
-          "latest": "2026-11-21"
+          "checklists": 15,
+          "observers": 4,
+          "latest": "2026-03-15"
         },
         "grey-junglefowl": {
-          "checklists": 17,
-          "observers": 9,
-          "latest": "2026-11-21"
+          "checklists": 11,
+          "observers": 7,
+          "latest": "2026-03-15"
         },
         "indian-paradise-flycatcher": {
-          "checklists": 14,
-          "observers": 10,
-          "latest": "2026-11-08"
-        },
-        "indian-peafowl": {
-          "checklists": 1,
-          "observers": 1,
-          "latest": "2026-04-03"
-        },
-        "jungle-owlet": {
-          "checklists": 4,
-          "observers": 2,
-          "latest": "2026-11-21"
+          "checklists": 5,
+          "observers": 5,
+          "latest": "2026-03-15"
         },
         "malabar-barbet": {
-          "checklists": 15,
-          "observers": 11,
-          "latest": "2026-11-20"
+          "checklists": 8,
+          "observers": 4,
+          "latest": "2026-03-15"
         },
         "malabar-grey-hornbill": {
-          "checklists": 38,
-          "observers": 16,
-          "latest": "2026-11-21"
+          "checklists": 12,
+          "observers": 5,
+          "latest": "2026-03-15"
         },
         "malabar-parakeet": {
-          "checklists": 19,
-          "observers": 7,
-          "latest": "2026-11-21"
-        },
-        "malabar-pied-hornbill": {
-          "checklists": 13,
-          "observers": 7,
-          "latest": "2026-11-21"
+          "checklists": 4,
+          "observers": 4,
+          "latest": "2026-03-15"
         },
         "malabar-trogon": {
-          "checklists": 28,
-          "observers": 12,
-          "latest": "2026-07-11"
+          "checklists": 8,
+          "observers": 5,
+          "latest": "2026-03-15"
         },
         "malabar-whistling-thrush": {
-          "checklists": 39,
-          "observers": 16,
-          "latest": "2026-11-21"
-        },
-        "nilgiri-flowerpecker": {
-          "checklists": 17,
-          "observers": 8,
-          "latest": "2026-11-21"
+          "checklists": 4,
+          "observers": 4,
+          "latest": "2026-03-15"
         },
         "orange-minivet": {
-          "checklists": 19,
-          "observers": 12,
-          "latest": "2026-11-21"
-        },
-        "plum-headed-parakeet": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2026-11-21"
+          "checklists": 8,
+          "observers": 5,
+          "latest": "2026-03-15"
         },
         "red-whiskered-bulbul": {
-          "checklists": 20,
-          "observers": 11,
-          "latest": "2026-11-21"
-        },
-        "sri-lanka-frogmouth": {
-          "checklists": 1,
-          "observers": 1,
-          "latest": "2026-03-14"
-        },
-        "vernal-hanging-parrot": {
-          "checklists": 36,
-          "observers": 10,
-          "latest": "2026-11-21"
+          "checklists": 4,
+          "observers": 4,
+          "latest": "2026-03-15"
         },
         "white-bellied-treepie": {
-          "checklists": 1,
-          "observers": 1,
-          "latest": "2026-05-24"
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-03-15"
         },
         "white-cheeked-barbet": {
-          "checklists": 57,
-          "observers": 16,
-          "latest": "2026-11-21"
+          "checklists": 15,
+          "observers": 7,
+          "latest": "2026-03-15"
+        }
+      }
+    },
+    "chinnar": {
+      "read_on": "2026-12-06",
+      "hotspots": [
+        {
+          "id": "L3594611",
+          "name": "Chinnar WLS--General Area",
+          "lat": 10.32147,
+          "lon": 77.20553,
+          "km": 4.11,
+          "species_all_time": 248
+        },
+        {
+          "id": "L3027183",
+          "name": "Chinnar WLS--Chinnar",
+          "lat": 10.3505313,
+          "lon": 77.2212589,
+          "km": 7.56,
+          "species_all_time": 247
+        },
+        {
+          "id": "L4795061",
+          "name": "Chinnar WLS--Thoovanam Viewpoint",
+          "lat": 10.2927204,
+          "lon": 77.1776944,
+          "km": 0.86,
+          "species_all_time": 158
+        },
+        {
+          "id": "L3027181",
+          "name": "Chinnar WLS--Karimutty",
+          "lat": 10.313948,
+          "lon": 77.183383,
+          "km": 1.8,
+          "species_all_time": 151
+        }
+      ],
+      "checklists": 40,
+      "observers": 19,
+      "from": "2026-07-26",
+      "to": "2026-11-30",
+      "birds": {
+        "asian-fairy-bluebird": {
+          "checklists": 6,
+          "observers": 6,
+          "latest": "2026-11-30"
+        },
+        "black-hooded-oriole": {
+          "checklists": 18,
+          "observers": 13,
+          "latest": "2026-11-30"
+        },
+        "black-rumped-flameback": {
+          "checklists": 10,
+          "observers": 10,
+          "latest": "2026-11-09"
+        },
+        "brown-fish-owl": {
+          "checklists": 8,
+          "observers": 8,
+          "latest": "2026-11-30"
+        },
+        "changeable-hawk-eagle": {
+          "checklists": 8,
+          "observers": 7,
+          "latest": "2026-11-28"
+        },
+        "chestnut-headed-bee-eater": {
+          "checklists": 13,
+          "observers": 6,
+          "latest": "2026-11-30"
+        },
+        "common-kingfisher": {
+          "checklists": 13,
+          "observers": 10,
+          "latest": "2026-11-22"
+        },
+        "crested-serpent-eagle": {
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-11-30"
+        },
+        "crimson-backed-sunbird": {
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2026-10-15"
+        },
+        "golden-fronted-leafbird": {
+          "checklists": 12,
+          "observers": 7,
+          "latest": "2026-11-30"
+        },
+        "greater-racket-tailed-drongo": {
+          "checklists": 3,
+          "observers": 2,
+          "latest": "2026-10-16"
+        },
+        "grey-junglefowl": {
+          "checklists": 5,
+          "observers": 5,
+          "latest": "2026-11-30"
+        },
+        "indian-paradise-flycatcher": {
+          "checklists": 10,
+          "observers": 7,
+          "latest": "2026-11-30"
+        },
+        "indian-peafowl": {
+          "checklists": 14,
+          "observers": 11,
+          "latest": "2026-11-28"
+        },
+        "malabar-parakeet": {
+          "checklists": 11,
+          "observers": 9,
+          "latest": "2026-11-30"
+        },
+        "orange-minivet": {
+          "checklists": 6,
+          "observers": 6,
+          "latest": "2026-11-30"
+        },
+        "plum-headed-parakeet": {
+          "checklists": 6,
+          "observers": 5,
+          "latest": "2026-11-28"
+        },
+        "red-whiskered-bulbul": {
+          "checklists": 11,
+          "observers": 7,
+          "latest": "2026-11-22"
+        },
+        "vernal-hanging-parrot": {
+          "checklists": 14,
+          "observers": 8,
+          "latest": "2026-11-30"
+        },
+        "white-cheeked-barbet": {
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-11-11"
         },
         "white-throated-kingfisher": {
-          "checklists": 20,
-          "observers": 13,
-          "latest": "2026-11-21"
-        },
-        "yellow-browed-bulbul": {
-          "checklists": 41,
-          "observers": 17,
-          "latest": "2026-09-17"
+          "checklists": 9,
+          "observers": 6,
+          "latest": "2026-11-30"
         }
       }
     },
@@ -231,17 +309,17 @@
         {
           "id": "L8378519",
           "name": "Chulanur Peafowl Sanctuary (Entrance)",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.7146489,
+          "lon": 76.4724012,
+          "km": 0.04,
           "species_all_time": 102
         },
         {
           "id": "L3822351",
           "name": "Chulannur",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.7360068,
+          "lon": 76.480701,
+          "km": 2.58,
           "species_all_time": 63
         }
       ],
@@ -358,33 +436,33 @@
         {
           "id": "L2505459",
           "name": "Eravikulam NP--Rajamala",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.143094,
+          "lon": 77.03995,
+          "km": 7.89,
           "species_all_time": 205
         },
         {
           "id": "L1366429",
           "name": "Eravikulam NP--General Area",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.1466631,
+          "lon": 77.0351028,
+          "km": 7.92,
           "species_all_time": 203
         },
         {
           "id": "L4074630",
           "name": "Eravikulam NP--Parking",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.1366709,
+          "lon": 77.0573607,
+          "km": 7.58,
           "species_all_time": 189
         },
         {
           "id": "L7094552",
           "name": "Eravikulam NP--Checkpost",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.1430934,
+          "lon": 77.0479077,
+          "km": 7.4,
           "species_all_time": 138
         }
       ],
@@ -531,33 +609,33 @@
         {
           "id": "L3087785",
           "name": "Idukki WLS--Vakavanam",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 9.728947,
+          "lon": 76.939507,
+          "km": 6.53,
           "species_all_time": 143
         },
         {
           "id": "L3087783",
           "name": "Idukki WLS--Kizhukanam",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 9.758008,
+          "lon": 76.981547,
+          "km": 3.01,
           "species_all_time": 132
         },
         {
           "id": "L3087786",
           "name": "Idukki WLS--Vellakkamaly",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 9.788474,
+          "lon": 76.966105,
+          "km": 0.84,
           "species_all_time": 129
         },
         {
           "id": "L3087784",
           "name": "Idukki WLS--Chambakassery thodu",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 9.810919,
+          "lon": 76.989026,
+          "km": 4.11,
           "species_all_time": 122
         }
       ],
@@ -713,171 +791,23 @@
         }
       }
     },
-    "chinnar": {
-      "read_on": "2026-12-06",
-      "hotspots": [
-        {
-          "id": "L3594611",
-          "name": "Chinnar WLS--General Area",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 248
-        },
-        {
-          "id": "L3027183",
-          "name": "Chinnar WLS--Chinnar",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 247
-        },
-        {
-          "id": "L4795061",
-          "name": "Chinnar WLS--Thoovanam Viewpoint",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 158
-        },
-        {
-          "id": "L3027181",
-          "name": "Chinnar WLS--Karimutty",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 151
-        }
-      ],
-      "checklists": 40,
-      "observers": 19,
-      "from": "2026-07-26",
-      "to": "2026-11-30",
-      "birds": {
-        "asian-fairy-bluebird": {
-          "checklists": 6,
-          "observers": 6,
-          "latest": "2026-11-30"
-        },
-        "black-hooded-oriole": {
-          "checklists": 18,
-          "observers": 13,
-          "latest": "2026-11-30"
-        },
-        "black-rumped-flameback": {
-          "checklists": 10,
-          "observers": 10,
-          "latest": "2026-11-09"
-        },
-        "brown-fish-owl": {
-          "checklists": 8,
-          "observers": 8,
-          "latest": "2026-11-30"
-        },
-        "changeable-hawk-eagle": {
-          "checklists": 8,
-          "observers": 7,
-          "latest": "2026-11-28"
-        },
-        "chestnut-headed-bee-eater": {
-          "checklists": 13,
-          "observers": 6,
-          "latest": "2026-11-30"
-        },
-        "common-kingfisher": {
-          "checklists": 13,
-          "observers": 10,
-          "latest": "2026-11-22"
-        },
-        "crested-serpent-eagle": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2026-11-30"
-        },
-        "crimson-backed-sunbird": {
-          "checklists": 1,
-          "observers": 1,
-          "latest": "2026-10-15"
-        },
-        "golden-fronted-leafbird": {
-          "checklists": 12,
-          "observers": 7,
-          "latest": "2026-11-30"
-        },
-        "greater-racket-tailed-drongo": {
-          "checklists": 3,
-          "observers": 2,
-          "latest": "2026-10-16"
-        },
-        "grey-junglefowl": {
-          "checklists": 5,
-          "observers": 5,
-          "latest": "2026-11-30"
-        },
-        "indian-paradise-flycatcher": {
-          "checklists": 10,
-          "observers": 7,
-          "latest": "2026-11-30"
-        },
-        "indian-peafowl": {
-          "checklists": 14,
-          "observers": 11,
-          "latest": "2026-11-28"
-        },
-        "malabar-parakeet": {
-          "checklists": 11,
-          "observers": 9,
-          "latest": "2026-11-30"
-        },
-        "orange-minivet": {
-          "checklists": 6,
-          "observers": 6,
-          "latest": "2026-11-30"
-        },
-        "plum-headed-parakeet": {
-          "checklists": 6,
-          "observers": 5,
-          "latest": "2026-11-28"
-        },
-        "red-whiskered-bulbul": {
-          "checklists": 11,
-          "observers": 7,
-          "latest": "2026-11-22"
-        },
-        "vernal-hanging-parrot": {
-          "checklists": 14,
-          "observers": 8,
-          "latest": "2026-11-30"
-        },
-        "white-cheeked-barbet": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2026-11-11"
-        },
-        "white-throated-kingfisher": {
-          "checklists": 9,
-          "observers": 6,
-          "latest": "2026-11-30"
-        }
-      }
-    },
     "kadalundi": {
       "read_on": "2026-12-06",
       "hotspots": [
         {
           "id": "L2514935",
           "name": "Kadalundy Estuary (Kadalundi Bird Sanctuary)",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.1265264,
+          "lon": 75.8298497,
+          "km": 0.51,
           "species_all_time": 183
         },
         {
           "id": "L19500143",
           "name": "Kadalundi Bird Sanctuary-Kozhikode",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.1309237,
+          "lon": 75.8290958,
+          "km": 0.01,
           "species_all_time": 124
         }
       ],
@@ -943,15 +873,115 @@
         }
       }
     },
+    "kumarakom": {
+      "read_on": "2026-12-06",
+      "hotspots": [
+        {
+          "id": "L8454577",
+          "name": "Vembanad Wetlands--KTDC",
+          "lat": 9.6274069,
+          "lon": 76.4285588,
+          "km": 0.84,
+          "species_all_time": 145
+        },
+        {
+          "id": "L2955671",
+          "name": "Kumarakom",
+          "lat": 9.6156442,
+          "lon": 76.4330864,
+          "km": 0.59,
+          "species_all_time": 144
+        },
+        {
+          "id": "L8219658",
+          "name": "Kumarakom Bird Sanctuary",
+          "lat": 9.6307297,
+          "lon": 76.4233363,
+          "km": 1.4,
+          "species_all_time": 93
+        }
+      ],
+      "checklists": 40,
+      "observers": 22,
+      "from": "2025-12-25",
+      "to": "2026-11-20",
+      "birds": {
+        "black-crowned-night-heron": {
+          "checklists": 5,
+          "observers": 5,
+          "latest": "2026-06-13"
+        },
+        "black-hooded-oriole": {
+          "checklists": 4,
+          "observers": 4,
+          "latest": "2026-06-13"
+        },
+        "black-rumped-flameback": {
+          "checklists": 11,
+          "observers": 9,
+          "latest": "2026-06-13"
+        },
+        "blue-tailed-bee-eater": {
+          "checklists": 22,
+          "observers": 12,
+          "latest": "2026-04-12"
+        },
+        "brahminy-kite": {
+          "checklists": 30,
+          "observers": 19,
+          "latest": "2026-10-09"
+        },
+        "common-kingfisher": {
+          "checklists": 4,
+          "observers": 4,
+          "latest": "2026-04-12"
+        },
+        "greater-racket-tailed-drongo": {
+          "checklists": 17,
+          "observers": 12,
+          "latest": "2026-06-13"
+        },
+        "indian-paradise-flycatcher": {
+          "checklists": 5,
+          "observers": 5,
+          "latest": "2026-03-10"
+        },
+        "oriental-darter": {
+          "checklists": 12,
+          "observers": 10,
+          "latest": "2026-06-13"
+        },
+        "purple-heron": {
+          "checklists": 11,
+          "observers": 10,
+          "latest": "2026-07-09"
+        },
+        "red-whiskered-bulbul": {
+          "checklists": 4,
+          "observers": 4,
+          "latest": "2026-06-13"
+        },
+        "white-cheeked-barbet": {
+          "checklists": 18,
+          "observers": 13,
+          "latest": "2026-06-13"
+        },
+        "white-throated-kingfisher": {
+          "checklists": 22,
+          "observers": 15,
+          "latest": "2026-07-09"
+        }
+      }
+    },
     "mangalavanam": {
       "read_on": "2026-12-06",
       "hotspots": [
         {
           "id": "L9241863",
           "name": "Mangalavanam Bird Sanctuary",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 9.9882613,
+          "lon": 76.2727761,
+          "km": 0.07,
           "species_all_time": 116
         }
       ],
@@ -1008,33 +1038,33 @@
         {
           "id": "L4066435",
           "name": "Neyyar WLS--Kappukadu",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 8.5578198,
+          "lon": 77.1648106,
+          "km": 5.04,
           "species_all_time": 143
         },
         {
           "id": "L3108522",
           "name": "Neyyar WLS--Kombai",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 8.5444,
+          "lon": 77.2,
+          "km": 1.26,
           "species_all_time": 101
         },
         {
           "id": "L3108531",
           "name": "Neyyar WLS--Aananirathy",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 8.5473264,
+          "lon": 77.2142744,
+          "km": 0.56,
           "species_all_time": 95
         },
         {
           "id": "L3108541",
           "name": "Neyyar WLS--Nariyappu",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 8.570674,
+          "lon": 77.21179,
+          "km": 2.31,
           "species_all_time": 74
         }
       ],
@@ -1196,215 +1226,205 @@
         {
           "id": "L3093304",
           "name": "Parambikulam Tiger Reserve--General Area",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.3928791,
+          "lon": 76.7756903,
+          "km": 7.45,
           "species_all_time": 225
-        },
-        {
-          "id": "L3122601",
-          "name": "Parambikulam Tiger Reserve--Anapaddy",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 190
         },
         {
           "id": "L3122603",
           "name": "Parambikulam Tiger Reserve--Parambikulam",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.376353,
+          "lon": 76.765498,
+          "km": 6.3,
           "species_all_time": 189
         },
         {
           "id": "L5585238",
           "name": "Parambikulam Tiger Reserve- HQ-Anappadi",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.4438169,
+          "lon": 76.8131393,
+          "km": 13.29,
           "species_all_time": 183
+        },
+        {
+          "id": "L3923181",
+          "name": "Parambikulam Tiger Reserve--Thunakkadavu",
+          "lat": 10.4342575,
+          "lon": 76.7814946,
+          "km": 9.81,
+          "species_all_time": 167
         }
       ],
       "checklists": 40,
-      "observers": 31,
-      "from": "2026-02-22",
-      "to": "2026-11-19",
+      "observers": 35,
+      "from": "2026-01-18",
+      "to": "2026-12-05",
       "birds": {
         "asian-fairy-bluebird": {
-          "checklists": 9,
-          "observers": 9,
+          "checklists": 2,
+          "observers": 2,
           "latest": "2026-05-21"
         },
         "black-hooded-oriole": {
-          "checklists": 23,
-          "observers": 21,
-          "latest": "2026-11-19"
+          "checklists": 11,
+          "observers": 11,
+          "latest": "2026-12-05"
         },
         "black-rumped-flameback": {
-          "checklists": 15,
-          "observers": 15,
-          "latest": "2026-10-09"
+          "checklists": 12,
+          "observers": 12,
+          "latest": "2026-12-05"
         },
         "blue-tailed-bee-eater": {
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-03-05"
+        },
+        "brahminy-kite": {
+          "checklists": 16,
+          "observers": 16,
+          "latest": "2026-12-05"
+        },
+        "changeable-hawk-eagle": {
+          "checklists": 3,
+          "observers": 3,
+          "latest": "2026-12-05"
+        },
+        "chestnut-headed-bee-eater": {
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-01-21"
+        },
+        "common-kingfisher": {
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-11-28"
+        },
+        "crested-honey-buzzard": {
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-03-08"
+        },
+        "crested-serpent-eagle": {
+          "checklists": 14,
+          "observers": 14,
+          "latest": "2026-12-05"
+        },
+        "crimson-backed-sunbird": {
           "checklists": 1,
           "observers": 1,
           "latest": "2026-02-28"
         },
-        "brahminy-kite": {
+        "greater-racket-tailed-drongo": {
+          "checklists": 18,
+          "observers": 18,
+          "latest": "2026-12-05"
+        },
+        "grey-fronted-green-pigeon": {
           "checklists": 3,
           "observers": 3,
-          "latest": "2026-10-19"
+          "latest": "2026-12-05"
         },
-        "brown-fish-owl": {
+        "grey-junglefowl": {
+          "checklists": 17,
+          "observers": 17,
+          "latest": "2026-10-08"
+        },
+        "indian-paradise-flycatcher": {
           "checklists": 1,
           "observers": 1,
-          "latest": "2026-10-18"
+          "latest": "2026-02-28"
         },
-        "changeable-hawk-eagle": {
+        "indian-peafowl": {
+          "checklists": 17,
+          "observers": 17,
+          "latest": "2026-12-05"
+        },
+        "jungle-owlet": {
+          "checklists": 4,
+          "observers": 4,
+          "latest": "2026-03-05"
+        },
+        "malabar-barbet": {
+          "checklists": 3,
+          "observers": 3,
+          "latest": "2026-11-28"
+        },
+        "malabar-parakeet": {
+          "checklists": 16,
+          "observers": 15,
+          "latest": "2026-11-28"
+        },
+        "malabar-trogon": {
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2026-11-17"
+        },
+        "malabar-whistling-thrush": {
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2026-08-28"
+        },
+        "nilgiri-flowerpecker": {
           "checklists": 2,
           "observers": 2,
           "latest": "2026-02-22"
         },
-        "common-kingfisher": {
-          "checklists": 3,
-          "observers": 3,
-          "latest": "2026-11-19"
-        },
-        "crested-honey-buzzard": {
-          "checklists": 10,
-          "observers": 10,
-          "latest": "2026-10-19"
-        },
-        "crested-serpent-eagle": {
-          "checklists": 13,
-          "observers": 12,
-          "latest": "2026-10-19"
-        },
-        "crimson-backed-sunbird": {
-          "checklists": 12,
-          "observers": 12,
-          "latest": "2026-10-09"
-        },
-        "flame-throated-bulbul": {
-          "checklists": 9,
-          "observers": 9,
-          "latest": "2026-09-05"
-        },
-        "greater-racket-tailed-drongo": {
-          "checklists": 33,
-          "observers": 27,
-          "latest": "2026-11-19"
-        },
-        "grey-fronted-green-pigeon": {
-          "checklists": 9,
-          "observers": 9,
-          "latest": "2026-10-09"
-        },
-        "grey-junglefowl": {
-          "checklists": 17,
-          "observers": 13,
-          "latest": "2026-10-19"
-        },
-        "indian-paradise-flycatcher": {
-          "checklists": 3,
-          "observers": 3,
-          "latest": "2026-02-28"
-        },
-        "indian-peafowl": {
-          "checklists": 25,
-          "observers": 20,
-          "latest": "2026-10-19"
-        },
-        "jungle-owlet": {
-          "checklists": 25,
-          "observers": 23,
-          "latest": "2026-11-19"
-        },
-        "malabar-barbet": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2026-09-05"
-        },
-        "malabar-grey-hornbill": {
-          "checklists": 11,
-          "observers": 11,
-          "latest": "2026-10-09"
-        },
-        "malabar-parakeet": {
-          "checklists": 26,
-          "observers": 22,
-          "latest": "2026-10-19"
-        },
-        "malabar-pied-hornbill": {
-          "checklists": 9,
-          "observers": 9,
-          "latest": "2026-10-09"
-        },
-        "malabar-trogon": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2026-11-17"
-        },
-        "malabar-whistling-thrush": {
-          "checklists": 18,
-          "observers": 18,
-          "latest": "2026-10-09"
-        },
-        "nilgiri-flowerpecker": {
-          "checklists": 10,
-          "observers": 10,
-          "latest": "2026-10-09"
-        },
         "orange-minivet": {
-          "checklists": 17,
-          "observers": 14,
-          "latest": "2026-11-19"
+          "checklists": 8,
+          "observers": 8,
+          "latest": "2026-12-05"
         },
         "oriental-darter": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2026-11-17"
+          "checklists": 12,
+          "observers": 12,
+          "latest": "2026-12-05"
         },
         "plum-headed-parakeet": {
-          "checklists": 14,
-          "observers": 11,
-          "latest": "2026-05-21"
+          "checklists": 12,
+          "observers": 12,
+          "latest": "2026-12-05"
         },
         "purple-heron": {
-          "checklists": 1,
-          "observers": 1,
-          "latest": "2026-05-21"
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-11-28"
         },
         "red-whiskered-bulbul": {
-          "checklists": 16,
-          "observers": 13,
-          "latest": "2026-10-07"
+          "checklists": 13,
+          "observers": 12,
+          "latest": "2026-11-28"
+        },
+        "sri-lanka-frogmouth": {
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2026-03-05"
         },
         "vernal-hanging-parrot": {
-          "checklists": 20,
-          "observers": 20,
-          "latest": "2026-10-09"
+          "checklists": 9,
+          "observers": 9,
+          "latest": "2026-12-05"
         },
         "white-bellied-treepie": {
-          "checklists": 25,
-          "observers": 20,
-          "latest": "2026-10-09"
+          "checklists": 5,
+          "observers": 5,
+          "latest": "2026-10-08"
         },
         "white-cheeked-barbet": {
-          "checklists": 29,
-          "observers": 24,
-          "latest": "2026-10-19"
+          "checklists": 17,
+          "observers": 16,
+          "latest": "2026-12-05"
         },
         "white-throated-kingfisher": {
-          "checklists": 20,
-          "observers": 16,
-          "latest": "2026-10-19"
+          "checklists": 21,
+          "observers": 20,
+          "latest": "2026-12-05"
         },
         "yellow-browed-bulbul": {
-          "checklists": 20,
-          "observers": 18,
-          "latest": "2026-10-09"
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2026-11-28"
         }
       }
     },
@@ -1414,70 +1434,60 @@
         {
           "id": "L3527567",
           "name": "Peechi WLS--Vellikkayam",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.5308512,
+          "lon": 76.372683,
+          "km": 9.75,
           "species_all_time": 177
-        },
-        {
-          "id": "L3527569",
-          "name": "Peechi WLS--Vazhani",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 140
         },
         {
           "id": "L3527564",
           "name": "Peechi WLS--Mampara",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.4903438,
+          "lon": 76.4102125,
+          "km": 4.05,
           "species_all_time": 138
         },
         {
-          "id": "L2515009",
-          "name": "Vazhani Reservoir",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 133
+          "id": "L3221399",
+          "name": "Peechi WLS--Karadipara",
+          "lat": 10.4856176,
+          "lon": 76.3911152,
+          "km": 6.02,
+          "species_all_time": 120
+        },
+        {
+          "id": "L3168337",
+          "name": "Peechi-Vazhani WLS -- General Area",
+          "lat": 10.514767,
+          "lon": 76.3849182,
+          "km": 7.66,
+          "species_all_time": 107
         }
       ],
       "checklists": 40,
-      "observers": 20,
+      "observers": 18,
       "from": "2021-03-21",
       "to": "2026-09-19",
       "birds": {
         "black-hooded-oriole": {
-          "checklists": 11,
-          "observers": 8,
+          "checklists": 13,
+          "observers": 10,
           "latest": "2026-09-19"
         },
         "black-rumped-flameback": {
-          "checklists": 10,
-          "observers": 8,
-          "latest": "2024-01-14"
-        },
-        "blue-tailed-bee-eater": {
-          "checklists": 1,
-          "observers": 1,
-          "latest": "2024-01-14"
-        },
-        "brahminy-kite": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2024-01-14"
+          "checklists": 9,
+          "observers": 7,
+          "latest": "2023-11-19"
         },
         "changeable-hawk-eagle": {
-          "checklists": 5,
-          "observers": 5,
-          "latest": "2024-01-14"
+          "checklists": 3,
+          "observers": 3,
+          "latest": "2021-03-21"
         },
         "chestnut-headed-bee-eater": {
-          "checklists": 4,
-          "observers": 4,
-          "latest": "2024-01-14"
+          "checklists": 3,
+          "observers": 3,
+          "latest": "2023-11-19"
         },
         "common-kingfisher": {
           "checklists": 2,
@@ -1485,8 +1495,8 @@
           "latest": "2023-11-19"
         },
         "crested-honey-buzzard": {
-          "checklists": 4,
-          "observers": 4,
+          "checklists": 3,
+          "observers": 3,
           "latest": "2021-03-21"
         },
         "crested-serpent-eagle": {
@@ -1495,13 +1505,13 @@
           "latest": "2026-09-19"
         },
         "golden-fronted-leafbird": {
-          "checklists": 4,
-          "observers": 4,
+          "checklists": 3,
+          "observers": 3,
           "latest": "2026-09-19"
         },
         "greater-racket-tailed-drongo": {
-          "checklists": 14,
-          "observers": 12,
+          "checklists": 12,
+          "observers": 10,
           "latest": "2025-01-24"
         },
         "grey-fronted-green-pigeon": {
@@ -1514,34 +1524,19 @@
           "observers": 1,
           "latest": "2025-03-16"
         },
-        "indian-peafowl": {
-          "checklists": 1,
-          "observers": 1,
-          "latest": "2024-01-14"
-        },
-        "jungle-owlet": {
-          "checklists": 1,
-          "observers": 1,
-          "latest": "2024-01-14"
-        },
         "orange-minivet": {
           "checklists": 1,
           "observers": 1,
           "latest": "2025-03-16"
         },
         "plum-headed-parakeet": {
-          "checklists": 1,
-          "observers": 1,
-          "latest": "2021-03-21"
-        },
-        "purple-heron": {
-          "checklists": 1,
-          "observers": 1,
-          "latest": "2024-01-14"
-        },
-        "red-whiskered-bulbul": {
           "checklists": 4,
           "observers": 4,
+          "latest": "2021-03-21"
+        },
+        "red-whiskered-bulbul": {
+          "checklists": 3,
+          "observers": 3,
           "latest": "2026-09-19"
         },
         "vernal-hanging-parrot": {
@@ -1550,13 +1545,13 @@
           "latest": "2026-09-19"
         },
         "white-cheeked-barbet": {
-          "checklists": 16,
-          "observers": 14,
+          "checklists": 15,
+          "observers": 13,
           "latest": "2026-09-19"
         },
         "white-throated-kingfisher": {
-          "checklists": 5,
-          "observers": 5,
+          "checklists": 7,
+          "observers": 7,
           "latest": "2026-09-19"
         }
       }
@@ -1567,33 +1562,33 @@
         {
           "id": "L3204730",
           "name": "Periyar Tiger Reserve--General Area",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 9.5835508,
+          "lon": 77.183079,
+          "km": 0.75,
           "species_all_time": 255
         },
         {
           "id": "L2514984",
           "name": "Periyar Tiger Reserve--Boat Landing",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 9.576376,
+          "lon": 77.1803284,
+          "km": 0.13,
           "species_all_time": 234
         },
         {
           "id": "L4199766",
           "name": "Periyar Tiger Reserve--Thekkady",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 9.5788939,
+          "lon": 77.1806878,
+          "km": 0.17,
           "species_all_time": 230
         },
         {
           "id": "L4865459",
           "name": "Periyar Tiger Reserve--Green Walk",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 9.6000864,
+          "lon": 77.1686792,
+          "km": 2.8,
           "species_all_time": 224
         }
       ],
@@ -1778,207 +1773,149 @@
       "read_on": "2026-12-06",
       "hotspots": [
         {
-          "id": "L3739849",
-          "name": "Shendurney Wildlife Sanctuary--Kattilappara",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 160
-        },
-        {
           "id": "L3482151",
           "name": "Shendurney WLS--General Area",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 8.8575775,
+          "lon": 77.2175401,
+          "km": 8.99,
           "species_all_time": 124
-        },
-        {
-          "id": "L5090646",
-          "name": "Shendurney WLS--Kattilappara-Reservoir Trek Path",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 116
         },
         {
           "id": "L3903357",
           "name": "Shendurny Wildlife Sanctuary--Pandimotta",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 8.823586,
+          "lon": 77.2286081,
+          "km": 8.73,
           "species_all_time": 98
+        },
+        {
+          "id": "L8683010",
+          "name": "Shendurney WLS--Umayar",
+          "lat": 8.8771753,
+          "lon": 77.1914749,
+          "km": 8.56,
+          "species_all_time": 34
         }
       ],
-      "checklists": 40,
-      "observers": 17,
-      "from": "2020-12-27",
-      "to": "2025-12-30",
+      "checklists": 25,
+      "observers": 10,
+      "from": "2019-01-16",
+      "to": "2026-07-19",
       "birds": {
-        "asian-fairy-bluebird": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2025-04-29"
-        },
-        "black-hooded-oriole": {
-          "checklists": 9,
-          "observers": 3,
-          "latest": "2024-08-03"
-        },
         "black-rumped-flameback": {
-          "checklists": 6,
-          "observers": 4,
-          "latest": "2024-08-03"
-        },
-        "blue-tailed-bee-eater": {
-          "checklists": 3,
-          "observers": 3,
-          "latest": "2024-03-29"
-        },
-        "brahminy-kite": {
-          "checklists": 11,
-          "observers": 7,
-          "latest": "2025-12-30"
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2026-07-19"
         },
         "changeable-hawk-eagle": {
           "checklists": 2,
           "observers": 2,
-          "latest": "2025-04-28"
+          "latest": "2024-10-20"
         },
         "chestnut-headed-bee-eater": {
-          "checklists": 3,
-          "observers": 3,
-          "latest": "2024-10-20"
-        },
-        "crested-honey-buzzard": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2024-06-15"
-        },
-        "crested-serpent-eagle": {
-          "checklists": 11,
-          "observers": 9,
-          "latest": "2025-04-29"
-        },
-        "crimson-backed-sunbird": {
-          "checklists": 12,
-          "observers": 7,
-          "latest": "2024-08-03"
-        },
-        "flame-throated-bulbul": {
           "checklists": 1,
           "observers": 1,
-          "latest": "2021-09-10"
-        },
-        "golden-fronted-leafbird": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2022-01-09"
-        },
-        "greater-racket-tailed-drongo": {
-          "checklists": 30,
-          "observers": 11,
-          "latest": "2025-12-30"
-        },
-        "grey-fronted-green-pigeon": {
-          "checklists": 5,
-          "observers": 4,
-          "latest": "2024-08-03"
-        },
-        "grey-junglefowl": {
-          "checklists": 17,
-          "observers": 11,
-          "latest": "2025-12-30"
-        },
-        "indian-paradise-flycatcher": {
-          "checklists": 6,
-          "observers": 6,
-          "latest": "2024-03-02"
-        },
-        "indian-peafowl": {
-          "checklists": 8,
-          "observers": 5,
-          "latest": "2025-04-29"
-        },
-        "jungle-owlet": {
-          "checklists": 5,
-          "observers": 4,
-          "latest": "2025-12-30"
-        },
-        "malabar-barbet": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2025-04-29"
-        },
-        "malabar-grey-hornbill": {
-          "checklists": 9,
-          "observers": 3,
-          "latest": "2024-08-03"
-        },
-        "malabar-parakeet": {
-          "checklists": 9,
-          "observers": 4,
-          "latest": "2024-08-03"
-        },
-        "malabar-trogon": {
-          "checklists": 9,
-          "observers": 9,
-          "latest": "2025-04-29"
-        },
-        "malabar-whistling-thrush": {
-          "checklists": 21,
-          "observers": 10,
-          "latest": "2025-04-28"
-        },
-        "nilgiri-flowerpecker": {
-          "checklists": 10,
-          "observers": 7,
           "latest": "2024-10-20"
         },
-        "orange-minivet": {
+        "common-kingfisher": {
+          "checklists": 3,
+          "observers": 2,
+          "latest": "2026-07-19"
+        },
+        "crimson-backed-sunbird": {
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2019-01-20"
+        },
+        "greater-racket-tailed-drongo": {
           "checklists": 5,
           "observers": 5,
-          "latest": "2025-04-29"
+          "latest": "2026-07-19"
+        },
+        "grey-junglefowl": {
+          "checklists": 5,
+          "observers": 3,
+          "latest": "2026-07-19"
+        },
+        "indian-paradise-flycatcher": {
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2019-01-20"
+        },
+        "indian-peafowl": {
+          "checklists": 9,
+          "observers": 5,
+          "latest": "2026-07-19"
+        },
+        "jungle-owlet": {
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2019-01-17"
+        },
+        "malabar-barbet": {
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2024-10-20"
+        },
+        "malabar-grey-hornbill": {
+          "checklists": 3,
+          "observers": 3,
+          "latest": "2023-06-07"
+        },
+        "malabar-parakeet": {
+          "checklists": 4,
+          "observers": 2,
+          "latest": "2026-07-19"
+        },
+        "malabar-trogon": {
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2019-01-20"
+        },
+        "malabar-whistling-thrush": {
+          "checklists": 9,
+          "observers": 5,
+          "latest": "2024-10-20"
+        },
+        "nilgiri-flowerpecker": {
+          "checklists": 5,
+          "observers": 3,
+          "latest": "2024-10-20"
         },
         "oriental-darter": {
           "checklists": 1,
           "observers": 1,
-          "latest": "2021-09-10"
-        },
-        "plum-headed-parakeet": {
-          "checklists": 24,
-          "observers": 10,
-          "latest": "2025-12-30"
+          "latest": "2023-06-07"
         },
         "red-whiskered-bulbul": {
-          "checklists": 11,
-          "observers": 5,
-          "latest": "2025-04-29"
+          "checklists": 4,
+          "observers": 3,
+          "latest": "2026-07-19"
         },
         "vernal-hanging-parrot": {
-          "checklists": 23,
-          "observers": 14,
-          "latest": "2025-12-30"
+          "checklists": 3,
+          "observers": 3,
+          "latest": "2024-10-20"
         },
         "white-bellied-treepie": {
-          "checklists": 7,
-          "observers": 6,
-          "latest": "2025-04-29"
+          "checklists": 3,
+          "observers": 3,
+          "latest": "2026-07-19"
         },
         "white-cheeked-barbet": {
-          "checklists": 26,
-          "observers": 10,
-          "latest": "2025-12-30"
+          "checklists": 5,
+          "observers": 5,
+          "latest": "2024-10-20"
         },
         "white-throated-kingfisher": {
-          "checklists": 16,
-          "observers": 7,
-          "latest": "2025-12-30"
+          "checklists": 3,
+          "observers": 2,
+          "latest": "2026-07-19"
         },
         "yellow-browed-bulbul": {
-          "checklists": 11,
-          "observers": 9,
-          "latest": "2025-04-29"
+          "checklists": 5,
+          "observers": 5,
+          "latest": "2026-07-19"
         }
       }
     },
@@ -1988,55 +1925,55 @@
         {
           "id": "L76451041",
           "name": "Silent Valley National Park",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.0945178,
+          "lon": 76.4443185,
+          "km": 4.96,
           "species_all_time": 246
-        },
-        {
-          "id": "L3080944",
-          "name": "Silent Valley National Park--Mukkali",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 191
         },
         {
           "id": "L3221877",
           "name": "Silent Valley NP--Sairandhry",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.0946506,
+          "lon": 76.4480639,
+          "km": 4.75,
           "species_all_time": 155
         },
         {
           "id": "L3221873",
           "name": "Silent Valley NP--Neelikkal",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.0910288,
+          "lon": 76.4246321,
+          "km": 6.57,
           "species_all_time": 142
+        },
+        {
+          "id": "L3287362",
+          "name": "Silent Valley NP--Panthamthode towrds Mukkali",
+          "lat": 11.08347,
+          "lon": 76.48011,
+          "km": 5.73,
+          "species_all_time": 131
         }
       ],
       "checklists": 40,
       "observers": 33,
-      "from": "2025-03-22",
+      "from": "2025-03-21",
       "to": "2026-11-14",
       "birds": {
         "asian-fairy-bluebird": {
-          "checklists": 8,
-          "observers": 8,
+          "checklists": 11,
+          "observers": 11,
           "latest": "2026-11-14"
         },
         "black-hooded-oriole": {
-          "checklists": 7,
+          "checklists": 8,
           "observers": 6,
           "latest": "2026-11-14"
         },
         "black-rumped-flameback": {
           "checklists": 3,
           "observers": 3,
-          "latest": "2025-11-22"
+          "latest": "2026-04-11"
         },
         "blue-tailed-bee-eater": {
           "checklists": 1,
@@ -2044,14 +1981,14 @@
           "latest": "2025-12-28"
         },
         "brahminy-kite": {
-          "checklists": 3,
-          "observers": 3,
-          "latest": "2026-05-31"
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2025-05-06"
         },
         "changeable-hawk-eagle": {
-          "checklists": 4,
-          "observers": 4,
-          "latest": "2026-09-24"
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-03-07"
         },
         "chestnut-headed-bee-eater": {
           "checklists": 2,
@@ -2059,118 +1996,118 @@
           "latest": "2026-11-14"
         },
         "crested-serpent-eagle": {
-          "checklists": 4,
-          "observers": 4,
+          "checklists": 5,
+          "observers": 5,
           "latest": "2026-07-22"
         },
         "crimson-backed-sunbird": {
-          "checklists": 6,
-          "observers": 5,
+          "checklists": 22,
+          "observers": 18,
           "latest": "2026-11-14"
         },
         "golden-fronted-leafbird": {
-          "checklists": 1,
-          "observers": 1,
-          "latest": "2025-05-06"
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-02-12"
         },
         "greater-racket-tailed-drongo": {
           "checklists": 10,
-          "observers": 10,
+          "observers": 8,
           "latest": "2026-11-14"
         },
         "grey-fronted-green-pigeon": {
           "checklists": 2,
           "observers": 2,
-          "latest": "2026-05-31"
+          "latest": "2026-02-12"
         },
         "grey-junglefowl": {
-          "checklists": 7,
-          "observers": 6,
+          "checklists": 20,
+          "observers": 18,
           "latest": "2026-11-14"
         },
         "indian-paradise-flycatcher": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2025-12-28"
+          "checklists": 16,
+          "observers": 16,
+          "latest": "2026-03-08"
         },
         "indian-peafowl": {
-          "checklists": 15,
-          "observers": 15,
+          "checklists": 2,
+          "observers": 2,
           "latest": "2026-07-22"
         },
         "jungle-owlet": {
-          "checklists": 1,
-          "observers": 1,
-          "latest": "2025-12-27"
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-05-25"
         },
         "malabar-barbet": {
-          "checklists": 3,
-          "observers": 3,
+          "checklists": 7,
+          "observers": 7,
           "latest": "2026-11-14"
         },
         "malabar-grey-hornbill": {
           "checklists": 3,
           "observers": 3,
-          "latest": "2026-09-07"
+          "latest": "2026-05-25"
         },
         "malabar-parakeet": {
-          "checklists": 5,
-          "observers": 4,
+          "checklists": 7,
+          "observers": 5,
           "latest": "2026-11-14"
         },
         "malabar-trogon": {
-          "checklists": 5,
-          "observers": 5,
-          "latest": "2026-05-23"
+          "checklists": 3,
+          "observers": 3,
+          "latest": "2026-03-07"
         },
         "malabar-whistling-thrush": {
-          "checklists": 14,
-          "observers": 14,
+          "checklists": 30,
+          "observers": 26,
           "latest": "2026-11-14"
         },
         "nilgiri-flowerpecker": {
-          "checklists": 3,
-          "observers": 3,
+          "checklists": 4,
+          "observers": 4,
           "latest": "2026-11-14"
         },
         "orange-minivet": {
-          "checklists": 4,
-          "observers": 3,
-          "latest": "2026-11-14"
-        },
-        "plum-headed-parakeet": {
-          "checklists": 14,
-          "observers": 14,
-          "latest": "2026-05-31"
-        },
-        "red-whiskered-bulbul": {
-          "checklists": 6,
-          "observers": 4,
-          "latest": "2026-09-07"
-        },
-        "vernal-hanging-parrot": {
           "checklists": 10,
           "observers": 8,
           "latest": "2026-11-14"
         },
+        "plum-headed-parakeet": {
+          "checklists": 4,
+          "observers": 3,
+          "latest": "2026-04-11"
+        },
+        "red-whiskered-bulbul": {
+          "checklists": 15,
+          "observers": 14,
+          "latest": "2026-02-12"
+        },
+        "vernal-hanging-parrot": {
+          "checklists": 8,
+          "observers": 5,
+          "latest": "2026-11-14"
+        },
         "white-bellied-treepie": {
-          "checklists": 7,
-          "observers": 7,
+          "checklists": 12,
+          "observers": 12,
           "latest": "2026-11-14"
         },
         "white-cheeked-barbet": {
-          "checklists": 32,
-          "observers": 27,
+          "checklists": 20,
+          "observers": 18,
           "latest": "2026-11-14"
         },
         "white-throated-kingfisher": {
-          "checklists": 16,
-          "observers": 16,
-          "latest": "2026-05-31"
+          "checklists": 3,
+          "observers": 3,
+          "latest": "2026-02-12"
         },
         "yellow-browed-bulbul": {
-          "checklists": 8,
-          "observers": 8,
+          "checklists": 19,
+          "observers": 17,
           "latest": "2026-11-14"
         }
       }
@@ -2181,33 +2118,33 @@
         {
           "id": "L3789514",
           "name": "Thattekkad Bird Sanctuary--General Area",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.1299765,
+          "lon": 76.6880089,
+          "km": 0.88,
           "species_all_time": 277
         },
         {
           "id": "L2726505",
           "name": "Thattekad Bird Sanctuary--Urulanthanni",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.1273569,
+          "lon": 76.7545867,
+          "km": 8.17,
           "species_all_time": 250
         },
         {
           "id": "L58738189",
           "name": "Thattekad bird sanctuary",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.1298495,
+          "lon": 76.6870594,
+          "km": 0.77,
           "species_all_time": 163
         },
         {
           "id": "L40064063",
           "name": "Thattekkad Bird Sanctuary--Kolumba",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.116383,
+          "lon": 76.708648,
+          "km": 3.48,
           "species_all_time": 143
         }
       ],
@@ -2404,44 +2341,44 @@
         {
           "id": "L3112727",
           "name": "Vazhachal Forest Division--Athirapilly",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.293356,
+          "lon": 76.561552,
+          "km": 4.22,
           "species_all_time": 167
         },
         {
           "id": "L3112729",
           "name": "Vazhachal Forest Division--Vazhachal",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.304142,
+          "lon": 76.586134,
+          "km": 2.18,
           "species_all_time": 164
         },
         {
           "id": "L3893668",
           "name": "Vazhachal Waterfalls",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 10.3031392,
+          "lon": 76.5930587,
+          "km": 1.65,
           "species_all_time": 162
         },
         {
-          "id": "L3112718",
-          "name": "Vazhachal Forest Division--Sholayar",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 160
+          "id": "L3112717",
+          "name": "Vazhachal Forest Division--Karanthodu",
+          "lat": 10.348837,
+          "lon": 76.620324,
+          "km": 6.91,
+          "species_all_time": 140
         }
       ],
       "checklists": 40,
-      "observers": 29,
+      "observers": 28,
       "from": "2025-01-29",
       "to": "2026-12-06",
       "birds": {
         "asian-fairy-bluebird": {
-          "checklists": 3,
-          "observers": 3,
+          "checklists": 4,
+          "observers": 4,
           "latest": "2026-03-06"
         },
         "black-hooded-oriole": {
@@ -2455,23 +2392,18 @@
           "latest": "2026-02-22"
         },
         "brahminy-kite": {
-          "checklists": 14,
-          "observers": 13,
+          "checklists": 16,
+          "observers": 14,
           "latest": "2026-12-04"
         },
-        "changeable-hawk-eagle": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2025-01-29"
-        },
         "chestnut-headed-bee-eater": {
-          "checklists": 5,
-          "observers": 3,
+          "checklists": 7,
+          "observers": 4,
           "latest": "2026-12-04"
         },
         "crested-honey-buzzard": {
-          "checklists": 2,
-          "observers": 1,
+          "checklists": 3,
+          "observers": 2,
           "latest": "2026-12-06"
         },
         "crested-serpent-eagle": {
@@ -2505,8 +2437,8 @@
           "latest": "2026-04-02"
         },
         "grey-junglefowl": {
-          "checklists": 5,
-          "observers": 5,
+          "checklists": 6,
+          "observers": 6,
           "latest": "2026-12-06"
         },
         "indian-peafowl": {
@@ -2520,13 +2452,13 @@
           "latest": "2026-12-05"
         },
         "malabar-barbet": {
-          "checklists": 4,
-          "observers": 3,
+          "checklists": 5,
+          "observers": 4,
           "latest": "2026-12-06"
         },
         "malabar-grey-hornbill": {
-          "checklists": 8,
-          "observers": 8,
+          "checklists": 9,
+          "observers": 9,
           "latest": "2026-12-05"
         },
         "malabar-parakeet": {
@@ -2550,13 +2482,13 @@
           "latest": "2026-12-05"
         },
         "nilgiri-flowerpecker": {
-          "checklists": 2,
-          "observers": 2,
+          "checklists": 3,
+          "observers": 3,
           "latest": "2026-12-04"
         },
         "orange-minivet": {
-          "checklists": 9,
-          "observers": 7,
+          "checklists": 11,
+          "observers": 8,
           "latest": "2026-09-07"
         },
         "oriental-darter": {
@@ -2571,12 +2503,12 @@
         },
         "red-whiskered-bulbul": {
           "checklists": 18,
-          "observers": 16,
+          "observers": 15,
           "latest": "2026-12-04"
         },
         "vernal-hanging-parrot": {
-          "checklists": 11,
-          "observers": 9,
+          "checklists": 13,
+          "observers": 10,
           "latest": "2026-12-05"
         },
         "white-bellied-treepie": {
@@ -2590,8 +2522,8 @@
           "latest": "2026-12-05"
         },
         "white-throated-kingfisher": {
-          "checklists": 9,
-          "observers": 9,
+          "checklists": 10,
+          "observers": 10,
           "latest": "2026-12-04"
         },
         "yellow-browed-bulbul": {
@@ -2607,33 +2539,33 @@
         {
           "id": "L3171966",
           "name": "Wayanad WLS--Muthanga",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.6711917,
+          "lon": 76.3718247,
+          "km": 2.93,
           "species_all_time": 232
         },
         {
           "id": "L4058787",
           "name": "Wayanad WLS--Kuppadi",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.6776,
+          "lon": 76.2466,
+          "km": 13.26,
           "species_all_time": 166
         },
         {
           "id": "L5297724",
           "name": "Wayanad WLS--Kallumukku",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.6907568,
+          "lon": 76.3415093,
+          "km": 5.55,
           "species_all_time": 151
         },
         {
           "id": "L4058784",
           "name": "Wayanad WLS--Mangalamkunnu",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 11.63,
+          "lon": 76.3667,
+          "km": 1.8,
           "species_all_time": 137
         }
       ],

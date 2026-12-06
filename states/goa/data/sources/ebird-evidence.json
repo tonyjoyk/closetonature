@@ -13,39 +13,31 @@
         {
           "id": "L2136709",
           "name": "Bhagwan Mahaveer WLS & Mollem NP (IBA)",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.3400808,
+          "lon": 74.2644882,
+          "km": 3.78,
           "species_all_time": 258
         },
         {
           "id": "L13491035",
           "name": "Bhagwan Mahaveer WLS and NP(IBA)",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.364398,
+          "lon": 74.2693591,
+          "km": 1.54,
           "species_all_time": 216
-        },
-        {
-          "id": "L4106105",
-          "name": "Bhagwan Mahavir WLS(IBA)--Dudhsagar Waterfalls",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 155
         },
         {
           "id": "L39616013",
           "name": "Biodiversity park--Mollem National Park",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.3665403,
+          "lon": 74.1972275,
+          "km": 6.63,
           "species_all_time": 66
         }
       ],
       "checklists": 40,
       "observers": 27,
-      "from": "2026-02-05",
+      "from": "2026-02-01",
       "to": "2026-11-27",
       "birds": {
         "crested-serpent-eagle": {
@@ -59,13 +51,13 @@
           "latest": "2026-11-22"
         },
         "grey-junglefowl": {
-          "checklists": 8,
-          "observers": 8,
+          "checklists": 10,
+          "observers": 9,
           "latest": "2026-11-27"
         },
         "malabar-grey-hornbill": {
-          "checklists": 25,
-          "observers": 13,
+          "checklists": 27,
+          "observers": 14,
           "latest": "2026-11-27"
         },
         "malabar-parakeet": {
@@ -74,13 +66,13 @@
           "latest": "2026-11-27"
         },
         "malabar-pied-hornbill": {
-          "checklists": 27,
-          "observers": 17,
+          "checklists": 30,
+          "observers": 19,
           "latest": "2026-11-27"
         },
         "malabar-trogon": {
-          "checklists": 8,
-          "observers": 5,
+          "checklists": 10,
+          "observers": 6,
           "latest": "2026-11-22"
         },
         "malabar-whistling-thrush": {
@@ -106,41 +98,33 @@
         {
           "id": "L1062323",
           "name": "Bondla Wildlife Sanctuary",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.4418498,
+          "lon": 74.1061735,
+          "km": 1.85,
           "species_all_time": 284
-        },
-        {
-          "id": "L4769979",
-          "name": "Outside Bondla Wildlife Sanctuary",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 192
         },
         {
           "id": "L43641680",
           "name": "Bondla Wildlife Sanctuary- Tourist Dormitory",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.4347761,
+          "lon": 74.1050577,
+          "km": 1.27,
           "species_all_time": 164
         }
       ],
       "checklists": 40,
-      "observers": 28,
-      "from": "2026-11-06",
+      "observers": 29,
+      "from": "2026-11-01",
       "to": "2026-12-05",
       "birds": {
         "crested-serpent-eagle": {
-          "checklists": 7,
-          "observers": 6,
+          "checklists": 5,
+          "observers": 5,
           "latest": "2026-11-28"
         },
         "flame-throated-bulbul": {
-          "checklists": 27,
-          "observers": 21,
+          "checklists": 31,
+          "observers": 23,
           "latest": "2026-12-05"
         },
         "grey-junglefowl": {
@@ -154,8 +138,8 @@
           "latest": "2026-11-10"
         },
         "malabar-grey-hornbill": {
-          "checklists": 20,
-          "observers": 12,
+          "checklists": 25,
+          "observers": 15,
           "latest": "2026-12-05"
         },
         "malabar-parakeet": {
@@ -164,7 +148,7 @@
           "latest": "2026-11-10"
         },
         "malabar-pied-hornbill": {
-          "checklists": 17,
+          "checklists": 18,
           "observers": 13,
           "latest": "2026-12-05"
         },
@@ -174,18 +158,18 @@
           "latest": "2026-12-05"
         },
         "malabar-whistling-thrush": {
-          "checklists": 30,
-          "observers": 24,
+          "checklists": 34,
+          "observers": 26,
           "latest": "2026-12-05"
         },
-        "oriental-darter": {
+        "sri-lanka-frogmouth": {
+          "checklists": 8,
+          "observers": 4,
+          "latest": "2026-12-05"
+        },
+        "white-bellied-sea-eagle": {
           "checklists": 1,
           "observers": 1,
-          "latest": "2026-11-07"
-        },
-        "sri-lanka-frogmouth": {
-          "checklists": 6,
-          "observers": 3,
           "latest": "2026-12-05"
         }
       }
@@ -196,59 +180,64 @@
         {
           "id": "L2921366",
           "name": "Cotigao Wildlife Sanctuary (IBA)",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 14.9760747,
+          "lon": 74.2061884,
+          "km": 0.02,
           "species_all_time": 232
         },
         {
           "id": "L2739857",
           "name": "Cotigao WLS (IBA)--Bela Lake",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 14.9621989,
+          "lon": 74.1613197,
+          "km": 5.04,
           "species_all_time": 183
         },
         {
           "id": "L6466121",
           "name": "Cotigao WLS(IBA)--Tree Top Rooad",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 14.9719156,
+          "lon": 74.1657615,
+          "km": 4.35,
           "species_all_time": 169
         },
         {
-          "id": "L6435376",
-          "name": "Cotigao WLS(IBA)--Hattipaul Gate",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 159
+          "id": "L6727009",
+          "name": "Cotigao WLS(IBA)--Tulshimol",
+          "lat": 14.9634946,
+          "lon": 74.1870663,
+          "km": 2.46,
+          "species_all_time": 154
         }
       ],
       "checklists": 40,
-      "observers": 28,
-      "from": "2026-08-15",
+      "observers": 26,
+      "from": "2026-06-08",
       "to": "2026-12-01",
       "birds": {
         "crested-serpent-eagle": {
-          "checklists": 19,
+          "checklists": 22,
           "observers": 16,
           "latest": "2026-12-01"
         },
         "flame-throated-bulbul": {
           "checklists": 17,
-          "observers": 14,
+          "observers": 13,
           "latest": "2026-12-01"
         },
         "grey-junglefowl": {
-          "checklists": 13,
+          "checklists": 18,
           "observers": 11,
           "latest": "2026-11-22"
         },
+        "lesser-whistling-duck": {
+          "checklists": 1,
+          "observers": 1,
+          "latest": "2026-06-28"
+        },
         "malabar-grey-hornbill": {
-          "checklists": 29,
-          "observers": 23,
+          "checklists": 30,
+          "observers": 22,
           "latest": "2026-12-01"
         },
         "malabar-parakeet": {
@@ -262,24 +251,29 @@
           "latest": "2026-12-01"
         },
         "malabar-trogon": {
-          "checklists": 14,
-          "observers": 11,
+          "checklists": 19,
+          "observers": 13,
           "latest": "2026-12-01"
         },
         "malabar-whistling-thrush": {
-          "checklists": 13,
-          "observers": 12,
+          "checklists": 12,
+          "observers": 11,
           "latest": "2026-12-01"
         },
         "malayan-night-heron": {
-          "checklists": 4,
-          "observers": 4,
+          "checklists": 6,
+          "observers": 5,
           "latest": "2026-10-29"
         },
         "sri-lanka-frogmouth": {
-          "checklists": 4,
-          "observers": 3,
+          "checklists": 3,
+          "observers": 2,
           "latest": "2026-11-09"
+        },
+        "white-bellied-sea-eagle": {
+          "checklists": 2,
+          "observers": 2,
+          "latest": "2026-10-29"
         }
       }
     },
@@ -289,85 +283,85 @@
         {
           "id": "L2694836",
           "name": "Mhadei Wildlife Sanctuary (IBA)",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.5683089,
+          "lon": 74.2297,
+          "km": 6.32,
           "species_all_time": 226
         },
         {
           "id": "L2840025",
           "name": "Mhadei WLS- Chorla Ghat Section (IBA)",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.6151014,
+          "lon": 74.1123962,
+          "km": 7.9,
           "species_all_time": 162
         },
         {
           "id": "L4419647",
           "name": "Mhadei WLS--Kuntal-Krishnapur Trail",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.5236559,
+          "lon": 74.2056298,
+          "km": 6.52,
           "species_all_time": 158
         },
         {
-          "id": "L3143365",
-          "name": "Mhadei WLS--Surla Plateau (IBA)",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 158
+          "id": "L10531683",
+          "name": "Mhadei WLS--Satre Road",
+          "lat": 15.5989586,
+          "lon": 74.2107582,
+          "km": 5.24,
+          "species_all_time": 123
         }
       ],
       "checklists": 40,
-      "observers": 21,
-      "from": "2025-09-21",
+      "observers": 25,
+      "from": "2024-03-10",
       "to": "2026-11-24",
       "birds": {
         "crested-serpent-eagle": {
-          "checklists": 9,
+          "checklists": 10,
           "observers": 9,
           "latest": "2026-11-24"
         },
         "flame-throated-bulbul": {
-          "checklists": 10,
-          "observers": 9,
+          "checklists": 16,
+          "observers": 12,
           "latest": "2026-11-24"
         },
         "grey-junglefowl": {
-          "checklists": 25,
-          "observers": 15,
+          "checklists": 28,
+          "observers": 17,
           "latest": "2026-10-02"
         },
         "malabar-grey-hornbill": {
-          "checklists": 20,
-          "observers": 14,
+          "checklists": 24,
+          "observers": 19,
           "latest": "2026-11-24"
         },
         "malabar-parakeet": {
-          "checklists": 2,
-          "observers": 2,
-          "latest": "2026-03-07"
+          "checklists": 5,
+          "observers": 4,
+          "latest": "2026-03-08"
         },
         "malabar-pied-hornbill": {
-          "checklists": 10,
-          "observers": 8,
-          "latest": "2026-03-07"
+          "checklists": 15,
+          "observers": 11,
+          "latest": "2026-03-08"
         },
         "malabar-trogon": {
-          "checklists": 10,
-          "observers": 9,
+          "checklists": 13,
+          "observers": 11,
           "latest": "2026-11-24"
         },
         "malabar-whistling-thrush": {
-          "checklists": 15,
-          "observers": 12,
-          "latest": "2026-10-02"
+          "checklists": 20,
+          "observers": 15,
+          "latest": "2026-03-08"
         },
         "sri-lanka-frogmouth": {
-          "checklists": 4,
-          "observers": 4,
-          "latest": "2026-04-29"
+          "checklists": 3,
+          "observers": 3,
+          "latest": "2026-02-06"
         }
       }
     },
@@ -377,33 +371,33 @@
         {
           "id": "L3175340",
           "name": "Netravali WLS",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.1191931,
+          "lon": 74.2529869,
+          "km": 1.24,
           "species_all_time": 251
         },
         {
           "id": "L6376235",
           "name": "Netravali WLS(IBA)--Verle-Saljini Road",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.0450867,
+          "lon": 74.2384762,
+          "km": 7.3,
           "species_all_time": 166
         },
         {
           "id": "L8683800",
           "name": "Netravali WLS(IBA)--Savri Waterfall",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.064817,
+          "lon": 74.2193171,
+          "km": 6.26,
           "species_all_time": 150
         },
         {
           "id": "L27993438",
           "name": "Netravali Bubbling Lake",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.094119,
+          "lon": 74.2090107,
+          "km": 5.3,
           "species_all_time": 118
         }
       ],
@@ -470,9 +464,9 @@
         {
           "id": "L967292",
           "name": "Salim Ali Bird Sanctuary,Chorao",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.511416,
+          "lon": 73.8566208,
+          "km": 0.37,
           "species_all_time": 271
         }
       ],

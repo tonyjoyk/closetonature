@@ -1,11 +1,6 @@
 {
   "retrieved": "2026-12-06",
   "state": "goa",
-  "imported": {
-    "from": "the scratch eBird run of 6 Dec 2026 (one file for every state)",
-    "on": "2026-12-06",
-    "notes": []
-  },
   "taxa": {
     "crested-serpent-eagle": {
       "code": "crseag1",
@@ -71,211 +66,287 @@
       "code": "ceyfro1",
       "ebird_name": "Sri Lanka Frogmouth",
       "matched_by": "scientific name"
+    },
+    "white-bellied-sea-eagle": {
+      "code": "wbseag1",
+      "ebird_name": "White-bellied Sea-Eagle",
+      "matched_by": "English name"
     }
   },
-  "unmatched": [
-    "white-bellied-sea-eagle"
-  ],
+  "unmatched": [],
   "parks": {
     "bhagwan-mahaveer-mollem": {
-      "action": "imported",
+      "limit_km": 8.8,
       "hotspots": [
         {
           "id": "L2136709",
           "name": "Bhagwan Mahaveer WLS & Mollem NP (IBA)",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.3400808,
+          "lon": 74.2644882,
+          "km": 3.78,
           "species_all_time": 258
         },
         {
           "id": "L13491035",
           "name": "Bhagwan Mahaveer WLS and NP(IBA)",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.364398,
+          "lon": 74.2693591,
+          "km": 1.54,
           "species_all_time": 216
-        },
-        {
-          "id": "L4106105",
-          "name": "Bhagwan Mahavir WLS(IBA)--Dudhsagar Waterfalls",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 155
         },
         {
           "id": "L39616013",
           "name": "Biodiversity park--Mollem National Park",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.3665403,
+          "lon": 74.1972275,
+          "km": 6.63,
           "species_all_time": 66
         }
       ],
+      "left_out": [
+        {
+          "id": "L4106105",
+          "name": "Bhagwan Mahavir WLS(IBA)--Dudhsagar Waterfalls",
+          "lat": 15.3146204,
+          "lon": 74.3143827,
+          "km": 8.88,
+          "species_all_time": 155,
+          "reason": "8.88 km from the park's point, more than 8.8 km"
+        }
+      ],
+      "action": "fetched",
       "checklists": 40,
       "observers": 27
     },
     "bondla": {
-      "action": "imported",
+      "limit_km": 3,
       "hotspots": [
         {
           "id": "L1062323",
           "name": "Bondla Wildlife Sanctuary",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.4418498,
+          "lon": 74.1061735,
+          "km": 1.85,
           "species_all_time": 284
-        },
-        {
-          "id": "L4769979",
-          "name": "Outside Bondla Wildlife Sanctuary",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 192
         },
         {
           "id": "L43641680",
           "name": "Bondla Wildlife Sanctuary- Tourist Dormitory",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.4347761,
+          "lon": 74.1050577,
+          "km": 1.27,
           "species_all_time": 164
         }
       ],
+      "left_out": [],
+      "action": "fetched",
       "checklists": 40,
-      "observers": 28
+      "observers": 29
     },
     "cotigao": {
-      "action": "imported",
+      "limit_km": 5.3,
       "hotspots": [
         {
           "id": "L2921366",
           "name": "Cotigao Wildlife Sanctuary (IBA)",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 14.9760747,
+          "lon": 74.2061884,
+          "km": 0.02,
           "species_all_time": 232
         },
         {
           "id": "L2739857",
           "name": "Cotigao WLS (IBA)--Bela Lake",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 14.9621989,
+          "lon": 74.1613197,
+          "km": 5.04,
           "species_all_time": 183
         },
         {
           "id": "L6466121",
           "name": "Cotigao WLS(IBA)--Tree Top Rooad",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 14.9719156,
+          "lon": 74.1657615,
+          "km": 4.35,
           "species_all_time": 169
         },
         {
-          "id": "L6435376",
-          "name": "Cotigao WLS(IBA)--Hattipaul Gate",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 159
+          "id": "L6727009",
+          "name": "Cotigao WLS(IBA)--Tulshimol",
+          "lat": 14.9634946,
+          "lon": 74.1870663,
+          "km": 2.46,
+          "species_all_time": 154
         }
       ],
+      "left_out": [
+        {
+          "id": "L13313511",
+          "name": "Cotigao WLS(IBA)--Nadke",
+          "lat": 14.9821297,
+          "lon": 74.2184446,
+          "km": 1.5,
+          "species_all_time": 111,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L13313519",
+          "name": "Cotigao WLS(IBA)--Edda-Nadke Road",
+          "lat": 14.9907147,
+          "lon": 74.2117542,
+          "km": 1.75,
+          "species_all_time": 100,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L13313544",
+          "name": "Cotigao WLS(IBA)--Edda",
+          "lat": 14.9973516,
+          "lon": 74.1996073,
+          "km": 2.47,
+          "species_all_time": 93,
+          "reason": "more than 4 hotspots; fewer species"
+        }
+      ],
+      "action": "fetched",
       "checklists": 40,
-      "observers": 28
+      "observers": 26
     },
     "mhadei": {
-      "action": "imported",
+      "limit_km": 8.2,
       "hotspots": [
         {
           "id": "L2694836",
           "name": "Mhadei Wildlife Sanctuary (IBA)",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.5683089,
+          "lon": 74.2297,
+          "km": 6.32,
           "species_all_time": 226
         },
         {
           "id": "L2840025",
           "name": "Mhadei WLS- Chorla Ghat Section (IBA)",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.6151014,
+          "lon": 74.1123962,
+          "km": 7.9,
           "species_all_time": 162
         },
         {
           "id": "L4419647",
           "name": "Mhadei WLS--Kuntal-Krishnapur Trail",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.5236559,
+          "lon": 74.2056298,
+          "km": 6.52,
           "species_all_time": 158
         },
         {
-          "id": "L3143365",
-          "name": "Mhadei WLS--Surla Plateau (IBA)",
-          "lat": null,
-          "lon": null,
-          "km": null,
-          "species_all_time": 158
+          "id": "L10531683",
+          "name": "Mhadei WLS--Satre Road",
+          "lat": 15.5989586,
+          "lon": 74.2107582,
+          "km": 5.24,
+          "species_all_time": 123
         }
       ],
+      "left_out": [
+        {
+          "id": "L5261047",
+          "name": "MHADEI BIO REGION",
+          "lat": 15.649969,
+          "lon": 74.125582,
+          "km": 9.96,
+          "species_all_time": 149,
+          "reason": "9.96 km from the park's point, more than 8.2 km"
+        },
+        {
+          "id": "L7043616",
+          "name": "Mhadei WLS(IBA)--Satrem",
+          "lat": 15.6244007,
+          "lon": 74.2267442,
+          "km": 8.38,
+          "species_all_time": 134,
+          "reason": "8.38 km from the park's point, more than 8.2 km"
+        },
+        {
+          "id": "L21459333",
+          "name": "Madei WLS(IBA)--Nonorem Ground",
+          "lat": 15.5823079,
+          "lon": 74.2166289,
+          "km": 5.05,
+          "species_all_time": 118,
+          "reason": "more than 4 hotspots; fewer species"
+        },
+        {
+          "id": "L22284133",
+          "name": "Madei WLS(IBA)--Codal Trail",
+          "lat": 15.5937215,
+          "lon": 74.2073742,
+          "km": 4.62,
+          "species_all_time": 71,
+          "reason": "more than 4 hotspots; fewer species"
+        }
+      ],
+      "action": "fetched",
       "checklists": 40,
-      "observers": 21
+      "observers": 25
     },
     "netravali": {
-      "action": "imported",
+      "limit_km": 8.2,
       "hotspots": [
         {
           "id": "L3175340",
           "name": "Netravali WLS",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.1191931,
+          "lon": 74.2529869,
+          "km": 1.24,
           "species_all_time": 251
         },
         {
           "id": "L6376235",
           "name": "Netravali WLS(IBA)--Verle-Saljini Road",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.0450867,
+          "lon": 74.2384762,
+          "km": 7.3,
           "species_all_time": 166
         },
         {
           "id": "L8683800",
           "name": "Netravali WLS(IBA)--Savri Waterfall",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.064817,
+          "lon": 74.2193171,
+          "km": 6.26,
           "species_all_time": 150
         },
         {
           "id": "L27993438",
           "name": "Netravali Bubbling Lake",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.094119,
+          "lon": 74.2090107,
+          "km": 5.3,
           "species_all_time": 118
         }
       ],
+      "left_out": [],
+      "action": "reused",
+      "read_on": "2026-12-06",
       "checklists": 40,
       "observers": 27
     },
     "salim-ali": {
-      "action": "imported",
+      "limit_km": 3,
       "hotspots": [
         {
           "id": "L967292",
           "name": "Salim Ali Bird Sanctuary,Chorao",
-          "lat": null,
-          "lon": null,
-          "km": null,
+          "lat": 15.511416,
+          "lon": 73.8566208,
+          "km": 0.37,
           "species_all_time": 271
         }
       ],
+      "left_out": [],
+      "action": "reused",
+      "read_on": "2026-12-06",
       "checklists": 40,
       "observers": 37
     }
@@ -285,7 +356,7 @@
       {
         "park": "cotigao",
         "tier": 2,
-        "checklists": 19,
+        "checklists": 22,
         "observers": 16,
         "sampled": 40
       },
@@ -309,14 +380,14 @@
         "park": "cotigao",
         "tier": 2,
         "checklists": 17,
-        "observers": 14,
+        "observers": 13,
         "sampled": 40
       },
       {
         "park": "mhadei",
         "tier": 2,
-        "checklists": 10,
-        "observers": 9,
+        "checklists": 16,
+        "observers": 12,
         "sampled": 40
       },
       {
@@ -331,15 +402,15 @@
       {
         "park": "cotigao",
         "tier": 2,
-        "checklists": 13,
+        "checklists": 18,
         "observers": 11,
         "sampled": 40
       },
       {
         "park": "mhadei",
         "tier": 2,
-        "checklists": 25,
-        "observers": 15,
+        "checklists": 28,
+        "observers": 17,
         "sampled": 40
       },
       {
@@ -364,14 +435,21 @@
         "checklists": 2,
         "observers": 2,
         "sampled": 40
+      },
+      {
+        "park": "cotigao",
+        "tier": 3,
+        "checklists": 1,
+        "observers": 1,
+        "sampled": 40
       }
     ],
     "malabar-grey-hornbill": [
       {
         "park": "cotigao",
         "tier": 2,
-        "checklists": 29,
-        "observers": 23,
+        "checklists": 30,
+        "observers": 22,
         "sampled": 40
       },
       {
@@ -416,8 +494,8 @@
       {
         "park": "mhadei",
         "tier": 2,
-        "checklists": 10,
-        "observers": 8,
+        "checklists": 15,
+        "observers": 11,
         "sampled": 40
       },
       {
@@ -432,8 +510,8 @@
       {
         "park": "mhadei",
         "tier": 2,
-        "checklists": 10,
-        "observers": 9,
+        "checklists": 13,
+        "observers": 11,
         "sampled": 40
       },
       {
@@ -448,38 +526,46 @@
       {
         "park": "cotigao",
         "tier": 2,
-        "checklists": 13,
-        "observers": 12,
+        "checklists": 12,
+        "observers": 11,
         "sampled": 40
       },
       {
         "park": "mhadei",
         "tier": 2,
-        "checklists": 15,
-        "observers": 12,
+        "checklists": 20,
+        "observers": 15,
         "sampled": 40
       }
     ],
     "malayan-night-heron": [
       {
         "park": "cotigao",
-        "tier": 3,
-        "checklists": 4,
-        "observers": 4,
+        "tier": 2,
+        "checklists": 6,
+        "observers": 5,
         "sampled": 40
       }
     ],
-    "oriental-darter": [
+    "white-bellied-sea-eagle": [
       {
         "park": "bondla",
         "tier": 3,
         "checklists": 1,
         "observers": 1,
         "sampled": 40
+      },
+      {
+        "park": "cotigao",
+        "tier": 3,
+        "checklists": 2,
+        "observers": 2,
+        "sampled": 40
       }
     ]
   },
   "errors": [],
-  "requests": 0,
-  "refused": null
+  "requests": 186,
+  "refused": null,
+  "imported": null
 }
