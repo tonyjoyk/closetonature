@@ -3,18 +3,24 @@
 // noindex on every page until facts are checked (plan 2.3, review decision 4).
 import '../../styles/tokens.css';
 import '../../styles/base.css';
+import StateMenu from './StateMenu';
 import { site, titles } from '../../copy/site';
-import { url } from '../../lib/url';
+import { defaultState, loadRegion, loadStates } from '../../lib/published';
+import { regionPath, url } from '../../lib/url';
 
 interface Props {
   title: string;
   /** path relative to the base, for the canonical link */
   canonicalPath?: string;
   description?: string;
-  /** the Kerala app pages: the skip link goes to the animal list (plan 2.8) */
+  /** the app pages: the skip link goes to the animal list (plan 2.8) */
   app?: boolean;
+  /** the state the page shows; the header's state menu ticks it. Pages about every state show the default. */
+  state?: string;
 }
-const { title, canonicalPath, description = site.description, app = false } = Astro.props;
+const { title, canonicalPath, app = false, state = defaultState() } = Astro.props;
+const description = Astro.props.description ?? (app ? site.description(loadRegion(state).name) : site.descriptionAll);
+const states = loadStates().states.map((s) => ({ slug: s.slug, name: s.name }));
 const canonical = canonicalPath !== undefined ? new URL(url(canonicalPath), Astro.site).href : undefined;
 ---
 <!doctype html>
@@ -36,8 +42,8 @@ const canonical = canonicalPath !== undefined ? new URL(url(canonicalPath), Astr
       <a class="skip-link" href="#main">{site.skipToMain}</a>
     )}
     <header class="site-header">
-      <a class="wordmark" href={url('in/kerala/')}>{site.name}</a>
-      <span class="region">{site.region}</span>
+      <a class="wordmark" href={url(regionPath(state))}>{site.name}</a>
+      <span class="region"><StateMenu client:load current={state} states={states} /></span>
       <nav><a href={url('how-we-score/')}>{site.howWeScore}</a></nav>
     </header>
     <slot />

@@ -5,7 +5,7 @@
 // Rules: character study README (ROAM, BUD, CTX, INT, PERF, ACC), ADR "Integration with the MapLibre
 // map" and "Reduced motion and Pause", build plan 2.6. How each rule is met: README.md in this folder.
 import type { Map as MapLibreMap } from 'maplibre-gl';
-import { KERALA_VIEW } from '../../lib/geo';
+import { region } from '../../state/region';
 import type { IndexAnimal, IndexPark } from '../../lib/types';
 import type { Group } from '../../lib/url';
 import type { MapHandle } from '../../state/map';
@@ -709,7 +709,7 @@ export class RoamRuntime {
     const key = `${this.W}x${this.H}`;
     if (key !== this.homeKey) {
       this.homeKey = key;
-      const [w, s, e, n] = KERALA_VIEW;
+      const [w, s, e, n] = region.peek().view;
       const cam = this.map.cameraForBounds([[w, s], [e, n]], { padding: STATE_VIEW_PAD });
       this.homeZoom = Math.max(cam?.zoom ?? this.map.getMinZoom(), this.map.getMinZoom());
     }

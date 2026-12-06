@@ -458,3 +458,14 @@
     row-gap: 0;
   }
 }
+
+/* A park's own status under its name (Mhadei: "Proposed tiger reserve. Not notified yet.", G6b). */
+.ap-place-status-note {
+  display: block;
+  font-weight: 400;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+.ap-noplace + .ap-places {
+  margin-top: var(--space-2);
+}

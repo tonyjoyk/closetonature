@@ -5,6 +5,10 @@
 import BaseLayout from '../../components/app/BaseLayout.astro';
 import { Button, Chip, Dot, IconButton, MapLabel, Menu, NoPhoto, Pin, Popover, ScoreBar, ScoreCard, SectionBar, SkeletonTile, Tag, Tile } from '../../components/ui';
 import { KitChips, KitDialog, KitDialogStatic, KitDraftTile, KitScores } from '../../components/ui/kit/KitDemos';
+import { defaultState, loadRegion } from '../../lib/published';
+import { places as placesCopy } from '../../copy/panel';
+import { list as listCopy } from '../../copy/list';
+import { map as mapCopy } from '../../copy/map';
 // Until T07's tiles exist, the crops come from the design base maps (brief T03, step 3).
 import reliefNatural from '../../../docs/design/branding/basemaps/kerala-relief-natural-640x668.webp';
 import reliefMuted from '../../../docs/design/branding/basemaps/kerala-relief-muted-640x668.webp';
@@ -19,6 +23,8 @@ const photoB = samplePhoto('#c9b089', '#7a5a3c', '#3d2f22');
 const photoC = samplePhoto('#5d8f8a', '#b7482e', '#f0d9a0');
 
 // Three crops of the 640 by 668 base map, shown at 4 times size: [left, top] of a 98 by 58 window.
+// The kit's sample state: the registry's default.
+const kitState = loadRegion(defaultState()).name;
 const ZOOM = 4;
 const crops = [
   { id: 'forest', title: 'Dark forest', x: 258, y: 146 },
@@ -124,7 +130,7 @@ const themes = [
           <h3 class="ui-label">Type</h3>
           <p class="kit-type-h1">Great hornbill</p>
           <p class="ui-small ui-quiet">Heading, Fraunces 600. Name 27 px, section 20 px, tile 16 px.</p>
-          <p class="kit-type-h2">Where in Kerala</p>
+          <p class="kit-type-h2">{placesCopy.heading(kitState)}</p>
           <p class="kit-gap">Best chance: Thattekad, November to April, 6 to 9 am. Listen for loud, whooshing wingbeats.</p>
           <p class="ui-small ui-quiet">Body, Instrument Sans 400 and 600. Body 15 px, secondary 13 px.</p>
           <p class="ui-label kit-gap">Chance of spotting</p>
@@ -172,7 +178,7 @@ const themes = [
             <IconButton label="Zoom out" shape="square" data-tip-open="true">−</IconButton>
             <IconButton label="More actions">⋯</IconButton>
             <IconButton label="About this score" size="sm">i</IconButton>
-            <Button>All of Kerala</Button>
+            <Button>{mapCopy.controls.allOf(kitState)}</Button>
             <Button size="sm" aria-pressed="true">Pause animals</Button>
           </div>
           <h3 class="ui-label">Link</h3>
@@ -183,7 +189,7 @@ const themes = [
           <KitChips client:load />
           <h3 class="ui-label">Chip: scope, link, label</h3>
           <div class="kit-row">
-            <Chip kind="remove" removeLabel="Thattekad. Show all of Kerala">Thattekad</Chip>
+            <Chip kind="remove" removeLabel={listCopy.clearPark('Thattekad', kitState)}>Thattekad</Chip>
             <Chip kind="link" href="#kit-controls" photo={photoA}>Great hornbill</Chip>
             <Chip kind="link" href="#kit-controls" photo={photoB}>Asian elephant</Chip>
             <Chip kind="static">Wild figs</Chip>
@@ -357,7 +363,7 @@ const themes = [
         <span class="ui-btn kit-focus">In focus</span>
         <Chip pressed>All</Chip>
         <Chip count={15}>Birds</Chip>
-        <Chip kind="remove" removeLabel="Thattekad. Show all of Kerala, mono sample">Thattekad</Chip>
+        <Chip kind="remove" removeLabel={`${listCopy.clearPark('Thattekad', kitState)}, mono sample`}>Thattekad</Chip>
         <Tag>Draft</Tag>
       </div>
       <div class="kit-mono-grid">

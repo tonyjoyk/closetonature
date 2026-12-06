@@ -31,8 +31,8 @@ const quoted = (q: string) => `"${q.trim()}"`;
 
 export const list = {
   /** the list heading, by scope (CH-17); the list follows the park, the group and the search (LR-S17) */
-  heading: (n: number, g: Group, park: string | null, query: string, kind: Kind | 'all' = 'all') => {
-    const where = park ? `at ${park}` : query.trim() ? '' : 'in Kerala';
+  heading: (state: string, n: number, g: Group, park: string | null, query: string, kind: Kind | 'all' = 'all') => {
+    const where = park ? `at ${park}` : query.trim() ? '' : `in ${state}`;
     const match = query.trim() ? `match ${quoted(query)}` : '';
     return [count(n, g, kind), where, match].filter(Boolean).join(' ');
   },
@@ -46,6 +46,8 @@ export const list = {
   moreIntro: 'Shorter entries: a photo, where each one lives and what to look for.',
   /** a light tile whose sightings are blurred and no source names a park yet */
   noParkYet: 'No park source yet',
+  /** the last line of a tile for an animal of the estuaries, the coast or the sea with no park */
+  placeShort: { 'estuary-river': 'Estuaries and rivers', coast: 'Coast', sea: 'Sea' } as Record<'estuary-river' | 'coast' | 'sea', string>,
 
   /** the small second row of chips, shown only for reptiles and amphibians */
   kindsLabel: 'Show a kind',
@@ -58,7 +60,7 @@ export const list = {
    * Names of the scope chips. Each starts with the chip's visible text (WCAG 2.5.3), then says what
    * pressing it does.
    */
-  clearPark: (shortName: string) => `${shortName}. Show all of Kerala`,
+  clearPark: (shortName: string, state: string) => `${shortName}. Show all of ${state}`,
   clearSearch: (q: string) => `${quoted(q)}. Clear the search`,
   /** visible text of the search chip */
   searchChip: (q: string) => quoted(q),
@@ -86,7 +88,7 @@ export const list = {
    */
   demoLine: (allDraft: boolean) =>
     allDraft ? 'This is a demo. Every animal here is a draft. Nobody has checked the facts yet.' : 'This is a demo. Facts marked Draft are not checked yet.',
-  /** The all-Kerala tile, calmer (owner, 6 Dec 2026): only the park count. The status is said for a chosen park. */
+  /** The tile on the whole state's list, calmer (owner, 6 Dec 2026): only the park count. The status is said for a chosen park. */
   parkCount: (parks: number) => plural(parks, 'park', 'parks'),
   /** With a park chosen, the tile says how sure we are for that park, in the panel's words. */
   here: {
@@ -106,8 +108,8 @@ export const list = {
   lightWords: (kind: string | null, category: RiskCategory, held = false) =>
     [kind ? list.kindWord(kind) : null, list.riskWord(category, held)].filter(Boolean).join(' · '),
 
-  /** CH-5: one line at the top of the list when the visitor's place is outside Kerala */
-  outsideKerala: "You're outside Kerala. We're starting with Kerala, so here is what lives there.",
+  /** CH-5: one line at the top of the list when the visitor's place is outside the state */
+  outside: (state: string) => `You're outside ${state}. We're starting with ${state}, so here is what lives there.`,
   /** CH-19: the return-visit row */
   recentHeading: 'You looked at',
 
@@ -118,13 +120,13 @@ export const list = {
   emptySearchIsPark: (q: string, n: number) => `${quoted(q)} is the name of ${n === 1 ? 'a park' : 'some parks'}. Choose one to see its animals.`,
   emptySearchOrGroup: 'Or browse by group.',
   emptyGroupAtPark: (g: AnimalGroup, park: string) => `No ${nouns[g][1]} at ${park}.`,
-  emptyGroupAtParkHint: (g: AnimalGroup) => `See every ${nouns[g][0]} in Kerala.`,
+  emptyGroupAtParkHint: (g: AnimalGroup, state: string) => `See every ${nouns[g][0]} in ${state}.`,
   emptyGroupSearch: (g: AnimalGroup, q: string) => `No ${nouns[g][1]} match ${quoted(q)}.`,
-  emptyGroup: (g: AnimalGroup) => `No ${nouns[g][1]} in Kerala yet.`,
+  emptyGroup: (g: AnimalGroup, state: string) => `No ${nouns[g][1]} in ${state} yet.`,
   emptyAll: 'No animals to show yet.',
   emptyPark: (park: string) => `No animals at ${park} yet.`,
   emptyParkHint: 'We have not linked any animals to this park yet.',
-  showAllOfKerala: 'Show all of Kerala',
+  showAllOf: (state: string) => `Show all of ${state}`,
   showAllGroups: 'Show all groups',
 };
 

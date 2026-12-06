@@ -49,8 +49,8 @@ describe('light tile words', () => {
   });
 
   it('names a kind in the heading', () => {
-    expect(list.heading(9, 'reptiles', null, '', 'snakes')).toBe('9 snakes in Kerala');
-    expect(list.heading(1, 'amphibians', null, '', 'toads')).toBe('1 toad in Kerala');
-    expect(list.heading(117, 'all', null, '')).toBe('117 animals in Kerala');
+    expect(list.heading('Kerala', 9, 'reptiles', null, '', 'snakes')).toBe('9 snakes in Kerala');
+    expect(list.heading('Kerala', 1, 'amphibians', null, '', 'toads')).toBe('1 toad in Kerala');
+    expect(list.heading('Kerala', 117, 'all', null, '')).toBe('117 animals in Kerala');
   });
 });

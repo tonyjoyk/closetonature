@@ -22,8 +22,17 @@ export const BUDGETS = {
   indexJson: 60 * KB,
   firstViewTiles: 400 * KB,
 };
-// The zoom level of the first Kerala view. T08 sets the map's start zoom; keep the two in step.
+// The tile zoom of the first Kerala view. T08 sets the map's start zoom; keep the two in step. A state with
+// deeper tiles (Goa: tile zoom 8 to 13) starts deeper by the same difference (zoomShift in src/lib/region.ts).
 export const FIRST_VIEW_TILE_ZOOM = 7;
+const firstViewZoom = (state) => FIRST_VIEW_TILE_ZOOM + (state.minzoom - 6);
+
+/** The states in data/published/states.json, in registry order (G6b: every state is checked against the same budgets). */
+export function publishedStates(root = ROOT) {
+  const f = join(root, 'data', 'published', 'states.json');
+  if (!existsSync(f)) return [{ slug: 'kerala', minzoom: 6 }];
+  return JSON.parse(readFileSync(f, 'utf8')).states;
+}
 
 const gz = (buf) => gzipSync(buf, { level: 9 }).length;
 
@@ -83,9 +92,9 @@ export function firstViewScripts(dist, htmlFile) {
   return { files, inlineBytes: inline ? gz(Buffer.from(inline)) : 0, bytes: fileBytes + (inline ? gz(Buffer.from(inline)) : 0) };
 }
 
-export function measure(root = ROOT) {
+export function measure(root = ROOT, state = publishedStates(root)[0]) {
   const dist = join(root, 'dist');
-  const home = join(dist, 'in', 'kerala', 'index.html');
+  const home = join(dist, 'in', state.slug, 'index.html');
   const rows = [];
 
   const fv = firstViewScripts(dist, home);
@@ -104,6 +113,7 @@ export function measure(root = ROOT) {
     ],
   });
 
+  // The roam chunk is the same file for every state; a state without roaming animals never loads it.
   const roam = walk(join(dist, '_astro')).filter((f) => /roam/i.test(f) && f.endsWith('.js'));
   rows.push({
     name: 'Roam chunk',
@@ -120,24 +130,25 @@ export function measure(root = ROOT) {
     name: 'Home HTML and CSS',
     bytes: gz(html) + css.reduce((n, f) => n + gz(readFileSync(f)), 0),
     budget: BUDGETS.htmlAndCss,
-    note: `in/kerala/index.html plus ${css.length} stylesheet(s)`,
+    note: `in/${state.slug}/index.html plus ${css.length} stylesheet(s)`,
   });
 
-  const indexJson = join(dist, 'data', 'kerala.index.json');
+  const indexJson = join(dist, 'data', `${state.slug}.index.json`);
   rows.push({
     name: 'Index JSON',
     bytes: existsSync(indexJson) ? gz(readFileSync(indexJson)) : 0,
     budget: BUDGETS.indexJson,
-    note: existsSync(indexJson) ? 'data/kerala.index.json' : 'missing',
+    note: existsSync(indexJson) ? `data/${state.slug}.index.json` : 'missing',
     missing: !existsSync(indexJson),
   });
 
-  const tiles = walk(join(dist, 'tiles', 'kerala', String(FIRST_VIEW_TILE_ZOOM))).filter((f) => f.endsWith('.webp'));
+  const z = firstViewZoom(state);
+  const tiles = walk(join(dist, 'tiles', state.slug, String(z))).filter((f) => f.endsWith('.webp'));
   rows.push({
     name: 'First-view tiles',
     bytes: tiles.reduce((n, f) => n + gz(readFileSync(f)), 0),
     budget: BUDGETS.firstViewTiles,
-    note: tiles.length ? `${tiles.length} tiles at zoom ${FIRST_VIEW_TILE_ZOOM}` : 'not built yet',
+    note: tiles.length ? `${tiles.length} tiles at zoom ${z}` : 'not built yet',
   });
   return rows;
 }
@@ -152,16 +163,24 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.error('dist/in/kerala/index.html not found. Run npm run build first.');
     process.exit(1);
   }
-  const rows = measure();
   let failed = 0;
-  for (const r of rows) {
-    const over = r.bytes > r.budget || r.missing;
-    if (over) failed++;
-    console.log(`${over ? 'FAIL' : 'ok  '}  ${r.name.padEnd(20)} ${(r.bytes / KB).toFixed(1).padStart(7)} KB gzip  (budget ${(r.budget / KB).toFixed(0)} KB)  ${r.note}`);
-  }
-  // The two parts of the first-view script, so growth in either is seen (final review F14).
-  for (const part of rows.find((r) => r.name === 'First-view script').parts) {
-    console.log(`        ${('of which ' + part.name).padEnd(20)} ${(part.bytes / KB).toFixed(1).padStart(7)} KB gzip  ${part.note}`);
+  for (const state of publishedStates()) {
+    if (!existsSync(join(dist, 'in', state.slug, 'index.html'))) {
+      console.log(`FAIL  ${state.slug}: dist/in/${state.slug}/index.html not built`);
+      failed++;
+      continue;
+    }
+    console.log(`${state.slug}:`);
+    const rows = measure(ROOT, state);
+    for (const r of rows) {
+      const over = r.bytes > r.budget || r.missing;
+      if (over) failed++;
+      console.log(`${over ? 'FAIL' : 'ok  '}  ${r.name.padEnd(20)} ${(r.bytes / KB).toFixed(1).padStart(7)} KB gzip  (budget ${(r.budget / KB).toFixed(0)} KB)  ${r.note}`);
+    }
+    // The two parts of the first-view script, so growth in either is seen (final review F14).
+    for (const part of rows.find((r) => r.name === 'First-view script').parts) {
+      console.log(`        ${('of which ' + part.name).padEnd(20)} ${(part.bytes / KB).toFixed(1).padStart(7)} KB gzip  ${part.note}`);
+    }
   }
   if (failed) {
     console.error(`\nSize budget failed on ${failed} line(s).`);

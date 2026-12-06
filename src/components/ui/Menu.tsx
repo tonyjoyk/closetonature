@@ -126,7 +126,14 @@ export function Menu({ label, trigger, triggerKind = 'icon', items, selectedId, 
           return (
             <li role="none" key={item.id}>
               {item.href !== undefined ? (
-                <a class="ui-menu-item" role={role} href={item.href} tabIndex={-1} onClick={() => choose(item)}>
+                <a
+                  class="ui-menu-item"
+                  role={role}
+                  href={item.href}
+                  aria-checked={checked === undefined ? undefined : checked ? 'true' : 'false'}
+                  tabIndex={-1}
+                  onClick={() => choose(item)}
+                >
                   {inner}
                 </a>
               ) : (

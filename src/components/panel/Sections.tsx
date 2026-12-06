@@ -1,5 +1,5 @@
 // The sections of the animal panel (T10), in the order of CH-29: score cards, best chance, Where in
-// Kerala, How to spot, Trend with favourite food, Relatives with Also found in, then the footer.
+// the state, How to spot, Trend with favourite food, Relatives with Also found in, then the footer.
 // Plain markup from the published record. Behaviour (scrolling, focus, URL) lives in Panel.tsx.
 import type { ComponentChildren } from 'preact';
 import {
@@ -17,6 +17,7 @@ import {
 import { outOfTen, riskNumber, riskWord, spotWord, trendScopeWord, trendWord } from '../../lib/scores';
 import type { IndexAnimal, IndexPark, PublishedAnimal } from '../../lib/types';
 import { animalUrl, url } from '../../lib/url';
+import { region } from '../../state/region';
 import { Popover, ScoreCard, Tag } from '../ui';
 import { anyDraft, bestPark, lastCheck, monthsText, nameKey, orderParks, orderWays, sourcesOf, splitRow } from './format';
 
@@ -25,7 +26,7 @@ export interface SectionsProps {
   /** every animal in the guide, to link relatives */
   animals: readonly IndexAnimal[];
   park: (slug: string) => IndexPark | undefined;
-  /** the park the visitor chose on the map, if any: its row comes first in Where in Kerala */
+  /** the park the visitor chose on the map, if any: its row comes first in Where in the state */
   chosen?: string | null;
   /** "(how to spot it)", "Overview" and the section links all go through this */
   onJump: (id: string, e: MouseEvent) => void;
@@ -74,9 +75,9 @@ function ShowOnMap({ park, name, onShowPark }: { park: string; name: string; onS
 
 // ---------------------------------------------------------------- overview
 
-const info = (copy: { infoLabel: string; infoTitle: string; info: string[] }, align: 'start' | 'end') => (
+const info = (copy: { infoLabel: string; infoTitle: string; info: string[] | ((state: string) => string[]) }, align: 'start' | 'end') => (
   <Popover label={copy.infoLabel} title={copy.infoTitle} align={align}>
-    {copy.info.map((p) => (
+    {(typeof copy.info === 'function' ? copy.info(region.value.name) : copy.info).map((p) => (
       <p key={p}>{p}</p>
     ))}
     <p>
@@ -254,9 +255,15 @@ function Places({ animal, park, chosen = null, onShowPark }: Pick<SectionsProps,
   return (
     <section class="ap-section" id="places" aria-labelledby="places-h">
       <Heading id="places-h">
-        {placesCopy.heading}
+        {placesCopy.heading(region.value.name)}
       </Heading>
-      {rows.length === 0 && <p class="ap-noplace">{placesCopy.noPark}</p>}
+      {/* An animal of the estuaries, the coast or the sea: where it lives first, then its parks, if any (owner's Goa decision 1). */}
+      {animal.place && (
+        <p class="ap-noplace" data-place-line={animal.place.value}>
+          {placesCopy.place(animal.place.value, region.value.name, rows.length > 0)}
+        </p>
+      )}
+      {rows.length === 0 && !animal.place && <p class="ap-noplace">{placesCopy.noPark(region.value.name)}</p>}
       <ul class="ap-places">
         {rows.map((r) => {
           const p = park(r.park)!;
@@ -264,7 +271,10 @@ function Places({ animal, park, chosen = null, onShowPark }: Pick<SectionsProps,
           return (
             <li key={r.park} data-place={r.park} data-status={r.status} data-chosen={isChosen ? 'true' : undefined}>
               <div class="ap-place-row">
-                <span class="ap-place-name">{p.name}</span>
+                <span class="ap-place-name">
+                  {p.name}
+                  {p.statusNote && <span class="ap-place-status-note">{p.statusNote}</span>}
+                </span>
                 <span class="ap-place-meta">
                   {isChosen && <span class="ap-place-word ap-place-word--chosen">{placesCopy.chosen}</span>}
                   {r.park === best && <span class="ap-place-word">{placesCopy.bestChance}</span>}
@@ -377,7 +387,7 @@ function Trend({ animal }: Pick<SectionsProps, 'animal'>) {
         </p>
       ) : t ? (
         <p>
-          <strong>{trendSection.lead[t.direction][t.scope]}</strong> {trendSection.scope[t.scope]} {trendSection.noChart}
+          <strong>{trendSection.lead[t.direction][t.scope]}</strong> {trendSection.scope[t.scope]} {trendSection.noChart(region.value.name)}
         </p>
       ) : (
         <p>
@@ -419,7 +429,7 @@ function Relatives({ animal, animals, onOpenAnimal }: Pick<SectionsProps, 'anima
             {items.map((i) => (
               <li key={i.name}>
                 {i.animal ? (
-                  <a class="ui-chip ap-chip-link" href={animalUrl(i.animal.slug)} onClick={(e) => onOpenAnimal(i.animal!.slug, e)}>
+                  <a class="ui-chip ap-chip-link" href={animalUrl(i.animal.slug, region.value.slug)} onClick={(e) => onOpenAnimal(i.animal!.slug, e)}>
                     {i.name}
                     <span aria-hidden="true">→</span>
                   </a>
@@ -511,7 +521,7 @@ function LightSections(props: SectionsProps) {
   return (
     <>
       <div id="overview" class="ap-overview" aria-label={panelText.sections.overview} role="group">
-        <p class="ap-short">{lightEntry.shortEntry}</p>
+        <p class="ap-short">{lightEntry.shortEntry(region.value.name)}</p>
         {(animal.risk || animal.held?.includes('risk')) && (
           <div class="ap-scores ap-scores--one">
             <RiskCard animal={animal} align="start" />

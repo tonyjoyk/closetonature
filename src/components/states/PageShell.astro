@@ -3,7 +3,8 @@
 // readable column, and the shared page styles. Tokens only.
 import BaseLayout from '../app/BaseLayout.astro';
 import { pageShell } from '../../copy/pages';
-import { url } from '../../lib/url';
+import { defaultState } from '../../lib/published';
+import { regionPath, url } from '../../lib/url';
 import '../../styles/phone.css';
 
 interface Props {
@@ -14,7 +15,7 @@ const { title, canonicalPath } = Astro.props;
 ---
 <BaseLayout title={title} canonicalPath={canonicalPath}>
   <main id="main" class="page doc">
-    <p class="doc-back"><a href={url('in/kerala/')}>{pageShell.back}</a></p>
+    <p class="doc-back"><a href={url(regionPath(defaultState()))}>{pageShell.back}</a></p>
     <slot />
   </main>
 </BaseLayout>

@@ -6,25 +6,28 @@ import ListPane from '../list/ListPane';
 import MapPane from '../map/MapPane';
 import Panel from '../panel/Panel';
 import PhoneNote from '../states/PhoneNote';
-import type { KeralaIndex } from '../../lib/types';
+import type { Region } from '../../lib/region';
+import type { StateIndex } from '../../lib/types';
 import { closeKey, keyOpen } from '../../state/map';
 import { closePanel, initStore, openAnimal, startUrlSync } from '../../state/store';
 
 interface Props {
-  index: KeralaIndex;
+  index: StateIndex;
+  /** the state this page shows, from the page (G6b): the island never reads it from a global */
+  region: Region;
   /** the page's own path, with the base; the browser's query string is applied after hydration */
   path: string;
 }
 
 let initialisedInBrowser = false;
 
-export default function App({ index, path }: Props) {
+export default function App({ index, region, path }: Props) {
   // On the server, every page render starts from its own path. In the browser, start from the same
   // path so hydration matches the HTML, then follow the real URL once mounted.
-  if (typeof window === 'undefined') initStore(index, { pathname: path });
+  if (typeof window === 'undefined') initStore(index, { pathname: path }, { region });
   else if (!initialisedInBrowser) {
     initialisedInBrowser = true;
-    initStore(index, { pathname: path });
+    initStore(index, { pathname: path }, { region });
   }
 
   useEffect(() => startUrlSync(), []);

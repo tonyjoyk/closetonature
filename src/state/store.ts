@@ -1,4 +1,4 @@
-// The one store (build plan 2.8). Written in T02 and frozen (rule C-3).
+// The one store (build plan 2.8). Written in T02 and frozen (rule C-3); G6b added the state (region).
 // New state goes in a slice file beside this one: src/state/<area>.ts.
 //
 // The URL mirrors openAnimal (path), selectedPark, group and sort (query string).
@@ -6,8 +6,12 @@
 import { batch, computed, signal } from '@preact/signals';
 import { distanceKm } from '../lib/geo';
 import { searchScores } from '../lib/search';
-import type { IndexAnimal, IndexPark, KeralaIndex } from '../lib/types';
-import { REGION_PATH, formatLocation, joinBase, parseLocation, type Group, type Sort } from '../lib/url';
+import type { Region } from '../lib/region';
+import type { IndexAnimal, IndexPark, StateIndex } from '../lib/types';
+import { formatLocation, joinBase, parseLocation, regionPath, type Group, type Sort } from '../lib/url';
+import { region, regionFromIndex } from './region';
+
+export { region };
 
 export type { Group, Sort };
 export type AnimalGroup = Exclude<Group, 'all'>;
@@ -26,7 +30,7 @@ const HISTORY_MARK = 'ctn-animal';
 // ---------------------------------------------------------------- data
 
 /** Published index for the region. Set once by initStore. */
-export const data = signal<KeralaIndex | null>(null);
+export const data = signal<StateIndex | null>(null);
 
 const animalsBySlug = computed(() => new Map<string, IndexAnimal>((data.value?.animals ?? []).map((a) => [a.slug, a])));
 const parksBySlug = computed(() => new Map<string, IndexPark>((data.value?.parks ?? []).map((p) => [p.slug, p])));
@@ -122,12 +126,13 @@ export const parkRank = computed<string[]>(() => {
 // ---------------------------------------------------------------- URL sync
 
 let base = import.meta.env.BASE_URL ?? '/';
-let homePath = REGION_PATH; // '' when the visitor came in at the base, so the URL stays the same
+let homePath: string | undefined; // '' when the visitor came in at the base, so the URL stays the same; else the state's home
 
 const hasWindow = () => typeof window !== 'undefined' && typeof history !== 'undefined';
 
 function currentUrl(): string {
   return formatLocation(base, {
+    state: region.value.slug,
     animal: openAnimal.value,
     park: selectedPark.value,
     group: group.value,
@@ -149,7 +154,7 @@ export function applyLocation(loc: { pathname: string; search?: string; hash?: s
   const s = parseLocation(base, loc.pathname, loc.search ?? '', loc.hash ?? '');
   if (s.home) {
     const rel = loc.pathname.startsWith(joinBase(base)) ? loc.pathname.slice(joinBase(base).length) : '';
-    homePath = rel === '' ? '' : REGION_PATH;
+    homePath = rel === '' ? '' : regionPath(region.value.slug);
   }
   batch(() => {
     openAnimal.value = s.animal && animalsBySlug.value.has(s.animal) ? s.animal : null;
@@ -163,9 +168,15 @@ export function applyLocation(loc: { pathname: string; search?: string; hash?: s
  * Loads the data and the starting location. Called on the server for each page and again in the browser.
  * `opts.base` is for tests; the site uses import.meta.env.BASE_URL.
  */
-export function initStore(index: KeralaIndex, loc: { pathname: string; search?: string; hash?: string }, opts: { base?: string } = {}): void {
+export function initStore(
+  index: StateIndex,
+  loc: { pathname: string; search?: string; hash?: string },
+  opts: { base?: string; region?: Region } = {},
+): void {
   if (opts.base) base = opts.base;
+  homePath = undefined;
   batch(() => {
+    region.value = opts.region ?? regionFromIndex(index);
     data.value = index;
     query.value = '';
     focusAnimal.value = null;

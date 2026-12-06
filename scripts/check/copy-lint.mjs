@@ -1,7 +1,8 @@
 // Copy lint (plan section 5, rule C-5). `npm run check:copy`.
 // Checks every string in src/copy/ and every on-screen value in data/curated/ for:
 // em dashes, exclamation marks, US spellings, banned words, italic two-word Latin names, and scientific names.
-// Also checks that no file in src/ contains an em dash.
+// Also checks that no file in src/ contains an em dash, and that no state's name is written out in src/
+// outside comments (the names live in states/registry.json, G6b).
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -112,8 +113,87 @@ function* dataStrings(value, path) {
   if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) if (!SKIP_KEYS.has(k)) yield* dataStrings(v, path ? `${path}.${k}` : k);
 }
 
-export function run(root = ROOT) {
+/**
+ * Source with its comments blanked out (line breaks kept, so line numbers hold). Strings are kept.
+ * Handles line comments, block comments, and in .astro files HTML comments.
+ * @param {string} src
+ */
+export function withoutComments(src) {
+  let out = '';
+  let i = 0;
+  const n = src.length;
+  while (i < n) {
+    const c = src[i];
+    if (c === '/' && src[i + 1] === '/' && src[i - 1] !== ':' && src[i - 1] !== '\\') {
+      while (i < n && src[i] !== '\n') i++;
+      continue;
+    }
+    if (c === '/' && src[i + 1] === '*') {
+      i += 2;
+      while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { if (src[i] === '\n') out += '\n'; i++; }
+      i += 2;
+      continue;
+    }
+    if (c === '<' && src.startsWith('<!--', i)) {
+      i += 4;
+      while (i < n && !src.startsWith('-->', i)) { if (src[i] === '\n') out += '\n'; i++; }
+      i += 3;
+      continue;
+    }
+    if (c === '"' || c === '`') {
+      // Strings are kept whole, so a "//" inside one is not taken for a comment. Single quotes are left
+      // alone: in JSX text they are apostrophes.
+      const q = c;
+      out += c;
+      i++;
+      while (i < n && src[i] !== q) {
+        if (src[i] === '\\') { out += src[i] + (src[i + 1] ?? ''); i += 2; continue; }
+        out += src[i];
+        i++;
+      }
+      out += src[i] ?? '';
+      i++;
+      continue;
+    }
+    out += c;
+    i++;
+  }
+  return out;
+}
+
+/**
+ * The state names from states/registry.json. A state's name is written out only in the registry, in tests
+ * and in comments (G6b): everything on screen takes it from the page's state.
+ * @param {string} root
+ */
+export function stateNames(root = ROOT) {
+  const file = join(root, 'states', 'registry.json');
+  if (!existsSync(file)) return [];
+  return JSON.parse(readFileSync(file, 'utf8')).states.map((/** @type {{ name: string }} */ s) => s.name);
+}
+
+/**
+ * Lines in src/ that write out a state's name outside a comment.
+ * @param {string} root
+ */
+export function stateNameProblems(root = ROOT) {
+  const names = stateNames(root);
+  if (!names.length) return [];
+  const re = new RegExp(`\\b(${names.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`);
   const problems = [];
+  for (const f of walk(join(root, 'src'), ['.ts', '.tsx', '.astro', '.mjs', '.js'])) {
+    withoutComments(readFileSync(f, 'utf8'))
+      .split('\n')
+      .forEach((l, i) => {
+        const m = l.match(re);
+        if (m) problems.push(`${relative(root, f)}:${i + 1}: state name "${m[1]}" written out; take it from the state (states/registry.json).`);
+      });
+  }
+  return problems;
+}
+
+export function run(root = ROOT) {
+  const problems = [...stateNameProblems(root)];
   const curatedFiles = walk(join(root, 'data', 'curated'), ['.json']);
   const scientificNames = [];
   for (const f of curatedFiles) {

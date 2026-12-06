@@ -20,15 +20,8 @@ export function distanceKm(a: { lon: number; lat: number }, b: { lon: number; la
 /** [west, south, east, north] */
 export type Bbox = [number, number, number, number];
 
-/** Kerala's own extent: the "All of Kerala" view and the first view. */
-export const KERALA_VIEW: Bbox = [74.86, 8.29, 77.42, 12.8];
-
-/** Text on the map that is not a park: neighbours and the sea (plan 2.5). */
-export const PLACE_LABELS = [
-  { id: 'karnataka', kind: 'region', lon: 75.95, lat: 12.62 },
-  { id: 'tamilNadu', kind: 'region', lon: 77.62, lat: 10.95 },
-  { id: 'sea', kind: 'sea', lon: 75.05, lat: 9.75 },
-] as const;
+// Each state's own extent (the first view) and the names of its neighbours and sea are in
+// states/registry.json ("view", "labels"), passed to the island in its region (src/lib/region.ts).
 
 /** Smallest box around the points, or null for none. */
 export function bboxOf(points: readonly LonLat[]): Bbox | null {

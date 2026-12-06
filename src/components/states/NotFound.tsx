@@ -3,17 +3,19 @@
 import { useId, useState } from 'preact/hooks';
 import { notFound } from '../../copy/pages';
 import { matchesQuery } from '../../lib/search';
-import { animalUrl, url } from '../../lib/url';
+import { animalUrl, regionPath, url } from '../../lib/url';
 import { Button } from '../ui';
 import './states.css';
 
 export interface NotFoundProps {
   animals: { slug: string; name: string }[];
+  /** the state whose animals these are (the 404 page is the default state's) */
+  state: string;
 }
 
 const MAX_SHOWN = 8;
 
-export default function NotFound({ animals }: NotFoundProps) {
+export default function NotFound({ animals, state }: NotFoundProps) {
   const [q, setQ] = useState('');
   const listId = useId();
   const matches = q.trim() ? animals.filter((a) => matchesQuery(a.name, q)) : [];
@@ -42,12 +44,12 @@ export default function NotFound({ animals }: NotFoundProps) {
       <ul class="state-matches" id={listId}>
         {matches.slice(0, MAX_SHOWN).map((a) => (
           <li key={a.slug}>
-            <a href={animalUrl(a.slug)}>{a.name}</a>
+            <a href={animalUrl(a.slug, state)}>{a.name}</a>
           </li>
         ))}
       </ul>
       <div>
-        <Button href={url('in/kerala/')}>{notFound.seeAll}</Button>
+        <Button href={url(regionPath(state))}>{notFound.seeAll}</Button>
       </div>
     </div>
   );

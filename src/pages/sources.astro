@@ -1,16 +1,33 @@
 ---
 // Sources and licences (S17). Everything on it is read from the published data: the fetch dates,
-// the counts of draft, sourced and checked facts, and a credit for every photo.
+// the counts of draft, sourced and checked facts, and a credit for every photo. One page for every state
+// (G6b): the shared rows once, then what differs per state (its counts, evidence and boundary).
 import PageShell from '../components/states/PageShell.astro';
 import { sources as t } from '../copy/pages';
 import { titles } from '../copy/site';
-import { loadAnimals, loadVersion } from '../lib/published';
+import { defaultState, loadAnimals, loadStates, loadVersion } from '../lib/published';
+import type { PublishedAnimal } from '../lib/types';
 import { url } from '../lib/url';
 import { formatDate } from '../copy/panel';
 
-const version = loadVersion();
-const { facts } = version;
-const animals = loadAnimals();
+const states = loadStates().states.map((s) => {
+  const version = loadVersion(s.slug);
+  const animals = loadAnimals(s.slug);
+  // The date the evidence sources were opened: the latest "checked on" of any published link.
+  const evidenceChecked =
+    animals
+      .flatMap((a) => a.parks.flatMap((l) => [l.evidence?.checked_on, l.also?.checked_on]))
+      .filter((d): d is string => !!d)
+      .sort()
+      .at(-1) ?? null;
+  return { slug: s.slug, name: s.name, version, animals, evidenceChecked };
+});
+const version = loadVersion(defaultState());
+
+// Every published animal once: a shared animal has one photo, from the state that owns it (the first in the registry).
+const bySlug = new Map<string, PublishedAnimal>();
+for (const s of states) for (const a of s.animals) if (!bySlug.has(a.slug)) bySlug.set(a.slug, a);
+const animals = [...bySlug.values()].sort((a, b) => a.slug.localeCompare(b.slug));
 
 // The photo's source page: Wikimedia Commons or iNaturalist, read from the link's host (review F1).
 const photoLinkLabel = (href: string): string => {
@@ -21,7 +38,7 @@ const photoLinkLabel = (href: string): string => {
   }
 };
 
-// Date a source was fetched, from version.json. Looks the source up by a word in its name.
+// Date a source was fetched, from the default state's version.json. Looks the source up by a word in its name.
 const fetched = (word: string): string | null => {
   const d = version.sources.find((s) => s.name.toLowerCase().includes(word))?.retrieved;
   return d ? formatDate(d) : null;
@@ -37,16 +54,8 @@ const rows = [
   { ...t.rows.guides, date: t.draftDate },
   { ...t.rows.photos, date: commons ?? t.notFetched },
   { ...t.rows.map, date: '' },
-  { ...t.rows.boundary, date: '' },
+  ...states.map((s) => ({ ...t.rows.boundary(s.name, s.slug), date: '' })),
 ];
-
-// The date the evidence sources were opened: the latest "checked on" of any published link.
-const evidenceChecked =
-  animals
-    .flatMap((a) => a.parks.flatMap((l) => [l.evidence?.checked_on, l.also?.checked_on]))
-    .filter((d): d is string => !!d)
-    .sort()
-    .at(-1) ?? null;
 
 const withPhoto = animals.filter((a) => a.photo);
 const withoutPhoto = animals.length - withPhoto.length;
@@ -56,7 +65,9 @@ const withoutPhoto = animals.length - withPhoto.length;
   <p class="doc-lead">{t.intro}</p>
 
   <h2 class="doc-h2">{t.countsHeading}</h2>
-  <p data-testid="fact-counts"><strong>{t.counts(facts.draft, facts.sourced, facts.checked)}</strong></p>
+  {states.map((s) => (
+    <p><strong>{t.stateHeading(s.name)}.</strong> <span data-testid="fact-counts" data-state={s.slug}>{t.counts(s.version.facts.draft, s.version.facts.sourced, s.version.facts.checked)}</span></p>
+  ))}
   <ul class="doc-credits">
     {t.countsExplain.map(([word, line]) => <li><strong>{word}</strong>{line}</li>)}
   </ul>
@@ -84,8 +95,11 @@ const withoutPhoto = animals.length - withPhoto.length;
   </table>
 
   <h2 class="doc-h2" id="evidence">{t.evidenceHeading}</h2>
-  <p>{t.evidenceIntro(version.links.confirmed, version.links.likely, version.links.unconfirmed)} <a class="ui-link" href={url('how-we-score/#parks')}>{t.howWeConfirm}</a></p>
-  <table class="doc-table" data-testid="evidence-sources">
+  {states.map((s) => (
+  <>
+  <h3 id={`evidence-${s.slug}`}>{t.stateHeading(s.name)}</h3>
+  <p>{t.evidenceIntro(s.version.links.confirmed, s.version.links.likely, s.version.links.unconfirmed)} <a class="ui-link" href={url('how-we-score/#parks')}>{t.howWeConfirm}</a></p>
+  <table class="doc-table" data-testid="evidence-sources" data-state={s.slug}>
     <thead>
       <tr>
         <th scope="col">{t.evidenceColumns.source}</th>
@@ -95,7 +109,7 @@ const withoutPhoto = animals.length - withPhoto.length;
       </tr>
     </thead>
     <tbody>
-      {version.evidence_sources.map((e) => (
+      {s.version.evidence_sources.map((e) => (
         <tr>
           <td><a class="ui-link" href={e.url}>{e.name}</a></td>
           <td data-label={t.evidenceColumns.publisher}>{e.publisher}</td>
@@ -105,11 +119,15 @@ const withoutPhoto = animals.length - withPhoto.length;
       ))}
     </tbody>
   </table>
-  {evidenceChecked && <p class="doc-small">{t.evidenceChecked(formatDate(evidenceChecked))}</p>}
+  {s.evidenceChecked && <p class="doc-small">{t.evidenceChecked(formatDate(s.evidenceChecked))}</p>}
+  </>
+  ))}
 
   <h2 class="doc-h2">{t.mapHeading}</h2>
   <ul class="doc-credits" data-testid="map-credits">
     {t.mapCredits.map((line) => <li>{line}</li>)}
+    {states.map((s) => <li>{t.mapBoundary(s.name, s.slug)}</li>)}
+    <li>{t.mapChanged(states.map((s) => s.name))}</li>
   </ul>
 
   <h2 class="doc-h2">{t.photoHeading}</h2>

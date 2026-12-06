@@ -6,7 +6,7 @@ import type { AnimalGroup } from '../../lib/types';
 import { GROUPS } from '../../lib/url';
 import { batch } from '@preact/signals';
 import type { JSX } from 'preact';
-import { clearPark, counts, data, getPark, group, query, selectPark, selectedPark, setGroup, setQuery } from '../../state/store';
+import { clearPark, counts, data, getPark, group, query, region, selectPark, selectedPark, setGroup, setQuery } from '../../state/store';
 import { Button } from '../ui';
 
 /** Clears the park, the group and the search. */
@@ -90,21 +90,21 @@ export default function EmptyList() {
     );
     action = (
       <Button variant="primary" onClick={act(showAll)}>
-        {copy.showAllOfKerala}
+        {copy.showAllOf(region.value.name)}
       </Button>
     );
   } else if (g !== 'all' && inScope > 0) {
     const ag = g as AnimalGroup;
     if (park) {
       title = copy.emptyGroupAtPark(ag, park.name);
-      hint = copy.emptyGroupAtParkHint(ag);
+      hint = copy.emptyGroupAtParkHint(ag, region.value.name);
       action = (
         <Button variant="primary" onClick={act(clearPark)}>
-          {copy.showAllOfKerala}
+          {copy.showAllOf(region.value.name)}
         </Button>
       );
     } else {
-      title = q ? copy.emptyGroupSearch(ag, q) : copy.emptyGroup(ag);
+      title = q ? copy.emptyGroupSearch(ag, q) : copy.emptyGroup(ag, region.value.name);
       action = (
         <Button variant="primary" onClick={act(() => setGroup('all'))}>
           {copy.showAllGroups}
@@ -116,14 +116,14 @@ export default function EmptyList() {
     hint = copy.emptyParkHint;
     action = (
       <Button variant="primary" onClick={act(showAll)}>
-        {copy.showAllOfKerala}
+        {copy.showAllOf(region.value.name)}
       </Button>
     );
   } else {
     title = copy.emptyAll;
     action = (
       <Button variant="primary" onClick={act(showAll)}>
-        {copy.showAllOfKerala}
+        {copy.showAllOf(region.value.name)}
       </Button>
     );
   }

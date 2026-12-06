@@ -7,7 +7,7 @@ import { panelText } from '../../copy/panel';
 import type { PublishedAnimal } from '../../lib/types';
 import { animalUrl, url } from '../../lib/url';
 import { details, EMBED_ID, loadDetail, primeDetail, readEmbedded } from '../../state/panel';
-import { closePanel, data, focusAnimal, getAnimal, getPark, openAnimal, openAnimalBySlug, selectPark, selectedPark, setUi } from '../../state/store';
+import { closePanel, data, region, focusAnimal, getAnimal, getPark, openAnimal, openAnimalBySlug, selectPark, selectedPark, setUi } from '../../state/store';
 import { Button, Menu, NoPhoto, Popover, SectionBar, Tag } from '../ui';
 import { partsByStatus } from './format';
 import { NewTab, OutArrow, Sections } from './Sections';
@@ -29,7 +29,7 @@ const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia
 function detailFor(slug: string): PublishedAnimal | undefined {
   const st = details.value[slug];
   if (st?.status === 'ready') return st.animal;
-  if (import.meta.env.SSR) return serverDetail(slug);
+  if (import.meta.env.SSR) return serverDetail(slug, region.value.slug);
   return readEmbedded(slug) ?? undefined;
 }
 
@@ -75,7 +75,7 @@ function DraftNote({ animal }: { animal: PublishedAnimal }) {
         <p>{t.lead}</p>
         {draft.length > 0 && <p>{t.draftParts(draft.map((k) => t.parts[k]))}</p>}
         {sourced.length > 0 && <p>{t.sourcedParts(sourced.map((k) => t.parts[k]))}</p>}
-        <p>{t.places}</p>
+        <p>{t.places(region.value.name)}</p>
         {animal.venomous && <p>{t.venomous}</p>}
       </Popover>
     </span>
@@ -227,7 +227,7 @@ export default function Panel() {
   const onShowPark = (park: string) => selectPark(park);
 
   async function copyLink() {
-    const href = new URL(animalUrl(slug!), location.origin).href;
+    const href = new URL(animalUrl(slug!, region.value.slug), location.origin).href;
     try {
       await navigator.clipboard.writeText(href);
       setCopied('ok');

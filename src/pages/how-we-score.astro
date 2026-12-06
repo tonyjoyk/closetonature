@@ -4,10 +4,10 @@ import PageShell from '../components/states/PageShell.astro';
 import { howWeScore as t } from '../copy/pages';
 import { titles } from '../copy/site';
 import { url } from '../lib/url';
-import { loadIndex } from '../lib/published';
+import { loadIndex, stateSlugs } from '../lib/published';
 
-// The GBIF counting distance, smallest and largest, read from the parks (review F2).
-const radii = loadIndex().parks.map((p) => p.radiusKm);
+// The GBIF counting distance, smallest and largest, read from the parks of every state (review F2, G6b).
+const radii = stateSlugs().flatMap((s) => loadIndex(s).parks.map((p) => p.radiusKm));
 const km = (n: number) => String(Math.round(n * 10) / 10);
 ---
 <PageShell title={titles.howWeScore} canonicalPath="how-we-score/">

@@ -287,3 +287,12 @@ a:hover {
     scroll-behavior: auto !important;
   }
 }
+
+/* The state menu before its island runs, or without script: plain links (G6b). */
+.site-header .state-links {
+  display: inline-flex;
+  gap: var(--space-3);
+}
+.site-header .state-links a[aria-current='page'] {
+  text-decoration: none;
+}

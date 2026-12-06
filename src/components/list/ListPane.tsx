@@ -20,6 +20,7 @@ import {
   openAnimal,
   openAnimalBySlug,
   query,
+  region,
   selectedPark,
   setGroup,
   setQuery,
@@ -27,6 +28,7 @@ import {
   sort,
   userLocation,
 } from '../../state/store';
+import { locationOther } from '../../state/map';
 import { KIND_CHIPS, activeKind, kindCounts, listAnimals, recentAnimals, returnVisit, setKind, startRecent, tiersApart } from '../../state/list';
 import { Chip, Menu, Tag, Tile } from '../ui';
 import EmptyList from './EmptyList';
@@ -66,8 +68,9 @@ export default function ListPane() {
   // While every animal is a draft, the line above the tiles says so once and the tiles carry no tag.
   const allDraft = (data.value?.animals ?? []).every((x) => x.draft);
   const located = typeof userLocation.value === 'object' && userLocation.value !== null;
+  const st = region.value;
 
-  const heading = copy.heading(animals.length, g, park?.name ?? null, q, k);
+  const heading = copy.heading(st.name, animals.length, g, park?.name ?? null, q, k);
   // In the default view, the featured animals first, then "More to spot" under its own heading.
   const featured = apart ? animals.filter((a) => a.tier === 'featured') : animals;
   const more = apart ? animals.filter((a) => a.tier === 'more') : [];
@@ -137,14 +140,16 @@ export default function ListPane() {
 
   const empty = animals.length === 0;
 
-  // The last line (owner, 6 Dec 2026): only the park count on the all-Kerala list; with a park chosen,
-  // how sure we are for that park, in the panel's words.
+  // The last line (owner, 6 Dec 2026): only the park count on the whole state's list; with a park chosen,
+  // how sure we are for that park, in the panel's words. An animal of the coast or the sea with no park says
+  // where it lives instead ("Coast"; owner's Goa decision 1).
   const tileMeta = (a: IndexAnimal) => {
     if (parkSlug) {
       const i = (a.parks as readonly string[]).indexOf(parkSlug);
       if (i >= 0) return copy.here[a.park_status[i] ?? 'unconfirmed'];
     }
-    return a.parks.length === 0 ? copy.noParkYet : copy.parkCount(a.parks.length);
+    if (a.parks.length === 0) return a.place ? copy.placeShort[a.place] : copy.noParkYet;
+    return copy.parkCount(a.parks.length);
   };
 
   const tile = (a: IndexAnimal) => {
@@ -153,7 +158,7 @@ export default function ListPane() {
     return (
       <li key={a.slug} data-tier={a.tier}>
         <Tile
-          href={animalUrl(a.slug)}
+          href={animalUrl(a.slug, st.slug)}
           slug={a.slug}
           name={a.name}
           words={lightTile ? copy.lightWords(showKind ? a.kind : null, a.risk.category, !!a.held?.includes('risk')) : copy.tileWords(a.spot, a.risk.category, !!a.held?.includes('risk'))}
@@ -187,7 +192,7 @@ export default function ListPane() {
     >
       <HeaderSearch />
 
-      {userLocation.value === 'outside' && !compact && <p class="list-outside">{copy.outsideKerala}</p>}
+      {userLocation.value === 'outside' && !compact && !locationOther.value && <p class="list-outside">{copy.outside(st.name)}</p>}
 
       <div class="list-head">
         <h1 id="list-heading" tabIndex={-1}>
@@ -196,7 +201,7 @@ export default function ListPane() {
         {(park || q.trim()) && (
           <span class="list-scope">
             {park && (
-              <Chip kind="remove" removeLabel={copy.clearPark(park.shortName)} onClick={thenFocusHeading(clearPark)} data-scope="park">
+              <Chip kind="remove" removeLabel={copy.clearPark(park.shortName, st.name)} onClick={thenFocusHeading(clearPark)} data-scope="park">
                 {park.shortName}
               </Chip>
             )}
@@ -208,6 +213,7 @@ export default function ListPane() {
           </span>
         )}
       </div>
+      {park?.statusNote && !compact && <p class="list-park-note">{park.statusNote}</p>}
 
       <div class="list-sub">
         {!compact && <p class="demo-line">{copy.demoLine(allDraft)}</p>}
@@ -276,7 +282,7 @@ export default function ListPane() {
               <li key={a.slug}>
                 <Chip
                   kind="link"
-                  href={animalUrl(a.slug)}
+                  href={animalUrl(a.slug, st.slug)}
                   photo={a.photo ? url(a.photo.s128) : undefined}
                   onClick={(e: MouseEvent) => openOnClick(e, a.slug)}
                   data-slug={a.slug}

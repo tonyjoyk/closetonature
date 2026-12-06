@@ -1,9 +1,10 @@
 // Panel slice (plan 2.8: new state goes in a slice file beside the store). Owned by T10.
 // Holds the full published record of each animal the visitor opens. The index in the store has
-// only what the list and map need; the panel's data is fetched from <base>data/animals/<slug>.json.
+// only what the list and map need; the panel's data is fetched from the state's records (animalDataPath in src/lib/url.ts).
 import { signal } from '@preact/signals';
 import type { PublishedAnimal } from '../lib/types';
-import { url } from '../lib/url';
+import { animalDataPath, url } from '../lib/url';
+import { region } from './region';
 
 export type DetailState = { status: 'ready'; animal: PublishedAnimal } | { status: 'loading' } | { status: 'error' };
 
@@ -46,7 +47,8 @@ export async function loadDetail(slug: string): Promise<void> {
   }
   put(slug, { status: 'loading' });
   try {
-    const res = await fetch(url(`data/animals/${slug}.json`));
+    const r = region.peek();
+    const res = await fetch(url(animalDataPath(slug, r.slug, r.default)));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const animal = (await res.json()) as PublishedAnimal;
     if (animal.slug !== slug) throw new Error('Wrong animal');

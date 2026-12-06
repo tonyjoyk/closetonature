@@ -12,7 +12,8 @@ import { createPortal } from 'preact/compat';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { map as copy } from '../../copy/map';
 import { declutter, type DeclutterResult, type LabelWant } from '../../lib/declutter';
-import { PLACE_LABELS, distanceKm, type LonLat } from '../../lib/geo';
+import { distanceKm, type LonLat } from '../../lib/geo';
+import { zoomShift } from '../../lib/region';
 import type { IndexPark } from '../../lib/types';
 import { url } from '../../lib/url';
 import {
@@ -23,6 +24,7 @@ import {
   getPark,
   openAnimal,
   parkRank,
+  region,
   selectPark,
   selectedPark,
   setUi,
@@ -37,6 +39,7 @@ import {
   keyOpen,
   locating,
   locationNote,
+  locationOther,
   mapHandle,
   mapStatus,
   parkCounts,
@@ -49,14 +52,17 @@ import { LocationCard } from './LocationCard';
 import { MapKey } from './MapKey';
 import type { Engine, Mark } from './engine';
 
-/** Labels on every pin from this zoom (park zoom). Same value as engine.ts, kept here so the engine stays lazy. */
+/** Labels on every pin from this zoom (park zoom), on Kerala's tiles; a state with deeper tiles adds zoomShift. */
 const LABEL_ZOOM = 8;
 
-/** Town names show from this zoom; below it the state view stays calm. */
+/** Town names show from this zoom (on Kerala's tiles, as above); below it the state view stays calm. */
 const TOWN_ZOOM = 7.4;
 /** With the key seen on an earlier visit, the location card waits this long (LR-S4). */
 const CARD_DELAY_MS = 4000;
 const KEY_ID = 'map-key';
+
+/** The words of a neighbour or sea label (copy/map.ts); an id with no words shows nothing. */
+const placeName = (id: string): string => (copy.places as Record<string, string>)[id] ?? '';
 
 interface ParkMarks {
   pin: Mark;
@@ -120,6 +126,9 @@ export default function MapPane() {
   const loc = userLocation.value;
   const here = located(loc) ? loc : null;
   const u = ui.value;
+  const st = region.value;
+  const shift = zoomShift(st);
+  const placeLabels = st.labels;
 
   // The animal whose parks get the dashed ring: the open one, else the one under focus (LR-S15).
   const ringAnimal = open ? getAnimal(open) : focus ? getAnimal(focus) : undefined;
@@ -144,7 +153,7 @@ export default function MapPane() {
     if (slug === selectedPark.peek() || slug === focusPark || slug === hover) return 'force';
     if (ringParks.has(slug)) return 'auto';
     // At park zoom every pin is named (CH-10); dots only when asked.
-    return z >= LABEL_ZOOM ? 'pin' : 'none';
+    return z >= LABEL_ZOOM + shift ? 'pin' : 'none';
   };
 
   // ---------------------------------------------------------------- layout (declutter)
@@ -175,8 +184,8 @@ export default function MapPane() {
     const placeFont = `italic 500 13px ${font}`;
     const townFont = `600 13px ${font}`;
     const places = [
-      ...PLACE_LABELS.map((pl) => ({ id: pl.id, ...engine.project(pl), width: textWidth(copy.places[pl.id], placeFont) + 8 })),
-      ...(z >= TOWN_ZOOM ? index.towns.map((t) => ({ id: t.slug, ...engine.project(t), width: textWidth(t.name, townFont) + 8 })) : []),
+      ...placeLabels.map((pl) => ({ id: pl.id, ...engine.project(pl), width: textWidth(placeName(pl.id), placeFont) + 8 })),
+      ...(z >= TOWN_ZOOM + shift ? index.towns.map((t) => ({ id: t.slug, ...engine.project(t), width: textWidth(t.name, townFont) + 8 })) : []),
     ];
     // Each control is its own box: the group's box is mostly empty map, and cost Periyar its pin (review F5).
     const controlEls = controls.current ? [...controls.current.children] : [];
@@ -196,14 +205,14 @@ export default function MapPane() {
     let ro: ResizeObserver | null = null;
     const box = canvasBox.current;
     import('./engine')
-      .then(({ createEngine, MIN_ZOOM, MAX_ZOOM }) =>
-        createEngine(box, { motionMs }).then((engine) => {
+      .then(({ createEngine, zoomLimits }) =>
+        createEngine(box, { motionMs, region: region.peek() }).then((engine) => {
           if (cancelled) {
             engine.destroy();
             return;
           }
           engineRef.current = engine;
-          setZoomLimits([MIN_ZOOM, MAX_ZOOM]);
+          setZoomLimits(zoomLimits(region.peek()));
           const pm: Record<string, ParkMarks> = {};
           for (const p of index.parks) {
             pm[p.slug] = {
@@ -212,7 +221,7 @@ export default function MapPane() {
             };
           }
           const pl: Record<string, Mark> = {};
-          for (const p of PLACE_LABELS) pl[p.id] = engine.addMark(p, 'center', [0, 0], 'map-mark map-mark--place');
+          for (const p of region.peek().labels) pl[p.id] = engine.addMark(p, 'center', [0, 0], 'map-mark map-mark--place');
           for (const t of index.towns) pl[t.slug] = engine.addMark(t, 'center', [0, 0], 'map-mark map-mark--place');
           setMarks(pm);
           setPlaceMarks(pl);
@@ -236,7 +245,7 @@ export default function MapPane() {
             },
           };
           mapStatus.value = 'ready';
-          // First view: the open animal's parks, else the chosen park, else all of Kerala.
+          // First view: the open animal's parks, else the chosen park, else the whole state.
           const a = openAnimal.peek() ? getAnimal(openAnimal.peek()!) : undefined;
           const sp = selectedPark.peek() ? getPark(selectedPark.peek()!) : undefined;
           if (a) engine.fitParks(a.parks.map(getPark).filter((p): p is IndexPark => !!p), false);
@@ -424,7 +433,7 @@ export default function MapPane() {
   const ready = status === 'ready' && !!engine;
   const atMax = ready && zoom >= zoomLimits[1] - 0.01;
   const atMin = ready && zoom <= zoomLimits[0] + 0.01;
-  const showAll = () => engineRef.current?.fitKerala(motionMs() > 0);
+  const showAll = () => engineRef.current?.fitState(motionMs() > 0);
 
   const locationState: 'unknown' | 'here' | 'denied' | 'outside' = here ? 'here' : loc === 'denied' ? 'denied' : loc === 'outside' ? 'outside' : 'unknown';
   const noParksInView = ready && layout !== null && visibleOrder.length === 0;
@@ -483,9 +492,16 @@ export default function MapPane() {
   const shownPlaces = new Set(layout?.places ?? []);
 
   return (
-    <div class="map-pane" role="region" aria-label={copy.region} data-area="map" data-state={status} id="map" ref={pane}>
+    <div class="map-pane" role="region" aria-label={copy.region(st.name)} data-area="map" data-state={status} id="map" ref={pane}>
       {ready && u.locationCard === 'shown' && (
-        <LocationCard note={locationNote.value} locating={locating.value} onUse={() => void requestLocation()} onDismiss={dismissLocationCard} />
+        <LocationCard
+          state={st.name}
+          note={locationNote.value}
+          other={locationOther.value}
+          locating={locating.value}
+          onUse={() => void requestLocation()}
+          onDismiss={dismissLocationCard}
+        />
       )}
 
       <div
@@ -504,8 +520,8 @@ export default function MapPane() {
 
       {marks && parks.map(renderPark)}
       {placeMarks &&
-        PLACE_LABELS.map((pl) =>
-          createPortal(shownPlaces.has(pl.id) ? <MapLabel kind={pl.kind}>{copy.places[pl.id]}</MapLabel> : null, placeMarks[pl.id].el),
+        placeLabels.map((pl) =>
+          createPortal(shownPlaces.has(pl.id) ? <MapLabel kind={pl.kind}>{placeName(pl.id)}</MapLabel> : null, placeMarks[pl.id].el),
         )}
       {placeMarks &&
         towns.map((t) => createPortal(shownPlaces.has(t.slug) ? <MapLabel kind="town">{t.name}</MapLabel> : null, placeMarks[t.slug].el))}
@@ -522,7 +538,7 @@ export default function MapPane() {
         <div class="map-card map-empty" role="status">
           <p>{copy.empty.text}</p>
           <Button size="sm" variant="primary" onClick={showAll}>
-            {copy.empty.action}
+            {copy.empty.action(st.name)}
           </Button>
         </div>
       )}
@@ -562,12 +578,12 @@ export default function MapPane() {
           </IconButton>
           <Button
             class="ui-tip on-map map-all"
-            data-tip={copy.controls.allOfKeralaTip}
+            data-tip={copy.controls.allOfTip(st.name)}
             data-tip-side="left"
             aria-disabled={!ready ? 'true' : undefined}
             onClick={() => ready && showAll()}
           >
-            {copy.controls.allOfKerala}
+            {copy.controls.allOf(st.name)}
           </Button>
           {/* "Pause animals" (T13), only while the roaming animals are switched on. Last, so the parks
               stay one Tab stop right before "Zoom in" and Esc from a park still lands beside them. */}
@@ -597,6 +613,7 @@ export default function MapPane() {
             id={KEY_ID}
             open={keyOpen.value}
             location={locationState}
+            other={locationOther.value}
             locating={locating.value}
             onUseLocation={() => {
               void requestLocation();

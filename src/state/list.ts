@@ -6,10 +6,14 @@
 import { computed, effect, signal } from '@preact/signals';
 import { distanceKm } from '../lib/geo';
 import type { IndexAnimal } from '../lib/types';
+import { stateKey } from '../lib/region';
 import type { Sort } from '../lib/url';
+import { region } from './region';
 import { getAnimal, getPark, group, openAnimal, query, queryScores, selectedPark, sort, userLocation, visibleAnimals } from './store';
 
+/** The default state's key; every other state has its own (`ctn.list.recent.<state>`, G6b), so each row is that state's. */
 export const RECENT_KEY = 'ctn.list.recent';
+const recentKey = () => stateKey(RECENT_KEY, region.peek());
 export const RECENT_MAX = 5;
 
 /** Slugs of recently opened animals, most recent first. Empty on the server. */
@@ -36,7 +40,7 @@ export function parseRecent(raw: string | null): string[] {
 
 function save(list: string[]): void {
   try {
-    window.localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+    window.localStorage.setItem(recentKey(), JSON.stringify(list));
   } catch {
     // storage blocked: the row lasts for this visit only
   }
@@ -50,7 +54,7 @@ export function startRecent(): () => void {
   if (typeof window === 'undefined') return () => {};
   let saved: string[] = [];
   try {
-    saved = parseRecent(window.localStorage.getItem(RECENT_KEY));
+    saved = parseRecent(window.localStorage.getItem(recentKey()));
   } catch {
     saved = [];
   }

@@ -1,0 +1,18 @@
+---
+// A state's home, canonical: in/<state>/ for every state in the registry (G6b).
+import BaseLayout from '../../../components/app/BaseLayout.astro';
+import StateApp from '../../../components/app/StateApp.astro';
+import { titles } from '../../../copy/site';
+import { loadRegion, stateSlugs } from '../../../lib/published';
+import { regionPath } from '../../../lib/url';
+
+export function getStaticPaths() {
+  return stateSlugs().map((state) => ({ params: { state } }));
+}
+
+const { state } = Astro.params;
+const { name } = loadRegion(state);
+---
+<BaseLayout title={titles.home(name)} canonicalPath={regionPath(state)} state={state} app>
+  <StateApp state={state} />
+</BaseLayout>

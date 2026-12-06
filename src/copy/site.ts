@@ -3,8 +3,11 @@
 
 export const site = {
   name: 'close to nature',
-  region: 'Kerala',
-  description: 'Find the animals that live in Kerala, and learn how to spot them.',
+  /** the state menu in the header (G6b): its unseen lead-in, like the sort menu's "Sort by" */
+  stateMenu: 'Choose a state',
+  description: (state: string) => `Find the animals that live in ${state}, and learn how to spot them.`,
+  /** the description of a page that is not about one state (sources, how we score) */
+  descriptionAll: 'Find the animals that live around you, and learn how to spot them.',
   skipToMain: 'Skip to the main content',
   skipToList: 'Skip to the animal list',
   howWeScore: 'How we score',
@@ -13,8 +16,8 @@ export const site = {
 
 export const titles = {
   page: (title: string) => `${title} · Close to Nature`,
-  home: 'Animals in Kerala',
-  animal: (name: string) => `${name} in Kerala`,
+  home: (state: string) => `Animals in ${state}`,
+  animal: (name: string, state: string) => `${name} in ${state}`,
   howWeScore: 'How we score',
   sources: 'Sources and licences',
   notFound: 'Page not found',

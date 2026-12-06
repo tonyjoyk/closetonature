@@ -1,0 +1,20 @@
+---
+// One static page per animal and state, with the panel open (plan 2.3). A shared link shows the animal
+// before any script runs.
+import BaseLayout from '../../../../components/app/BaseLayout.astro';
+import StateApp from '../../../../components/app/StateApp.astro';
+import { titles } from '../../../../copy/site';
+import { loadIndex, loadRegion, stateSlugs } from '../../../../lib/published';
+import { animalPath } from '../../../../lib/url';
+
+export function getStaticPaths() {
+  return stateSlugs().flatMap((state) => loadIndex(state).animals.map((a) => ({ params: { state, animal: a.slug }, props: { name: a.name } })));
+}
+
+const { state, animal } = Astro.params;
+const { name } = Astro.props;
+const region = loadRegion(state);
+---
+<BaseLayout title={titles.animal(name, region.name)} canonicalPath={animalPath(animal, state)} state={state} app>
+  <StateApp state={state} />
+</BaseLayout>

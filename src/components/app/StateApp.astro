@@ -1,10 +1,16 @@
 ---
-// The Kerala app: published index in, island out. Used by the home pages and every animal page.
+// The app for one state: its published index and its region in, island out. Used by every state's home
+// page, the base page (the default state) and every animal page.
 import App from './App';
-import { loadIndex } from '../../lib/published';
+import { loadIndex, loadRegion } from '../../lib/published';
 
-const index = loadIndex();
+interface Props {
+  state: string;
+}
+const { state } = Astro.props;
+const index = loadIndex(state);
+const region = loadRegion(state);
 ---
 <main id="main">
-  <App client:load index={index} path={Astro.url.pathname} />
+  <App client:load index={index} region={region} path={Astro.url.pathname} />
 </main>

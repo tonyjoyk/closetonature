@@ -5,7 +5,7 @@ import type { ComponentType } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { roam as copy } from '../../copy/roam';
 import { mapHandle, type MapHandle } from '../../state/map';
-import { readRoamQuery, roamOn, roamStatus } from '../../state/roam';
+import { readRoamQuery, roamHere, roamStatus } from '../../state/roam';
 import { setAnimalsPaused, ui } from '../../state/store';
 import { Button } from '../ui';
 
@@ -16,7 +16,7 @@ const IDLE_FALLBACK_MS = 4000;
  * Its words say what a press does, so it needs no tooltip and its name never changes under the pointer. */
 export function PauseAnimals() {
   if (import.meta.env.PUBLIC_ROAMERS === 'off') return null;
-  if (!roamOn.value) return null;
+  if (!roamHere.value) return null;
   const paused = ui.value.animalsPaused;
   return (
     <Button class="on-map roam-pause" data-paused={paused ? 'true' : 'false'} onClick={() => setAnimalsPaused(!paused)}>
@@ -28,7 +28,7 @@ export function PauseAnimals() {
 /** Mounts the roam layer once the switch is on, the map is there and it has drawn its first view. */
 export function Roamers() {
   const [Layer, setLayer] = useState<ComponentType<{ handle: MapHandle }> | null>(null);
-  const on = roamOn.value;
+  const on = roamHere.value;
   const handle = mapHandle.value;
 
   useEffect(() => {

@@ -10,7 +10,7 @@ export function aboutKm(km: number): string {
 }
 
 export const map = {
-  region: 'Map of parks in Kerala',
+  region: (state: string) => `Map of parks in ${state}`,
   group: 'Parks on the map',
   groupHint: 'Use the arrow keys to move between parks. Press Enter to choose a park. Press Esc to leave the map.',
   loading: 'Loading the map',
@@ -27,13 +27,13 @@ export const map = {
   controls: {
     zoomIn: 'Zoom in',
     zoomOut: 'Zoom out',
-    allOfKerala: 'All of Kerala',
-    allOfKeralaTip: 'Show all of Kerala',
+    allOf: (state: string) => `All of ${state}`,
+    allOfTip: (state: string) => `Show all of ${state}`,
   },
 
   empty: {
     text: 'No parks in this part of the map.',
-    action: 'Show all of Kerala',
+    action: (state: string) => `Show all of ${state}`,
   },
 
   you: 'You',
@@ -47,6 +47,7 @@ export const map = {
   places: {
     karnataka: 'Karnataka',
     tamilNadu: 'Tamil Nadu',
+    maharashtra: 'Maharashtra',
     sea: 'Arabian Sea',
   },
 
@@ -61,7 +62,7 @@ export const map = {
     roam: 'Animals that walk on the map live in a park close by. Zoom in to see them, and choose one to read about it.',
     you: 'The dot with a white ring is you.',
     locationOff: 'Location is off.',
-    outside: "You're outside Kerala.",
+    outside: (state: string) => `You're outside ${state}.`,
     useLocation: 'Use my location',
     done: 'Got it',
   },
@@ -72,7 +73,10 @@ export const map = {
     use: 'Use my location',
     finding: 'Finding you',
     notNow: 'Not now',
-    outside: "You're outside Kerala. We're starting with Kerala, so here is what lives there.",
+    outside: (state: string) => `You're outside ${state}. We're starting with ${state}, so here is what lives there.`,
+    /** the visitor's place is inside another state we have (G6b): one link, no automatic jump */
+    inOther: (state: string) => `You are in ${state}.`,
+    seeOther: (state: string) => `See animals in ${state}`,
     failed: "We couldn't find your location. The list stays sorted as it was.",
     close: 'Close',
   },

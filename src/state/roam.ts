@@ -1,7 +1,8 @@
 // Roam slice (T13; plan 2.6 and 2.8: new state goes in a slice file beside the store).
 // The pause choice itself lives in the store (ui.animalsPaused, PAUSED_KEY). This file holds the
 // switch and the small things the first view needs before the roam chunk loads.
-import { signal } from '@preact/signals';
+import { computed, signal } from '@preact/signals';
+import { region } from './region';
 
 export type RoamSetting = 'on' | 'query' | 'off';
 
@@ -19,6 +20,12 @@ export function roamSetting(): RoamSetting {
 
 /** True when roamers run on this page. Starts from the build switch so the server HTML matches. */
 export const roamOn = signal<boolean>(roamSetting() === 'on');
+
+/**
+ * True when roamers run on this state's map: the switch is on and the state has its land masks. A state
+ * without them (Goa until G7) shows no animals and no "Pause animals" control.
+ */
+export const roamHere = computed<boolean>(() => roamOn.value && region.value.roam);
 
 /**
  * Month the roam world should believe it is (1 to 12), or null for today's.

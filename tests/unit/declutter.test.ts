@@ -1,7 +1,11 @@
 // Crowding rule (plan 2.5, audit README section 3). Pure function, no browser.
 import { describe, expect, it } from 'vitest';
 import { DOT_CORE, PIN_GRAZE, PIN_PARTS, declutter, inset, labelBox, overlaps, shift, type DeclutterPark } from '../../src/lib/declutter';
-import { KERALA_VIEW, mercatorPx } from '../../src/lib/geo';
+import { mercatorPx } from '../../src/lib/geo';
+import registry from '../../states/registry.json';
+
+// Kerala's own extent, the first view, from the registry (G6b).
+const KERALA_VIEW = registry.states.find((s) => s.slug === 'kerala')!.view as [number, number, number, number];
 
 // The 16 demo parks (plan 4.2) with their positions and animal counts on 5 Dec 2026.
 const PARKS = [

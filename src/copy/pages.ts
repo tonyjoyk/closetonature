@@ -2,6 +2,14 @@
 import { scoreWords } from './panel';
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const listWords = (items: string[]) => (items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
+
+/** Each state's outline: who made it and its licence, by state slug. */
+const boundaries: Record<string, { source: string; licence: string }> = {
+  kerala: { source: 'geoBoundaries, from the DataMeet India community', licence: 'CC BY' },
+  goa: { source: 'geoBoundaries gbOpen India, from the DataMeet India community', licence: 'CC BY 2.5 India' },
+  other: { source: 'geoBoundaries, from the DataMeet India community', licence: 'CC BY' },
+};
 
 export const phone = {
   heading: 'Best on a bigger screen',
@@ -44,7 +52,7 @@ export const howWeScore = {
     demo: "In this demo, the score is an editor's estimate from 1 to 10. It is marked Draft on every animal.",
     laterLead: 'Later we want to work it out from:',
     later: [
-      'How often people report seeing it in Kerala',
+      'How often people report seeing it in the state',
       'How easy it is to see: size, shyness, day or night',
       'How easy its parks are to visit',
       'Whether it is around all year',
@@ -139,8 +147,11 @@ export const sources = {
       source: 'ESA WorldCover land cover and Terrain Tiles elevation. Credits are listed below.',
       licence: 'CC BY 4.0 for WorldCover; attribution required for the elevation data',
     },
-    boundary: { what: 'Kerala boundary', source: 'geoBoundaries, from the DataMeet India community', licence: 'CC BY' },
+    /** one row per state: its outline's credit differs (Goa's is CC BY 2.5 India, states/goa/README.md) */
+    boundary: (state: string, slug: string) => ({ what: `${state} boundary`, ...(boundaries[slug] ?? boundaries.other) }),
   },
+  /** the state's own part of the page: its name as a heading */
+  stateHeading: (state: string) => state,
   evidenceHeading: 'Evidence for parks',
   evidenceIntro: (confirmed: number, likely: number, unconfirmed: number) =>
     `These sources tell us which parks an animal lives in. So far, ${plural(confirmed, 'animal and park pair is', 'animal and park pairs are')} confirmed, ${plural(likely, 'is', 'are')} probable and ${plural(unconfirmed, 'has', 'have')} no source yet. GBIF is a worldwide database of wildlife records.`,
@@ -152,9 +163,11 @@ export const sources = {
   mapCredits: [
     '© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. CC BY 4.0.',
     'Elevation: Terrain Tiles (Mapzen, AWS Open Data), with SRTM and GMTED2010 from the U.S. Geological Survey and ETOPO1 from NOAA.',
-    'Kerala boundary: geoBoundaries (William & Mary geoLab), from DataMeet India community and the Election Commission of India, CC BY.',
-    'We changed the data: we drew it as a relief map and faded the land outside Kerala.',
   ],
+  /** one line per state, after the two lines above */
+  mapBoundary: (state: string, slug: string) =>
+    `${state} boundary: geoBoundaries (William & Mary geoLab), from DataMeet India community and the Election Commission of India, ${(boundaries[slug] ?? boundaries.other).licence}.`,
+  mapChanged: (states: string[]) => `We changed the data: we drew it as a relief map and faded the land outside ${listWords(states)}.`,
   photoHeading: 'Photo credits',
   photoIntro: "The photo in each animal's panel and on its pin. We made each photo smaller. Tiles and pins show part of it.",
   photoNone: (animals: number) =>

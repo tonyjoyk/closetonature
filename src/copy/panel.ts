@@ -101,7 +101,7 @@ export const panelText = {
     lead: 'Facts marked Draft were written for this demo from general knowledge. Nobody has checked them yet.',
     draftParts: (parts: string[]) => `Draft on this page: ${monthWords.list(parts)}.`,
     sourcedParts: (parts: string[]) => `Read from a named source: ${monthWords.list(parts)}.`,
-    places: 'Where in Kerala: each park says how sure we are.',
+    places: (state: string) => `Where in ${state}: each park says how sure we are.`,
     venomous: 'Venomous is a fact about the animal, not advice. Like the others, it is a draft from general knowledge.',
     parts: {
       name: 'the name',
@@ -149,9 +149,9 @@ export const scoreCards = {
     label: 'Population trend',
     infoLabel: 'About the population trend',
     infoTitle: 'Whose trend this is',
-    info: [
+    info: (state: string) => [
       'This says whether the number of these animals is going up, staying the same or going down.',
-      "The line under the word says whose trend it is: worldwide or across India. We don't have counts for Kerala yet, so there is no number and no chart.",
+      `The line under the word says whose trend it is: worldwide or across India. We don't have counts for ${state} yet, so there is no number and no chart.`,
     ],
   },
   howWeScore: 'How we score',
@@ -190,7 +190,7 @@ export const monthWords = {
  * and links with no evidence yet say "No source for this park yet" (copy review C4, M7).
  */
 export const places = {
-  heading: 'Where in Kerala',
+  heading: (state: string) => `Where in ${state}`,
   bestChance: 'Best chance',
   showOnMap: 'Show on map',
   showParkOnMap: (park: string) => ` (${park})`,
@@ -217,12 +217,24 @@ export const places = {
   end: '.',
   howWeConfirm: 'How we confirm a park',
   /** a light entry with no park link: sightings are blurred and no source names a park yet */
-  noPark: 'Lives in Kerala. No source names a park for it yet.',
+  noPark: (state: string) => `Lives in ${state}. No source names a park for it yet.`,
+  /**
+   * An animal of the estuaries, the coast or the sea (owner's Goa decision 1): where it lives, in words,
+   * before any parks. With no park, the line also says no sanctuary is named for it.
+   */
+  place: (place: 'estuary-river' | 'coast' | 'sea', state: string, parks: boolean) => {
+    const where = {
+      'estuary-river': `Found in ${state}'s estuaries and rivers.`,
+      coast: `Found along ${state}'s coast.`,
+      sea: `Found in the sea off ${state}.`,
+    }[place];
+    return parks ? where : `${where} No sanctuary is named for it yet.`;
+  },
 };
 
 /** A light entry, "More to spot" (more-animals plan, section 3). */
 export const lightEntry = {
-  shortEntry: 'This is a short entry: where it lives in Kerala and what to look for.',
+  shortEntry: (state: string) => `This is a short entry: where it lives in ${state} and what to look for.`,
   lookForHeading: 'What to look for',
   readMore: 'Read more on Wikipedia',
 };
@@ -252,7 +264,7 @@ export const trendSection = {
     worldwide: 'This is the trend for the whole species, in every country where it lives.',
     india: 'This is the trend across India.',
   },
-  noChart: "We don't have counts for Kerala yet, so there is no chart.",
+  noChart: (state: string) => `We don't have counts for ${state} yet, so there is no chart.`,
   noneLead: 'No trend yet.',
   none: "We don't know yet whether numbers are going up or down.",
   heldLead: 'Being checked.',
@@ -265,7 +277,7 @@ export const more = {
   relativesHeading: 'Close relatives',
   relativesHint: 'Names with an arrow are in this guide. Open one to read about it.',
   openRelative: (name: string) => `Open ${name}`,
-  notInKerala: 'Not in Kerala',
+  notIn: (state: string) => `Not in ${state}`,
   alsoHeading: 'Also found in',
 };
 

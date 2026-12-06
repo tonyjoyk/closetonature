@@ -4,12 +4,13 @@ import BaseLayout from '../components/app/BaseLayout.astro';
 import NotFound from '../components/states/NotFound';
 import { titles } from '../copy/site';
 import "../styles/phone.css";
-import { loadIndex } from '../lib/published';
+import { defaultState, loadIndex } from '../lib/published';
 
-const animals = loadIndex().animals.map((a) => ({ slug: a.slug, name: a.name }));
+const state = defaultState();
+const animals = loadIndex(state).animals.map((a) => ({ slug: a.slug, name: a.name }));
 ---
 <BaseLayout title={titles.notFound}>
   <main id="main" class="page">
-    <NotFound client:load animals={animals} />
+    <NotFound client:load animals={animals} state={state} />
   </main>
 </BaseLayout>

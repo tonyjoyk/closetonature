@@ -213,11 +213,13 @@ describe('list words (CH-20)', () => {
   });
 
   it('writes the heading by scope', () => {
-    expect(list.heading(40, 'all', null, '')).toBe('40 animals in Kerala');
-    expect(list.heading(1, 'birds', null, '')).toBe('1 bird in Kerala');
-    expect(list.heading(17, 'all', 'Thattekad Bird Sanctuary', '')).toBe('17 animals at Thattekad Bird Sanctuary');
-    expect(list.heading(3, 'all', null, ' horn ')).toBe('3 animals match "horn"');
-    expect(list.heading(2, 'birds', 'Periyar Tiger Reserve', 'horn')).toBe('2 birds at Periyar Tiger Reserve match "horn"');
+    expect(list.heading('Kerala', 40, 'all', null, '')).toBe('40 animals in Kerala');
+    expect(list.heading('Kerala', 1, 'birds', null, '')).toBe('1 bird in Kerala');
+    expect(list.heading('Kerala', 17, 'all', 'Thattekad Bird Sanctuary', '')).toBe('17 animals at Thattekad Bird Sanctuary');
+    expect(list.heading('Kerala', 3, 'all', null, ' horn ')).toBe('3 animals match "horn"');
+    expect(list.heading('Kerala', 2, 'birds', 'Periyar Tiger Reserve', 'horn')).toBe('2 birds at Periyar Tiger Reserve match "horn"');
+    // Every state's own name (G6b)
+    expect(list.heading('Goa', 39, 'all', null, '')).toBe('39 animals in Goa');
   });
 });
 

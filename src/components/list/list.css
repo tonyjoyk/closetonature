@@ -285,3 +285,10 @@
   background: var(--surface);
   font-size: var(--text-small);
 }
+
+/* The chosen park's own status, under the heading (G6b). */
+.list-park-note {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}

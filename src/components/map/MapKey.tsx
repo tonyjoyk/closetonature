@@ -2,20 +2,24 @@
 // visitor's location state. Opens by itself once on the first visit; after that from the "Map key" button.
 import type { Ref } from 'preact';
 import { map as copy } from '../../copy/map';
-import { roamOn } from '../../state/roam';
+import { roamHere } from '../../state/roam';
+import { region } from '../../state/region';
+import { regionPath, url } from '../../lib/url';
 import { Button } from '../ui';
 
 export interface MapKeyProps {
   id: string;
   open: boolean;
   location: 'unknown' | 'here' | 'denied' | 'outside';
+  /** another state we have, when the visitor's place is in it */
+  other?: { slug: string; name: string } | null;
   locating: boolean;
   onUseLocation: () => void;
   onClose: () => void;
   cardRef?: Ref<HTMLDivElement>;
 }
 
-export function MapKey({ id, open, location, locating, onUseLocation, onClose, cardRef }: MapKeyProps) {
+export function MapKey({ id, open, location, other = null, locating, onUseLocation, onClose, cardRef }: MapKeyProps) {
   return (
     <div
       ref={cardRef}
@@ -63,7 +67,7 @@ export function MapKey({ id, open, location, locating, onUseLocation, onClose, c
           </span>
           <span>{copy.key.ring}</span>
         </li>
-        {import.meta.env.PUBLIC_ROAMERS !== 'off' && roamOn.value && (
+        {import.meta.env.PUBLIC_ROAMERS !== 'off' && roamHere.value && (
           <li data-key="roam">
             <span class="map-key-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" class="map-key-paw">
@@ -88,7 +92,15 @@ export function MapKey({ id, open, location, locating, onUseLocation, onClose, c
       </ul>
       <div class="map-card-actions">
         {location === 'denied' && <p class="map-key-status">{copy.key.locationOff}</p>}
-        {location === 'outside' && <p class="map-key-status">{copy.key.outside}</p>}
+        {location === 'outside' && !other && <p class="map-key-status">{copy.key.outside(region.value.name)}</p>}
+        {location === 'outside' && other && (
+          <p class="map-key-status">
+            {copy.location.inOther(other.name)}{' '}
+            <a class="ui-link" href={url(regionPath(other.slug))}>
+              {copy.location.seeOther(other.name)}
+            </a>
+          </p>
+        )}
         {location === 'unknown' && (
           <Button size="sm" onClick={onUseLocation} aria-disabled={locating ? 'true' : undefined}>
             {locating ? copy.location.finding : copy.key.useLocation}

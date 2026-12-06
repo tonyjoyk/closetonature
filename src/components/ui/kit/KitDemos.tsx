@@ -1,5 +1,6 @@
 // Small stateful demos for the kit page only (src/pages/dev/kit.astro). Not used by the site.
 import { useState } from 'preact/hooks';
+import registry from '../../../../states/registry.json';
 import { Button } from '../Button';
 import { Chip } from '../Chip';
 import { Dialog } from '../Dialog';
@@ -7,6 +8,9 @@ import { Popover } from '../Popover';
 import { ScoreCard } from '../ScoreCard';
 import { Tag } from '../Tag';
 import { Tile } from '../Tile';
+
+/** The kit's sample state: the registry's default. */
+const KIT_STATE = registry.states.find((s) => s.slug === registry.default)!.name;
 
 const GROUPS = [
   { id: 'all', label: 'All', count: undefined },
@@ -113,7 +117,7 @@ export function KitScores({ idPrefix = 'kit', withPopover = true }: { idPrefix?:
         info={
           withPopover ? (
             <Popover label="About the population trend" title="Whose trend this is">
-              <p>This is the worldwide trend. We do not have counts for Kerala yet.</p>
+              <p>This is the worldwide trend. We do not have counts for {KIT_STATE} yet.</p>
             </Popover>
           ) : undefined
         }

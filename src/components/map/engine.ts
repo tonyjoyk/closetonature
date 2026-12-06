@@ -5,18 +5,32 @@ import * as maplibregl from 'maplibre-gl';
 import type { LngLatBoundsLike, Map as MapLibreMap, PointLike } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import meta from '../../../public/tiles/kerala/meta.json';
-import { KERALA_VIEW, bboxOf, type Bbox, type LonLat } from '../../lib/geo';
+import { bboxOf, type Bbox, type LonLat } from '../../lib/geo';
+import { zoomShift, type Region } from '../../lib/region';
 import { url } from '../../lib/url';
 
-// MapLibre counts zoom in 512 px tiles. Our tiles are 256 px, tile zoom 6 to 11, so MapLibre zoom
-// 5 to 10 shows them at full size and 11 is one level of overzoom (scripts/tiles/README.md).
-export const MIN_ZOOM = 5.5;
-export const MAX_ZOOM = 11;
-/** Zoom for one park. Labels show on every pin from zoom 8 (MapPane). */
-export const PARK_ZOOM = 8.6;
+/** Each state's tiles/meta.json (bounds, zoom range, tile size), by tile folder. */
+const metas = import.meta.glob<{ bounds: number[]; minzoom: number; maxzoom: number; tileSize: number }>('../../../public/tiles/*/meta.json', {
+  eager: true,
+  import: 'default',
+});
+const metaFor = (r: Region) => {
+  const m = Object.entries(metas).find(([p]) => p.endsWith(`public/${r.tiles}/meta.json`))?.[1];
+  return m ?? { bounds: r.bounds, minzoom: r.minzoom, maxzoom: r.maxzoom, tileSize: 256 };
+};
+
+// MapLibre counts zoom in 512 px tiles. Our tiles are 256 px. Kerala's run from tile zoom 6 to 11, so
+// MapLibre zoom 5 to 10 shows them at full size and 11 is one level of overzoom (scripts/tiles/README.md).
+// A state with deeper tiles (Goa: 8 to 13) moves every zoom up by the difference (zoomShift).
+/** Zoom range of a state's map: half a step below its first tile zoom, up to one step of overzoom. */
+export const zoomLimits = (r: Region): [number, number] => {
+  const m = metaFor(r);
+  return [m.minzoom - 0.5, m.maxzoom];
+};
+/** Zoom for one park. Labels show on every pin from park zoom (MapPane). */
+export const parkZoom = (r: Region): number => 8.6 + zoomShift(r);
 /** Padding when fitting parks: room for a pin above its point, a label beside it, and the controls
- * at the bottom right (zoom buttons and "All of Kerala"). */
+ * at the bottom right (zoom buttons and "All of" the state). */
 const FIT_PAD = { top: 76, bottom: 56, left: 64, right: 150 };
 
 export interface Mark {
@@ -31,7 +45,7 @@ export interface Engine {
   project(p: LonLat): { x: number; y: number };
   zoom(): number;
   zoomBy(delta: number, animate: boolean): void;
-  fitKerala(animate: boolean): void;
+  fitState(animate: boolean): void;
   fitParks(points: LonLat[], animate: boolean, maxZoom?: number): void;
   showPark(p: LonLat, animate: boolean): void;
   resize(): void;
@@ -54,12 +68,17 @@ const bounds = (b: Bbox): LngLatBoundsLike => [
 ];
 
 /** Makes the map. Resolves once the style is in, rejects if WebGL or the map fails. */
-export function createEngine(container: HTMLElement, opts: { motionMs: () => number }): Promise<Engine> {
+export function createEngine(container: HTMLElement, opts: { motionMs: () => number; region: Region }): Promise<Engine> {
   if (!canDrawWebGL()) return Promise.reject(new Error('WebGL is not available'));
   maplibregl.setWorkerUrl(workerUrl);
+  const r = opts.region;
+  const meta = metaFor(r);
   const tileBounds = meta.bounds as Bbox;
+  const view = r.view;
+  const [minZoom, maxZoom] = zoomLimits(r);
+  const PARK_ZOOM = parkZoom(r);
   // Tile URLs must be absolute for the worker. The base path comes from url() (rule C-4).
-  const tiles = `${location.origin}${url('tiles/kerala/')}{z}/{x}/{y}.webp`;
+  const tiles = `${location.origin}${url(`${r.tiles}/`)}{z}/{x}/{y}.webp`;
   // Colours come from the tokens (DESIGN.md DS-1).
   const css = getComputedStyle(container);
   const paper = css.getPropertyValue('--paper').trim() || 'white';
@@ -74,7 +93,7 @@ export function createEngine(container: HTMLElement, opts: { motionMs: () => num
           version: 8,
           sources: {
             base: { type: 'raster', tiles: [tiles], tileSize: meta.tileSize, minzoom: meta.minzoom, maxzoom: meta.maxzoom, bounds: tileBounds },
-            outline: { type: 'geojson', data: `${location.origin}${url('geo/kerala-outline.geojson')}` },
+            outline: { type: 'geojson', data: `${location.origin}${url(r.outline)}` },
           },
           layers: [
             { id: 'paper', type: 'background', paint: { 'background-color': paper } },
@@ -89,11 +108,11 @@ export function createEngine(container: HTMLElement, opts: { motionMs: () => num
             },
           ],
         },
-        bounds: bounds(KERALA_VIEW),
+        bounds: bounds(view),
         fitBoundsOptions: { padding: 14 },
         maxBounds: bounds(tileBounds),
-        minZoom: MIN_ZOOM,
-        maxZoom: MAX_ZOOM,
+        minZoom,
+        maxZoom,
         attributionControl: false,
         dragRotate: false,
         pitchWithRotate: false,
@@ -148,8 +167,8 @@ export function createEngine(container: HTMLElement, opts: { motionMs: () => num
       zoomBy(delta, animate) {
         map.easeTo({ zoom: map.getZoom() + delta, duration: animate ? duration() : 0 });
       },
-      fitKerala(animate) {
-        map.fitBounds(bounds(KERALA_VIEW), { padding: 14, duration: animate ? duration() : 0 });
+      fitState(animate) {
+        map.fitBounds(bounds(view), { padding: 14, duration: animate ? duration() : 0 });
       },
       fitParks(points, animate, maxZoom = PARK_ZOOM) {
         const b = bboxOf(points);

@@ -1,10 +1,14 @@
 ---
-// Kerala home at the base. Same content as in/kerala/, which is canonical.
+// The default state's home at the base. Same content as in/<default>/, which is canonical.
 import BaseLayout from '../components/app/BaseLayout.astro';
-import KeralaApp from '../components/app/KeralaApp.astro';
+import StateApp from '../components/app/StateApp.astro';
 import { titles } from '../copy/site';
-import { REGION_PATH } from '../lib/url';
+import { defaultState, loadRegion } from '../lib/published';
+import { regionPath } from '../lib/url';
+
+const state = defaultState();
+const { name } = loadRegion(state);
 ---
-<BaseLayout title={titles.home} canonicalPath={REGION_PATH} app>
-  <KeralaApp />
+<BaseLayout title={titles.home(name)} canonicalPath={regionPath(state)} state={state} app>
+  <StateApp state={state} />
 </BaseLayout>
