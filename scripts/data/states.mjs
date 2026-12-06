@@ -19,8 +19,14 @@ export const RegistryFile = z
           id: z.string().regex(/^[A-Z]{2}-[A-Z]{2,3}$/, 'ISO 3166-2 code, such as IN-KL.'),
           name: z.string().trim().min(1),
           root: z.string().min(1), // where data/curated, data/evidence, data/sources and data/audit live
-          tiles: z.string().min(1), // public/<tiles>/ once G6b moves the tiles; until then <root>/public/tiles/
+          tiles: z.string().min(1), // public/<tiles>/ (G6b); <root>/public/tiles/ is still read for a state not moved yet
           outline: z.string().min(1), // public/<outline>; until then <root>/public/geo/<file name>
+          // The app's own facts about a state (G6b), read at build time by src/lib/published.ts:
+          view: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(), // [west, south, east, north] of the state itself: the first view
+          labels: z
+            .array(z.strictObject({ id: z.string().min(1), kind: z.enum(['region', 'sea']), lon: z.number(), lat: z.number() }))
+            .optional(), // neighbour and sea names on the map; the words are in src/copy/map.ts
+          roam: z.boolean().optional(), // roaming animals on this state's map (they need the state's land masks, G7)
         }),
       )
       .min(1),

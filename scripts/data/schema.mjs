@@ -421,6 +421,8 @@ function buildSchemas(state) {
     name: fact(Text),
     short_name: fact(Text),
     kind: fact(z.enum(PARK_KINDS)),
+    /** a short note on the park's status, shown with its kind: "Proposed tiger reserve. Not notified yet." */
+    status_note: fact(Text.max(80)).optional(),
     position: fact(Position),
     radius_km: fact(z.number().min(0.2).max(40)),
     closed_months: fact(MonthList).optional(),
@@ -546,6 +548,7 @@ function buildSchemas(state) {
     name: Text,
     shortName: Text,
     kind: z.enum(PARK_KINDS),
+    statusNote: Text.optional(),
     lon: z.number(),
     lat: z.number(),
     radiusKm: z.number(),

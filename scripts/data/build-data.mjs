@@ -5,7 +5,7 @@
 //   worldwide facts). --root: read one state's data from another folder and write under <dir>/data/published/.
 // Exits 1 and writes nothing for a state if any rule fails.
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parkLinkStatus } from './evidence-ladder.mjs';
@@ -14,6 +14,7 @@ import {
   PHOTO_SIZES,
   ParkEvidenceFile,
   PublishedStates,
+  MAX_ALSO_FOUND_IN,
   RISK_NUMBER,
   SOURCEABLE_ANIMAL_FIELDS,
   SOURCEABLE_PARK_FIELDS,
@@ -203,6 +204,21 @@ const sentenceCase = (s) => (/^[a-z][a-z]/.test(s) ? s[0].toUpperCase() + s.slic
 // ---------------------------------------------------------------- build
 
 /**
+ * "Also found in" on a page for a state that does not own the animal's worldwide facts (G6b item 8): the
+ * state being shown is left out, the owner state's name comes first, and the list keeps at most five.
+ * The owner state's own output never passes through here, so it does not change.
+ * @template {{ value: string[] }} F
+ * @param {F} fact the owner's fact
+ * @returns {F}
+ * @param {string} shown the name of the state whose page this is
+ * @param {string} owner the name of the state that owns the worldwide facts
+ */
+export function alsoFoundFor(fact, shown, owner) {
+  const rest = fact.value.filter((p) => p !== shown && p !== owner);
+  return { ...fact, value: [owner, ...rest].slice(0, MAX_ALSO_FOUND_IN) };
+}
+
+/**
  * Pure: inputs in, published objects plus errors and warnings out.
  * @param {ReturnType<typeof loadInputs>} inputs
  */
@@ -357,6 +373,7 @@ export function buildData(inputs) {
         a[f] = structuredClone(theirs);
       }
       if (differ.length) warnings.push(`${slug}: ${owner.name} owns this animal's worldwide facts; this record differs on ${differ.join(', ')}, so ${owner.name}'s values are used.`);
+      if (a.also_found_in) a.also_found_in = alsoFoundFor(a.also_found_in, state.name, owner.name);
     } else {
       records.set(slug, {
         name: state.name,
@@ -549,6 +566,9 @@ export function buildData(inputs) {
         name: p.name.value,
         shortName: p.short_name.value,
         kind: p.kind.value,
+        // A short status note shown wherever the park's kind is shown, such as "Proposed tiger reserve. Not
+        // notified yet." (G6b item 9). Written only when present, so a state without notes keeps its files.
+        ...(p.status_note ? { statusNote: p.status_note.value } : {}),
         lon: p.position.value.lon,
         lat: p.position.value.lat,
         radiusKm: p.radius_km.value,
@@ -659,17 +679,6 @@ export function writePublished(outRoot, { state, index, animals, version }) {
 }
 
 /**
- * Until G6b, src/components/panel/serverData.ts still reads data/published/animals/*.json (a path the G6a step
- * may not edit). This keeps a copy of the default state's animal files there. G6b removes it.
- */
-export function writeLegacyAnimals(outRoot, defaultSlug) {
-  const pub = join(outRoot, 'data', 'published');
-  const legacy = join(pub, 'animals');
-  rmSync(legacy, { recursive: true, force: true });
-  if (existsSync(join(pub, defaultSlug, 'animals'))) cpSync(join(pub, defaultSlug, 'animals'), legacy, { recursive: true });
-}
-
-/**
  * data/published/states.json, for the state menu: every state in the registry that has published files,
  * in registry order, with its counts, bounds and zoom range.
  */
@@ -736,7 +745,8 @@ export function buildStates({ slugs = null, repoRoot = REPO_ROOT, outRoot = repo
   if (write) {
     // The single-state layout before G6a: data/published/kerala.index.json and version.json. Gone now.
     for (const f of ['kerala.index.json', 'version.json']) rmSync(join(outRoot, 'data', 'published', f), { force: true });
-    writeLegacyAnimals(outRoot, registry.default);
+    // The copy of the default state's animals G6a kept for the panel (data/published/animals/). Gone since G6b.
+    rmSync(join(outRoot, 'data', 'published', 'animals'), { recursive: true, force: true });
     writeStates(outRoot, registry);
   }
   return { results, failed };

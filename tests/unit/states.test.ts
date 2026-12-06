@@ -1,11 +1,11 @@
 // G6a: the state registry, the per-state build, shared animals and animals with a place but no park.
 // Fixture states are written to a temporary folder, so the tests never touch data/published/.
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { buildData, buildStates, loadInputs, writePublished } from '../../scripts/data/build-data.mjs';
+import { alsoFoundFor, buildData, buildStates, loadInputs, writePublished } from '../../scripts/data/build-data.mjs';
 import { CuratedAnimal, schemasFor } from '../../scripts/data/schema.mjs';
 import { RegistryFile, getState, loadRegistry } from '../../scripts/data/states.mjs';
 import { inState, loadOutline, parseArgs } from '../../scripts/fetch/lib/common.mjs';
@@ -213,8 +213,9 @@ describe('per-state build (fixture states)', () => {
         { slug: 'beta', id: 'IN-BB', name: 'Beta', animals: 2, parks: 1, bounds: [73, 14, 74, 16], minzoom: 8, maxzoom: 13, dataVersion: expect.any(String) },
       ],
     });
-    // Until G6b, the default state's animal files are also copied to the old folder the panel reads.
-    expect(readdirSync(join(pub, 'animals')).sort()).toEqual(['alpha-frog.json', 'shared-bird.json']);
+    // G6a kept a copy of the default state's animal files in the old folder; G6b points the panel at each
+    // state's folder and removes the copy.
+    expect(existsSync(join(pub, 'animals'))).toBe(false);
     expect(logs.join('\n')).toMatch(/Data build ok \(beta\): 2 animals/);
   });
 
@@ -258,7 +259,10 @@ describe('shared animals (G6 design section 2)', () => {
     expect(beta.errors).toEqual([]);
     const a = pick(alpha.animals, 'shared-bird');
     const b = pick(beta.animals, 'shared-bird');
-    for (const f of ['name', 'photo', 'risk', 'favourite_food', 'also_found_in', 'wikipedia', 'kind', 'look_for', 'venomous', 'relatives']) expect(b[f], f).toEqual(a[f]);
+    for (const f of ['name', 'photo', 'risk', 'favourite_food', 'wikipedia', 'kind', 'look_for', 'venomous', 'relatives']) expect(b[f], f).toEqual(a[f]);
+    // "Also found in" is the owner's list, with the owner state first and the state shown left out (G6b item 8).
+    expect(a.also_found_in).toEqual({ value: ['Sri Lanka'], status: 'draft' });
+    expect(b.also_found_in).toEqual({ value: ['Alpha', 'Sri Lanka'], status: 'draft' });
     expect(b.photo.value.src.s128).toBe('photos/shared-bird-128.webp');
     expect(b.parks.map((l: { park: string }) => l.park)).toEqual(['beta-hills']);
     expect(b.parks[0].note).toBe('Listen at dawn.');
@@ -382,5 +386,30 @@ describe('fetch scripts take a state', () => {
     ];
     expect(stateSuggestions(results, getState('goa')).map((r: { id: string }) => r.id)).toEqual(['Q1']);
     expect(stateSuggestions(results, getState('kerala')).map((r: { id: string }) => r.id)).toEqual(['Q2']);
+  });
+});
+
+// ---------------------------------------------------------------- "also found in" in another state (G6b item 8)
+
+describe('also found in, on the page of a state that does not own the animal', () => {
+  const fact = (value: string[]) => ({ value, status: 'draft' as const });
+
+  it('leaves out the state shown and puts the owner state first', () => {
+    expect(alsoFoundFor(fact(['Karnataka', 'Goa', 'Sri Lanka']), 'Goa', 'Kerala').value).toEqual(['Kerala', 'Karnataka', 'Sri Lanka']);
+  });
+
+  it('moves the owner state to the front when the list names it already, without repeating it', () => {
+    expect(alsoFoundFor(fact(['Karnataka', 'Kerala', 'Goa']), 'Goa', 'Kerala').value).toEqual(['Kerala', 'Karnataka']);
+  });
+
+  it('keeps at most five', () => {
+    const out = alsoFoundFor(fact(['Karnataka', 'Madhya Pradesh', 'Gujarat', 'Sri Lanka', 'Nepal']), 'Goa', 'Kerala');
+    expect(out.value).toEqual(['Kerala', 'Karnataka', 'Madhya Pradesh', 'Gujarat', 'Sri Lanka']);
+    expect(out.status).toBe('draft');
+  });
+
+  it("leaves the owner state's own files unchanged (its fingerprint holds with a second state)", () => {
+    const { alpha } = buildAll(fixtureRepo());
+    expect(pick(alpha.animals, 'shared-bird').also_found_in).toEqual(fact(['Sri Lanka']));
   });
 });

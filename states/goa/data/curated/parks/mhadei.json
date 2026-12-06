@@ -20,7 +20,12 @@
   "kind": {
     "value": "wildlife-sanctuary",
     "status": "draft",
-    "basis": "Mhadei is a wildlife sanctuary, from the Wikidata label and the English Wikipedia article. Proposed tiger reserve. Not notified yet."
+    "basis": "Mhadei is a wildlife sanctuary, from the Wikidata label and the English Wikipedia article."
+  },
+  "status_note": {
+    "value": "Proposed tiger reserve. Not notified yet.",
+    "status": "draft",
+    "basis": "Moved from the basis of kind (G6b). Proposed as a tiger reserve; not notified as one yet."
   },
   "position": {
     "value": {

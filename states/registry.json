@@ -1,7 +1,35 @@
 {
   "default": "kerala",
   "states": [
-    { "slug": "kerala", "id": "IN-KL", "name": "Kerala", "root": ".", "tiles": "tiles/kerala", "outline": "geo/kerala-outline.geojson" },
-    { "slug": "goa", "id": "IN-GA", "name": "Goa", "root": "states/goa", "tiles": "tiles/goa", "outline": "geo/goa-outline.geojson" }
+    {
+      "slug": "kerala",
+      "id": "IN-KL",
+      "name": "Kerala",
+      "root": ".",
+      "tiles": "tiles/kerala",
+      "outline": "geo/kerala-outline.geojson",
+      "view": [74.86, 8.29, 77.42, 12.8],
+      "labels": [
+        { "id": "karnataka", "kind": "region", "lon": 75.95, "lat": 12.62 },
+        { "id": "tamilNadu", "kind": "region", "lon": 77.62, "lat": 10.95 },
+        { "id": "sea", "kind": "sea", "lon": 75.05, "lat": 9.75 }
+      ],
+      "roam": true
+    },
+    {
+      "slug": "goa",
+      "id": "IN-GA",
+      "name": "Goa",
+      "root": "states/goa",
+      "tiles": "tiles/goa",
+      "outline": "geo/goa-outline.geojson",
+      "view": [73.67, 14.9, 74.34, 15.81],
+      "labels": [
+        { "id": "maharashtra", "kind": "region", "lon": 74.05, "lat": 15.86 },
+        { "id": "karnataka", "kind": "region", "lon": 74.42, "lat": 15.12 },
+        { "id": "sea", "kind": "sea", "lon": 73.6, "lat": 15.25 }
+      ],
+      "roam": false
+    }
   ]
 }
