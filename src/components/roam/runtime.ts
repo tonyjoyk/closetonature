@@ -5,17 +5,27 @@
 // Rules: character study README (ROAM, BUD, CTX, INT, PERF, ACC), ADR "Integration with the MapLibre
 // map" and "Reduced motion and Pause", build plan 2.6. How each rule is met: README.md in this folder.
 import type { Map as MapLibreMap } from 'maplibre-gl';
+import { zoomShift } from '../../lib/region';
 import { region } from '../../state/region';
 import type { IndexAnimal, IndexPark } from '../../lib/types';
 import type { Group } from '../../lib/url';
 import type { MapHandle } from '../../state/map';
 import { createCharacter, type Character, type CharacterInput } from '../../vendor/characters/engine/index.js';
-import { createRoamWorld, decodeMasks, type RoamContext, type RoamMasks, type RoamPark, type RoamRect, type RoamWorld, type Roamer } from '../../vendor/characters/roam/roam.js';
-import masksUrl from '../../vendor/characters/roam/masks.json?url';
+import { DEFAULTS, createRoamWorld, decodeMasks, type RoamContext, type RoamMasks, type RoamPark, type RoamRect, type RoamWorld, type Roamer } from '../../vendor/characters/roam/roam.js';
 import { linkedParks, speciesByPark } from './links';
 import { ROAMERS, SPECIAL_LEAD, WORLD_SPECIES, bodyBox, inSeason, type Box, type RoamerDef } from './species';
 
+/**
+ * One land mask per state (G7), written by scripts/vendor-characters.mjs. Only the URLs are in this chunk;
+ * the runtime fetches the one for the state shown, so a page never downloads another state's mask.
+ */
+const MASK_URLS = import.meta.glob<string>('../../vendor/characters/roam/masks-*.json', { query: '?url', import: 'default', eager: true });
+const maskUrl = (state: string): string | undefined => MASK_URLS[`../../vendor/characters/roam/masks-${state}.json`];
+
 // ---------------------------------------------------------------- tuning
+// Zooms below are 256 px tile zooms on Kerala's tiles. A state with deeper tiles (Goa: tile zoom 8 to 13)
+// moves each of them up by zoomShift (src/lib/region.ts), as the map's own zoom rules do. Pixel values
+// (gap, spacing, rings, anchors) are the same in every state: they are about the screen, not the ground.
 /**
  * Gap between a roamer's body box and every pin, dot, label, control and card (BUD-7), at every zoom.
  * 12 px is the coordinator's value (roam README and the tuning round of 5 Dec 2026).
@@ -28,6 +38,8 @@ const UI_GAP = 12;
  */
 const SIZE_STATE = 0.75;
 const SIZE_ZOOM: [number, number] = [7.75, 9];
+/** The roam world's own zoom band (home ring and budget, state zoom to park zoom), moved with the tiles. */
+const WORLD_ZOOM: [number, number] = [DEFAULTS.zoomState, DEFAULTS.zoomPark];
 /** The spec's own spacing between two roamers (BUD-6); never less than one body box. */
 const SPACING = 64;
 /**
@@ -219,6 +231,8 @@ export class RoamRuntime {
   private readonly onList: (list: ProxyInfo[]) => void;
   /** the body box at full map size; the roam world gets it scaled by `size` */
   private box = bodyBox(new Date().getMonth() + 1);
+  /** how far this state's zooms are from Kerala's (0 in Kerala, 2 in Goa) */
+  private readonly shift = zoomShift(region.peek());
   private size = 1;
   private boxMonth = 0;
   private masks: RoamMasks | null = null;
@@ -442,7 +456,9 @@ export class RoamRuntime {
 
   // ---------------------------------------------------------------- start
   private async start(): Promise<void> {
-    const res = await fetch(masksUrl);
+    const url = maskUrl(region.peek().slug);
+    if (!url) throw new Error(`no land mask for ${region.peek().slug}`);
+    const res = await fetch(url);
     if (!res.ok) throw new Error(`masks: ${res.status}`);
     const json = (await res.json()) as { w: number; h: number; territory?: number[] };
     const masks = decodeMasks(json);
@@ -468,7 +484,17 @@ export class RoamRuntime {
       // One animal for each park at park zoom too (BUD-2 allows up to 3): a home ring is 140 px across,
       // and with a body box between them two animals have no room left to walk. The rotation brings
       // the park's other species.
-      config: { boxW: this.box.w, boxH: this.box.h, clearance: 'box', uiGap: UI_GAP, spacing: SPACING, perParkPark: 1, minWalkable: MIN_WALKABLE },
+      config: {
+        boxW: this.box.w,
+        boxH: this.box.h,
+        clearance: 'box',
+        uiGap: UI_GAP,
+        spacing: SPACING,
+        perParkPark: 1,
+        minWalkable: MIN_WALKABLE,
+        zoomState: WORLD_ZOOM[0] + this.shift,
+        zoomPark: WORLD_ZOOM[1] + this.shift,
+      },
     });
     (window as { __ctnRoam?: RoamDebug }).__ctnRoam = this.debug;
     this.lastTick = performance.now();
@@ -590,7 +616,7 @@ export class RoamRuntime {
    *   around it lies on Kerala's ground: never over the sea, a wide backwater or a neighbouring state.
    */
   private fit(world: RoamWorld, zoom: number, month: number): void {
-    const k = clamp((zoom - SIZE_ZOOM[0]) / (SIZE_ZOOM[1] - SIZE_ZOOM[0]), 0, 1);
+    const k = clamp((zoom - this.shift - SIZE_ZOOM[0]) / (SIZE_ZOOM[1] - SIZE_ZOOM[0]), 0, 1);
     const size = Math.round((SIZE_STATE + (1 - SIZE_STATE) * k) * 20) / 20;
     if (size !== this.size || month !== this.boxMonth) {
       this.size = size;
@@ -607,7 +633,8 @@ export class RoamRuntime {
 
     const masks = this.masks;
     if (!masks || !this.territory || !this.land0 || this.mapMoving || this.W < 2) return;
-    // box size in mask cells at this zoom (a cell is 1/375 of a degree; latitude is stretched by Mercator)
+    // box size in mask cells at this zoom (a cell is masks.res degrees: 1/375 in Kerala, 1/750 in Goa;
+    // latitude is stretched by Mercator)
     const b = this.ctx.bounds;
     const pxPerDeg = this.W / (b[2] - b[0]);
     const lat = ((b[1] + b[3]) / 2) * (Math.PI / 180);
@@ -722,7 +749,8 @@ export class RoamRuntime {
     if (!inputs) return;
     if (this.orderFor !== inputs.animals) {
       this.orderFor = inputs.animals;
-      this.order = speciesByPark(inputs.animals, inputs.parks, (slug) => slug in ROAMERS);
+      // A state may limit the animals to parks with a source (G7: Goa, confirmed and likely links only).
+      this.order = speciesByPark(inputs.animals, inputs.parks, (slug) => slug in ROAMERS, region.peek().roamLinks);
     }
     const order = this.order!;
     const month = inputs.month ?? new Date().getMonth() + 1;

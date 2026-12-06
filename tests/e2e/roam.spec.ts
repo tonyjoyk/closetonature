@@ -1,5 +1,6 @@
-// Roaming animals on the real map (T13; test plan row "Roam integration").
-// Never over a pin or control, stay in Kerala, stop on focus, 0 frames when paused, still under
+// Roaming animals on the real map (T13; test plan row "Roam integration"), for every state whose
+// registry entry has "roam": true (G7: Kerala and Goa).
+// Never over a pin or control, stay on the state's land, stop on focus, 0 frames when paused, still under
 // reduced motion, names in the accessibility tree. Plus the switch, the keyboard, the panel, the
 // filter and the month override. Rules: docs/research/2026-12-05-character-study/README.md.
 //
@@ -10,25 +11,59 @@ import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-type Animal = { slug: string; name: string; group: string; parks: string[] };
+type Animal = { slug: string; name: string; group: string; parks: string[]; park_status?: string[] };
 type Park = { slug: string; name: string; lon: number; lat: number };
-const INDEX = JSON.parse(readFileSync('data/published/kerala/index.json', 'utf8')) as { animals: Animal[]; parks: Park[] };
-const OUTLINE = JSON.parse(readFileSync('public/geo/kerala-outline.geojson', 'utf8')) as {
-  features: { properties: { part?: string }; geometry: { type: string; coordinates: number[][][][] } }[];
-};
-const KERALA = OUTLINE.features.find((f) => f.properties.part === 'state')!.geometry.coordinates;
+type Entry = { slug: string; name: string; outline: string; roam?: boolean; roamLinks?: string[] };
+const REGISTRY = JSON.parse(readFileSync('states/registry.json', 'utf8')) as { states: Entry[] };
 
 // The eight species that have a character. Their parks are read from the published data, never listed here.
 const ROAMER_SLUGS = ['asian-elephant', 'gaur', 'nilgiri-tahr', 'lion-tailed-macaque', 'malabar-giant-squirrel', 'indian-peafowl', 'great-hornbill', 'purple-frog'];
-const ROAMERS = INDEX.animals.filter((a) => ROAMER_SLUGS.includes(a.slug));
-const bySlug = new Map(INDEX.animals.map((a) => [a.slug, a]));
-const parkBySlug = new Map(INDEX.parks.map((p) => [p.slug, p]));
-const FROG = bySlug.get('purple-frog');
-/** The park with the most roamer species outside the monsoon: the best place to see several at once. */
-const BUSY = [...INDEX.parks].sort(
-  (x, y) =>
-    ROAMERS.filter((a) => a.slug !== 'purple-frog' && a.parks.includes(y.slug)).length - ROAMERS.filter((a) => a.slug !== 'purple-frog' && a.parks.includes(x.slug)).length,
-)[0];
+
+/** Everything a test needs to know about one state, all read from the registry and the published data. */
+interface State {
+  slug: string;
+  name: string;
+  animals: Animal[];
+  bySlug: Map<string, Animal>;
+  parkBySlug: Map<string, Park>;
+  polys: number[][][][];
+  /** the parks an animal may roam at: every linked park, or only links of the registry's roamLinks statuses */
+  roamParks(slug: string): string[];
+  /** the park with the most roamer species outside the monsoon: the best place to see several at once */
+  busy: Park;
+  /** animals at once at the busy park's zoom: Kerala's parks are close enough for 2 or more; Goa's busy
+   * park (Mollem) fills the view at park zoom, and its neighbours are off screen, so one */
+  atBusy: number;
+}
+function loadState(e: Entry): State {
+  const index = JSON.parse(readFileSync(`data/published/${e.slug}/index.json`, 'utf8')) as { animals: Animal[]; parks: Park[] };
+  const outline = JSON.parse(readFileSync(`public/${e.outline}`, 'utf8')) as {
+    features: { properties: { part?: string }; geometry: { type: string; coordinates: number[][][][] } }[];
+  };
+  const bySlug = new Map(index.animals.map((a) => [a.slug, a]));
+  const roamParks = (slug: string) => {
+    const a = bySlug.get(slug);
+    if (!a) return [];
+    return a.parks.filter((_, i) => !e.roamLinks || e.roamLinks.includes(a.park_status?.[i] ?? 'unconfirmed'));
+  };
+  const roamers = index.animals.filter((a) => ROAMER_SLUGS.includes(a.slug) && a.slug !== 'purple-frog');
+  const count = (park: string) => roamers.filter((a) => roamParks(a.slug).includes(park)).length;
+  const busy = [...index.parks].sort((x, y) => count(y.slug) - count(x.slug))[0];
+  const near = index.parks.filter((p) => p.slug !== busy.slug && Math.hypot(p.lon - busy.lon, p.lat - busy.lat) < 0.6 && count(p.slug) > 0);
+  return {
+    slug: e.slug,
+    name: e.name,
+    animals: index.animals,
+    bySlug,
+    parkBySlug: new Map(index.parks.map((p) => [p.slug, p])),
+    polys: outline.features.find((f) => f.properties.part === 'state')!.geometry.coordinates,
+    roamParks,
+    busy,
+    // Kerala's parks are about 0.3 degrees apart and its park zoom is two steps lower than Goa's
+    atBusy: e.roamLinks ? 1 : near.length > 0 ? 2 : 1,
+  };
+}
+const STATES = REGISTRY.states.filter((e) => e.roam).map(loadState);
 
 interface Roamer {
   id: string;
@@ -69,9 +104,9 @@ const roamers = (page: Page) => page.evaluate(() => window.__ctnRoam!.roamers())
 const stats = (page: Page) => page.evaluate(() => window.__ctnRoam!.stats());
 const shown = (list: Roamer[]) => list.filter((r) => r.state !== 'leave' && r.opacity > 0.05);
 
-function inKerala(lon: number, lat: number): boolean {
+function inState(st: State, lon: number, lat: number): boolean {
   let inside = false;
-  for (const poly of KERALA) {
+  for (const poly of st.polys) {
     for (const ring of poly) {
       for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
         const [x1, y1] = ring[i];
@@ -83,9 +118,9 @@ function inKerala(lon: number, lat: number): boolean {
   return inside;
 }
 
-/** Opens the home page with the animals asked for. Returns false on a build without them. */
-async function open(page: Page, query = '', { closeHelp = true } = {}): Promise<boolean> {
-  await page.goto(`in/kerala/?animals=on${query ? `&${query}` : ''}`);
+/** Opens the state's home page with the animals asked for. Returns false on a build without them. */
+async function open(page: Page, st: State, query = '', { closeHelp = true } = {}): Promise<boolean> {
+  await page.goto(`in/${st.slug}/?animals=on${query ? `&${query}` : ''}`);
   await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
   await expect(map(page)).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
   if ((await page.locator('.roam-pause').count()) === 0) return false;
@@ -123,6 +158,16 @@ async function stepIn(page: Page): Promise<void> {
   await page.waitForTimeout(2500);
 }
 
+/**
+ * A view with at least two animals. In Kerala that is the busy park's zoom. In Goa it is one step in:
+ * the busy park's zoom shows Mollem alone, and one step in shows Mhadei and Bondla together.
+ */
+async function crowd(page: Page, st: State): Promise<void> {
+  if (st.atBusy >= 2) await zoomTo(page, st.busy.slug);
+  else await stepIn(page);
+  await waitForRoamers(page, 2);
+}
+
 /** Boxes of everything a roamer must keep off, in map pixels. */
 async function uiBoxes(page: Page) {
   return page.evaluate(() => {
@@ -136,8 +181,8 @@ async function uiBoxes(page: Page) {
   });
 }
 
-/** Watches the map for a while and lists every time a shown roamer was over a control, off the map or out of Kerala. */
-async function watch(page: Page, ms: number): Promise<{ problems: string[]; seen: number }> {
+/** Watches the map for a while and lists every time a shown roamer was over a control, off the map or off the state's land. */
+async function watch(page: Page, st: State, ms: number): Promise<{ problems: string[]; seen: number }> {
   const problems: string[] = [];
   let seen = 0;
   const size = (await map(page).locator('.map-canvas').boundingBox())!;
@@ -151,11 +196,11 @@ async function watch(page: Page, ms: number): Promise<{ problems: string[]; seen
         if (b.x < u.x + u.w && b.x + b.w > u.x && b.y < u.y + u.h && b.y + b.h > u.y) problems.push(`${r.slug} at ${r.park} (${r.pose}) is over "${u.el.trim()}"`);
       }
       if (b.x < 0 || b.y < 0 || b.x + b.w > size.width || b.y + b.h > size.height) problems.push(`${r.slug} at ${r.park} is cut by the map's edge`);
-      if (!inKerala(r.lon, r.lat)) problems.push(`${r.slug} at ${r.park} stands outside Kerala (${r.lon.toFixed(4)}, ${r.lat.toFixed(4)})`);
-      // the whole body box is on Kerala's ground, not only the feet: no corner over the sea or a neighbouring state
-      if (r.pose === 'base' && !r.corners.every(([lon, lat]) => inKerala(lon, lat))) problems.push(`${r.slug} at ${r.park} has part of its body outside Kerala`);
-      const animal = bySlug.get(r.slug);
-      if (!animal || !animal.parks.includes(r.park)) problems.push(`${r.slug} roams at ${r.park}, which the published data does not link it to`);
+      if (!inState(st, r.lon, r.lat)) problems.push(`${r.slug} at ${r.park} stands outside ${st.name} (${r.lon.toFixed(4)}, ${r.lat.toFixed(4)})`);
+      // the whole body box is on the state's ground, not only the feet: no corner over the sea or a neighbouring state
+      if (r.pose === 'base' && !r.corners.every(([lon, lat]) => inState(st, lon, lat))) problems.push(`${r.slug} at ${r.park} has part of its body outside ${st.name}`);
+      // ROAM-1, and in Goa only at a park whose link is confirmed or likely (registry roamLinks)
+      if (!st.roamParks(r.slug).includes(r.park)) problems.push(`${r.slug} roams at ${r.park}, which the published data does not link it to (or not with a source)`);
     }
     await page.waitForTimeout(200);
   }
@@ -173,7 +218,7 @@ async function hasRoamers(page: Page): Promise<boolean> {
   return built;
 }
 
-test.describe('roaming animals', () => {
+for (const st of STATES) test.describe(`roaming animals: ${st.name}`, () => {
   test.beforeEach(async ({ page }, info) => {
     info.setTimeout(120_000);
     test.skip(!(await hasRoamers(page)), 'This build has PUBLIC_ROAMERS=off.');
@@ -182,20 +227,37 @@ test.describe('roaming animals', () => {
   test('the switch: ?animals=off shows no animals, no Pause control and loads no roam chunk', async ({ page }) => {
     const asked: string[] = [];
     page.on('request', (r) => asked.push(r.url()));
-    await page.goto('in/kerala/?animals=off');
+    await page.goto(`in/${st.slug}/?animals=off`);
     await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
     await expect(map(page)).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
     await page.waitForTimeout(3000);
     await expect(page.locator('.roam-pause')).toHaveCount(0);
     await expect(page.locator('.map-key [data-key="roam"]')).toHaveCount(0);
     await expect(page.locator('.roam-canvas')).toHaveCount(0);
-    expect(asked.filter((u) => /RoamLayer|masks\.[\w-]+\.json/.test(u))).toEqual([]);
+    expect(asked.filter((u) => /RoamLayer|masks-[\w]+\.[\w-]+\.json/.test(u))).toEqual([]);
+  });
+
+  test("the land mask: this state's own, fetched after the list, and no other state's", async ({ page }) => {
+    const asked: string[] = [];
+    page.on('request', (r) => asked.push(new URL(r.url()).pathname));
+    expect(await open(page, st)).toBe(true);
+    await page.waitForFunction(() => window.__ctnRoam!.stats().frames > 0, null, { timeout: 20_000 });
+    const masks = asked.filter((u) => /\/masks-[\w]+\.[\w-]+\.json$/.test(u));
+    expect(masks.map((u) => u.split('/').pop()!.split('.')[0])).toEqual([`masks-${st.slug}`]);
+    // The list is in the page's HTML. The mask comes after the map library and the roam chunk, which
+    // both come after the map's first view.
+    const engine = asked.findIndex((u) => /engine\.[\w-]+\.js$/.test(u));
+    const layer = asked.findIndex((u) => /RoamLayer/.test(u));
+    const mask = asked.indexOf(masks[0]);
+    expect(engine).toBeGreaterThan(-1);
+    expect(layer).toBeGreaterThan(engine);
+    expect(mask).toBeGreaterThan(layer);
   });
 
   test('the roam chunk loads after the map, from this site only, and draws on a hidden canvas under the pins', async ({ page, baseURL }) => {
     const asked: string[] = [];
     page.on('request', (r) => asked.push(r.url()));
-    expect(await open(page)).toBe(true);
+    expect(await open(page, st)).toBe(true);
     await stepIn(page);
     await waitForRoamers(page);
     const layer = asked.findIndex((u) => /RoamLayer/.test(u));
@@ -224,11 +286,11 @@ test.describe('roaming animals', () => {
     expect(ratio).toBeLessThanOrEqual(2);
   });
 
-  test('never over a pin, label or control; always inside Kerala; only at parks the data links (one step in from the state view)', async ({ page }) => {
-    expect(await open(page)).toBe(true);
+  test('never over a pin, label or control; always inside the state; only at parks the data links (one step in from the state view)', async ({ page }) => {
+    expect(await open(page, st)).toBe(true);
     await stepIn(page);
     await waitForRoamers(page);
-    const { problems, seen } = await watch(page, 12_000);
+    const { problems, seen } = await watch(page, st, 12_000);
     expect(problems).toEqual([]);
     expect(seen).toBeGreaterThan(0);
     // BUD-1, BUD-2: at most 6 in view and 1 for each park near state zoom
@@ -238,7 +300,7 @@ test.describe('roaming animals', () => {
   });
 
   test('no animal at the view of the whole state; one zoom step in shows them (owner, 6 Dec 2026)', async ({ page }, info) => {
-    expect(await open(page)).toBe(true);
+    expect(await open(page, st)).toBe(true);
     // The state view: the runtime is there, but no animal shows in 6 s, and none has a button.
     const end = Date.now() + 6000;
     while (Date.now() < end) {
@@ -253,22 +315,27 @@ test.describe('roaming animals', () => {
     await waitForRoamers(page);
     // The most fully shown at once over 10 s, for the report.
     let most = 0;
+    let which: string[] = [];
     const until = Date.now() + 10_000;
     while (Date.now() < until) {
-      most = Math.max(most, (await roamers(page)).filter((r) => r.state !== 'leave' && r.opacity > 0.9).length);
+      const now = (await roamers(page)).filter((r) => r.state !== 'leave' && r.opacity > 0.9);
+      if (now.length > most) {
+        most = now.length;
+        which = now.map((r) => `${r.slug} at ${r.park}`);
+      }
       await page.waitForTimeout(250);
     }
-    info.annotations.push({ type: 'animals one step in', description: String(most) });
-    console.log(`animals one step in (most at once, 10 s): ${most}`);
+    info.annotations.push({ type: 'animals one step in', description: `${st.name}: ${most} (${which.join(', ')})` });
+    console.log(`${st.name}: animals one step in (most at once, 10 s): ${most} (${which.join(', ')})`);
     expect(most).toBeGreaterThanOrEqual(1);
 
-    // Back to the state view with "All of Kerala": the animals leave again.
-    await map(page).getByRole('button', { name: 'All of Kerala' }).click();
+    // Back to the state view with "All of <state>": the animals leave again.
+    await map(page).getByRole('button', { name: `All of ${st.name}` }).click();
     await page.waitForFunction(() => window.__ctnRoam!.roamers().filter((r) => r.state !== 'leave' && r.opacity > 0.05).length === 0, null, { timeout: 10_000 });
   });
 
   test('first visit: no animal under the map key, and none after it closes', async ({ page }) => {
-    expect(await open(page, '', { closeHelp: false })).toBe(true);
+    expect(await open(page, st, '', { closeHelp: false })).toBe(true);
     // The key opens by itself on a first visit, and says where the animals live and when they show.
     await expect(page.locator('.map-key')).toBeVisible();
     await expect(page.locator('.map-key [data-key="roam"]')).toHaveText(
@@ -277,21 +344,21 @@ test.describe('roaming animals', () => {
     // One step in, where the animals show.
     await stepIn(page);
     await expect(page.locator('.map-key')).toBeVisible();
-    const withKey = await watch(page, 3000);
+    const withKey = await watch(page, st, 3000);
     expect(withKey.problems).toEqual([]);
     // Closing the key brings no second card: the key asked for the location already.
     await page.getByRole('button', { name: 'Got it' }).click();
     await page.waitForTimeout(1500);
     await expect(page.locator('.map-location')).toHaveCount(0);
     await waitForRoamers(page);
-    expect((await watch(page, 2000)).problems).toEqual([]);
+    expect((await watch(page, st, 2000)).problems).toEqual([]);
   });
 
-  test('never over a pin, label or control; always inside Kerala (park zoom, labels on every pin)', async ({ page }) => {
-    expect(await open(page)).toBe(true);
-    await zoomTo(page, BUSY.slug);
-    await waitForRoamers(page, 2);
-    const { problems, seen } = await watch(page, 20_000);
+  test('never over a pin, label or control; always inside the state (park zoom, labels on every pin)', async ({ page }) => {
+    expect(await open(page, st)).toBe(true);
+    await zoomTo(page, st.busy.slug);
+    await waitForRoamers(page, st.atBusy);
+    const { problems, seen } = await watch(page, st, 20_000);
     expect(problems).toEqual([]);
     expect(seen).toBeGreaterThan(20);
     // BUD-1, BUD-2: at most 10 in view and 3 for each park at park zoom
@@ -303,9 +370,8 @@ test.describe('roaming animals', () => {
   });
 
   test('each animal is a real button named for the animal and its park', async ({ page }) => {
-    expect(await open(page)).toBe(true);
-    await zoomTo(page, BUSY.slug);
-    await waitForRoamers(page, 2);
+    expect(await open(page, st)).toBe(true);
+    await crowd(page, st);
     // Animals come and go, so each button is looked up by its own id.
     const ids = await proxies(page).evaluateAll((els) => els.map((el) => el.getAttribute('data-roamer')!));
     expect(ids.length).toBeGreaterThanOrEqual(2);
@@ -315,14 +381,14 @@ test.describe('roaming animals', () => {
       const attrs = await b.evaluateAll((els) => els.map((el) => [el.getAttribute('data-animal')!, el.getAttribute('data-at')!, el.getAttribute('tabindex')!]));
       if (attrs.length === 0) continue; // it has walked out
       const [slug, park, tabindex] = attrs[0];
-      const animal = bySlug.get(slug)!;
-      // ROAM-1: only at a park the published data links the animal to
-      expect(animal.parks).toContain(park);
+      const animal = st.bySlug.get(slug)!;
+      // ROAM-1: only at a park the published data links the animal to (in Goa, with a source)
+      expect(st.roamParks(slug)).toContain(park);
       // reached by the arrow keys, not by Tab (plan 2.8)
       expect(tabindex).toBe('-1');
       if ((await b.count()) === 0) continue;
       // ACC-5: for example "Asian elephant at Periyar Tiger Reserve"
-      await expect(b).toHaveAccessibleName(`${animal.name} at ${parkBySlug.get(park)!.name}`);
+      await expect(b).toHaveAccessibleName(`${animal.name} at ${st.parkBySlug.get(park)!.name}`);
       await expect(b).toHaveRole('button');
       // INT-5: the target is at least 32 by 32 px
       const box = await b.boundingBox();
@@ -343,16 +409,15 @@ test.describe('roaming animals', () => {
   });
 
   test('the map group stays one Tab stop; the arrow keys reach the animals after the parks', async ({ page }) => {
-    expect(await open(page)).toBe(true);
-    await zoomTo(page, BUSY.slug);
-    await waitForRoamers(page, 2);
+    expect(await open(page, st)).toBe(true);
+    await crowd(page, st);
     await expect(map(page).locator('[data-park][tabindex="0"]')).toHaveCount(1);
     await expect(map(page).locator('.map-canvas [tabindex="0"]')).toHaveCount(1);
 
     // Tab order after the group: the map controls, with "Pause animals" last.
     await map(page).locator('[data-park][tabindex="0"]').focus();
-    // ("All of Kerala" shows its tooltip while in focus, and the tooltip's words join its name.)
-    for (const name of [/^Zoom in$/, /^Zoom out$/, /^All of Kerala/, /^Pause animals$/]) {
+    // ("All of <state>" shows its tooltip while in focus, and the tooltip's words join its name.)
+    for (const name of [/^Zoom in$/, /^Zoom out$/, new RegExp(`^All of ${st.name}`), /^Pause animals$/]) {
       await page.keyboard.press('Tab');
       await expect(page.getByRole('button', { name })).toBeFocused();
     }
@@ -389,13 +454,13 @@ test.describe('roaming animals', () => {
     await expect(proxies(page).first()).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('button', { name: 'Zoom in' })).toBeFocused();
-    await expect(page).not.toHaveURL(/in\/kerala\/[a-z-]+\//);
+    await expect(page).not.toHaveURL(new RegExp(`in/${st.slug}/[a-z-]+/`));
   });
 
   test('an animal in focus stops within a second and stays where it is', async ({ page }) => {
-    expect(await open(page)).toBe(true);
-    await zoomTo(page, BUSY.slug);
-    await waitForRoamers(page, 2);
+    expect(await open(page, st)).toBe(true);
+    await zoomTo(page, st.busy.slug);
+    await waitForRoamers(page, st.atBusy);
     // wait for one that is walking
     await page.waitForFunction(() => window.__ctnRoam!.roamers().some((r) => r.speed > 2 && r.state === 'wander'), null, { timeout: 60_000 });
     const walker = (await roamers(page)).find((r) => r.speed > 2 && r.state === 'wander')!;
@@ -414,29 +479,29 @@ test.describe('roaming animals', () => {
   });
 
   test('Enter on an animal opens its panel; with a panel open only that animal roams, at its parks', async ({ page }) => {
-    expect(await open(page)).toBe(true);
-    await zoomTo(page, BUSY.slug);
-    await waitForRoamers(page, 2);
+    expect(await open(page, st)).toBe(true);
+    await zoomTo(page, st.busy.slug);
+    await waitForRoamers(page, st.atBusy);
     const first = proxies(page).first();
     const slug = (await first.getAttribute('data-animal'))!;
     await first.focus();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(new RegExp(`in/kerala/${slug}/`));
+    await expect(page).toHaveURL(new RegExp(`in/${st.slug}/${slug}/`));
     await expect(page.locator('#panel-name')).toBeFocused();
     // CTX-1: every other animal has faded out 0.8 s after the map settles
     await page.waitForTimeout(3500);
     const list = shown(await roamers(page));
     for (const r of list) {
       expect(r.slug).toBe(slug);
-      expect(bySlug.get(slug)!.parks).toContain(r.park);
+      expect(st.roamParks(slug)).toContain(r.park);
     }
-    const { problems } = await watch(page, 4000);
+    const { problems } = await watch(page, st, 4000);
     expect(problems).toEqual([]);
   });
 
   test('an animal that has no character shows no roamers while its panel is open', async ({ page }) => {
-    const plain = INDEX.animals.find((a) => !ROAMER_SLUGS.includes(a.slug) && a.parks.length > 1)!;
-    await page.goto(`in/kerala/${plain.slug}/?animals=on`);
+    const plain = st.animals.find((a) => !ROAMER_SLUGS.includes(a.slug) && a.parks.length > 1)!;
+    await page.goto(`in/${st.slug}/${plain.slug}/?animals=on`);
     await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
     await expect(map(page)).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
     await page.waitForFunction(() => !!window.__ctnRoam, null, { timeout: 20_000 });
@@ -446,22 +511,22 @@ test.describe('roaming animals', () => {
   });
 
   test('the group filter: only matching animals roam, and none under Reptiles', async ({ page }) => {
-    expect(await open(page, 'group=reptiles')).toBe(true);
-    await zoomTo(page, BUSY.slug);
+    expect(await open(page, st, 'group=reptiles')).toBe(true);
+    await zoomTo(page, st.busy.slug);
     await page.waitForTimeout(5000);
     expect(shown(await roamers(page))).toEqual([]); // BUD-5
 
-    expect(await open(page, 'group=birds')).toBe(true);
-    await zoomTo(page, BUSY.slug);
+    expect(await open(page, st, 'group=birds')).toBe(true);
+    await zoomTo(page, st.busy.slug);
     await waitForRoamers(page);
     await page.waitForTimeout(2000);
-    for (const r of shown(await roamers(page))) expect(bySlug.get(r.slug)!.group).toBe('birds');
+    for (const r of shown(await roamers(page))) expect(st.bySlug.get(r.slug)!.group).toBe('birds');
   });
 
   test('Pause animals: every animal stands still, no frame is drawn, and the choice is remembered', async ({ page }) => {
-    expect(await open(page)).toBe(true);
-    await zoomTo(page, BUSY.slug);
-    await waitForRoamers(page, 2);
+    expect(await open(page, st)).toBe(true);
+    await zoomTo(page, st.busy.slug);
+    await waitForRoamers(page, st.atBusy);
     const moving = await stats(page);
     await page.waitForTimeout(1000);
     expect((await stats(page)).frames).toBeGreaterThan(moving.frames);
@@ -484,7 +549,7 @@ test.describe('roaming animals', () => {
       expect(Math.hypot(s.x - r.x, s.y - r.y)).toBe(0);
     }
     // paused animals keep off the controls too
-    expect((await watch(page, 600)).problems).toEqual([]);
+    expect((await watch(page, st, 600)).problems).toEqual([]);
 
     // ACC-2: the next visit starts paused, with the animals standing on the map
     await page.reload();
@@ -505,9 +570,9 @@ test.describe('roaming animals', () => {
   });
 
   test('at most 30 frames a second, and no frame while the tab is hidden', async ({ page }) => {
-    expect(await open(page)).toBe(true);
-    await zoomTo(page, BUSY.slug);
-    await waitForRoamers(page, 2);
+    expect(await open(page, st)).toBe(true);
+    await zoomTo(page, st.busy.slug);
+    await waitForRoamers(page, st.atBusy);
     await page.waitForTimeout(4000);
     const s = await stats(page);
     const gaps = s.frameAt.slice(-60).map((t, i, a) => (i ? t - a[i - 1] : 0)).slice(1);
@@ -540,9 +605,9 @@ test.describe('roaming animals', () => {
   });
 
   test('while the map moves the animals stay fixed to it', async ({ page }) => {
-    expect(await open(page)).toBe(true);
-    await zoomTo(page, BUSY.slug);
-    await waitForRoamers(page, 2);
+    expect(await open(page, st)).toBe(true);
+    await zoomTo(page, st.busy.slug);
+    await waitForRoamers(page, st.atBusy);
     await page.getByRole('button', { name: 'Pause animals', exact: true }).click();
     await page.waitForFunction(() => !window.__ctnRoam!.stats().running, null, { timeout: 8000 });
     const before = shown(await roamers(page));
@@ -569,28 +634,28 @@ test.describe('roaming animals', () => {
   });
 
   test('the purple frog roams only in the monsoon; ?month=7 shows it for a demo', async ({ page }) => {
-    test.skip(!FROG || FROG.parks.length === 0, 'The published data has no park for the purple frog.');
-    const park = FROG!.parks[0];
+    test.skip(st.roamParks('purple-frog').length === 0, `The published data has no park for the purple frog in ${st.name}.`);
+    const park = st.roamParks('purple-frog')[0];
     // The tests run in December (or any month): pin the month so the test holds all year.
-    expect(await open(page, 'month=12')).toBe(true);
+    expect(await open(page, st, 'month=12')).toBe(true);
     await zoomTo(page, park);
     await page.waitForTimeout(6000);
     expect((await stats(page)).month).toBe(12);
     expect((await roamers(page)).filter((r) => r.slug === 'purple-frog')).toEqual([]);
 
-    expect(await open(page, 'month=7')).toBe(true);
+    expect(await open(page, st, 'month=7')).toBe(true);
     await zoomTo(page, park);
     await page.waitForFunction(() => window.__ctnRoam!.roamers().some((r) => r.slug === 'purple-frog' && r.opacity > 0.9), null, { timeout: 30_000 });
     const frog = (await roamers(page)).find((r) => r.slug === 'purple-frog')!;
-    expect(FROG!.parks).toContain(frog.park);
-    await expect(map(page).locator('button[data-animal="purple-frog"]')).toHaveAccessibleName(`Purple frog at ${parkBySlug.get(frog.park)!.name}`);
-    expect((await watch(page, 3000)).problems).toEqual([]);
+    expect(st.roamParks('purple-frog')).toContain(frog.park);
+    await expect(map(page).locator('button[data-animal="purple-frog"]')).toHaveAccessibleName(`Purple frog at ${st.parkBySlug.get(frog.park)!.name}`);
+    expect((await watch(page, st, 3000)).problems).toEqual([]);
   });
 
   test('no serious or critical axe violations with animals on the map and one in focus', async ({ page }) => {
-    expect(await open(page)).toBe(true);
-    await zoomTo(page, BUSY.slug);
-    await waitForRoamers(page, 2);
+    expect(await open(page, st)).toBe(true);
+    await zoomTo(page, st.busy.slug);
+    await waitForRoamers(page, st.atBusy);
     await proxies(page).first().focus();
     const results = await new AxeBuilder({ page }).analyze();
     const bad = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
@@ -598,16 +663,16 @@ test.describe('roaming animals', () => {
   });
 });
 
-test.describe('roaming animals under reduced motion', () => {
+for (const st of STATES) test.describe(`roaming animals under reduced motion: ${st.name}`, () => {
   test.use({ reducedMotion: 'reduce' });
 
   test('they start paused and stand still as small pictures; Play is still there', async ({ page }) => {
     test.setTimeout(120_000);
     test.skip(!(await hasRoamers(page)), 'This build has PUBLIC_ROAMERS=off.');
-    expect(await open(page)).toBe(true);
+    expect(await open(page, st)).toBe(true);
     // ACC-3: the control starts as paused and can still be pressed
     await expect(page.getByRole('button', { name: 'Play animals', exact: true })).toBeVisible();
-    await zoomTo(page, BUSY.slug);
+    await zoomTo(page, st.busy.slug);
     await page.waitForFunction(() => window.__ctnRoam!.roamers().some((r) => r.opacity > 0.9), null, { timeout: 30_000 });
     await page.waitForFunction(() => !window.__ctnRoam!.stats().running, null, { timeout: 8000 });
     const a = await stats(page);
@@ -622,6 +687,6 @@ test.describe('roaming animals under reduced motion', () => {
       expect(Math.hypot(s.x - r.x, s.y - r.y)).toBe(0);
       expect(['idle', 'pause']).toContain(s.state);
     }
-    expect((await watch(page, 600)).problems).toEqual([]);
+    expect((await watch(page, st, 600)).problems).toEqual([]);
   });
 });

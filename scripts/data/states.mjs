@@ -27,6 +27,8 @@ export const RegistryFile = z
             .array(z.strictObject({ id: z.string().min(1), kind: z.enum(['region', 'sea']), lon: z.number(), lat: z.number() }))
             .optional(), // neighbour and sea names on the map; the words are in src/copy/map.ts
           roam: z.boolean().optional(), // roaming animals on this state's map (they need the state's land masks, G7)
+          // G7: which park links a roaming animal may stand at, by status; absent means every link (Kerala, as before G7)
+          roamLinks: z.array(z.enum(['confirmed', 'likely', 'unconfirmed'])).min(1).optional(),
         }),
       )
       .min(1),

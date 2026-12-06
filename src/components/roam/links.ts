@@ -2,22 +2,34 @@
 // data at run time (ROAM-1): no park, count or link is written here. Pure functions, no DOM.
 import type { IndexAnimal, IndexPark } from '../../lib/types';
 
+/** A link's status in the published data: `park_status[i]` belongs to `parks[i]`. */
+export type LinkStatus = 'confirmed' | 'likely' | 'unconfirmed';
+
 /**
- * Park slugs an animal is linked to in the published data, whatever the link's status
- * (confirmed, likely or unconfirmed). Accepts plain slugs or objects that carry one.
+ * Park slugs an animal is linked to in the published data. With `statuses`, only links of those
+ * statuses (G7: a state may let animals roam only at confirmed and likely parks, never at one with
+ * "no source yet"); a link with no status counts as unconfirmed. Without it, every link, whatever its
+ * status. Accepts plain slugs or objects that carry one.
  */
-export function linkedParks(animal: Pick<IndexAnimal, 'parks'>): string[] {
+export function linkedParks(animal: Pick<IndexAnimal, 'parks'>, statuses?: readonly LinkStatus[]): string[] {
   const raw = (animal as { parks?: unknown }).parks;
   if (!Array.isArray(raw)) return [];
+  const status = (animal as { park_status?: unknown }).park_status;
   const out: string[] = [];
-  for (const p of raw) {
-    if (typeof p === 'string') out.push(p);
+  raw.forEach((p, i) => {
+    let slug: string | null = null;
+    if (typeof p === 'string') slug = p;
     else if (p && typeof p === 'object') {
       const o = p as { slug?: unknown; park?: unknown };
-      const slug = typeof o.slug === 'string' ? o.slug : typeof o.park === 'string' ? o.park : null;
-      if (slug) out.push(slug);
+      slug = typeof o.slug === 'string' ? o.slug : typeof o.park === 'string' ? o.park : null;
     }
-  }
+    if (!slug) return;
+    if (statuses) {
+      const s = Array.isArray(status) && typeof status[i] === 'string' ? (status[i] as string) : 'unconfirmed';
+      if (!statuses.includes(s as LinkStatus)) return;
+    }
+    out.push(slug);
+  });
   return out;
 }
 
@@ -37,9 +49,10 @@ export function speciesByPark(
   animals: readonly IndexAnimal[],
   parks: readonly IndexPark[],
   isRoamer: (slug: string) => boolean,
+  statuses?: readonly LinkStatus[],
 ): Map<string, string[]> {
   const roamers = animals.filter((a) => isRoamer(a.slug));
-  const parksOf = new Map<string, string[]>(roamers.map((a) => [a.slug, linkedParks(a)]));
+  const parksOf = new Map<string, string[]>(roamers.map((a) => [a.slug, linkedParks(a, statuses)]));
   const bySlug = new Map(roamers.map((a) => [a.slug, a]));
   const rarity = (slug: string) => parksOf.get(slug)?.length ?? 0;
   const plain = (x: string, y: string) => {

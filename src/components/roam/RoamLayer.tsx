@@ -4,7 +4,7 @@
 // inside the map group, after the parks (plan 2.8, LR-S3). The canvas itself is hidden from screen readers.
 import './roam.css';
 import { createPortal } from 'preact/compat';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { roam as copy } from '../../copy/roam';
 import { keyOpen, parkCounts, type MapHandle } from '../../state/map';
 import { roamMonth, roamStatus } from '../../state/roam';
@@ -134,19 +134,37 @@ export default function RoamLayer({ handle }: { handle: MapHandle }) {
     runtime.current?.setHot(focus, hover);
   }, [focus, hover]);
 
-  // Keep the open name tag inside the map (ACC-8).
+  // Keep the open name tag inside the map (ACC-8). Measured before the browser paints, so a tag near the
+  // map's edge never shows for a frame half outside it (G7: Goa's Mhadei squirrel stands near the edge).
   const shown = focus ?? hover;
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!shown || !host) return;
     const tag = host.querySelector<HTMLElement>(`button[data-roamer="${shown}"] .roam-tag`);
     if (!tag) return;
-    tag.style.setProperty('--roam-tag-shift', '0px');
     const box = handle.map.getContainer().getBoundingClientRect();
-    const r = tag.getBoundingClientRect();
-    const shift = Math.max(0, box.left + TAG_INSET - r.left) - Math.max(0, r.right - (box.right - TAG_INSET));
-    tag.style.setProperty('--roam-tag-shift', `${Math.round(shift)}px`);
+    const fit = () => {
+      const now = parseFloat(tag.style.getPropertyValue('--roam-tag-shift')) || 0;
+      const r = tag.getBoundingClientRect();
+      // where the tag would be with no shift
+      const left = r.left - now;
+      const right = r.right - now;
+      const shift = Math.round(Math.max(0, box.left + TAG_INSET - left) - Math.max(0, right - (box.right - TAG_INSET)));
+      if (shift !== now) tag.style.setProperty('--roam-tag-shift', `${shift}px`);
+      return r;
+    };
+    tag.style.setProperty('--roam-tag-shift', '0px');
+    const r = fit();
     // Below the animal when there is no room above it.
     tag.dataset.side = r.top < box.top + TAG_INSET ? 'below' : 'above';
+    // The animal takes up to 0.8 s to come to rest (INT-3): keep the tag inside while it does.
+    let raf = 0;
+    const until = performance.now() + 1200;
+    const follow = () => {
+      fit();
+      raf = performance.now() < until ? requestAnimationFrame(follow) : 0;
+    };
+    raf = requestAnimationFrame(follow);
+    return () => cancelAnimationFrame(raf);
   }, [shown, host, handle]);
 
   if (!host) return null;

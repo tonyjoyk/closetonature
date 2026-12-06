@@ -18,6 +18,8 @@ export const BUDGETS = {
   /** All first-view script, the map library counted (owner, 6 Dec 2026). */
   firstViewScript: 500 * KB,
   roamChunk: 40 * KB,
+  /** One state's land mask for the roaming animals (G7), fetched by the roam chunk on that state's pages only. */
+  roamMask: 40 * KB,
   htmlAndCss: 60 * KB,
   indexJson: 60 * KB,
   firstViewTiles: 400 * KB,
@@ -120,6 +122,15 @@ export function measure(root = ROOT, state = publishedStates(root)[0]) {
     bytes: roam.reduce((n, f) => n + gz(readFileSync(f)), 0),
     budget: BUDGETS.roamChunk,
     note: roam.length ? roam.map((f) => relative(dist, f)).join(', ') : 'not built yet',
+  });
+
+  // G7: each state has its own land mask; the roam chunk fetches only the one for the state shown.
+  const masks = walk(join(dist, '_astro')).filter((f) => new RegExp(`^masks-${state.slug}\\.[\\w-]+\\.json$`).test(f.split(/[\\/]/).pop()));
+  rows.push({
+    name: 'Roam land mask',
+    bytes: masks.reduce((n, f) => n + gz(readFileSync(f)), 0),
+    budget: BUDGETS.roamMask,
+    note: masks.length ? `${masks.map((f) => relative(dist, f)).join(', ')}; after the map's first view, this state only` : 'not built yet',
   });
 
   const html = readFileSync(home);

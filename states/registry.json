@@ -29,7 +29,8 @@
         { "id": "karnataka", "kind": "region", "lon": 74.42, "lat": 15.12 },
         { "id": "sea", "kind": "sea", "lon": 73.6, "lat": 15.25 }
       ],
-      "roam": false
+      "roam": true,
+      "roamLinks": ["confirmed", "likely"]
     }
   ]
 }

@@ -29,6 +29,8 @@ export interface Region {
   labels: PlaceLabel[];
   /** roaming animals on this state's map */
   roam: boolean;
+  /** the park links a roaming animal may stand at, by status (G7); absent: every link */
+  roamLinks?: readonly ('confirmed' | 'likely' | 'unconfirmed')[];
   /** every state, in registry order, for the state menu and the location card */
   states: { slug: string; name: string; view: Bbox }[];
 }

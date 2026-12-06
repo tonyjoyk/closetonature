@@ -72,6 +72,7 @@ export function loadRegion(slug: string): Region {
     maxzoom: s.maxzoom,
     labels: (e.labels ?? []) as Region['labels'],
     roam: e.roam === true,
+    ...('roamLinks' in e && Array.isArray(e.roamLinks) ? { roamLinks: e.roamLinks as Region['roamLinks'] } : {}),
     states: all.states.map((x) => ({ slug: x.slug, name: x.name, view: (entryFor(x.slug).view ?? x.bounds) as Bbox })),
   };
 }

@@ -191,7 +191,7 @@ test.describe('Goa animals', () => {
     await expect(page.locator('.list-park-note')).toHaveText(park.statusNote!);
   });
 
-  test("Goa's map shows no roaming animals and no Pause control, with no error", async ({ page }) => {
+  test("Goa's map has roaming animals (G7): the Pause control, and animals one step in, with no error", async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('console', (m) => {
@@ -202,9 +202,8 @@ test.describe('Goa animals', () => {
     await expect(map(page)).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
     await page.getByRole('button', { name: 'Got it' }).click();
     await page.getByRole('button', { name: 'Zoom in' }).click();
-    await page.waitForTimeout(1500);
-    await expect(page.getByRole('button', { name: /Pause animals|Play animals/ })).toHaveCount(0);
-    await expect(page.locator('.roam-proxies')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Pause animals', exact: true })).toBeVisible();
+    await expect(map(page).locator('button[data-roamer]').first()).toBeAttached({ timeout: 30_000 });
     await expect(map(page).getByRole('button', { name: `All of ${GOA.name}` })).toBeVisible();
     expect(errors).toEqual([]);
   });

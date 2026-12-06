@@ -2,15 +2,31 @@
 //   PERF-3  one frame for 10 roamers takes less than 4 ms (median of 300 frames)
 //   size    the roam chunk is 40 KB gzip or less
 // Skips on a build with PUBLIC_ROAMERS=off. Numbers are printed, so the task report can quote them.
+// Runs for every state whose registry entry has "roam": true (G7: Kerala and Goa).
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
 
-// The park with the most roamer species: choosing it shows the most animals at once.
-const INDEX = JSON.parse(readFileSync('data/published/kerala/index.json', 'utf8')) as { animals: { slug: string; parks: string[] }[]; parks: { slug: string }[] };
+type Entry = { slug: string; name: string; roam?: boolean; roamLinks?: string[] };
+type Animal = { slug: string; parks: string[]; park_status?: string[] };
+const REGISTRY = JSON.parse(readFileSync('states/registry.json', 'utf8')) as { states: Entry[] };
 const ROAMER_SLUGS = ['asian-elephant', 'gaur', 'nilgiri-tahr', 'lion-tailed-macaque', 'malabar-giant-squirrel', 'indian-peafowl', 'great-hornbill'];
-const roamersAt = (park: string) => INDEX.animals.filter((a) => ROAMER_SLUGS.includes(a.slug) && a.parks.includes(park)).length;
-const BUSY = [...INDEX.parks].sort((x, y) => roamersAt(y.slug) - roamersAt(x.slug))[0].slug;
+
+/** Per state: the park with the most roamer species (choosing it shows the most animals at once), and how
+ * many species the state has at all (Goa: 3, so the bench mixes those 3). */
+const STATES = REGISTRY.states
+  .filter((e) => e.roam)
+  .map((e) => {
+    const index = JSON.parse(readFileSync(`data/published/${e.slug}/index.json`, 'utf8')) as { animals: Animal[]; parks: { slug: string }[] };
+    const parksOf = (a: Animal) => a.parks.filter((_, i) => !e.roamLinks || e.roamLinks.includes(a.park_status?.[i] ?? 'unconfirmed'));
+    const roamers = index.animals.filter((a) => ROAMER_SLUGS.includes(a.slug) && parksOf(a).length > 0);
+    const roamersAt = (park: string) => roamers.filter((a) => parksOf(a).includes(park)).length;
+    const busy = [...index.parks].sort((x, y) => roamersAt(y.slug) - roamersAt(x.slug))[0].slug;
+    // Kerala: one step in loads five species or more. Goa: its busy park (Mollem) has all three, and
+    // only one animal at a time shows at its park zoom.
+    const deep = roamers.length < 5;
+    return { slug: e.slug, name: e.name, busy, species: Math.min(5, roamers.length), deep, live: deep ? 1 : 2 };
+  });
 
 const FRAME_BUDGET_MS = 4;
 const CHUNK_BUDGET_BYTES = 40 * 1024;
@@ -23,8 +39,8 @@ type Debug = {
 };
 const debug = (page: Page) => page.evaluateHandle(() => (window as unknown as { __ctnRoam: Debug }).__ctnRoam);
 
-async function open(page: Page): Promise<boolean> {
-  await page.goto('in/kerala/?animals=on');
+async function open(page: Page, slug: string): Promise<boolean> {
+  await page.goto(`in/${slug}/?animals=on`);
   await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
   await expect(page.locator('[data-area="map"]')).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
   if ((await page.locator('.roam-pause').count()) === 0) return false;
@@ -34,36 +50,37 @@ async function open(page: Page): Promise<boolean> {
   return true;
 }
 
-test.describe('roam performance', () => {
+for (const st of STATES) test.describe(`roam performance: ${st.name}`, () => {
   test.describe.configure({ mode: 'serial' }); // timings: one at a time
 
   test('one frame for 10 roamers: median under 4 ms', async ({ page }) => {
     test.setTimeout(120_000);
-    test.skip(!(await open(page)), 'This build has PUBLIC_ROAMERS=off.');
+    test.skip(!(await open(page, st.slug)), 'This build has PUBLIC_ROAMERS=off.');
     // No animal at the state view (owner, 6 Dec 2026), so one step in, then every species file that
     // view needs is in, so the bench mixes the species.
-    await page.getByRole('button', { name: 'Zoom in' }).click();
-    await page.waitForFunction(() => (window as unknown as { __ctnRoam: Debug }).__ctnRoam.stats().loaded.length >= 5, null, { timeout: 30_000 });
+    if (st.deep) await page.locator(`[data-area="map"] [data-park="${st.busy}"]`).click();
+    else await page.getByRole('button', { name: 'Zoom in' }).click();
+    await page.waitForFunction((n) => (window as unknown as { __ctnRoam: Debug }).__ctnRoam.stats().loaded.length >= n, st.species, { timeout: 30_000 });
     const d = await debug(page);
     await d.evaluate((d) => d.bench(10, 60)); // warm up
     const bench = await d.evaluate((d) => d.bench(10, 300));
-    console.log(`roam bench: ${bench.count} roamers (${[...new Set(bench.species)].join(', ')}), ${bench.frames} frames, median ${bench.medianMs.toFixed(2)} ms, p95 ${bench.p95Ms.toFixed(2)} ms`);
+    console.log(`${st.name} roam bench: ${bench.count} roamers (${[...new Set(bench.species)].join(', ')}), ${bench.frames} frames, median ${bench.medianMs.toFixed(2)} ms, p95 ${bench.p95Ms.toFixed(2)} ms`);
     expect(bench.count).toBe(10);
     expect(bench.medianMs).toBeLessThan(FRAME_BUDGET_MS);
   });
 
   test('live frames at park zoom: median under 4 ms', async ({ page }) => {
     test.setTimeout(120_000);
-    test.skip(!(await open(page)), 'This build has PUBLIC_ROAMERS=off.');
-    await page.locator(`[data-area="map"] [data-park="${BUSY}"]`).click();
-    await page.waitForFunction(() => (window as unknown as { __ctnRoam: Debug }).__ctnRoam.roamers().filter((r) => r.opacity > 0.9).length >= 2, null, { timeout: 30_000 });
+    test.skip(!(await open(page, st.slug)), 'This build has PUBLIC_ROAMERS=off.');
+    await page.locator(`[data-area="map"] [data-park="${st.busy}"]`).click();
+    await page.waitForFunction((n) => (window as unknown as { __ctnRoam: Debug }).__ctnRoam.roamers().filter((r) => r.opacity > 0.9).length >= n, st.live, { timeout: 30_000 });
     const d = await debug(page);
     const start = (await d.evaluate((d) => d.stats())).frames;
     await page.waitForFunction((start) => (window as unknown as { __ctnRoam: Debug }).__ctnRoam.stats().frames >= start + 300, start, { timeout: 60_000 });
     const s = await d.evaluate((d) => ({ ms: d.stats().frameMs, n: d.roamers().length }));
     const sorted = [...s.ms].sort((a, b) => a - b);
     const median = sorted[Math.floor(sorted.length / 2)];
-    console.log(`roam live: ${s.n} roamers on screen, ${sorted.length} frames, median ${median.toFixed(2)} ms, p95 ${sorted[Math.floor(sorted.length * 0.95)].toFixed(2)} ms, longest ${sorted[sorted.length - 1].toFixed(1)} ms`);
+    console.log(`${st.name} roam live: ${s.n} roamers on screen, ${sorted.length} frames, median ${median.toFixed(2)} ms, p95 ${sorted[Math.floor(sorted.length * 0.95)].toFixed(2)} ms, longest ${sorted[sorted.length - 1].toFixed(1)} ms`);
     expect(sorted.length).toBe(300);
     expect(median).toBeLessThan(FRAME_BUDGET_MS);
   });
@@ -74,7 +91,7 @@ test.describe('roam performance', () => {
     page.on('request', (r) => {
       if (/roam/i.test(new URL(r.url()).pathname) && r.url().split('?')[0].endsWith('.js')) scripts.push(r.url());
     });
-    test.skip(!(await open(page)), 'This build has PUBLIC_ROAMERS=off.');
+    test.skip(!(await open(page, st.slug)), 'This build has PUBLIC_ROAMERS=off.');
     let bytes = 0;
     const parts: string[] = [];
     for (const u of [...new Set(scripts)]) {
@@ -82,7 +99,7 @@ test.describe('roam performance', () => {
       bytes += size;
       parts.push(`${u.split('/').pop()} ${(size / 1024).toFixed(1)} KB`);
     }
-    console.log(`roam chunk: ${(bytes / 1024).toFixed(1)} KB gzip (${parts.join(', ')})`);
+    console.log(`${st.name} roam chunk: ${(bytes / 1024).toFixed(1)} KB gzip (${parts.join(', ')})`);
     expect(parts.some((p) => /RoamLayer/.test(p))).toBe(true);
     expect(bytes).toBeLessThanOrEqual(CHUNK_BUDGET_BYTES);
   });
