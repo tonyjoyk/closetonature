@@ -137,6 +137,10 @@ function buildAll(repo: string) {
   return out;
 }
 
+/** One published animal by slug, loosely typed for the checks below. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const pick = (list: readonly any[], slug: string): any => list.find((x) => x.slug === slug);
+
 const sha = (files: Record<string, string>) => createHash('sha256').update(JSON.stringify(files)).digest('hex').slice(0, 16);
 
 // ---------------------------------------------------------------- the registry
@@ -252,8 +256,8 @@ describe('shared animals (G6 design section 2)', () => {
   it("takes the worldwide facts from the first state that has the animal, and the state parts from this one's record", () => {
     const { alpha, beta } = buildAll(fixtureRepo());
     expect(beta.errors).toEqual([]);
-    const a = alpha.animals.find((x: { slug: string }) => x.slug === 'shared-bird');
-    const b = beta.animals.find((x: { slug: string }) => x.slug === 'shared-bird');
+    const a = pick(alpha.animals, 'shared-bird');
+    const b = pick(beta.animals, 'shared-bird');
     for (const f of ['name', 'photo', 'risk', 'favourite_food', 'also_found_in', 'wikipedia', 'kind', 'look_for', 'venomous', 'relatives']) expect(b[f], f).toEqual(a[f]);
     expect(b.photo.value.src.s128).toBe('photos/shared-bird-128.webp');
     expect(b.parks.map((l: { park: string }) => l.park)).toEqual(['beta-hills']);
@@ -271,7 +275,7 @@ describe('shared animals (G6 design section 2)', () => {
   it("holds a worldwide fact the owner state's audit disputes, in every state", () => {
     const { alpha, beta } = buildAll(fixtureRepo());
     for (const r of [alpha, beta]) {
-      const bird = r.animals.find((x: { slug: string }) => x.slug === 'shared-bird');
+      const bird = pick(r.animals, 'shared-bird');
       expect(bird.trend).toBeNull();
       expect(bird.held).toEqual(['trend']);
     }
@@ -281,7 +285,7 @@ describe('shared animals (G6 design section 2)', () => {
     const { alpha, beta } = buildAll(fixtureRepo({ betaFirst: true }));
     // Beta owns the bird now: its name wins in alpha. Beta's record has no photo, so beta does not publish
     // it, and alpha keeps its own photo, the one worldwide fact the owner does not have.
-    const bird = alpha.animals.find((x: { slug: string }) => x.slug === 'shared-bird');
+    const bird = pick(alpha.animals, 'shared-bird');
     expect(bird.name.value).toBe('Beta bird');
     expect(bird.photo.value.file_page).toMatch(/Common_bird/);
     expect(beta.version.unpublished).toEqual([{ slug: 'shared-bird', reason: 'no photo' }]);
@@ -300,10 +304,10 @@ describe('an animal with no park and a place (owner\'s Goa decision 1)', () => {
 
   it('publishes the place in the animal and the index, and counts the animal on no pin', () => {
     const { beta } = buildAll(fixtureRepo());
-    const turtle = beta.animals.find((x: { slug: string }) => x.slug === 'sea-turtle');
+    const turtle = pick(beta.animals, 'sea-turtle');
     expect(turtle.parks).toEqual([]);
     expect(turtle.place).toMatchObject({ value: 'coast', status: 'draft' });
-    const row = beta.index.animals.find((x: { slug: string }) => x.slug === 'sea-turtle');
+    const row = pick(beta.index.animals, 'sea-turtle');
     expect(row).toMatchObject({ parks: [], place: 'coast', parks_confirmed: 0, park_status: [] });
     expect(beta.index.parks.map((p: { slug: string; count: number }) => [p.slug, p.count])).toEqual([['beta-hills', 1]]);
   });
@@ -338,7 +342,7 @@ describe('the real states', () => {
     expect(r.index.region).toBe('IN-GA');
     expect(r.animals.length + r.version.unpublished.length).toBe(readdirSync('states/goa/data/curated/animals').filter((f) => f.endsWith('.json')).length);
     expect(r.index.parks.length).toBe(goa.parks.length);
-    const tiger = r.animals.find((a: { slug: string }) => a.slug === 'bengal-tiger');
+    const tiger = pick(r.animals, 'bengal-tiger');
     const keralaTiger = JSON.parse(readFileSync('data/published/kerala/animals/bengal-tiger.json', 'utf8'));
     expect(tiger.photo).toEqual(keralaTiger.photo);
     expect(tiger.name).toEqual(keralaTiger.name);

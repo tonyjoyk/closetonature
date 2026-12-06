@@ -105,6 +105,10 @@ export function loadOutline(rootOrState) {
 /**
  * Same rule as validate.mjs, so a position the fetch accepts also passes `check:data`. With no outline, the
  * state's loose box (its tile bounds) decides. `state` defaults to the registry's default state.
+ * @param {any} polygons
+ * @param {number} lon
+ * @param {number} lat
+ * @param {import('../../data/states.mjs').State | null} [state]
  */
 export function inState(polygons, lon, lat, state = null) {
   if (!polygons) return inBox(state ?? getState(), lon, lat);

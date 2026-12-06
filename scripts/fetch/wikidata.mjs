@@ -387,7 +387,11 @@ async function getEntities(client, ids) {
   return out;
 }
 
-/** Wikidata search suggestions whose description names the state (a person picks one). */
+/**
+ * Wikidata search suggestions whose description names the state (a person picks one).
+ * @param {{ id: string, label?: string, description?: string }[] | undefined} results
+ * @param {{ name: string }} state
+ */
 export function stateSuggestions(results, state) {
   const named = new RegExp(state.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
   return (results ?? [])

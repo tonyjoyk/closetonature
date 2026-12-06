@@ -88,10 +88,13 @@ export function loadRegistry(repoRoot = REPO_ROOT) {
   return { repoRoot, default: r.data.default, entries: r.data.states, states: r.data.states.map((e) => resolveState(e, repoRoot)) };
 }
 
+/** @typedef {ReturnType<typeof resolveState>} State */
+
 /**
  * One state by slug (default: the registry's default state).
  * @param {string | null} [slug]
  * @param {{ repoRoot?: string, root?: string }} [opts]
+ * @returns {State}
  */
 export function getState(slug = null, opts = {}) {
   const repoRoot = opts.repoRoot ?? REPO_ROOT;
@@ -99,7 +102,7 @@ export function getState(slug = null, opts = {}) {
   const want = slug ?? reg.default;
   const entry = reg.entries.find((e) => e.slug === want);
   if (!entry) throw new Error(`Unknown state "${want}". States in states/registry.json: ${reg.entries.map((e) => e.slug).join(', ')}.`);
-  return opts.root ? resolveState(entry, repoRoot, { root: opts.root }) : reg.states.find((s) => s.slug === want);
+  return opts.root ? resolveState(entry, repoRoot, { root: opts.root }) : /** @type {State} */ (reg.states.find((s) => s.slug === want));
 }
 
 /** --state <slug> from the command line, or null. */
@@ -111,5 +114,10 @@ export function stateArg(argv = process.argv.slice(2)) {
   return v;
 }
 
-/** True when lon, lat lies inside the state's loose box (its tile bounds). */
+/**
+ * True when lon, lat lies inside the state's loose box (its tile bounds).
+ * @param {{ bbox: { west: number, south: number, east: number, north: number } }} state
+ * @param {number} lon
+ * @param {number} lat
+ */
 export const inBox = (state, lon, lat) => lon >= state.bbox.west && lon <= state.bbox.east && lat >= state.bbox.south && lat <= state.bbox.north;

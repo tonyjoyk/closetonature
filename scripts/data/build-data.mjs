@@ -705,6 +705,8 @@ export function summaryLine(result) {
 
 /**
  * Builds the given states (default: all, in registry order) and writes each one that passes.
+ * @param {{ slugs?: string[] | null, repoRoot?: string, outRoot?: string, write?: boolean,
+ *   log?: (line: string) => void, warn?: (line: string) => void, error?: (line: string) => void }} [opts]
  * @returns {{ results: any[], failed: string[] }}
  */
 export function buildStates({ slugs = null, repoRoot = REPO_ROOT, outRoot = repoRoot, write = true, log = console.log, warn = console.warn, error = console.error } = {}) {
