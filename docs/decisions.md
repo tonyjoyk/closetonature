@@ -15,6 +15,7 @@ How to read it:
 
 | Date | Decision | Who | Why | Recorded in |
 | --- | --- | --- | --- | --- |
+| 6 Dec 2026 | "Best chance": a tie between confirmed parks with no record counts goes to the larger park, then the name. | Coordinator (owner may change) | Official reports give no counts, and the name order made Eravikulam the tiger's best park. | `src/components/panel/format.ts` (`bestPark`); [final fixes 2](research/2026-12-05-launch-review/reports/final-fixes-2.md), Decisions needed |
 | 6 Dec 2026 | Goa is wired into the app now. Design: a state registry, Kerala's addresses unchanged, Goa at `in/goa/`, a state menu in the header, one map per state. | Owner ("start Goa"); design calls by the coordinator | Kerala passed its final review; Goa's data was ready. | [G6 design](../states/goa/G6-design.md) |
 | 6 Dec 2026 | Goa: coast and river animals are listed with no pin and a place line; estuaries and beaches may be added as places later, once a proper source names one; the 17 extra park links are added; Salim Ali stays, labelled, and its three birds also show at Mollem. | Owner | True to the sources. | [Goa evidence](../states/goa/data/evidence/README.md), Decisions needed |
 | 6 Dec 2026 | eBird's API may be used for this site (non-commercial, credited, counts only, no republished lists). The key is a network secret on the `closetonature` environment, never in the repo. | Owner | Hotspot lists are the missing evidence for birds at small sanctuaries. | [species-locations](research/2026-12-05-species-locations/README.md) |
@@ -104,6 +105,7 @@ Decisions whose "Owner's call" is blank, and open questions the documents still 
 
 | Decision | Options in short | Status | Recorded in |
 | --- | --- | --- | --- |
+| Months on a "Best chance" line whose park the rule changed (13 animals) | Keep the editor's months, show only the park, or have an editor rewrite the 13 lines | Blank. Built as: months kept, marked Draft. | [final fixes 2](research/2026-12-05-launch-review/reports/final-fixes-2.md), Decisions needed |
 | Animals at launch | 100 fixed, or whatever passes review (aim for 100, launch with at least 60) | Blank. The demo has 40 and a plan for about 100 exists. | [mvp-audit](research/2026-12-04-mvp-audit/README.md), Decisions needed, 4 |
 | Keep "Also found in" (other countries) | Keep or drop | Blank. The screens keep it. | [mvp-audit](research/2026-12-04-mvp-audit/README.md), Decisions needed, 5; [design/README.md](design/README.md), Decisions needed, 2 |
 | Repository public or private | Private or public | Blank in the audit; answered by the launch review (public, 5 Dec). | [mvp-audit](research/2026-12-04-mvp-audit/README.md), Decisions needed, 6 |

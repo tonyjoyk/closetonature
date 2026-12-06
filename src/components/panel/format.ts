@@ -76,8 +76,15 @@ export function recordsOf(l: RankedLink): number {
  * The "Best chance" park (owner, 6 Dec 2026): never a park with no source. A confirmed park first (the
  * editor's pick if it is confirmed, else the one with the most records); then the "probably here" park
  * with the most records (the editor's pick wins a tie); else null, and the panel says "No best park yet".
+ * A tie that is left goes to the larger park (`sizeOf`, its radius), then to the name: an official report
+ * gives no record count, and without this the tiger's best park was the first one in the alphabet.
  */
-export function bestPark<T extends RankedLink>(links: readonly T[], editorsPick: string | null, nameOf: (slug: string) => string): T | null {
+export function bestPark<T extends RankedLink>(
+  links: readonly T[],
+  editorsPick: string | null,
+  nameOf: (slug: string) => string,
+  sizeOf: (slug: string) => number = () => 0,
+): T | null {
   for (const status of ['confirmed', 'likely'] as const) {
     const pool = links.filter((l) => l.status === status);
     if (pool.length === 0) continue;
@@ -86,6 +93,7 @@ export function bestPark<T extends RankedLink>(links: readonly T[], editorsPick:
         (status === 'confirmed' ? Number(b.park === editorsPick) - Number(a.park === editorsPick) : 0) ||
         recordsOf(b) - recordsOf(a) ||
         Number(b.park === editorsPick) - Number(a.park === editorsPick) ||
+        sizeOf(b.park) - sizeOf(a.park) ||
         nameOf(a.park).localeCompare(nameOf(b.park), 'en'),
     )[0];
   }

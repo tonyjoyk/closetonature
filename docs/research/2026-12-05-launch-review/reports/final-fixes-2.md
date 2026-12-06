@@ -26,7 +26,7 @@ sources:
 | Decision | Options | Recommendation | Owner's call |
 | --- | --- | --- | --- |
 | Months on a "Best chance" line whose park the rule changed | A) Keep the editor's months and time of day, as built · B) Show only the park until an editor checks the months for it · C) An editor rewrites the 13 lines | B for the demo if any of the 13 reads wrong; C before parents see it | |
-| Tie between confirmed parks with no record counts (for example the tiger: Eravikulam wins over Periyar on the name) | A) Name order, as built · B) The park with more animals · C) The editor's pick also breaks ties among confirmed parks | C. It is already the rule when the pick is confirmed | |
+| Tie between confirmed parks with no record counts (for example the tiger: Eravikulam wins over Periyar on the name) | A) Name order, as built · B) The park with more animals · C) The editor's pick also breaks ties among confirmed parks | C. It is already the rule when the pick is confirmed | Coordinator, 6 Dec: the larger park wins a tie, then the name (the tiger had no editor's pick, so C alone did not help). Owner may change. |
 
 Nothing else is open from this round.
 

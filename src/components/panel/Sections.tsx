@@ -148,7 +148,8 @@ function Scores({ animal, onJump }: Pick<SectionsProps, 'animal' | 'onJump'>) {
 function bestOf(animal: PublishedAnimal, park: SectionsProps['park']) {
   const nameOf = (slug: string) => park(slug)?.name ?? slug;
   const links = animal.parks.filter((l) => park(l.park));
-  return bestPark(links, animal.best_chance?.value.park ?? null, nameOf);
+  const sizeOf = (slug: string) => park(slug)?.radiusKm ?? 0;
+  return bestPark(links, animal.best_chance?.value.park ?? null, nameOf, sizeOf);
 }
 
 function BestChance({ animal, park, onShowPark }: Pick<SectionsProps, 'animal' | 'park' | 'onShowPark'>) {

@@ -180,6 +180,18 @@ describe('best chance (owner, 6 Dec 2026)', () => {
     // Community records count by their records, like GBIF.
     expect(bestPark([links[1], { park: 'x', status: 'likely' as const, evidence: { records: 3, observers: 3 }, also: null }], null, name)?.park).toBe('p');
   });
+  it('breaks a tie between confirmed parks with no counts by the larger park, then the name', () => {
+    const report = { records: null, observers: null };
+    const links = [
+      { park: 'eravikulam', status: 'confirmed' as const, evidence: report, also: null },
+      { park: 'periyar', status: 'confirmed' as const, evidence: report, also: null },
+      { park: 'parambikulam', status: 'confirmed' as const, evidence: report, also: null },
+    ];
+    const size = (s: string) => ({ eravikulam: 10, periyar: 17, parambikulam: 14 })[s] ?? 0;
+    expect(bestPark(links, null, name, size)?.park).toBe('periyar');
+    expect(bestPark(links, null, name)?.park).toBe('eravikulam'); // no sizes: the name decides
+    expect(bestPark(links, 'parambikulam', name, size)?.park).toBe('parambikulam'); // the editor's pick still wins
+  });
   it('gives none when no park has a source, so the panel says "No best park yet"', () => {
     expect(bestPark([{ park: 'k', status: 'unconfirmed' as const, evidence: null, also: null }], 'k', name)).toBeNull();
     expect(bestPark([], null, name)).toBeNull();

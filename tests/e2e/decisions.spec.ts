@@ -19,7 +19,7 @@ type Pub = {
 };
 const INDEX = JSON.parse(readFileSync('data/published/kerala.index.json', 'utf8')) as {
   animals: { slug: string; name: string; tier: 'featured' | 'more'; parks: string[]; park_status: Status[]; venomous: boolean }[];
-  parks: { slug: string; name: string; shortName: string }[];
+  parks: { slug: string; name: string; shortName: string; radiusKm: number | null }[];
 };
 const PUB = (slug: string) => JSON.parse(readFileSync(`data/published/animals/${slug}.json`, 'utf8')) as Pub;
 const ALL = INDEX.animals.map((a) => PUB(a.slug));
@@ -28,7 +28,7 @@ const parkName = (slug: string) => INDEX.parks.find((p) => p.slug === slug)!;
 const hydrated = (page: Page) => page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
 const records = (l: Link) => Math.max(...[l.evidence, l.also].map((e) => (e ? (e.records ?? e.observers ?? 0) : 0)));
 
-/** The rule, written again from the decision: confirmed first (the editor's pick wins), then the likely park with the most records. */
+/** The rule, written again from the decision: confirmed first (the editor's pick wins), then the likely park with the most records. A tie that is left goes to the larger park, then the name. */
 function expectedBest(a: Pub): string | null {
   const pick = a.best_chance?.value.park ?? null;
   const confirmed = a.parks.filter((l) => l.status === 'confirmed');
@@ -38,7 +38,7 @@ function expectedBest(a: Pub): string | null {
     const top = Math.max(...pool.map(records));
     const best = pool.filter((l) => records(l) === top);
     if (best.some((l) => l.park === pick)) return pick;
-    return best.map((l) => l.park).sort((x, y) => parkName(x).name.localeCompare(parkName(y).name, 'en'))[0];
+    return best.map((l) => l.park).sort((x, y) => (parkName(y).radiusKm ?? 0) - (parkName(x).radiusKm ?? 0) || parkName(x).name.localeCompare(parkName(y).name, 'en'))[0];
   }
   return null;
 }
