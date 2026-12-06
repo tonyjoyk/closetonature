@@ -16,6 +16,7 @@ Related: [decisions.md](decisions.md) (what was decided, and where it is recorde
 8. **Read first:** `CLAUDE.md`, `docs/decisions.md`, `docs/learnings.md`, `DESIGN.md`, and section 2 of `docs/research/2026-12-05-launch-review/build-plan.md`.
 9. **Change rule:** a blank "Owner's call" means the decision is open. Ask, do not assume.
 10. **Do not touch:** `.claude/skills/` (overwritten on update), and `states/goa/` unless you are on the Goa work.
+11. **Pictures for the owner:** the Miro board, https://miro.com/app/board/uXjVEG6W5SQ=/ . The frame "Live site" (id `3458764692586206190`) holds screenshots of the published demo; add new ones there, not in a new frame.
 
 How to read the tables: "Source" is under `src/` unless a path says otherwise. Copy means every word on screen, kept in `src/copy/`. The one store is `src/state/store.ts`, with a slice file per area in `src/state/`.
 

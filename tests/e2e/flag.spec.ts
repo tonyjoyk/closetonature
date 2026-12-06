@@ -43,8 +43,14 @@ async function mockEndpoint(page: Page, answer: (n: number) => { status?: number
 async function openForm(page: Page, section?: string) {
   await page.goto(ANIMAL_PATH);
   await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
-  await page.evaluate((s) => document.dispatchEvent(new CustomEvent('ctn:open-flag', { detail: { section: s } })), section);
-  await expect(page.getByRole('dialog', { name: 'Flag Great hornbill for review' })).toBeVisible();
+  // The form starts listening in an effect, a moment after the island hydrates: ask until it answers.
+  const form = page.getByRole('dialog', { name: 'Flag Great hornbill for review' });
+  await expect(async () => {
+    if (!(await form.isVisible())) {
+      await page.evaluate((s) => document.dispatchEvent(new CustomEvent('ctn:open-flag', { detail: { section: s } })), section);
+    }
+    await expect(form).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
 }
 
 const dialog = (page: Page) => page.getByRole('dialog');

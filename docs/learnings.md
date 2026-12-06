@@ -53,6 +53,7 @@ Related: [decisions.md](decisions.md) (what was decided and where it is recorded
 - **Tests must not depend on today's data.** Tests that expected "3 animals" or "a missing park file" broke as the data grew. *Now:* tests read counts from the published data or build their own fixture.
 - **Flaky map tests were machine load, not bugs.** They failed only when the box was overloaded. *Now:* time-sensitive map tests are marked slow; no assertion was weakened.
 - **Work-in-progress commits must not publish.** The deploy once ran on every push to `main`, so half-finished work would have gone live. *Now:* the deploy workflow runs only when started by hand.
+- **"Hydrated" is not "listening".** A flag test failed about once in a hundred runs: it sent the open event as soon as the island lost its `ssr` mark, but the form attaches its listener in an effect, a moment later. *Now:* the test asks until the form answers (`openForm` in `tests/e2e/flag.spec.ts`). Visitors are not affected, because they open the form with a button that exists only after that moment.
 - **An agent's report is not the result.** Reports were checked against screenshots, test runs and the live page before anything was told to the owner.
 
 ## Design and usability
