@@ -254,6 +254,8 @@ test.describe('list', () => {
     // Tab from the top of the page reaches the search box before "How we score".
     await page.keyboard.press('Tab'); // skip link
     await page.keyboard.press('Tab'); // wordmark
+    await page.keyboard.press('Tab'); // the state menu (G6b)
+    await expect(page.getByRole('button', { name: /Choose a state/ })).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(search(page)).toBeFocused();
     await page.keyboard.type('frog');

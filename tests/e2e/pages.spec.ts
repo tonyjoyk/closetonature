@@ -6,6 +6,17 @@ import { expect, test, type Page } from '@playwright/test';
 const BASE = process.env.SITE_BASE ?? '/closetonature/';
 const VERSION = JSON.parse(readFileSync('data/published/kerala/version.json', 'utf8'));
 const ANIMALS = readdirSync('data/published/kerala/animals').map((f) => JSON.parse(readFileSync(`data/published/kerala/animals/${f}`, 'utf8')));
+// Every state in the registry, in its order, with its own published files (G6b).
+const STATES: { slug: string; name: string }[] = JSON.parse(readFileSync('data/published/states.json', 'utf8')).states;
+const versionOf = (slug: string) => JSON.parse(readFileSync(`data/published/${slug}/version.json`, 'utf8'));
+const animalsOf = (slug: string) =>
+  readdirSync(`data/published/${slug}/animals`).map((f) => JSON.parse(readFileSync(`data/published/${slug}/animals/${f}`, 'utf8')));
+// Every published animal once, from the first state that has it: a shared animal has one photo.
+const ALL_ANIMALS = (() => {
+  const m = new Map<string, { slug: string; name: { value: string }; photo?: { value: { author: string; licence: string; file_page: string } } }>();
+  for (const st of STATES) for (const a of animalsOf(st.slug)) if (!m.has(a.slug)) m.set(a.slug, a);
+  return [...m.values()];
+})();
 
 async function axeBad(page: Page) {
   const results = await new AxeBuilder({ page }).analyze();
@@ -31,8 +42,12 @@ test.describe('how we score', () => {
 test.describe('sources and licences', () => {
   test('counts and fetch dates come from the published data', async ({ page }) => {
     await page.goto('sources/');
-    const { draft, sourced, checked } = VERSION.facts;
-    await expect(page.getByTestId('fact-counts')).toHaveText(`Facts so far: ${draft} draft, ${sourced} from a named source, ${checked} checked by a person.`);
+    for (const st of STATES) {
+      const { draft, sourced, checked } = versionOf(st.slug).facts;
+      await expect(page.locator(`[data-testid="fact-counts"][data-state="${st.slug}"]`)).toHaveText(
+        `Facts so far: ${draft} draft, ${sourced} from a named source, ${checked} checked by a person.`,
+      );
+    }
     const wikidata = VERSION.sources.find((s: { name: string }) => /wikidata/i.test(s.name));
     // Dates read as words, "5 Dec 2026" (copy review C9).
     const words = (iso: string) => {
@@ -52,12 +67,16 @@ test.describe('sources and licences', () => {
     await expect(credits).toContainText('SRTM and GMTED2010');
     await expect(credits).toContainText('ETOPO1 from NOAA');
     await expect(credits).toContainText('geoBoundaries');
+    // Each state's boundary, with its own licence: Goa's outline is CC BY 2.5 India (states/goa/README.md).
+    for (const st of STATES) await expect(credits).toContainText(`${st.name} boundary: geoBoundaries`);
+    await expect(credits).toContainText('CC BY 2.5 India');
+    await expect(page.getByRole('row', { name: /Goa boundary/ })).toContainText('CC BY 2.5 India');
     await expect(credits).not.toContainText('OpenStreetMap');
     await expect(credits).not.toContainText('Protomaps');
   });
 
-  test('lists a credit for every published photo', async ({ page }) => {
-    const withPhoto = ANIMALS.filter((a) => a.photo);
+  test('lists a credit for every published photo, in every state', async ({ page }) => {
+    const withPhoto = ALL_ANIMALS.filter((a) => a.photo);
     await page.goto('sources/');
     if (withPhoto.length === 0) {
       await expect(page.getByTestId('photo-none')).toBeVisible();
@@ -66,12 +85,13 @@ test.describe('sources and licences', () => {
     }
     for (const a of withPhoto) {
       const item = page.locator(`[data-animal="${a.slug}"]`);
+      const photo = a.photo!.value;
       await expect(item).toContainText(a.name.value);
-      await expect(item).toContainText(a.photo.value.author);
-      await expect(item).toContainText(a.photo.value.licence);
+      await expect(item).toContainText(photo.author);
+      await expect(item).toContainText(photo.licence);
       // The link names the site it goes to (review F1).
-      const label = new URL(a.photo.value.file_page).hostname.endsWith('inaturalist.org') ? 'Photo page on iNaturalist' : 'File page on Wikimedia Commons';
-      await expect(item.getByRole('link', { name: label })).toHaveAttribute('href', a.photo.value.file_page);
+      const label = new URL(photo.file_page).hostname.endsWith('inaturalist.org') ? 'Photo page on iNaturalist' : 'File page on Wikimedia Commons';
+      await expect(item.getByRole('link', { name: label })).toHaveAttribute('href', photo.file_page);
     }
   });
 
@@ -184,17 +204,21 @@ test.describe('park evidence on the static pages', () => {
     await expect(page.locator('main')).toContainText('Wikidata or, for a few animals, from iNaturalist');
   });
 
-  test('Sources lists the evidence sources with their licences and link counts', async ({ page }) => {
+  test('Sources lists the evidence sources with their licences and link counts, for every state', async ({ page }) => {
     await page.goto('sources/');
-    const { confirmed, likely, unconfirmed } = VERSION.links;
-    await expect(page.locator('#evidence + p')).toContainText(`${confirmed} animal and park pairs are confirmed`);
-    const rows = page.getByTestId('evidence-sources').locator('tbody tr');
-    await expect(rows).toHaveCount(VERSION.evidence_sources.length);
-    for (const s of VERSION.evidence_sources) {
-      const row = rows.filter({ hasText: s.name });
-      await expect(row).toContainText(s.licence);
-      await expect(row.getByRole('link', { name: s.name })).toHaveAttribute('href', s.url);
+    for (const st of STATES) {
+      const version = versionOf(st.slug);
+      const { confirmed, likely, unconfirmed } = version.links;
+      await expect(page.locator(`#evidence-${st.slug}`)).toHaveText(st.name);
+      await expect(page.locator(`#evidence-${st.slug} + p`)).toContainText(`${confirmed} animal and park pairs are confirmed`);
+      const rows = page.locator(`[data-testid="evidence-sources"][data-state="${st.slug}"] tbody tr`);
+      await expect(rows).toHaveCount(version.evidence_sources.length);
+      for (const s of version.evidence_sources) {
+        const row = rows.filter({ has: page.getByRole('link', { name: s.name, exact: true }) });
+        await expect(row).toContainText(s.licence);
+        await expect(row.getByRole('link', { name: s.name, exact: true })).toHaveAttribute('href', s.url);
+      }
+      expect(likely + unconfirmed).toBeGreaterThan(0);
     }
-    expect(likely + unconfirmed).toBeGreaterThan(0);
   });
 });

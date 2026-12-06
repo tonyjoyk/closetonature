@@ -97,3 +97,27 @@ test.describe('screens', () => {
     });
   });
 });
+
+// Goa (G6b): home, one Goa-only animal open, and an animal with a place and no park.
+test.describe('Goa', () => {
+  test('home', async ({ page }) => {
+    await open(page, `in/goa/${OFF}`);
+    await clearHelp(page);
+    await settle(page);
+    await shot(page, 'goa-home');
+  });
+
+  test('a Goa-only animal open', async ({ page }) => {
+    await open(page, `in/goa/indian-pangolin/${OFF}`);
+    await expect(page.locator('#panel-name')).toHaveText('Indian pangolin');
+    await settle(page);
+    await shot(page, 'goa-animal');
+  });
+
+  test('an animal with a place and no park, at where it lives', async ({ page }) => {
+    await open(page, `in/goa/olive-ridley-turtle/${OFF}#places`);
+    await expect(page.locator('#places [data-place-line]')).toBeVisible();
+    await settle(page);
+    await shot(page, 'goa-coast-animal');
+  });
+});

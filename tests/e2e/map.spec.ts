@@ -34,7 +34,8 @@ test.describe('map', () => {
   test('MapLibre is not in the first script chunk', async ({ page, request, baseURL }) => {
     await page.goto('in/kerala/');
     const html = await (await request.get(`${baseURL}in/kerala/`)).text();
-    const island = /component-url="([^"]+)"/.exec(html)?.[1];
+    // The app's island (the header's state menu is a small island of its own, G6b).
+    const island = /component-url="([^"]*App[^"]*)"/.exec(html)?.[1];
     expect(island).toBeTruthy();
     const origin = new URL(baseURL!).origin;
     const first = await (await request.get(origin + island!)).text();
