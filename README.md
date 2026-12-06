@@ -6,7 +6,7 @@ Find the animals that live around you, and learn how to spot them.
 - Round photo markers show where each animal is really found: national parks, sanctuaries.
 - Click an animal for its details: names, risk of extinction, chance of spotting, population trend, food, relatives, other places, and how to spot it.
 
-**MVP:** Kerala only · mammals, birds, reptiles, amphibians · desktop first · paper UI with one blue accent, a coloured relief map and animal photos in natural colour. Data correctness and usability come first.
+**MVP:** Kerala and Goa (`in/kerala/`, `in/goa/`; a menu in the header switches state) · mammals, birds, reptiles, amphibians · desktop first · paper UI with one blue accent, a coloured relief map and animal photos in natural colour. Data correctness and usability come first.
 
 **For:** parents with kids, and people planning wildlife trips.
 
@@ -36,4 +36,4 @@ A working demo: 114 animals in 17 parks and sanctuaries. Every fact is a draft o
 
 - Code: MIT, see [LICENSE](LICENSE). Text, data and illustrations: CC BY 4.0, see [LICENSE-content.md](LICENSE-content.md).
 - Third-party data and images keep their own licences: see [NOTICE.md](NOTICE.md).
-- The Kerala boundary comes from geoBoundaries (CC BY); its credit is in NOTICE.md.
+- The Kerala boundary comes from geoBoundaries (CC BY); the Goa boundary from geoBoundaries (CC BY 2.5 India). Both credits are in NOTICE.md.

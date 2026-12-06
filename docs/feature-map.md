@@ -6,7 +6,7 @@ Related: [decisions.md](decisions.md) (what was decided, and where it is recorde
 
 ## Start here
 
-1. **Product:** a static site (Astro, one Preact island, MapLibre) that shows the animals of Kerala on a map and in a list. 40 featured animals with a full guide, plus a second tier, "More to spot", with a short entry each (the count is in `data/published/kerala/version.json`, `tiers`). 17 parks, 10 towns today. Kerala only, desktop first, English only.
+1. **Product:** a static site (Astro, one Preact island, MapLibre) that shows the animals of a state on a map and in a list: Kerala (base address and `in/kerala/`) and Goa (`in/goa/`), switched by the state menu in the header (section 0). Kerala: 40 featured animals with a full guide, plus a second tier, "More to spot", with a short entry each (the count is in `data/published/kerala/version.json`, `tiers`), 17 parks, 10 towns. Goa: 39 featured animals, 6 parks, 8 towns. Desktop first, English only.
 2. **Rules you must not widen:** the scope locks in `CLAUDE.md`. Facts not checked by a person show "Draft, not checked yet".
 3. **Setup:** `npm ci`. Playwright is pinned to 1.63.0 and must not be reinstalled.
 4. **Build:** `npm run build` (builds the data, then the site into `dist/`). Local preview: `npm run preview` (port 4321).
@@ -19,13 +19,27 @@ Related: [decisions.md](decisions.md) (what was decided, and where it is recorde
 
 How to read the tables: "Source" is under `src/` unless a path says otherwise. Copy means every word on screen, kept in `src/copy/`. The one store is `src/state/store.ts`, with a slice file per area in `src/state/`.
 
+## 0. States (G6b)
+
+| Feature | What the visitor sees | Source |
+| --- | --- | --- |
+| State registry | Nothing directly: which states exist, their names, slugs, data folder, tiles, outline, first view (`view`), neighbour and sea labels (`labels`) and whether animals roam (`roam`) | `states/registry.json`; read by scripts (`scripts/data/states.mjs`) and by the app at build time (`src/lib/published.ts`, `loadRegion`) |
+| Routes | `in/<state>/` and `in/<state>/<animal>/` for every state; the base address shows the default state (Kerala). Data: `data/<state>.index.json`; animal records `data/animals/<slug>.json` for the default state (Kerala's old address) and `data/<state>/animals/<slug>.json` for the others | `pages/in/[state]/index.astro`, `pages/in/[state]/[animal]/index.astro`, `pages/index.astro`, `pages/data/[state].index.json.ts`, `pages/data/animals/[slug].json.ts`, `pages/data/[state]/animals/[slug].json.ts`; addresses only through `lib/url.ts` (`regionPath`, `animalPath`, `animalDataPath`) |
+| State in the island | The page passes the state (a `Region`: slug, name, view, tile bounds and zooms, labels, roam, all states) as a prop; the store keeps it in `region`. Storage keys of one state take its slug (`ctn.list.recent.goa`); the default state keeps the old key; the paused choice is shared | `components/app/StateApp.astro`, `lib/region.ts` (`stateKey`, `otherStateAt`, `zoomShift`), `state/region.ts` |
+| State menu | The state's name in the header is a menu button (Kerala, Goa, the current one ticked); choosing one goes to that state's home. Without script, plain links | `components/app/StateMenu.tsx` (a small island in `components/app/BaseLayout.astro`), `components/ui/Menu.tsx`, `copy/site.ts` (`stateMenu`) |
+| Location in another state | "You are in Goa." with one link, "See animals in Goa", on the card and in the key. Tested against each other state's `view` box. No automatic jump | `state/map.ts` (`locationOther`), `components/map/LocationCard.tsx`, `components/map/MapKey.tsx` |
+| Words | Every string that names a state is a function of its name. `check:copy` fails on a state's name written out in `src/` outside comments | `copy/*.ts`, `scripts/check/copy-lint.mjs` (`stateNameProblems`) |
+| Where Goa's files live | Data `states/goa/data/`; tiles `public/tiles/goa/` (tile zoom 8 to 13); outline `public/geo/goa-outline.geojson`; photos in the shared `public/photos/` | `states/registry.json` |
+
+- **Tests:** `tests/e2e/states.spec.ts`, `tests/unit/region.test.ts`, `tests/unit/url.test.ts`, the Goa baselines in `tests/visual/screens.spec.ts`.
+
 ## 1. The map
 
 Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name labels, a map key, a location card and map controls.
 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
-| Tiles and outline | The coloured relief map and a thin land-border line | `components/map/engine.ts` (MapLibre, loaded by dynamic import), `public/tiles/`, `public/geo/kerala-outline.geojson` |
+| Tiles and outline | The coloured relief map and a thin land-border line | `components/map/engine.ts` (MapLibre, loaded by dynamic import), `public/tiles/<state>/`, `public/geo/<state>-outline.geojson`; bounds and zoom range from the state's `meta.json` (`zoomLimits`, `parkZoom`) |
 | Pins | A round photo of the easiest animal to see at that park, with the count | `components/ui/Pin.tsx`, `components/map/MapPane.tsx`, `state/map.ts` (`parkCounts`, `easiestAt`) |
 | Dots | A small dot where a pin would not fit, or where a park has no animals | `components/ui/Dot.tsx`, `components/map/MapPane.tsx` |
 | Labels | Park, town, neighbour and sea names | `components/ui/MapLabel.tsx`, `components/map/MapPane.tsx` |
@@ -36,7 +50,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Map failure | "The map did not load. The animal list still works." | `components/map/MapPane.tsx`, `components/map/map.css` |
 
 - **Copy:** `copy/map.ts`. **Styles:** `components/map/map.css`, `styles/ui.css`.
-- **Data it reads:** `data/published/kerala/index.json` (parks, animals, towns), served as `data/kerala.index.json` by `pages/data/kerala.index.json.ts`; tile bounds from `public/tiles/meta.json`.
+- **Data it reads:** `data/published/<state>/index.json` (parks, animals, towns), served as `data/<state>.index.json` by `pages/data/[state].index.json.ts`; tile bounds from `public/tiles/<state>/meta.json`. A park's `statusNote` (Mhadei) shows in the panel's park row and under the list heading when the park is chosen.
 - **Built by:** `scripts/data/build-data.mjs` (the index); `scripts/tiles/` (tiles and outline).
 - **Tests:** `tests/unit/declutter.test.ts`, `tests/e2e/map.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/a11y/states.spec.ts`.
 - **Rules:** the pin and dot rule in `docs/research/2026-12-04-mvp-audit/README.md` section 3; marks and contrast in `DESIGN.md` sections 4 and 6; screens in `docs/design/README.md`; the first-visit order (key, then card) in the launch review, item LR-S4.
@@ -57,7 +71,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Loading and error | A skeleton list, then the list or a retry | `components/states/ListLoading.tsx`, `components/states/LoadError.tsx`, `components/ui/SkeletonTile.tsx` |
 
 - **Copy:** `copy/list.ts`. **Styles:** `components/list/list.css`.
-- **Data it reads:** `data/published/kerala/index.json`.
+- **Data it reads:** `data/published/<state>/index.json`. An animal with a `place` and no park shows the short form on its tile ("Coast").
 - **Built by:** `scripts/data/build-data.mjs`.
 - **Tests:** `tests/unit/search.test.ts`, `tests/unit/store.test.ts`, `tests/unit/url.test.ts`, `tests/unit/scores.test.ts`, `tests/unit/tiers.test.ts`, `tests/e2e/list.spec.ts`, `tests/e2e/more.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/e2e/smoke.spec.ts`.
 - **Rules:** state and keyboard contract in the build plan section 2.8; screens S02, S03, S04, S11, S12, S13 in `docs/design/README.md`; the list follows the chosen park, not the map view (LR-S17 in the launch review); the two tiers in `docs/research/2026-12-05-more-animals/README.md` sections 3 and 7.
@@ -75,10 +89,10 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Trend | The trend as a word. No chart yet, so no "(see trend)" link | `components/panel/Sections.tsx` (`Trend`) |
 | Relatives | Up to five relatives and up to five other places. A relative's link adds a history step (Back returns to the animal you were reading); Close still goes back to where the panel was opened (`state/store.ts`, `openAnimalBySlug(slug, { step: true })`, the entry's `depth`). Choosing a park also adds a step (`selectPark`); with the panel open it counts in the same `depth`, so Close still works | `components/panel/Sections.tsx` (`Relatives`) |
 | Section bar and menu | Overview, Where, How to spot, Trend, Relatives, and a menu with "Flag for review" and "View sources" | `components/ui/SectionBar.tsx`, `components/ui/Menu.tsx`, `components/panel/Panel.tsx` |
-| Panel pages | Each animal has its own page, so a shared link reads before any script runs | `pages/in/kerala/[animal]/`, `components/panel/serverData.ts`, `pages/data/animals/[slug].json.ts` |
+| Panel pages | Each animal has its own page, so a shared link reads before any script runs | `pages/in/[state]/[animal]/`, `components/panel/serverData.ts` (per state), `pages/data/animals/[slug].json.ts` |
 
 - **Copy:** `copy/panel.ts`. **Styles:** `components/panel/panel.css`. **Helpers:** `components/panel/format.ts`, `state/panel.ts`.
-- **Data it reads:** `data/published/kerala/animals/<slug>.json` (the panel's server copy, `serverData.ts`, still reads the copy in `data/published/animals/` until G6b), `data/published/kerala/version.json`, `public/photos/`.
+- **Data it reads:** `data/published/<state>/animals/<slug>.json` (on the server through `serverData.ts`; in the browser from `animalDataPath`), `public/photos/`. A `place` gives the place line first in "Where in <State>" (`copy/panel.ts`, `places.place`).
 - **Built by:** `scripts/data/build-data.mjs`, with `scripts/data/evidence-ladder.mjs` for the park labels; photos by `scripts/fetch/photos.mjs`.
 - **Tests:** `tests/e2e/panel.spec.ts`, `tests/e2e/decisions.spec.ts` (best chance, chosen park, Venomous, one source only, way cards), `tests/e2e/more.spec.ts` (light page, no-park page, short credit), `tests/e2e/journeys.spec.ts`, `tests/unit/scores.test.ts`, `tests/a11y/states.spec.ts`.
 - **Rules:** the "How we score" page; `docs/research/2026-12-05-species-locations/README.md` (park labels); build plan section 2.4 (what each fact status shows); screens S05 to S08.
@@ -103,12 +117,12 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
 | How we score | How risk, spotting and trend are worked out, with the score words | `pages/how-we-score.astro`, `copy/pages.ts`, `lib/scores.ts` |
-| Sources | Sources, licences, how many facts are sourced, draft and checked, and every photo credit in full, each link named for its site (Wikimedia Commons or iNaturalist) | `pages/sources.astro`, `copy/pages.ts`, `data/published/kerala/version.json` |
+| Sources | Sources, licences, how many facts are sourced, draft and checked, and every photo credit in full, each link named for its site (Wikimedia Commons or iNaturalist) | `pages/sources.astro`, `copy/pages.ts`, every state's `version.json` (counts, evidence and boundary per state; photo credits for every published photo, once each) |
 | Not found (404) | "We don't have this animal yet." with search and "See all animals" | `pages/404.astro`, `components/states/NotFound.tsx` |
 | Page shell | Header with wordmark, search and links; skip link | `components/app/BaseLayout.astro`, `components/states/PageShell.astro`, `copy/site.ts` |
 | Phone page | On a narrow screen: a note that the site works best on a computer, above the readable animal page, with no map. No "Show on map" links, the score cards stacked, and the section bar on one line that scrolls sideways (walkthrough item 12) | `components/states/PhoneNote.tsx`, `styles/phone.css`, mounted in `components/app/App.tsx` |
 
-- **Data it reads:** `data/published/kerala/version.json`, `data/published/kerala/animals/`, `public/photos/`.
+- **Data it reads:** every state's `version.json` and `animals/`, `public/photos/`. How we score reads park distances from every state.
 - **Built by:** `scripts/data/build-data.mjs`.
 - **Tests:** `tests/e2e/pages.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/a11y/states.spec.ts`, `tests/a11y/home.spec.ts`.
 - **Rules:** review decision 5 (phone) in `docs/research/2026-12-05-launch-review/review.md`; screens S14 to S17 in `docs/design/README.md`; the copy review in `docs/research/2026-12-05-launch-review/reports/copy-review.md`.
@@ -161,7 +175,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Evidence ladder | Four tiers of proof for "this animal lives in this park". It labels each link confirmed, likely or unconfirmed. Each state's own files | `scripts/data/evidence-ladder.mjs`, `data/evidence/park-evidence.json`, `data/evidence/sources.json` (Goa: `states/goa/data/evidence/`) |
 | Fact status | Draft (a model wrote it), sourced (a script fetched it), checked (a named person compared it with a source). Nothing is checked yet | `scripts/data/schema.mjs`; display rules in build plan section 2.4 |
 | Blind audit | A second model's answers, and the disputes that hide a fact | `data/audit/blind.json`, `data/audit/disputes.json`, `data/audit/verification.json` |
-| Published files | Per state: `index.json`, one file per animal in `animals/`, and `version.json` with fact counts. `states.json` lists the states for the state menu (slug, id, name, animal and park counts, bounds, zoom range, data version). Until G6b, `animals/` at the top holds a copy of Kerala's animal files for `serverData.ts`. Generated and git-ignored | `data/published/<state>/`, `data/published/states.json` |
+| Published files | Per state: `index.json`, one file per animal in `animals/`, and `version.json` with fact counts. `states.json` lists the states for the state menu (slug, id, name, animal and park counts, bounds, zoom range, data version). Generated and git-ignored | `data/published/<state>/`, `data/published/states.json` |
 
 - **Tests:** `tests/unit/data-build.test.ts` (tier rules use the fixtures in `tests/unit/fixtures/animals-more/`), `tests/unit/evidence-ladder.test.ts`, `tests/unit/states.test.ts` (registry, per-state build on fixture states, shared animals, place with no park, the first state's output pinned).
 - **Rules:** build plan section 2.4; `docs/research/2026-12-05-more-animals/README.md` sections 4, 5 and 7; `docs/research/2026-12-05-species-locations/README.md`; `docs/research/2026-12-05-launch-review/reports/data-audit.md`.
@@ -184,7 +198,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 ## 10. Base map tile building
 
 - **What:** the relief tiles (256 px WebP, tile zoom 6 to 11) and the outline file. MapLibre zoom is tile zoom minus 1.
-- **Where:** `scripts/tiles/` (`build.sh`, `fetch.py`, `rivers.py`, `outline.py`, `render.py`, `check.py`, `maplibre-shot.mjs`). Adapted from `docs/design/branding/basemaps/build/`, which stays unchanged. Output: `public/tiles/` and `public/geo/kerala-outline.geojson`.
+- **Where:** `scripts/tiles/` (`build.sh`, `fetch.py`, `rivers.py`, `outline.py`, `render.py`, `check.py`, `maplibre-shot.mjs`). Adapted from `docs/design/branding/basemaps/build/`, which stays unchanged. Output: `public/tiles/kerala/` and `public/geo/kerala-outline.geojson`. Goa's tiles were built by `states/goa/scripts/tiles/` and now live in `public/tiles/goa/` (that script still writes to its old folder).
 - **Rules and rebuild steps:** `scripts/tiles/README.md`. The look comes from `docs/design/branding/basemaps/README.md`.
 - **Tests:** `check.py` gates inside the build; the map tests in `tests/e2e/map.spec.ts` load the tiles.
 
@@ -226,15 +240,15 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 ## 14. Licences and credits
 
 - **Files:** `LICENSE` (MIT, code), `LICENSE-content.md` (CC BY 4.0, our text, data and art), `NOTICE.md` (every third-party source).
-- **On screen:** the Sources page (`src/pages/sources.astro`) and a short credit in the map corner (the credit line is in `public/tiles/meta.json`).
+- **On screen:** the Sources page (`src/pages/sources.astro`) and a short credit in the map corner (the credit line is in `public/tiles/<state>/meta.json`).
 - **Rules:** launch review section 7 (licence duties); `docs/learnings.md` (licensing).
 
 ## 15. The Goa workspace
 
-- **What:** Goa is built under `states/goa/` with the same file shapes as Kerala, so the live Kerala site is never at risk. Since G6a the main build reads it (`node scripts/data/build-data.mjs --state goa` writes `data/published/goa/`); the app does not show it yet (G6b).
-- **Where:** `states/goa/README.md` (plan G1 to G8 and rules), `states/goa/data/curated/` (animals, parks, towns, and the notes `NOTES-G1.md`, `NOTES-G2.md`), `states/goa/data/sources/`, `states/goa/public/` (tiles and outline), `states/goa/scripts/`.
+- **What:** Goa's data is built under `states/goa/` with the same file shapes as Kerala. The main build reads it (`data/published/goa/`) and the app shows it at `in/goa/` since G6b (section 0). No roaming animals in Goa yet (G7).
+- **Where:** `states/goa/README.md` (plan G1 to G8 and rules), `states/goa/data/curated/` (animals, parks, towns, and the notes `NOTES-G1.md`, `NOTES-G2.md`), `states/goa/data/sources/`, `states/goa/scripts/`. Tiles, outline and photos moved to `public/` in G6b.
 - **Requirements:** `_bmad-output/future/goa/prd-epic.md`, `_bmad-output/future/goa/research/inputs.md`.
-- **Next step:** G6 makes the app multi-state and waits for the Kerala demo to be final.
+- **Next step:** G7 (roaming animals for Goa: per-state land masks), then the G8 audit. Report: `states/goa/REPORT-G6b.md`.
 
 ## 16. Planning docs and BMAD output
 

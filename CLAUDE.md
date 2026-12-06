@@ -22,7 +22,7 @@ Helps people find the animals that live around them, and learn how to spot them.
 
 ## MVP scope locks (do not widen without the owner's decision)
 
-- Kerala only.
+- Kerala and Goa.
 - Mammals, birds, reptiles, amphibians only.
 - Desktop first. Phone visitors get a note and a readable animal page, with no map.
 - One image per animal.
@@ -35,7 +35,7 @@ Helps people find the animals that live around them, and learn how to spot them.
 - No scientific names on screen. Nothing works only on hover. English only. No safety tips or kid mode. Venomous snakes carry the one word "Venomous" under their name, as a fact, with no advice (owner's decision, 6 Dec 2026). Riskier ways to see an animal go last, with a short risk note.
 - Visitors flag mistakes through "Flag for review". Each flag is saved as a spreadsheet row.
 - Final screens: docs/design/README.md. Audit and owner decisions: docs/research/2026-12-04-mvp-audit/README.md. Demo build plan and its decisions: docs/research/2026-12-05-launch-review/.
-- Future versions (weekly nature digest, Goa) are planned in _bmad-output/future/ and are not part of this build.
+- Future versions (weekly nature digest) are planned in _bmad-output/future/ and are not part of this build. Goa is part of the build since G6b (6 Dec 2026): `states/goa/`, `in/goa/`.
 
 ## Planning docs: Decision-first standard
 

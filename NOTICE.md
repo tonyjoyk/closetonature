@@ -14,6 +14,19 @@ not ours. It keeps its own licence. Checked on 5 December 2026.
 - Credit line: "Kerala boundary: geoBoundaries (William & Mary geoLab), from DataMeet India community and the Election Commission of India, CC BY."
 - Earlier versions of this file used GADM data. That data is removed and is not used.
 
+## Goa boundary
+
+- File: `public/geo/goa-outline.geojson` (built by `states/goa/scripts/tiles/`).
+- Source: geoBoundaries gbOpen, India, ADM1 (state level), the Goa feature. https://github.com/wmgeolab/geoBoundaries
+- Upstream: DataMeet India community, from the Election Commission of India.
+- Licence: Creative Commons Attribution 2.5 India (CC BY 2.5 IN), as the layer's own metadata (`boundaryLicense`) states. https://creativecommons.org/licenses/by/2.5/in/
+- Credit line: "Goa boundary: geoBoundaries (William & Mary geoLab), from DataMeet India community and the Election Commission of India, CC BY 2.5 India."
+- Goa's base map tiles (`public/tiles/goa/`) use the same land cover and elevation data as Kerala's (below), with the same credit.
+
+## Goa evidence sources
+
+- Goa's park evidence comes from the sources listed in `states/goa/data/evidence/sources.json` (publisher and licence of each). The site's Sources page lists them, with the animal and park pairs each one backs, under "Evidence for parks", Goa.
+
 ## Natural Earth outline (interim, roaming land mask)
 
 - File: `docs/design/characters/roam/data/kerala-outline-naturalearth.geojson`
@@ -39,7 +52,7 @@ not ours. It keeps its own licence. Checked on 5 December 2026.
 
 ## Photos and illustrations from outside
 
-- Animal photos, one per animal, from Wikimedia Commons and iNaturalist, each under its own licence (CC0, public domain, CC BY or CC BY-SA). Resized copies are in `public/photos/`. Each photo's author, licence and link to its source page are in the animal's published data and on the site's Sources page. We made each photo smaller; tiles and pins show part of it.
+- Animal photos, one per animal, from Wikimedia Commons and iNaturalist, each under its own licence (CC0, public domain, CC BY or CC BY-SA). Resized copies are in `public/photos/`, for Kerala and Goa alike (an animal in both states has one photo). Each photo's author, licence and link to its source page are in the animal's published data and on the site's Sources page. We made each photo smaller; tiles and pins show part of it.
 - Red List category: IUCN assessment, read through Wikidata (CC0), or for a few animals through iNaturalist's taxon page. "IUCN Red List category, read from Wikidata on [date]" or "read from iNaturalist". No IUCN files are kept.
 - Sighting counts: GBIF (records CC0, CC BY or CC BY-NC). Counts only, cited with the date.
 
