@@ -6,7 +6,7 @@ Related: [decisions.md](decisions.md) (what was decided, and where it is recorde
 
 ## Start here
 
-1. **Product:** a static site (Astro, one Preact island, MapLibre) that shows the animals of Kerala on a map and in a list. 40 featured animals with a full guide, plus a second tier, "More to spot", with a short entry each (the count is in `data/published/version.json`, `tiers`). 17 parks, 10 towns today. Kerala only, desktop first, English only.
+1. **Product:** a static site (Astro, one Preact island, MapLibre) that shows the animals of Kerala on a map and in a list. 40 featured animals with a full guide, plus a second tier, "More to spot", with a short entry each (the count is in `data/published/kerala/version.json`, `tiers`). 17 parks, 10 towns today. Kerala only, desktop first, English only.
 2. **Rules you must not widen:** the scope locks in `CLAUDE.md`. Facts not checked by a person show "Draft, not checked yet".
 3. **Setup:** `npm ci`. Playwright is pinned to 1.63.0 and must not be reinstalled.
 4. **Build:** `npm run build` (builds the data, then the site into `dist/`). Local preview: `npm run preview` (port 4321).
@@ -36,7 +36,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Map failure | "The map did not load. The animal list still works." | `components/map/MapPane.tsx`, `components/map/map.css` |
 
 - **Copy:** `copy/map.ts`. **Styles:** `components/map/map.css`, `styles/ui.css`.
-- **Data it reads:** `data/published/kerala.index.json` (parks, animals, towns), served as `data/kerala.index.json` by `pages/data/kerala.index.json.ts`; tile bounds from `public/tiles/meta.json`.
+- **Data it reads:** `data/published/kerala/index.json` (parks, animals, towns), served as `data/kerala.index.json` by `pages/data/kerala.index.json.ts`; tile bounds from `public/tiles/meta.json`.
 - **Built by:** `scripts/data/build-data.mjs` (the index); `scripts/tiles/` (tiles and outline).
 - **Tests:** `tests/unit/declutter.test.ts`, `tests/e2e/map.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/a11y/states.spec.ts`.
 - **Rules:** the pin and dot rule in `docs/research/2026-12-04-mvp-audit/README.md` section 3; marks and contrast in `DESIGN.md` sections 4 and 6; screens in `docs/design/README.md`; the first-visit order (key, then card) in the launch review, item LR-S4.
@@ -57,7 +57,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Loading and error | A skeleton list, then the list or a retry | `components/states/ListLoading.tsx`, `components/states/LoadError.tsx`, `components/ui/SkeletonTile.tsx` |
 
 - **Copy:** `copy/list.ts`. **Styles:** `components/list/list.css`.
-- **Data it reads:** `data/published/kerala.index.json`.
+- **Data it reads:** `data/published/kerala/index.json`.
 - **Built by:** `scripts/data/build-data.mjs`.
 - **Tests:** `tests/unit/search.test.ts`, `tests/unit/store.test.ts`, `tests/unit/url.test.ts`, `tests/unit/scores.test.ts`, `tests/unit/tiers.test.ts`, `tests/e2e/list.spec.ts`, `tests/e2e/more.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/e2e/smoke.spec.ts`.
 - **Rules:** state and keyboard contract in the build plan section 2.8; screens S02, S03, S04, S11, S12, S13 in `docs/design/README.md`; the list follows the chosen park, not the map view (LR-S17 in the launch review); the two tiers in `docs/research/2026-12-05-more-animals/README.md` sections 3 and 7.
@@ -78,7 +78,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Panel pages | Each animal has its own page, so a shared link reads before any script runs | `pages/in/kerala/[animal]/`, `components/panel/serverData.ts`, `pages/data/animals/[slug].json.ts` |
 
 - **Copy:** `copy/panel.ts`. **Styles:** `components/panel/panel.css`. **Helpers:** `components/panel/format.ts`, `state/panel.ts`.
-- **Data it reads:** `data/published/animals/<slug>.json`, `data/published/version.json`, `public/photos/`.
+- **Data it reads:** `data/published/kerala/animals/<slug>.json` (the panel's server copy, `serverData.ts`, still reads the copy in `data/published/animals/` until G6b), `data/published/kerala/version.json`, `public/photos/`.
 - **Built by:** `scripts/data/build-data.mjs`, with `scripts/data/evidence-ladder.mjs` for the park labels; photos by `scripts/fetch/photos.mjs`.
 - **Tests:** `tests/e2e/panel.spec.ts`, `tests/e2e/decisions.spec.ts` (best chance, chosen park, Venomous, one source only, way cards), `tests/e2e/more.spec.ts` (light page, no-park page, short credit), `tests/e2e/journeys.spec.ts`, `tests/unit/scores.test.ts`, `tests/a11y/states.spec.ts`.
 - **Rules:** the "How we score" page; `docs/research/2026-12-05-species-locations/README.md` (park labels); build plan section 2.4 (what each fact status shows); screens S05 to S08.
@@ -103,12 +103,12 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Feature | What the visitor sees | Source |
 | --- | --- | --- |
 | How we score | How risk, spotting and trend are worked out, with the score words | `pages/how-we-score.astro`, `copy/pages.ts`, `lib/scores.ts` |
-| Sources | Sources, licences, how many facts are sourced, draft and checked, and every photo credit in full, each link named for its site (Wikimedia Commons or iNaturalist) | `pages/sources.astro`, `copy/pages.ts`, `data/published/version.json` |
+| Sources | Sources, licences, how many facts are sourced, draft and checked, and every photo credit in full, each link named for its site (Wikimedia Commons or iNaturalist) | `pages/sources.astro`, `copy/pages.ts`, `data/published/kerala/version.json` |
 | Not found (404) | "We don't have this animal yet." with search and "See all animals" | `pages/404.astro`, `components/states/NotFound.tsx` |
 | Page shell | Header with wordmark, search and links; skip link | `components/app/BaseLayout.astro`, `components/states/PageShell.astro`, `copy/site.ts` |
 | Phone page | On a narrow screen: a note that the site works best on a computer, above the readable animal page, with no map. No "Show on map" links, the score cards stacked, and the section bar on one line that scrolls sideways (walkthrough item 12) | `components/states/PhoneNote.tsx`, `styles/phone.css`, mounted in `components/app/App.tsx` |
 
-- **Data it reads:** `data/published/version.json`, `data/published/animals/`, `public/photos/`.
+- **Data it reads:** `data/published/kerala/version.json`, `data/published/kerala/animals/`, `public/photos/`.
 - **Built by:** `scripts/data/build-data.mjs`.
 - **Tests:** `tests/e2e/pages.spec.ts`, `tests/e2e/journeys.spec.ts`, `tests/a11y/states.spec.ts`, `tests/a11y/home.spec.ts`.
 - **Rules:** review decision 5 (phone) in `docs/research/2026-12-05-launch-review/review.md`; screens S14 to S17 in `docs/design/README.md`; the copy review in `docs/research/2026-12-05-launch-review/reports/copy-review.md`.
@@ -151,17 +151,19 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 
 | Part | What it is | Where |
 | --- | --- | --- |
+| States | `states/registry.json` lists the states in order (Kerala, then Goa): slug, id, name, data root, tiles and outline. `scripts/data/states.mjs` reads it; bounds and zoom come from each state's `tiles/meta.json`, the park list from its park folder. Every data and fetch script takes `--state <slug>` | `states/registry.json`, `scripts/data/states.mjs` |
 | Curated files | One JSON file per animal and per park, plus towns. Every fact has a status (draft, sourced, checked) and a basis. Optional `venomous` (value `true`, draft, "General knowledge, not checked.") on the nine venomous snakes. Featured animals in `animals/`, light "More to spot" records (`tier: "more"`) in `animals-more/` | `data/curated/animals/`, `data/curated/animals-more/` (notes `NOTES-M3a.md`, `NOTES-M3b.md`, `NOTES-M5-photos.md`), `data/curated/parks/`, `data/curated/towns.json` |
-| Schema | The one schema for build, tests and fetchers. `CuratedLightAnimal` is the lighter record: name, risk, parks (may be empty), one "look for" line, photo. `kindGroup()` maps a kind word to a kind chip | `scripts/data/schema.mjs` |
+| Schema | The one schema for build, tests and fetchers. `schemasFor(state)` gives the schemas for one state (its park slugs, its box, its id); the plain exports are loose, for types. `CuratedLightAnimal` is the lighter record: name, risk, parks (may be empty), one "look for" line, photo. A featured record may have no park if it has `place` (`estuary-river`, `coast`, `sea`). `kindGroup()` maps a kind word to a kind chip | `scripts/data/schema.mjs` |
 | Tiers and the photo rule | The folder sets the tier. An animal with no photo is not published and is listed in `version.json` (`unpublished`). A light animal with no park counts on no pin | `scripts/data/build-data.mjs` |
-| Build | Merges curated, source snapshots, evidence and audit into the published files | `scripts/data/build-data.mjs` |
-| Validation | Fails the build on bad data: unknown park, more than 5 relatives, photo with no licence, a URL on a draft fact | `scripts/data/validate.mjs` (`npm run check:data`) |
-| Evidence ladder | Four tiers of proof for "this animal lives in this park". It labels each link confirmed, likely or unconfirmed | `scripts/data/evidence-ladder.mjs`, `data/evidence/park-evidence.json`, `data/evidence/sources.json` |
+| Build | Merges curated, source snapshots, evidence and audit into the published files, once per state in registry order (`--state <slug>` for one) | `scripts/data/build-data.mjs` |
+| Shared animals | A slug means one animal. The first state in the registry that has it owns the worldwide facts (names, photo, risk, trend, food, relatives, also found in, look for, venomous, kind); a later state keeps only its parks, park notes, place, best chance, how to spot, ways to see and spotting. A disagreement is a warning, and the owner wins | `scripts/data/build-data.mjs` (`ownersBefore`, `WORLDWIDE_ANIMAL_FIELDS` in `schema.mjs`) |
+| Validation | Fails the build on bad data: unknown park, more than 5 relatives, photo with no licence, a URL on a draft fact, a featured animal with no park and no place, an out-of-date `states.json` | `scripts/data/validate.mjs` (`npm run check:data`) |
+| Evidence ladder | Four tiers of proof for "this animal lives in this park". It labels each link confirmed, likely or unconfirmed. Each state's own files | `scripts/data/evidence-ladder.mjs`, `data/evidence/park-evidence.json`, `data/evidence/sources.json` (Goa: `states/goa/data/evidence/`) |
 | Fact status | Draft (a model wrote it), sourced (a script fetched it), checked (a named person compared it with a source). Nothing is checked yet | `scripts/data/schema.mjs`; display rules in build plan section 2.4 |
 | Blind audit | A second model's answers, and the disputes that hide a fact | `data/audit/blind.json`, `data/audit/disputes.json`, `data/audit/verification.json` |
-| Published files | The index, one file per animal, and the version with fact counts. Generated and git-ignored | `data/published/` |
+| Published files | Per state: `index.json`, one file per animal in `animals/`, and `version.json` with fact counts. `states.json` lists the states for the state menu (slug, id, name, animal and park counts, bounds, zoom range, data version). Until G6b, `animals/` at the top holds a copy of Kerala's animal files for `serverData.ts`. Generated and git-ignored | `data/published/<state>/`, `data/published/states.json` |
 
-- **Tests:** `tests/unit/data-build.test.ts` (tier rules use the fixtures in `tests/unit/fixtures/animals-more/`), `tests/unit/evidence-ladder.test.ts`.
+- **Tests:** `tests/unit/data-build.test.ts` (tier rules use the fixtures in `tests/unit/fixtures/animals-more/`), `tests/unit/evidence-ladder.test.ts`, `tests/unit/states.test.ts` (registry, per-state build on fixture states, shared animals, place with no park, the first state's output pinned).
 - **Rules:** build plan section 2.4; `docs/research/2026-12-05-more-animals/README.md` sections 4, 5 and 7; `docs/research/2026-12-05-species-locations/README.md`; `docs/research/2026-12-05-launch-review/reports/data-audit.md`.
 
 ## 9. Fetch scripts and the Refresh data workflow
@@ -173,7 +175,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 | Candidates (one-off) | The scripts and shortlists that made the 74 light records: Wikidata names and risk, Commons and iNaturalist photos, iNaturalist risk values, "look for" lines. Read before adding animals | `scripts/candidates/`, `data/candidates/` |
 | GBIF | Counts precise records near each park. Blurred records never confirm a link. Run it for new animals before the build (`--only <slugs>`; `--listed-parks` counts only the parks a record lists, about five times faster) | `scripts/fetch/gbif.mjs`, `data/sources/gbif-evidence.json`, `data/sources/gbif-report.json` |
 | Links | Checks the web links in the data | `scripts/fetch/links.mjs`, `data/sources/links-report.json` |
-| Runner and summary | Runs the steps and writes a readable summary of what changed | `scripts/fetch/refresh.mjs`, `scripts/fetch/summary.mjs`, `scripts/fetch/lib/` |
+| Runner and summary | Runs the steps and writes a readable summary of what changed. One state per run: `--state <slug>`, Kerala by default; the root is the state's (`states/goa` for Goa) | `scripts/fetch/refresh.mjs`, `scripts/fetch/summary.mjs`, `scripts/fetch/lib/` |
 | Workflow | Runs the steps in GitHub, pushes `data/sources/` and `public/photos/` to a branch `data/refresh-<date>` for review. It never pushes to `main` | `.github/workflows/data-refresh.yml`, `data/refresh-request.json` |
 
 - **Tests (offline, on fixtures):** `tests/unit/fetch-wikidata.test.ts`, `tests/unit/fetch-photos.test.ts`, `tests/unit/fetch-gbif.test.ts`, `tests/unit/fetch-links.test.ts`, with `tests/unit/fixtures/`.
@@ -229,7 +231,7 @@ Visitor sees: a relief map of Kerala, photo pins and small dots for parks, name 
 
 ## 15. The Goa workspace
 
-- **What:** Goa is built under `states/goa/` with the same file shapes as Kerala, so the live Kerala site is never at risk. Nothing here is wired into the app.
+- **What:** Goa is built under `states/goa/` with the same file shapes as Kerala, so the live Kerala site is never at risk. Since G6a the main build reads it (`node scripts/data/build-data.mjs --state goa` writes `data/published/goa/`); the app does not show it yet (G6b). Report: `states/goa/REPORT-G6a.md`.
 - **Where:** `states/goa/README.md` (plan G1 to G8 and rules), `states/goa/data/curated/` (animals, parks, towns, and the notes `NOTES-G1.md`, `NOTES-G2.md`), `states/goa/data/sources/`, `states/goa/public/` (tiles and outline), `states/goa/scripts/`.
 - **Requirements:** `_bmad-output/future/goa/prd-epic.md`, `_bmad-output/future/goa/research/inputs.md`.
 - **Next step:** G6 makes the app multi-state and waits for the Kerala demo to be final.
